@@ -1,0 +1,302 @@
+[
+  {
+    "cle": "bitsParParametre",
+    "valeur": 16,
+    "unite": "bits",
+    "description": "Bits par poids du modèle (modèles servis en 16 bits)",
+    "nom_origine": "MODEL_QUANTIZATION_BITS",
+    "reference": "Méthodologie EcoLogits",
+    "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/",
+    "source_id": "hypotheses"
+  },
+  {
+    "cle": "surcoutMemoire",
+    "valeur": 1.2,
+    "unite": "facteur",
+    "description": "Mémoire en plus des poids pendant l’inférence",
+    "nom_origine": "model_required_memory (1.2)",
+    "reference": "EleutherAI, Transformer Math 101",
+    "reference_url": "https://blog.eleuther.ai/transformer-math/#total-inference-memory",
+    "source_id": "hypotheses"
+  },
+  {
+    "cle": "memoireGpuGo",
+    "valeur": 80,
+    "unite": "Go",
+    "description": "Mémoire d’un GPU NVIDIA H100 80 Go",
+    "nom_origine": "GPU_MEMORY",
+    "reference": "Méthodologie EcoLogits (GPU du ML.ENERGY Leaderboard)",
+    "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/",
+    "source_id": "hypotheses"
+  },
+  {
+    "cle": "gpuParServeur",
+    "valeur": 8,
+    "unite": "GPU",
+    "description": "GPU par serveur (instance AWS p5.48xlarge)",
+    "nom_origine": "SERVER_GPUS",
+    "reference": "Méthodologie EcoLogits",
+    "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/",
+    "source_id": "hypotheses"
+  },
+  {
+    "cle": "puissanceServeurKw",
+    "valeur": 1.2,
+    "unite": "kW",
+    "description": "Puissance du serveur sans ses GPU",
+    "nom_origine": "SERVER_POWER",
+    "reference": "Méthodologie EcoLogits (BoaviztAPI, p5.48xlarge)",
+    "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/",
+    "source_id": "hypotheses"
+  },
+  {
+    "cle": "tailleBatch",
+    "valeur": 64,
+    "unite": "requêtes",
+    "description": "Requêtes traitées en même temps",
+    "nom_origine": "BATCH_SIZE",
+    "reference": "Méthodologie EcoLogits",
+    "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/",
+    "source_id": "hypotheses"
+  },
+  {
+    "cle": "dureeDeVieS",
+    "valeur": 94608000,
+    "unite": "s",
+    "description": "Durée de vie du matériel (3 ans)",
+    "nom_origine": "HARDWARE_LIFESPAN",
+    "reference": "Ostrouchov et al. (2020)",
+    "reference_url": "https://www.osti.gov/servlets/purl/1771896",
+    "source_id": "hypotheses"
+  },
+  {
+    "cle": "regressionEnergie.alpha",
+    "valeur": 0.0000011665273170451914,
+    "unite": "Wh/token par Md de paramètres",
+    "description": "Énergie par token : coefficient alpha",
+    "nom_origine": "GPU_ENERGY_ALPHA",
+    "reference": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md)",
+    "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/",
+    "source_id": "hypotheses"
+  },
+  {
+    "cle": "regressionEnergie.beta",
+    "valeur": -0.011205921025579175,
+    "unite": "1/requête",
+    "description": "Énergie par token : coefficient beta",
+    "nom_origine": "GPU_ENERGY_BETA",
+    "reference": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md)",
+    "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/",
+    "source_id": "hypotheses"
+  },
+  {
+    "cle": "regressionEnergie.gamma",
+    "valeur": 0.00004052928146734005,
+    "unite": "Wh/token",
+    "description": "Énergie par token : coefficient gamma",
+    "nom_origine": "GPU_ENERGY_GAMMA",
+    "reference": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md)",
+    "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/",
+    "source_id": "hypotheses"
+  },
+  {
+    "cle": "regressionLatence.alpha",
+    "valeur": 0.0006785088094353663,
+    "unite": "s/token par Md de paramètres",
+    "description": "Durée par token : coefficient alpha",
+    "nom_origine": "LATENCY_ALPHA",
+    "reference": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md)",
+    "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/",
+    "source_id": "hypotheses"
+  },
+  {
+    "cle": "regressionLatence.beta",
+    "valeur": 0.0003119310311688259,
+    "unite": "s/token par requête",
+    "description": "Durée par token : coefficient beta",
+    "nom_origine": "LATENCY_BETA",
+    "reference": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md)",
+    "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/",
+    "source_id": "hypotheses"
+  },
+  {
+    "cle": "regressionLatence.gamma",
+    "valeur": 0.019473717579473387,
+    "unite": "s/token",
+    "description": "Durée par token : coefficient gamma",
+    "nom_origine": "LATENCY_GAMMA",
+    "reference": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md)",
+    "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/",
+    "source_id": "hypotheses"
+  },
+  {
+    "cle": "fabricationGpu.gwp",
+    "valeur": 273,
+    "unite": "kgCO2eq",
+    "description": "Fabrication d’un GPU H100 (gwp)",
+    "nom_origine": "GPU_EMBODIED_IMPACT_GWP",
+    "reference": "ADEME, Lees-Perasso et al. (2026), ACV de GPU pour l’IA",
+    "reference_url": "https://librairie.ademe.fr/economie-circulaire-et-dechets/9103-analyse-de-cycle-de-vie-de-gpu-cartes-graphiques-pour-l-intelligence-artificielle.html",
+    "source_id": "hypotheses"
+  },
+  {
+    "cle": "fabricationGpu.adpe",
+    "valeur": 0.00895,
+    "unite": "kgSbeq",
+    "description": "Fabrication d’un GPU H100 (adpe)",
+    "nom_origine": "GPU_EMBODIED_IMPACT_ADPE",
+    "reference": "ADEME, Lees-Perasso et al. (2026), ACV de GPU pour l’IA",
+    "reference_url": "https://librairie.ademe.fr/economie-circulaire-et-dechets/9103-analyse-de-cycle-de-vie-de-gpu-cartes-graphiques-pour-l-intelligence-artificielle.html",
+    "source_id": "hypotheses"
+  },
+  {
+    "cle": "fabricationGpu.pe",
+    "valeur": 3721,
+    "unite": "MJ",
+    "description": "Fabrication d’un GPU H100 (pe)",
+    "nom_origine": "GPU_EMBODIED_IMPACT_PE",
+    "reference": "ADEME, Lees-Perasso et al. (2026), ACV de GPU pour l’IA",
+    "reference_url": "https://librairie.ademe.fr/economie-circulaire-et-dechets/9103-analyse-de-cycle-de-vie-de-gpu-cartes-graphiques-pour-l-intelligence-artificielle.html",
+    "source_id": "hypotheses"
+  },
+  {
+    "cle": "echelle.jours",
+    "valeur": 365,
+    "unite": "jours",
+    "description": "Jours dans une année",
+    "nom_origine": "DAYS_IN_YEAR",
+    "reference": "Calculateur EcoLogits",
+    "reference_url": "https://calculator.ecologits.ai",
+    "source_id": "hypotheses"
+  },
+  {
+    "cle": "eauParTechnologie.coal",
+    "valeur": 2.6005778956079997,
+    "unite": "L/kWh",
+    "description": "Eau consommée par la production d’électricité (coal) : 687 gal/MWh",
+    "nom_origine": "Coal, Tower, Generic",
+    "source_id": "hypotheses",
+    "reference": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2",
+    "reference_url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+  },
+  {
+    "cle": "eauParTechnologie.gas",
+    "valeur": 0.77600941572,
+    "unite": "L/kWh",
+    "description": "Eau consommée par la production d’électricité (gas) : 205 gal/MWh",
+    "nom_origine": "Natural Gas, Tower, Combined cycle",
+    "source_id": "hypotheses",
+    "reference": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2",
+    "reference_url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+  },
+  {
+    "cle": "eauParTechnologie.oil",
+    "valeur": 3.126750133584,
+    "unite": "L/kWh",
+    "description": "Eau consommée par la production d’électricité (oil) : 826 gal/MWh",
+    "nom_origine": "Natural Gas, Tower, Steam (pas de ligne pétrole : même turbine à vapeur)",
+    "source_id": "hypotheses",
+    "reference": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2",
+    "reference_url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+  },
+  {
+    "cle": "eauParTechnologie.nuclear",
+    "valeur": 2.5437967188479997,
+    "unite": "L/kWh",
+    "description": "Eau consommée par la production d’électricité (nuclear) : 672 gal/MWh",
+    "nom_origine": "Nuclear, Tower, Generic",
+    "source_id": "hypotheses",
+    "reference": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2",
+    "reference_url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+  },
+  {
+    "cle": "eauParTechnologie.hydro",
+    "valeur": 17.000284321944,
+    "unite": "L/kWh",
+    "description": "Eau consommée par la production d’électricité (hydro) : 4491 gal/MWh",
+    "nom_origine": "Hydropower, In-stream and reservoir",
+    "source_id": "hypotheses",
+    "reference": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2",
+    "reference_url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+  },
+  {
+    "cle": "eauParTechnologie.solar",
+    "valeur": 0.0037854117839999997,
+    "unite": "L/kWh",
+    "description": "Eau consommée par la production d’électricité (solar) : 1 gal/MWh",
+    "nom_origine": "PV, Utility scale PV",
+    "source_id": "hypotheses",
+    "reference": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2",
+    "reference_url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+  },
+  {
+    "cle": "eauParTechnologie.wind",
+    "valeur": 0,
+    "unite": "L/kWh",
+    "description": "Eau consommée par la production d’électricité (wind) : 0 gal/MWh",
+    "nom_origine": "Wind, Wind turbine",
+    "source_id": "hypotheses",
+    "reference": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2",
+    "reference_url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+  },
+  {
+    "cle": "eauParTechnologie.biofuel",
+    "valeur": 2.093332716552,
+    "unite": "L/kWh",
+    "description": "Eau consommée par la production d’électricité (biofuel) : 553 gal/MWh",
+    "nom_origine": "Biopower, Tower, Steam",
+    "source_id": "hypotheses",
+    "reference": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2",
+    "reference_url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+  },
+  {
+    "cle": "eauParTechnologie.other_renewables",
+    "valeur": 0.05678117676,
+    "unite": "L/kWh",
+    "description": "Eau consommée par la production d’électricité (other_renewables) : 15 gal/MWh",
+    "nom_origine": "Geothermal, Tower, Flash",
+    "source_id": "hypotheses",
+    "reference": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2",
+    "reference_url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+  },
+  {
+    "cle": "fabricationServeur.gwp",
+    "valeur": 5699,
+    "unite": "kgCO2eq",
+    "description": "Fabrication du serveur sans ses GPU (gwp) : instance p5.48xlarge moins ses GPU",
+    "nom_origine": "impacts.gwp.embedded − GPU-1.impacts.gwp.embedded",
+    "source_id": "boavizta",
+    "reference": "BoaviztAPI 2.5.0",
+    "reference_url": "https://doc.api.boavizta.org/"
+  },
+  {
+    "cle": "fabricationServeur.adpe",
+    "valeur": 0.36334999999999995,
+    "unite": "kgSbeq",
+    "description": "Fabrication du serveur sans ses GPU (adpe) : instance p5.48xlarge moins ses GPU",
+    "nom_origine": "impacts.adp.embedded − GPU-1.impacts.adp.embedded",
+    "source_id": "boavizta",
+    "reference": "BoaviztAPI 2.5.0",
+    "reference_url": "https://doc.api.boavizta.org/"
+  },
+  {
+    "cle": "fabricationServeur.pe",
+    "valeur": 66700,
+    "unite": "MJ",
+    "description": "Fabrication du serveur sans ses GPU (pe) : instance p5.48xlarge moins ses GPU",
+    "nom_origine": "impacts.pe.embedded − GPU-1.impacts.pe.embedded",
+    "source_id": "boavizta",
+    "reference": "BoaviztAPI 2.5.0",
+    "reference_url": "https://doc.api.boavizta.org/"
+  },
+  {
+    "cle": "echelle.personnes",
+    "valeur": 82316131,
+    "unite": "personnes",
+    "description": "1 % de la population mondiale (2025)",
+    "nom_origine": "population (World)",
+    "source_id": "owid_energie",
+    "reference": "Our World in Data",
+    "reference_url": "https://ourworldindata.org/population-growth"
+  }
+]

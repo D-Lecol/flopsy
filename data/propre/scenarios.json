@@ -1,0 +1,32 @@
+[
+  {
+    "id": "write-an-email",
+    "libelle": "Écrire un mail",
+    "tokens": 250,
+    "source_id": "hypotheses"
+  },
+  {
+    "id": "small-conversation-with-a-chatbot",
+    "libelle": "Petite conversation avec un chatbot",
+    "tokens": 400,
+    "source_id": "hypotheses"
+  },
+  {
+    "id": "write-a-5-page-report",
+    "libelle": "Écrire un rapport de 5 pages",
+    "tokens": 5000,
+    "source_id": "hypotheses"
+  },
+  {
+    "id": "assist-application-development",
+    "libelle": "Assister le développement d’une application",
+    "tokens": 100000,
+    "source_id": "hypotheses"
+  },
+  {
+    "id": "re-write-the-lord-of-the-rings-trilogy",
+    "libelle": "Réécrire la trilogie du Seigneur des anneaux",
+    "tokens": 500000,
+    "source_id": "hypotheses"
+  }
+]

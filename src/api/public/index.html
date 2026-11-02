@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoLogits — calcul pas à pas</title>
+<style>
+  :root { --fond: #f6f7f4; --texte: #1d2b24; --doux: #5d6b63; --accent: #0b7a50; --ligne: #dfe4dd; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--fond); color: var(--texte); }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  p.intro { color: var(--doux); margin: 0 0 24px; }
+  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: end;
+         background: #fff; border: 1px solid var(--ligne); border-radius: 10px; padding: 16px; }
+  label { display: grid; gap: 4px; font-size: 13px; color: var(--doux); }
+  select, input, button { font: inherit; padding: 8px 10px; border: 1px solid var(--ligne); border-radius: 6px; background: #fff; }
+  button { background: var(--accent); color: #fff; border: 0; cursor: pointer; font-weight: 600; }
+  h2 { font-size: 17px; margin: 32px 0 8px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--ligne); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--ligne); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--doux); background: #fbfcfa; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.etape td { background: #eef4ef; font-weight: 600; }
+  .formule { font-family: ui-monospace, monospace; font-size: 12px; color: var(--doux); }
+  .erreur { color: #a3261f; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ce que coûte une requête à une IA</h1>
+  <p class="intro">Le moteur d’EcoLogits, étape par étape. Les données viennent de la base PostgreSQL ; leurs sources sont sur <a href="/sources">/sources</a>.</p>
+
+  <form id="formulaire">
+    <label>Fournisseur <select id="fournisseur"></select></label>
+    <label>Modèle <select id="modele"></select></label>
+    <label>Usage <select id="scenario"><option value="">— nombre de tokens —</option></select></label>
+    <label>Tokens générés <input id="tokens" type="number" min="1" value="400"></label>
+    <label>Pays du datacenter <select id="zone"><option value="">celui du fournisseur</option></select></label>
+    <button>Calculer</button>
+  </form>
+  <div id="erreur" class="erreur"></div>
+  <div id="resultat"></div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const api = async (chemin) => {
+  const r = await fetch(chemin);
+  const json = await r.json();
+  if (!r.ok) throw new Error(json.erreur ?? r.statusText);
+  return json;
+};
+const option = (valeur, texte) => Object.assign(document.createElement('option'), { value: valeur, textContent: texte });
+const nombre = (v) => (v === 0 ? '0' : Math.abs(v) >= 0.01 && Math.abs(v) < 1e6 ? v.toLocaleString('fr-FR', { maximumSignificantDigits: 4 }) : v.toExponential(3).replace('.', ','));
+const valeurs = (bas, haut) => bas === haut ? nombre(bas) : `${nombre(bas)} – ${nombre(haut)}`;
+
+let ETAPES = []; // décrites une seule fois côté serveur (src/calcul/etapes.ts), lues sur /etapes
+const lire = (objet, chemin) => chemin.split('.').reduce((o, k) => o[k], objet);
+
+function afficher(r) {
+  const { entrees, detail, equivalences } = r;
+  const lignes = ETAPES.map((e, i) =>
+    (e.groupe !== ETAPES[i - 1]?.groupe ? `<tr class="etape"><td colspan="3">${e.groupe}</td></tr>` : '') +
+    `<tr><td>${e.libelle}<div class="formule">${e.formule}</div></td>
+       <td class="n">${valeurs(lire(detail.bas, e.cle) * e.facteur, lire(detail.haut, e.cle) * e.facteur)}</td><td>${e.unite}</td></tr>`,
+  ).join('');
+  const eq = equivalences.bas.map((e, i) =>
+    `<tr><td>${e.libelle}${e.aGrandeEchelle ? ' <span class="formule">(si 1 % de la population mondiale le faisait chaque jour pendant un an)</span>' : ''}</td>
+       <td class="n">${valeurs(e.valeur, equivalences.haut[i].valeur)}</td><td>${e.unite}</td></tr>`).join('');
+  const m = entrees.modele;
+  $('resultat').innerHTML = `
+    <h2>${m.nom} — ${entrees.tokens} tokens, datacenter ${entrees.zone}</h2>
+    <p class="formule">Paramètres actifs ${valeurs(m.paramsActifsMd.bas, m.paramsActifsMd.haut)} Md · total ${valeurs(m.paramsTotalMd.bas, m.paramsTotalMd.haut)} Md ·
+       PUE ${valeurs(entrees.datacenter.pue.bas, entrees.datacenter.pue.haut)} · WUE ${valeurs(entrees.datacenter.wueLParKwh.bas, entrees.datacenter.wueLParKwh.haut)} L/kWh</p>
+    <table><thead><tr><th>Étape</th><th>Valeur (bas – haut)</th><th>Unité</th></tr></thead><tbody>${lignes}</tbody></table>
+    <h2>Équivalences</h2>
+    <table><thead><tr><th>Comparaison</th><th>Valeur</th><th>Unité</th></tr></thead><tbody>${eq}</tbody></table>`;
+}
+
+async function chargerModeles() {
+  const modeles = await api(`/modeles?fournisseur=${encodeURIComponent($('fournisseur').value)}`);
+  $('modele').replaceChildren(...modeles.map((m) => option(m.nom, m.nom + (m.architecture_publiee ? '' : ' (taille estimée)'))));
+}
+
+async function init() {
+  const [fournisseurs, scenarios, mix, etapes] = await Promise.all([api('/fournisseurs'), api('/scenarios'), api('/mix'), api('/etapes')]);
+  ETAPES = etapes;
+  $('fournisseur').replaceChildren(...fournisseurs.map((f) => option(f.id, f.id)));
+  $('scenario').append(...scenarios.map((s) => option(s.id, `${s.libelle} (${s.tokens})`)));
+  $('zone').append(...mix.map((m) => option(m.zone, m.zone)));
+  $('fournisseur').onchange = chargerModeles;
+  $('scenario').onchange = () => { $('tokens').disabled = $('scenario').value !== ''; };
+  await chargerModeles();
+}
+
+$('formulaire').onsubmit = async (e) => {
+  e.preventDefault();
+  $('erreur').textContent = '';
+  const p = new URLSearchParams({ fournisseur: $('fournisseur').value, modele: $('modele').value });
+  if ($('scenario').value) p.set('scenario', $('scenario').value); else p.set('tokens', $('tokens').value);
+  if ($('zone').value) p.set('zone', $('zone').value);
+  try { afficher(await api(`/calculs/modele?${p}`)); } catch (err) { $('erreur').textContent = err.message; }
+};
+
+init().catch((err) => { $('erreur').textContent = `Base injoignable ? ${err.message}`; });
+</script>
+</body>
+</html>

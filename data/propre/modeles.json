@@ -1,0 +1,4533 @@
+[
+  {
+    "fournisseur": "deepseek",
+    "nom": "deepseek-v4.1-flash-1017",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 187.9853580339999,
+    "params_actifs_haut": 187.9853580339999,
+    "params_total_bas": 763.205315794,
+    "params_total_haut": 763.205315794,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "reflection",
+    "nom": "beam-1.0-501b-a23b",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 23,
+    "params_actifs_haut": 23,
+    "params_total_bas": 501.267612352,
+    "params_total_haut": 501.267612352,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/reflection/beam-1.0-501b-a23b",
+      "https://huggingface.co/reflection/Beam-1.0-501B-A23B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "moondream",
+    "nom": "moondream3-preview",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 9.268626928,
+    "params_actifs_haut": 9.268626928,
+    "params_total_bas": 9.268626928,
+    "params_total_haut": 9.268626928,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/moondream/moondream3-preview",
+      "https://huggingface.co/moondream/moondream3-preview"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "moondream",
+    "nom": "moondream3.1-9b-a2b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 9.273869808,
+    "params_actifs_haut": 9.273869808,
+    "params_total_bas": 9.273869808,
+    "params_total_haut": 9.273869808,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/moondream/moondream3.1-9b-a2b",
+      "https://huggingface.co/moondream/moondream3.1-9B-A2B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "meta",
+    "nom": "muse-spark-open",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 822.036529664,
+    "params_actifs_haut": 822.036529664,
+    "params_total_bas": 822.036529664,
+    "params_total_haut": 822.036529664,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/meta/muse-spark-open",
+      "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "liquid",
+    "nom": "lfm-2.5-24b-a2b",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 1.3223436799999995,
+    "params_actifs_haut": 1.3223436799999995,
+    "params_total_bas": 23.97158528,
+    "params_total_haut": 23.97158528,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/liquid/lfm-2.5-24b-a2b",
+      "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "stepfun",
+    "nom": "step-5-preview",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 604.339504832,
+    "params_actifs_haut": 604.339504832,
+    "params_total_bas": 604.339504832,
+    "params_total_haut": 604.339504832,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/stepfun/step-5-preview",
+      "https://huggingface.co/stepfun-ai/Step-5-Preview"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "anthropic",
+    "nom": "claude-haiku-5.5",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 10,
+    "params_actifs_haut": 35,
+    "params_total_bas": 10,
+    "params_total_haut": 35,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/anthropic/claude-haiku-5.5",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-6.1-sol",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 38,
+    "params_actifs_haut": 112,
+    "params_total_bas": 375,
+    "params_total_haut": 375,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-6.1-sol",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "anthropic",
+    "nom": "claude-sonnet-5.5",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 29,
+    "params_actifs_haut": 88,
+    "params_total_bas": 293,
+    "params_total_haut": 293,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/anthropic/claude-sonnet-5.5",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-6-luna",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 3.8,
+    "params_actifs_haut": 11,
+    "params_total_bas": 38,
+    "params_total_haut": 38,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-6-luna",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-6-sol",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 38,
+    "params_actifs_haut": 112,
+    "params_total_bas": 375,
+    "params_total_haut": 375,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-6-sol",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "anthropic",
+    "nom": "claude-opus-5.5",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 70,
+    "params_actifs_haut": 200,
+    "params_total_bas": 670,
+    "params_total_haut": 670,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/anthropic/claude-opus-5.5",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "xiaomi",
+    "nom": "mimo-v2.6-pro",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 30.669871872000044,
+    "params_actifs_haut": 30.669871872000044,
+    "params_total_bas": 1024.216603392,
+    "params_total_haut": 1024.216603392,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/xiaomi/mimo-v2.6-pro",
+      "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "inclusionai",
+    "nom": "ling-3.0-flash-vl",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 5.939942095999996,
+    "params_actifs_haut": 5.939942095999996,
+    "params_total_bas": 124.848460496,
+    "params_total_haut": 124.848460496,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/inclusionai/ling-3.0-flash-vl",
+      "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "deepseek",
+    "nom": "deepseek-v4.1-flash",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 187.9853580339999,
+    "params_actifs_haut": 187.9853580339999,
+    "params_total_bas": 763.205315794,
+    "params_total_haut": 763.205315794,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "nex-agi",
+    "nom": "nex-n2.5-mini",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 3.901560176000004,
+    "params_actifs_haut": 3.901560176000004,
+    "params_total_bas": 35.107181936,
+    "params_total_haut": 35.107181936,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/nex-agi/nex-n2.5-mini",
+      "https://huggingface.co/nex-agi/Nex-N2.5-mini"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "nex-agi",
+    "nom": "nex-n2.5-pro",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 17.805051375999994,
+    "params_actifs_haut": 17.805051375999994,
+    "params_total_bas": 396.802360816,
+    "params_total_haut": 396.802360816,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/nex-agi/nex-n2.5-pro",
+      "https://huggingface.co/nex-agi/Nex-N2.5-Pro"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-6-astra",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 150,
+    "params_actifs_haut": 500,
+    "params_total_bas": 1500,
+    "params_total_haut": 1500,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-6-astra",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemini-3.8-flash",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 75,
+    "params_actifs_haut": 200,
+    "params_total_bas": 750,
+    "params_total_haut": 750,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/google/gemini-3.8-flash",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "anthropic",
+    "nom": "claude-fable-5.1",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 134,
+    "params_actifs_haut": 400,
+    "params_total_bas": 1340,
+    "params_total_haut": 1340,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/anthropic/claude-fable-5.1",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "ibm-granite",
+    "nom": "granite-4.2-8b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 8.79159296,
+    "params_actifs_haut": 8.79159296,
+    "params_total_bas": 8.79159296,
+    "params_total_haut": 8.79159296,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/ibm-granite/granite-4.2-8b",
+      "https://huggingface.co/ibm-granite/granite-4.2-8b"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "tencent",
+    "nom": "hy4-preview",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 40.38775702099997,
+    "params_actifs_haut": 40.38775702099997,
+    "params_total_bas": 779.960992733,
+    "params_total_haut": 779.960992733,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/tencent/hy4-preview",
+      "https://huggingface.co/tencent/Hy4-preview"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3.8-flash",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 61.563322259,
+    "params_actifs_haut": 61.563322259,
+    "params_total_bas": 179.999981459,
+    "params_total_haut": 179.999981459,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3.8-flash",
+      "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "z-ai",
+    "nom": "glm-5.3-flash",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 18.326510429999985,
+    "params_actifs_haut": 18.326510429999985,
+    "params_total_bas": 321.32303139,
+    "params_total_haut": 321.32303139,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/z-ai/glm-5.3-flash",
+      "https://huggingface.co/zai-org/GLM-5.3-Flash"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "deepseek",
+    "nom": "deepseek-v4-flash-vision-exp",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 15.239848126000027,
+    "params_actifs_haut": 15.239848126000027,
+    "params_total_bas": 304.646824126,
+    "params_total_haut": 304.646824126,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/deepseek/deepseek-v4-flash-vision-exp",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "tencent",
+    "nom": "hy-mt2-1.8b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 2.038515712,
+    "params_actifs_haut": 2.038515712,
+    "params_total_bas": 2.038515712,
+    "params_total_haut": 2.038515712,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/tencent/hy-mt2-1.8b",
+      "https://huggingface.co/tencent/Hy-MT2-1.8B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "tencent",
+    "nom": "hy-mt2-30b-a3b",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 3.4518670080000007,
+    "params_actifs_haut": 3.4518670080000007,
+    "params_total_bas": 30.064725888,
+    "params_total_haut": 30.064725888,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/tencent/hy-mt2-30b-a3b",
+      "https://huggingface.co/tencent/Hy-MT2-30B-A3B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "tencent",
+    "nom": "hy-mt2-7b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 8.029540352,
+    "params_actifs_haut": 8.029540352,
+    "params_total_bas": 8.029540352,
+    "params_total_haut": 8.029540352,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/tencent/hy-mt2-7b",
+      "https://huggingface.co/tencent/Hy-MT2-7B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "z-ai",
+    "nom": "glm-5.3",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 41.84176435200004,
+    "params_actifs_haut": 41.84176435200004,
+    "params_total_bas": 753.32994048,
+    "params_total_haut": 753.32994048,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/z-ai/glm-5.3",
+      "https://huggingface.co/zai-org/GLM-5.3"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3.8-27b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 27.781427952,
+    "params_actifs_haut": 27.781427952,
+    "params_total_bas": 27.781427952,
+    "params_total_haut": 27.781427952,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3.8-27b",
+      "https://huggingface.co/Qwen/Qwen3.8-27B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemini-3.7-flash",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 75,
+    "params_actifs_haut": 200,
+    "params_total_bas": 750,
+    "params_total_haut": 750,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/google/gemini-3.7-flash",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3.8-2.4t-a95b",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 121.6658942719996,
+    "params_actifs_haut": 121.6658942719996,
+    "params_total_bas": 2446.182725504,
+    "params_total_haut": 2446.182725504,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3.8-2.4t-a95b",
+      "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "deepseek",
+    "nom": "deepseek-v4-pro-0813",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 102.30902733799985,
+    "params_actifs_haut": 102.30902733799985,
+    "params_total_bas": 1650.497936906,
+    "params_total_haut": 1650.497936906,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/deepseek/deepseek-v4-pro-0813",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "liquid",
+    "nom": "lfm-2.5-2.6b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 2.697198592,
+    "params_actifs_haut": 2.697198592,
+    "params_total_bas": 2.697198592,
+    "params_total_haut": 2.697198592,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/liquid/lfm-2.5-2.6b",
+      "https://huggingface.co/LiquidAI/LFM2.5-2.6B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "nvidia",
+    "nom": "nemotron-3.5-lightning",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 3,
+    "params_actifs_haut": 3,
+    "params_total_bas": 31.577937344,
+    "params_total_haut": 31.577937344,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/nvidia/nemotron-3.5-lightning",
+      "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "meta",
+    "nom": "muse-glimmer-30b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 29.776626688,
+    "params_actifs_haut": 29.776626688,
+    "params_total_bas": 29.776626688,
+    "params_total_haut": 29.776626688,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/meta/muse-glimmer-30b",
+      "https://huggingface.co/meta-models/Muse-Glimmer-30B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "deepseek",
+    "nom": "deepseek-v4-flash-0731",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 27.35635449399996,
+    "params_actifs_haut": 27.35635449399996,
+    "params_total_bas": 304.180418494,
+    "params_total_haut": 304.180418494,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/deepseek/deepseek-v4-flash-0731",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "thinkingmachines",
+    "nom": "inkling-small",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 1.715287090000004,
+    "params_actifs_haut": 1.715287090000004,
+    "params_total_bas": 265.95643909,
+    "params_total_haut": 265.95643909,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/thinkingmachines/inkling-small",
+      "https://huggingface.co/thinkingmachines/Inkling-Small"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "anthropic",
+    "nom": "claude-opus-5",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 70,
+    "params_actifs_haut": 200,
+    "params_total_bas": 670,
+    "params_total_haut": 670,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/anthropic/claude-opus-5",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "inclusionai",
+    "nom": "ling-3.0-flash",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 5.605174239999997,
+    "params_actifs_haut": 5.605174239999997,
+    "params_total_bas": 127.4864056,
+    "params_total_haut": 127.4864056,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/inclusionai/ling-3.0-flash",
+      "https://huggingface.co/inclusionAI/Ling-3.0-flash"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemini-3.6-flash",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 75,
+    "params_actifs_haut": 200,
+    "params_total_bas": 750,
+    "params_total_haut": 750,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/google/gemini-3.6-flash",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "thinkingmachines",
+    "nom": "inkling",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 18.096407625999973,
+    "params_actifs_haut": 18.096407625999973,
+    "params_total_bas": 952.377623626,
+    "params_total_haut": 952.377623626,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/thinkingmachines/inkling",
+      "https://huggingface.co/thinkingmachines/Inkling"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-5.6-luna",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 18,
+    "params_actifs_haut": 60,
+    "params_total_bas": 180,
+    "params_total_haut": 180,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-5.6-luna",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-5.6-terra",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 45,
+    "params_actifs_haut": 150,
+    "params_total_bas": 450,
+    "params_total_haut": 450,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-5.6-terra",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-5.6-sol",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 90,
+    "params_actifs_haut": 300,
+    "params_total_bas": 900,
+    "params_total_haut": 900,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-5.6-sol",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "tencent",
+    "nom": "hy3",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 20.955458815999975,
+    "params_actifs_haut": 20.955458815999975,
+    "params_total_bas": 298.786155776,
+    "params_total_haut": 298.786155776,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/tencent/hy3",
+      "https://huggingface.co/tencent/Hy3"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "anthropic",
+    "nom": "claude-sonnet-5",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 29,
+    "params_actifs_haut": 88,
+    "params_total_bas": 293,
+    "params_total_haut": 293,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/anthropic/claude-sonnet-5",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "z-ai",
+    "nom": "glm-5.2",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 41.84176435200004,
+    "params_actifs_haut": 41.84176435200004,
+    "params_total_bas": 753.32994048,
+    "params_total_haut": 753.32994048,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/z-ai/glm-5.2",
+      "https://huggingface.co/zai-org/GLM-5.2"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "moonshotai",
+    "nom": "kimi-k2.7-code",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 33.332644848000086,
+    "params_actifs_haut": 33.332644848000086,
+    "params_total_bas": 1026.879376368,
+    "params_total_haut": 1026.879376368,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/moonshotai/kimi-k2.7-code",
+      "https://huggingface.co/moonshotai/Kimi-K2.7-Code"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "anthropic",
+    "nom": "claude-fable-5",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 134,
+    "params_actifs_haut": 400,
+    "params_total_bas": 1340,
+    "params_total_haut": 1340,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/anthropic/claude-fable-5",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "nvidia",
+    "nom": "nemotron-3.5-content-safety",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 4.300079472,
+    "params_actifs_haut": 4.300079472,
+    "params_total_bas": 4.300079472,
+    "params_total_haut": 4.300079472,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/nvidia/nemotron-3.5-content-safety",
+      "https://huggingface.co/nvidia/Nemotron-3.5-Content-Safety"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "nvidia",
+    "nom": "nemotron-3-ultra-550b-a55b",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 55,
+    "params_actifs_haut": 55,
+    "params_total_bas": 560.524578816,
+    "params_total_haut": 560.524578816,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
+      "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "stepfun",
+    "nom": "step-3.7-flash",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 201.36531616,
+    "params_actifs_haut": 201.36531616,
+    "params_total_bas": 201.36531616,
+    "params_total_haut": 201.36531616,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/stepfun/step-3.7-flash",
+      "https://huggingface.co/stepfun-ai/Step-3.7-Flash"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "anthropic",
+    "nom": "claude-opus-4.8",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 70,
+    "params_actifs_haut": 200,
+    "params_total_bas": 670,
+    "params_total_haut": 670,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/anthropic/claude-opus-4.8",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemini-3.5-flash",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 90,
+    "params_actifs_haut": 240,
+    "params_total_bas": 900,
+    "params_total_haut": 900,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/google/gemini-3.5-flash",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemini-3.1-flash-lite",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 30,
+    "params_actifs_haut": 105,
+    "params_total_bas": 30,
+    "params_total_haut": 105,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/google/gemini-3.1-flash-lite",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3.6-35b-a3b",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 4.746200944000002,
+    "params_actifs_haut": 4.746200944000002,
+    "params_total_bas": 35.951822704,
+    "params_total_haut": 35.951822704,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3.6-35b-a3b",
+      "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3.6-27b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 27.781427952,
+    "params_actifs_haut": 27.781427952,
+    "params_total_bas": 27.781427952,
+    "params_total_haut": 27.781427952,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3.6-27b",
+      "https://huggingface.co/Qwen/Qwen3.6-27B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-5.5-pro",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 540,
+    "params_actifs_haut": 1800,
+    "params_total_bas": 5400,
+    "params_total_haut": 5400,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-5.5-pro",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-5.5",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 90,
+    "params_actifs_haut": 300,
+    "params_total_bas": 900,
+    "params_total_haut": 900,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-5.5",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "deepseek",
+    "nom": "deepseek-v4-pro",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 50.650765213999875,
+    "params_actifs_haut": 50.650765213999875,
+    "params_total_bas": 1598.839674782,
+    "params_total_haut": 1598.839674782,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/deepseek/deepseek-v4-pro",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "deepseek",
+    "nom": "deepseek-v4-flash",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 14.120552401999987,
+    "params_actifs_haut": 14.120552401999987,
+    "params_total_bas": 290.944616402,
+    "params_total_haut": 290.944616402,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/deepseek/deepseek-v4-flash",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "tencent",
+    "nom": "hy3-preview",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 20.955458815999975,
+    "params_actifs_haut": 20.955458815999975,
+    "params_total_bas": 298.786155776,
+    "params_total_haut": 298.786155776,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/tencent/hy3-preview",
+      "https://huggingface.co/tencent/Hy3-preview"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "xiaomi",
+    "nom": "mimo-v2.5-pro",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 29.63611007999998,
+    "params_actifs_haut": 29.63611007999998,
+    "params_total_bas": 1023.1828416,
+    "params_total_haut": 1023.1828416,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/xiaomi/mimo-v2.5-pro",
+      "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "xiaomi",
+    "nom": "mimo-v2.5",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 11.182353792000015,
+    "params_actifs_haut": 11.182353792000015,
+    "params_total_bas": 310.756322688,
+    "params_total_haut": 310.756322688,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/xiaomi/mimo-v2.5",
+      "https://huggingface.co/XiaomiMiMo/MiMo-V2.5"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "moonshotai",
+    "nom": "kimi-k2.6",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 33.332644848000086,
+    "params_actifs_haut": 33.332644848000086,
+    "params_total_bas": 1026.879376368,
+    "params_total_haut": 1026.879376368,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/moonshotai/kimi-k2.6",
+      "https://huggingface.co/moonshotai/Kimi-K2.6"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "anthropic",
+    "nom": "claude-opus-4.7",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 70,
+    "params_actifs_haut": 200,
+    "params_total_bas": 670,
+    "params_total_haut": 670,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/anthropic/claude-opus-4.7",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "z-ai",
+    "nom": "glm-5.1",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 42.37596288000009,
+    "params_actifs_haut": 42.37596288000009,
+    "params_total_bas": 753.864139008,
+    "params_total_haut": 753.864139008,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/z-ai/glm-5.1",
+      "https://huggingface.co/zai-org/GLM-5.1"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemma-4-26b-a4b-it",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 4,
+    "params_actifs_haut": 4,
+    "params_total_bas": 25.805936206,
+    "params_total_haut": 25.805936206,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/google/gemma-4-26b-a4b-it",
+      "https://huggingface.co/google/gemma-4-26B-A4B-it"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemma-4-31b-it",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 31.273088876,
+    "params_actifs_haut": 31.273088876,
+    "params_total_bas": 31.273088876,
+    "params_total_haut": 31.273088876,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/google/gemma-4-31b-it",
+      "https://huggingface.co/google/gemma-4-31B-it"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "rekaai",
+    "nom": "reka-edge",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 7.128509568,
+    "params_actifs_haut": 7.128509568,
+    "params_total_bas": 7.128509568,
+    "params_total_haut": 7.128509568,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/rekaai/reka-edge",
+      "https://huggingface.co/RekaAI/reka-edge-2603"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "minimax",
+    "nom": "minimax-m2.7",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 11.030553088000005,
+    "params_actifs_haut": 11.030553088000005,
+    "params_total_bas": 228.689764864,
+    "params_total_haut": 228.689764864,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/minimax/minimax-m2.7",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M2.7"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-5.4-nano",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 15,
+    "params_actifs_haut": 58,
+    "params_total_bas": 15,
+    "params_total_haut": 58,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-5.4-nano",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-5.4-mini",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 56,
+    "params_actifs_haut": 158,
+    "params_total_bas": 56,
+    "params_total_haut": 158,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-5.4-mini",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "mistralai",
+    "nom": "mistral-small-2603",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 7.061079039999996,
+    "params_actifs_haut": 7.061079039999996,
+    "params_total_bas": 119.401317376,
+    "params_total_haut": 119.401317376,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/mistralai/mistral-small-2603",
+      "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "nvidia",
+    "nom": "nemotron-3-super-120b-a12b",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 12,
+    "params_actifs_haut": 12,
+    "params_total_bas": 123.611012096,
+    "params_total_haut": 123.611012096,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/nvidia/nemotron-3-super-120b-a12b",
+      "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3.5-9b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 9.653104368,
+    "params_actifs_haut": 9.653104368,
+    "params_total_bas": 9.653104368,
+    "params_total_haut": 9.653104368,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3.5-9b",
+      "https://huggingface.co/Qwen/Qwen3.5-9B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-5.4-pro",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 540,
+    "params_actifs_haut": 1800,
+    "params_total_bas": 5400,
+    "params_total_haut": 5400,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-5.4-pro",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-5.4",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 45,
+    "params_actifs_haut": 150,
+    "params_total_bas": 450,
+    "params_total_haut": 450,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-5.4",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemini-3.1-flash-lite-preview",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 30,
+    "params_actifs_haut": 105,
+    "params_total_bas": 30,
+    "params_total_haut": 105,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/google/gemini-3.1-flash-lite-preview",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3.5-35b-a3b",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 4.746200944000002,
+    "params_actifs_haut": 4.746200944000002,
+    "params_total_bas": 35.951822704,
+    "params_total_haut": 35.951822704,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3.5-35b-a3b",
+      "https://huggingface.co/Qwen/Qwen3.5-35B-A3B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3.5-27b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 27.781427952,
+    "params_actifs_haut": 27.781427952,
+    "params_total_bas": 27.781427952,
+    "params_total_haut": 27.781427952,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3.5-27b",
+      "https://huggingface.co/Qwen/Qwen3.5-27B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3.5-122b-a10b",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 12.746258671999996,
+    "params_actifs_haut": 12.746258671999996,
+    "params_total_bas": 125.086497008,
+    "params_total_haut": 125.086497008,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3.5-122b-a10b",
+      "https://huggingface.co/Qwen/Qwen3.5-122B-A10B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemini-3.1-pro-preview",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 120,
+    "params_actifs_haut": 360,
+    "params_total_bas": 1200,
+    "params_total_haut": 1200,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/google/gemini-3.1-pro-preview",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "anthropic",
+    "nom": "claude-sonnet-4.6",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 44,
+    "params_actifs_haut": 132,
+    "params_total_bas": 440,
+    "params_total_haut": 440,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/anthropic/claude-sonnet-4.6",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3.5-397b-a17b",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 24.40061950400002,
+    "params_actifs_haut": 24.40061950400002,
+    "params_total_bas": 403.397928944,
+    "params_total_haut": 403.397928944,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3.5-397b-a17b",
+      "https://huggingface.co/Qwen/Qwen3.5-397B-A17B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "minimax",
+    "nom": "minimax-m2.5",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 11.030553088000005,
+    "params_actifs_haut": 11.030553088000005,
+    "params_total_bas": 228.689764864,
+    "params_total_haut": 228.689764864,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/minimax/minimax-m2.5",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M2.5"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "z-ai",
+    "nom": "glm-5",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 42.37596288000009,
+    "params_actifs_haut": 42.37596288000009,
+    "params_total_bas": 753.864139008,
+    "params_total_haut": 753.864139008,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/z-ai/glm-5",
+      "https://huggingface.co/zai-org/GLM-5"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "anthropic",
+    "nom": "claude-opus-4.6",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 70,
+    "params_actifs_haut": 200,
+    "params_total_bas": 670,
+    "params_total_haut": 670,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/anthropic/claude-opus-4.6",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3-coder-next",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 3.874929408,
+    "params_actifs_haut": 3.874929408,
+    "params_total_bas": 79.674391296,
+    "params_total_haut": 79.674391296,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3-coder-next",
+      "https://huggingface.co/Qwen/Qwen3-Coder-Next"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "stepfun",
+    "nom": "step-3.5-flash",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 199.384301376,
+    "params_actifs_haut": 199.384301376,
+    "params_total_bas": 199.384301376,
+    "params_total_haut": 199.384301376,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/stepfun/step-3.5-flash",
+      "https://huggingface.co/stepfun-ai/Step-3.5-Flash"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "moonshotai",
+    "nom": "kimi-k2.5",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 33.332644848000086,
+    "params_actifs_haut": 33.332644848000086,
+    "params_total_bas": 1026.879376368,
+    "params_total_haut": 1026.879376368,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/moonshotai/kimi-k2.5",
+      "https://huggingface.co/moonshotai/Kimi-K2.5"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "z-ai",
+    "nom": "glm-4.7-flash",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 4.608629695999998,
+    "params_actifs_haut": 4.608629695999998,
+    "params_total_bas": 31.221488576,
+    "params_total_haut": 31.221488576,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/z-ai/glm-4.7-flash",
+      "https://huggingface.co/zai-org/GLM-4.7-Flash"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "minimax",
+    "nom": "minimax-m2.1",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 11.030553088000005,
+    "params_actifs_haut": 11.030553088000005,
+    "params_total_bas": 228.689764864,
+    "params_total_haut": 228.689764864,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/minimax/minimax-m2.1",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M2.1"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "z-ai",
+    "nom": "glm-4.7",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 35.58609849599998,
+    "params_actifs_haut": 35.58609849599998,
+    "params_total_bas": 358.337791296,
+    "params_total_haut": 358.337791296,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/z-ai/glm-4.7",
+      "https://huggingface.co/zai-org/GLM-4.7"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemini-3-flash-preview",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 30,
+    "params_actifs_haut": 100,
+    "params_total_bas": 300,
+    "params_total_haut": 300,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/google/gemini-3-flash-preview",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "nvidia",
+    "nom": "nemotron-3-nano-30b-a3b",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 3,
+    "params_actifs_haut": 3,
+    "params_total_bas": 31.577937344,
+    "params_total_haut": 31.577937344,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/nvidia/nemotron-3-nano-30b-a3b",
+      "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-5.2-pro",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 504,
+    "params_actifs_haut": 1512,
+    "params_total_bas": 5040,
+    "params_total_haut": 5040,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-5.2-pro",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-5.2",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 42,
+    "params_actifs_haut": 126,
+    "params_total_bas": 420,
+    "params_total_haut": 420,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-5.2",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "mistralai",
+    "nom": "devstral-2512",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 125.025988608,
+    "params_actifs_haut": 125.025988608,
+    "params_total_bas": 125.025988608,
+    "params_total_haut": 125.025988608,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/mistralai/devstral-2512",
+      "https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "z-ai",
+    "nom": "glm-4.6v",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 14.28281152000001,
+    "params_actifs_haut": 14.28281152000001,
+    "params_total_bas": 107.71093312,
+    "params_total_haut": 107.71093312,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/z-ai/glm-4.6v",
+      "https://huggingface.co/zai-org/GLM-4.6V"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "mistralai",
+    "nom": "ministral-14b-2512",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 13.94503168,
+    "params_actifs_haut": 13.94503168,
+    "params_total_bas": 13.94503168,
+    "params_total_haut": 13.94503168,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/mistralai/ministral-14b-2512",
+      "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "mistralai",
+    "nom": "ministral-8b-2512",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 8.91802624,
+    "params_actifs_haut": 8.91802624,
+    "params_total_bas": 8.91802624,
+    "params_total_haut": 8.91802624,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/mistralai/ministral-8b-2512",
+      "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "mistralai",
+    "nom": "ministral-3b-2512",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 3.849090048,
+    "params_actifs_haut": 3.849090048,
+    "params_total_bas": 3.849090048,
+    "params_total_haut": 3.849090048,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/mistralai/ministral-3b-2512",
+      "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "deepseek",
+    "nom": "deepseek-v3.2",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 40.95924044800006,
+    "params_actifs_haut": 40.95924044800006,
+    "params_total_bas": 685.355329792,
+    "params_total_haut": 685.355329792,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/deepseek/deepseek-v3.2",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V3.2"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "anthropic",
+    "nom": "claude-opus-4.5",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 70,
+    "params_actifs_haut": 200,
+    "params_total_bas": 670,
+    "params_total_haut": 670,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/anthropic/claude-opus-4.5",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-5.1",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 30,
+    "params_actifs_haut": 90,
+    "params_total_bas": 300,
+    "params_total_haut": 300,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-5.1",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "moonshotai",
+    "nom": "kimi-k2-thinking",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 32.86150873600002,
+    "params_actifs_haut": 32.86150873600002,
+    "params_total_bas": 1026.408240256,
+    "params_total_haut": 1026.408240256,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/moonshotai/kimi-k2-thinking",
+      "https://huggingface.co/moonshotai/Kimi-K2-Thinking"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "mistralai",
+    "nom": "voxtral-small-24b-2507",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 24.26180096,
+    "params_actifs_haut": 24.26180096,
+    "params_total_bas": 24.26180096,
+    "params_total_haut": 24.26180096,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/mistralai/voxtral-small-24b-2507",
+      "https://huggingface.co/mistralai/Voxtral-Small-24B-2507"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-oss-safeguard-20b",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 4.790443584000002,
+    "params_actifs_haut": 4.790443584000002,
+    "params_total_bas": 21.511953984,
+    "params_total_haut": 21.511953984,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-oss-safeguard-20b",
+      "https://huggingface.co/openai/gpt-oss-safeguard-20b"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "minimax",
+    "nom": "minimax-m2",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 11.030553088000005,
+    "params_actifs_haut": 11.030553088000005,
+    "params_total_bas": 228.689764864,
+    "params_total_haut": 228.689764864,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/minimax/minimax-m2",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M2"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "anthropic",
+    "nom": "claude-haiku-4.5",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 10,
+    "params_actifs_haut": 35,
+    "params_total_bas": 10,
+    "params_total_haut": 35,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/anthropic/claude-haiku-4.5",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3-vl-8b-instruct",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 8.767123696,
+    "params_actifs_haut": 8.767123696,
+    "params_total_bas": 8.767123696,
+    "params_total_haut": 8.767123696,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3-vl-8b-instruct",
+      "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3-vl-30b-a3b-thinking",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 3.891664112000001,
+    "params_actifs_haut": 3.891664112000001,
+    "params_total_bas": 31.070754032,
+    "params_total_haut": 31.070754032,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3-vl-30b-a3b-thinking",
+      "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Thinking"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3-vl-30b-a3b-instruct",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 3.891664112000001,
+    "params_actifs_haut": 3.891664112000001,
+    "params_total_bas": 31.070754032,
+    "params_total_haut": 31.070754032,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3-vl-30b-a3b-instruct",
+      "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-5-pro",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 360,
+    "params_actifs_haut": 1080,
+    "params_total_bas": 3600,
+    "params_total_haut": 3600,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-5-pro",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "z-ai",
+    "nom": "glm-4.6",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 34.034206015999985,
+    "params_actifs_haut": 34.034206015999985,
+    "params_total_bas": 356.785898816,
+    "params_total_haut": 356.785898816,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/z-ai/glm-4.6",
+      "https://huggingface.co/zai-org/GLM-4.6"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "anthropic",
+    "nom": "claude-sonnet-4.5",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 44,
+    "params_actifs_haut": 132,
+    "params_total_bas": 440,
+    "params_total_haut": 440,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/anthropic/claude-sonnet-4.5",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "deepseek",
+    "nom": "deepseek-v3.2-exp",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 41.00083203200006,
+    "params_actifs_haut": 41.00083203200006,
+    "params_total_bas": 685.396921376,
+    "params_total_haut": 685.396921376,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/deepseek/deepseek-v3.2-exp",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "thedrummer",
+    "nom": "cydonia-24b-v4.1",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 23.5724032,
+    "params_actifs_haut": 23.5724032,
+    "params_total_bas": 23.5724032,
+    "params_total_haut": 23.5724032,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/thedrummer/cydonia-24b-v4.1",
+      "https://huggingface.co/thedrummer/cydonia-24b-v4.1"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3-vl-235b-a22b-instruct",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 22.767151855999998,
+    "params_actifs_haut": 22.767151855999998,
+    "params_total_bas": 235.670022896,
+    "params_total_haut": 235.670022896,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3-vl-235b-a22b-instruct",
+      "https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "deepseek",
+    "nom": "deepseek-v3.1-terminus",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 40.13529665600004,
+    "params_actifs_haut": 40.13529665600004,
+    "params_total_bas": 684.531386,
+    "params_total_haut": 684.531386,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/deepseek/deepseek-v3.1-terminus",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V3.1-Terminus"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3-next-80b-a3b-instruct",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 5.5254008320000025,
+    "params_actifs_haut": 5.5254008320000025,
+    "params_total_bas": 81.32486272,
+    "params_total_haut": 81.32486272,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3-next-80b-a3b-instruct",
+      "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "moonshotai",
+    "nom": "kimi-k2-0905",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 32.86150873600002,
+    "params_actifs_haut": 32.86150873600002,
+    "params_total_bas": 1026.408240256,
+    "params_total_haut": 1026.408240256,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/moonshotai/kimi-k2-0905",
+      "https://huggingface.co/moonshotai/Kimi-K2-Instruct-0905"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "nousresearch",
+    "nom": "hermes-4-405b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 405.8533888,
+    "params_actifs_haut": 405.8533888,
+    "params_total_bas": 405.8533888,
+    "params_total_haut": 405.8533888,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/nousresearch/hermes-4-405b",
+      "https://huggingface.co/NousResearch/Hermes-4-405B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "deepseek",
+    "nom": "deepseek-chat-v3.1",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 40.13529665600004,
+    "params_actifs_haut": 40.13529665600004,
+    "params_total_bas": 684.531386,
+    "params_total_haut": 684.531386,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/deepseek/deepseek-chat-v3.1",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V3.1"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "z-ai",
+    "nom": "glm-4.5v",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 14.28281152000001,
+    "params_actifs_haut": 14.28281152000001,
+    "params_total_bas": 107.71093312,
+    "params_total_haut": 107.71093312,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/z-ai/glm-4.5v",
+      "https://huggingface.co/zai-org/GLM-4.5V"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-5",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 30,
+    "params_actifs_haut": 90,
+    "params_total_bas": 300,
+    "params_total_haut": 300,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-5",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-5-mini",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 25,
+    "params_actifs_haut": 70,
+    "params_total_bas": 25,
+    "params_total_haut": 70,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-5-mini",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-5-nano",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 5,
+    "params_actifs_haut": 18.5,
+    "params_total_bas": 5,
+    "params_total_haut": 18.5,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-5-nano",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-oss-120b",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 5.750551872000003,
+    "params_actifs_haut": 5.750551872000003,
+    "params_total_bas": 116.829156672,
+    "params_total_haut": 116.829156672,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-oss-120b",
+      "https://huggingface.co/openai/gpt-oss-120b"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-oss-20b",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 4.193246783999999,
+    "params_actifs_haut": 4.193246783999999,
+    "params_total_bas": 20.914757184,
+    "params_total_haut": 20.914757184,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-oss-20b",
+      "https://huggingface.co/openai/gpt-oss-20b"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "anthropic",
+    "nom": "claude-opus-4.1",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 200,
+    "params_actifs_haut": 600,
+    "params_total_bas": 2000,
+    "params_total_haut": 2000,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/anthropic/claude-opus-4.1",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3-coder-30b-a3b-instruct",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 3.3530327040000003,
+    "params_actifs_haut": 3.3530327040000003,
+    "params_total_bas": 30.532122624,
+    "params_total_haut": 30.532122624,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3-coder-30b-a3b-instruct",
+      "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3-30b-a3b-instruct-2507",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 3.3530327040000003,
+    "params_actifs_haut": 3.3530327040000003,
+    "params_total_bas": 30.532122624,
+    "params_total_haut": 30.532122624,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3-30b-a3b-instruct-2507",
+      "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "z-ai",
+    "nom": "glm-4.5",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 35.58609849599998,
+    "params_actifs_haut": 35.58609849599998,
+    "params_total_bas": 358.337791296,
+    "params_total_haut": 358.337791296,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/z-ai/glm-4.5",
+      "https://huggingface.co/zai-org/GLM-4.5"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "z-ai",
+    "nom": "glm-4.5-air",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 14.964522751999993,
+    "params_actifs_haut": 14.964522751999993,
+    "params_total_bas": 110.468824832,
+    "params_total_haut": 110.468824832,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/z-ai/glm-4.5-air",
+      "https://huggingface.co/zai-org/GLM-4.5-Air"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3-235b-a22b-thinking-2507",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 22.19076351999999,
+    "params_actifs_haut": 22.19076351999999,
+    "params_total_bas": 235.09363456,
+    "params_total_haut": 235.09363456,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3-235b-a22b-thinking-2507",
+      "https://huggingface.co/Qwen/Qwen3-235B-A22B-Thinking-2507"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3-coder",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 35.47476531199999,
+    "params_actifs_haut": 35.47476531199999,
+    "params_total_bas": 480.154875392,
+    "params_total_haut": 480.154875392,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3-coder",
+      "https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "bytedance",
+    "nom": "ui-tars-1.5-7b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 8.292166656,
+    "params_actifs_haut": 8.292166656,
+    "params_total_bas": 8.292166656,
+    "params_total_haut": 8.292166656,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/bytedance/ui-tars-1.5-7b",
+      "https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemini-2.5-flash-lite",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 8,
+    "params_actifs_haut": 28,
+    "params_total_bas": 8,
+    "params_total_haut": 28,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/google/gemini-2.5-flash-lite",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3-235b-a22b-2507",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 22.19076351999999,
+    "params_actifs_haut": 22.19076351999999,
+    "params_total_bas": 235.09363456,
+    "params_total_haut": 235.09363456,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3-235b-a22b-2507",
+      "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "moonshotai",
+    "nom": "kimi-k2",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 32.86150434400008,
+    "params_actifs_haut": 32.86150434400008,
+    "params_total_bas": 1026.408235864,
+    "params_total_haut": 1026.408235864,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/moonshotai/kimi-k2",
+      "https://huggingface.co/moonshotai/Kimi-K2-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "cognitivecomputations",
+    "nom": "dolphin-mistral-24b-venice-edition",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 24.01136128,
+    "params_actifs_haut": 24.01136128,
+    "params_total_bas": 24.01136128,
+    "params_total_haut": 24.01136128,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/cognitivecomputations/dolphin-mistral-24b-venice-edition",
+      "https://huggingface.co/cognitivecomputations/Dolphin-Mistral-24B-Venice-Edition"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "tencent",
+    "nom": "hunyuan-a13b-instruct",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 12.747448320000004,
+    "params_actifs_haut": 12.747448320000004,
+    "params_total_bas": 80.393183232,
+    "params_total_haut": 80.393183232,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/tencent/hunyuan-a13b-instruct",
+      "https://huggingface.co/tencent/Hunyuan-A13B-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "mistralai",
+    "nom": "mistral-small-3.2-24b-instruct",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 24.01136128,
+    "params_actifs_haut": 24.01136128,
+    "params_total_bas": 24.01136128,
+    "params_total_haut": 24.01136128,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/mistralai/mistral-small-3.2-24b-instruct",
+      "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemini-2.5-flash",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 44,
+    "params_actifs_haut": 132,
+    "params_total_bas": 440,
+    "params_total_haut": 440,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/google/gemini-2.5-flash",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemini-2.5-pro",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 200,
+    "params_actifs_haut": 600,
+    "params_total_bas": 2000,
+    "params_total_haut": 2000,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/google/gemini-2.5-pro",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemini-2.5-pro-preview",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 200,
+    "params_actifs_haut": 600,
+    "params_total_bas": 2000,
+    "params_total_haut": 2000,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/google/gemini-2.5-pro-preview",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "deepseek",
+    "nom": "deepseek-r1-0528",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 40.13529665600004,
+    "params_actifs_haut": 40.13529665600004,
+    "params_total_bas": 684.531386,
+    "params_total_haut": 684.531386,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/deepseek/deepseek-r1-0528",
+      "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "meta-llama",
+    "nom": "llama-guard-4-12b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 12.001097216,
+    "params_actifs_haut": 12.001097216,
+    "params_total_bas": 12.001097216,
+    "params_total_haut": 12.001097216,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/meta-llama/llama-guard-4-12b",
+      "https://huggingface.co/meta-llama/Llama-Guard-4-12B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3-30b-a3b",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 3.3530327040000003,
+    "params_actifs_haut": 3.3530327040000003,
+    "params_total_bas": 30.532122624,
+    "params_total_haut": 30.532122624,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3-30b-a3b",
+      "https://huggingface.co/Qwen/Qwen3-30B-A3B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3-14b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 14.7683072,
+    "params_actifs_haut": 14.7683072,
+    "params_total_bas": 14.7683072,
+    "params_total_haut": 14.7683072,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3-14b",
+      "https://huggingface.co/Qwen/Qwen3-14B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen3-32b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 32.762123264,
+    "params_actifs_haut": 32.762123264,
+    "params_total_bas": 32.762123264,
+    "params_total_haut": 32.762123264,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen3-32b",
+      "https://huggingface.co/Qwen/Qwen3-32B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-4.1",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 35,
+    "params_actifs_haut": 106,
+    "params_total_bas": 352,
+    "params_total_haut": 352,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-4.1",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-4.1-mini",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 40,
+    "params_actifs_haut": 112,
+    "params_total_bas": 40,
+    "params_total_haut": 112,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-4.1-mini",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-4.1-nano",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 10,
+    "params_actifs_haut": 37,
+    "params_total_bas": 10,
+    "params_total_haut": 37,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-4.1-nano",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "meta-llama",
+    "nom": "llama-4-maverick",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 401.583781376,
+    "params_actifs_haut": 401.583781376,
+    "params_total_bas": 401.583781376,
+    "params_total_haut": 401.583781376,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/meta-llama/llama-4-maverick",
+      "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "meta-llama",
+    "nom": "llama-4-scout",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 108.641793536,
+    "params_actifs_haut": 108.641793536,
+    "params_total_bas": 108.641793536,
+    "params_total_haut": 108.641793536,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/meta-llama/llama-4-scout",
+      "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "deepseek",
+    "nom": "deepseek-chat-v3-0324",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 40.13529665600004,
+    "params_actifs_haut": 40.13529665600004,
+    "params_total_bas": 684.531386,
+    "params_total_haut": 684.531386,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/deepseek/deepseek-chat-v3-0324",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V3-0324"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "mistralai",
+    "nom": "mistral-small-3.1-24b-instruct",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 24.01136128,
+    "params_actifs_haut": 24.01136128,
+    "params_total_bas": 24.01136128,
+    "params_total_haut": 24.01136128,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/mistralai/mistral-small-3.1-24b-instruct",
+      "https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemma-3-4b-it",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 4.300079472,
+    "params_actifs_haut": 4.300079472,
+    "params_total_bas": 4.300079472,
+    "params_total_haut": 4.300079472,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/google/gemma-3-4b-it",
+      "https://huggingface.co/google/gemma-3-4b-it"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemma-3-12b-it",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 12.18732504,
+    "params_actifs_haut": 12.18732504,
+    "params_total_bas": 12.18732504,
+    "params_total_haut": 12.18732504,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/google/gemma-3-12b-it",
+      "https://huggingface.co/google/gemma-3-12b-it"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "cohere",
+    "nom": "command-a",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 111.057580032,
+    "params_actifs_haut": 111.057580032,
+    "params_total_bas": 111.057580032,
+    "params_total_haut": 111.057580032,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/cohere/command-a",
+      "https://huggingface.co/CohereForAI/c4ai-command-a-03-2025"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "rekaai",
+    "nom": "reka-flash-3",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 20.90548224,
+    "params_actifs_haut": 20.90548224,
+    "params_total_bas": 20.90548224,
+    "params_total_haut": 20.90548224,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/rekaai/reka-flash-3",
+      "https://huggingface.co/RekaAI/reka-flash-3"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemma-3-27b-it",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 27.43240664,
+    "params_actifs_haut": 27.43240664,
+    "params_total_bas": 27.43240664,
+    "params_total_haut": 27.43240664,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/google/gemma-3-27b-it",
+      "https://huggingface.co/google/gemma-3-27b-it"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "thedrummer",
+    "nom": "skyfall-36b-v2",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 36.91053568,
+    "params_actifs_haut": 36.91053568,
+    "params_total_bas": 36.91053568,
+    "params_total_haut": 36.91053568,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/thedrummer/skyfall-36b-v2",
+      "https://huggingface.co/TheDrummer/Skyfall-36B-v2"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen2.5-vl-72b-instruct",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 73.410777344,
+    "params_actifs_haut": 73.410777344,
+    "params_total_bas": 73.410777344,
+    "params_total_haut": 73.410777344,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen2.5-vl-72b-instruct",
+      "https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "mistralai",
+    "nom": "mistral-small-24b-instruct-2501",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 23.5724032,
+    "params_actifs_haut": 23.5724032,
+    "params_total_bas": 23.5724032,
+    "params_total_haut": 23.5724032,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/mistralai/mistral-small-24b-instruct-2501",
+      "https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "minimax",
+    "nom": "minimax-01",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 48.40330649599997,
+    "params_actifs_haut": 48.40330649599997,
+    "params_total_bas": 456.089655296,
+    "params_total_haut": 456.089655296,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/minimax/minimax-01",
+      "https://huggingface.co/MiniMaxAI/MiniMax-Text-01"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "microsoft",
+    "nom": "phi-4",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 14.6595072,
+    "params_actifs_haut": 14.6595072,
+    "params_total_bas": 14.6595072,
+    "params_total_haut": 14.6595072,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/microsoft/phi-4",
+      "https://huggingface.co/microsoft/phi-4"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "deepseek",
+    "nom": "deepseek-chat",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 40.09375616,
+    "params_actifs_haut": 40.09375616,
+    "params_total_bas": 684.489845504,
+    "params_total_haut": 684.489845504,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/deepseek/deepseek-chat",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V3"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "meta-llama",
+    "nom": "llama-3.3-70b-instruct",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 70.553706496,
+    "params_actifs_haut": 70.553706496,
+    "params_total_bas": 70.553706496,
+    "params_total_haut": 70.553706496,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/meta-llama/llama-3.3-70b-instruct",
+      "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-4o-2024-11-20",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 44,
+    "params_actifs_haut": 132,
+    "params_total_bas": 440,
+    "params_total_haut": 440,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-4o-2024-11-20",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen-2.5-coder-32b-instruct",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 32.763876352,
+    "params_actifs_haut": 32.763876352,
+    "params_total_bas": 32.763876352,
+    "params_total_haut": 32.763876352,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen-2.5-coder-32b-instruct",
+      "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "thedrummer",
+    "nom": "unslopnemo-12b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 12.2477824,
+    "params_actifs_haut": 12.2477824,
+    "params_total_bas": 12.2477824,
+    "params_total_haut": 12.2477824,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/thedrummer/unslopnemo-12b",
+      "https://huggingface.co/TheDrummer/UnslopNemo-12B-v4.1"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "anthracite-org",
+    "nom": "magnum-v4-72b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 72.706203648,
+    "params_actifs_haut": 72.706203648,
+    "params_total_bas": 72.706203648,
+    "params_total_haut": 72.706203648,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/anthracite-org/magnum-v4-72b",
+      "https://huggingface.co/anthracite-org/magnum-v4-72b"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen-2.5-7b-instruct",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 7.615616512,
+    "params_actifs_haut": 7.615616512,
+    "params_total_bas": 7.615616512,
+    "params_total_haut": 7.615616512,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen-2.5-7b-instruct",
+      "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "meta-llama",
+    "nom": "llama-3.2-1b-instruct",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 1.2358144,
+    "params_actifs_haut": 1.2358144,
+    "params_total_bas": 1.2358144,
+    "params_total_haut": 1.2358144,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/meta-llama/llama-3.2-1b-instruct",
+      "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "meta-llama",
+    "nom": "llama-3.2-3b-instruct",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 3.212749824,
+    "params_actifs_haut": 3.212749824,
+    "params_total_bas": 3.212749824,
+    "params_total_haut": 3.212749824,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/meta-llama/llama-3.2-3b-instruct",
+      "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "qwen",
+    "nom": "qwen-2.5-72b-instruct",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 72.706203648,
+    "params_actifs_haut": 72.706203648,
+    "params_total_bas": 72.706203648,
+    "params_total_haut": 72.706203648,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/qwen/qwen-2.5-72b-instruct",
+      "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "nousresearch",
+    "nom": "hermes-3-llama-3.1-70b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 70.553706496,
+    "params_actifs_haut": 70.553706496,
+    "params_total_bas": 70.553706496,
+    "params_total_haut": 70.553706496,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/nousresearch/hermes-3-llama-3.1-70b",
+      "https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-70B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "nousresearch",
+    "nom": "hermes-3-llama-3.1-405b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 405.8533888,
+    "params_actifs_haut": 405.8533888,
+    "params_total_bas": 405.8533888,
+    "params_total_haut": 405.8533888,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/nousresearch/hermes-3-llama-3.1-405b",
+      "https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-405B"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "sao10k",
+    "nom": "l3-lunaris-8b",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 8.030261248,
+    "params_actifs_haut": 8.030261248,
+    "params_total_bas": 8.030261248,
+    "params_total_haut": 8.030261248,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/sao10k/l3-lunaris-8b",
+      "https://huggingface.co/Sao10K/L3-8B-Lunaris-v1"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-4o-2024-08-06",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 44,
+    "params_actifs_haut": 132,
+    "params_total_bas": 440,
+    "params_total_haut": 440,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-4o-2024-08-06",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "meta-llama",
+    "nom": "llama-3.1-70b-instruct",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 70.553706496,
+    "params_actifs_haut": 70.553706496,
+    "params_total_bas": 70.553706496,
+    "params_total_haut": 70.553706496,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/meta-llama/llama-3.1-70b-instruct",
+      "https://huggingface.co/meta-llama/Meta-Llama-3.1-70B-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "meta-llama",
+    "nom": "llama-3.1-8b-instruct",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 8.030261248,
+    "params_actifs_haut": 8.030261248,
+    "params_total_bas": 8.030261248,
+    "params_total_haut": 8.030261248,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/meta-llama/llama-3.1-8b-instruct",
+      "https://huggingface.co/meta-llama/Meta-Llama-3.1-8B-Instruct"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "mistralai",
+    "nom": "mistral-nemo",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 12.2477824,
+    "params_actifs_haut": 12.2477824,
+    "params_total_bas": 12.2477824,
+    "params_total_haut": 12.2477824,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/mistralai/mistral-nemo",
+      "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-4o-mini",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 8,
+    "params_actifs_haut": 28,
+    "params_total_bas": 8,
+    "params_total_haut": 28,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-4o-mini",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-4o-mini-2024-07-18",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 8,
+    "params_actifs_haut": 28,
+    "params_total_bas": 8,
+    "params_total_haut": 28,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-4o-mini-2024-07-18",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemma-2-27b-it",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 27.22712832,
+    "params_actifs_haut": 27.22712832,
+    "params_total_bas": 27.22712832,
+    "params_total_haut": 27.22712832,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/google/gemma-2-27b-it",
+      "https://huggingface.co/google/gemma-2-27b-it"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-4o",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 44,
+    "params_actifs_haut": 132,
+    "params_total_bas": 440,
+    "params_total_haut": 440,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-4o",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-4o-2024-05-13",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 44,
+    "params_actifs_haut": 132,
+    "params_total_bas": 440,
+    "params_total_haut": 440,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-4o-2024-05-13",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "mistralai",
+    "nom": "mixtral-8x22b-instruct",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 39.161468928000005,
+    "params_actifs_haut": 39.161468928000005,
+    "params_total_bas": 140.630071296,
+    "params_total_haut": 140.630071296,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": true,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/mistralai/mixtral-8x22b-instruct",
+      "https://huggingface.co/mistralai/Mixtral-8x22B-Instruct-v0.1"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "huggingface"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-3.5-turbo-0613",
+    "alias_de": null,
+    "architecture": "dense",
+    "params_actifs_bas": 20,
+    "params_actifs_haut": 70,
+    "params_total_bas": 20,
+    "params_total_haut": 70,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-3.5-turbo-0613",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  },
+  {
+    "fournisseur": "openai",
+    "nom": "gpt-4",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 176,
+    "params_actifs_haut": 528,
+    "params_total_bas": 1760,
+    "params_total_haut": 1760,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": false,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-4",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ]
+  }
+]

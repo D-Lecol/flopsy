@@ -1,0 +1,92 @@
+[
+  {
+    "id": "hypotheses",
+    "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+    "url": "data/hypotheses.json",
+    "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+    "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+    "version": "récupéré le 2026-11-02",
+    "sha256": "1ced7919ad5b53b0bacefaea9daf7b01fe02e2a266ef9cfe9014ed0ec937d48e",
+    "telecharge_le": "2026-11-02T12:46:29.727Z"
+  },
+  {
+    "id": "owid_energie",
+    "nom": "Our World in Data — energy-data (électricité par pays et par année)",
+    "url": "https://owid-public.owid.io/data/energy/owid-energy-data.csv",
+    "page": "https://ourworldindata.org/energy",
+    "licence": "CC BY 4.0",
+    "version": "récupéré le 2026-11-02",
+    "sha256": "77b3db513f02f5fffb69fe02832907ce70b01d3906fc2c5dd40fa47e3ee7d0f3",
+    "telecharge_le": "2026-11-02T12:46:53.495Z"
+  },
+  {
+    "id": "boavizta",
+    "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
+    "url": "https://api.boavizta.org/v1/cloud/instance",
+    "page": "https://doc.api.boavizta.org/",
+    "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
+    "version": "récupéré le 2026-11-02",
+    "sha256": "a8fab229242c314c0bfeec45be01add0b7c3179b638da365285502588491fd4e",
+    "telecharge_le": "2026-11-02T12:46:32.861Z"
+  },
+  {
+    "id": "tableur_modeles",
+    "nom": "Tableur public EcoLogits — taille estimée des modèles fermés (onglet Models)",
+    "url": "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0/export?format=csv&gid=803926269",
+    "page": "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0",
+    "licence": "CC BY-SA 4.0",
+    "version": "récupéré le 2026-11-02",
+    "sha256": "fcbb497c31de97155fcaf8c40f91bd9eb4a128bda81577a41aad9896b31dde4e",
+    "telecharge_le": "2026-11-02T12:46:33.923Z"
+  },
+  {
+    "id": "tableur_fournisseurs",
+    "nom": "Tableur public EcoLogits — datacenters des fournisseurs (onglet Providers)",
+    "url": "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0/export?format=csv&gid=122417664",
+    "page": "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0",
+    "licence": "CC BY-SA 4.0",
+    "version": "récupéré le 2026-11-02",
+    "sha256": "13671b39f2ffb96796a37c2b96ba95d862e59b6830f8c3d249acfc3522803251",
+    "telecharge_le": "2026-11-02T12:46:34.359Z"
+  },
+  {
+    "id": "openrouter_modeles",
+    "nom": "OpenRouter — catalogue des modèles",
+    "url": "https://openrouter.ai/api/v1/models",
+    "page": "https://openrouter.ai/models",
+    "licence": "Conditions d’utilisation OpenRouter",
+    "version": "récupéré le 2026-11-02",
+    "sha256": "cb6edfaa6b82a4132a4c857a57febb89742c888b993b9f8eb80655fa90b16c7e",
+    "telecharge_le": "2026-11-02T12:54:19.452Z"
+  },
+  {
+    "id": "openrouter_vitesses",
+    "nom": "OpenRouter — délai du 1er token et débit mesurés (30 dernières minutes)",
+    "url": "https://openrouter.ai/api/v1/models/{modele}/endpoints",
+    "page": "https://openrouter.ai/docs/api-reference/list-endpoints-for-a-model",
+    "licence": "Conditions d’utilisation OpenRouter",
+    "version": "récupéré le 2026-11-02",
+    "sha256": "693d3b7dfb9bd67d4e53b75de6b55582e2e5738f52fa941f98d99665441ad0ba",
+    "telecharge_le": "2026-11-02T12:54:22.793Z"
+  },
+  {
+    "id": "huggingface",
+    "nom": "Hugging Face — nombre de paramètres (safetensors) et config.json des modèles ouverts",
+    "url": "https://huggingface.co/api/models/{modele}",
+    "page": "https://huggingface.co/docs/hub/api",
+    "licence": "Métadonnées publiques ; licence propre à chaque modèle",
+    "version": "récupéré le 2026-11-02",
+    "sha256": "48b8235477d5e96aec83f1290511fa4aa502efbba1e299239532a3439532b579",
+    "telecharge_le": "2026-11-02T12:52:29.088Z"
+  },
+  {
+    "id": "impactco2",
+    "nom": "Impact CO2 (ADEME) — transports et numérique",
+    "url": "https://impactco2.fr/api/v1",
+    "page": "https://impactco2.fr/",
+    "licence": "Données ADEME (voir les conditions d’Impact CO2)",
+    "version": "récupéré le 2026-11-02",
+    "sha256": "04726f9163615da544992f8d2a2cbb0296d5ab54151580d3667191ebd41026b3",
+    "telecharge_le": "2026-11-02T12:46:42.524Z"
+  }
+]

@@ -1,0 +1,290 @@
+[
+  {
+    "id": "anthropic",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "cohere",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.09,
+    "wue_bas": 0.999,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "google",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.09,
+    "wue_bas": 0.999,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "huggingface",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "mistralai",
+    "pays": "SWE",
+    "pue_bas": 1.16,
+    "pue_haut": 1.16,
+    "wue_bas": 0.09,
+    "wue_haut": 0.09,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "openai",
+    "pays": "USA",
+    "pue_bas": 1.2,
+    "pue_haut": 1.2,
+    "wue_bas": 0.569,
+    "wue_haut": 0.569,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "anthracite-org",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "bytedance",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "cognitivecomputations",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "deepseek",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "ibm-granite",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "inclusionai",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "liquid",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "meta",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "meta-llama",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "microsoft",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "minimax",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "moondream",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "moonshotai",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "nex-agi",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "nousresearch",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "nvidia",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "qwen",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "reflection",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "rekaai",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "sao10k",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "stepfun",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "tencent",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "thedrummer",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "thinkingmachines",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "xiaomi",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  },
+  {
+    "id": "z-ai",
+    "pays": "USA",
+    "pue_bas": 1.09,
+    "pue_haut": 1.14,
+    "wue_bas": 0.13,
+    "wue_haut": 0.999,
+    "source_id": "tableur_fournisseurs"
+  }
+]

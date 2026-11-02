@@ -1,0 +1,3516 @@
+[
+  {
+    "zone": "ABW",
+    "gwp_kg_par_kwh": 0.55,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 2.5953161732282397,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "AFG",
+    "gwp_kg_par_kwh": 0.13130999755859374,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 13.274062658575657,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "AGO",
+    "gwp_kg_par_kwh": 0.1853800048828125,
+    "adpe_kgsb_par_kwh": 1.24074e-7,
+    "pe_mj_par_kwh": 5.04069,
+    "eau_l_par_kwh": 12.613091962408248,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ALB",
+    "gwp_kg_par_kwh": 0.02518000030517578,
+    "adpe_kgsb_par_kwh": 2.29556e-7,
+    "pe_mj_par_kwh": 0.2005,
+    "eau_l_par_kwh": 16.307380558669898,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ANT",
+    "gwp_kg_par_kwh": 0.45829000854492186,
+    "adpe_kgsb_par_kwh": 4.49103e-8,
+    "pe_mj_par_kwh": 14.1087,
+    "eau_l_par_kwh": 3.7543641135314254,
+    "valeurs_mondiales": [
+      "gwp",
+      "eau"
+    ],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ARE",
+    "gwp_kg_par_kwh": 0.467510009765625,
+    "adpe_kgsb_par_kwh": 1.41548e-8,
+    "pe_mj_par_kwh": 18.9746,
+    "eau_l_par_kwh": 3.7543641135314254,
+    "valeurs_mondiales": [
+      "eau"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ARG",
+    "gwp_kg_par_kwh": 0.346,
+    "adpe_kgsb_par_kwh": 7.68612e-8,
+    "pe_mj_par_kwh": 7.88884,
+    "eau_l_par_kwh": 3.710634652523121,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ARM",
+    "gwp_kg_par_kwh": 0.21192999267578125,
+    "adpe_kgsb_par_kwh": 8.54245e-8,
+    "pe_mj_par_kwh": 9.07189,
+    "eau_l_par_kwh": 5.707629582767188,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ASM",
+    "gwp_kg_par_kwh": 0.6111099853515625,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 2.953252040464399,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ATG",
+    "gwp_kg_par_kwh": 0.5945999755859375,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 2.8735367648471803,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "AUS",
+    "gwp_kg_par_kwh": 0.5251799926757813,
+    "adpe_kgsb_par_kwh": 7.90846e-8,
+    "pe_mj_par_kwh": 12.2247,
+    "eau_l_par_kwh": 2.1808342367388867,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "AUT",
+    "gwp_kg_par_kwh": 0.11691000366210938,
+    "adpe_kgsb_par_kwh": 1.41124e-7,
+    "pe_mj_par_kwh": 2.83632,
+    "eau_l_par_kwh": 9.17265105249923,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "AZE",
+    "gwp_kg_par_kwh": 0.6319000244140625,
+    "adpe_kgsb_par_kwh": 9.2567e-8,
+    "pe_mj_par_kwh": 11.7022,
+    "eau_l_par_kwh": 2.6438843731638384,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "BDI",
+    "gwp_kg_par_kwh": 0.1836699981689453,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 13.298461132084235,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "BEL",
+    "gwp_kg_par_kwh": 0.14982000732421874,
+    "adpe_kgsb_par_kwh": 3.37201e-8,
+    "pe_mj_par_kwh": 8.98759,
+    "eau_l_par_kwh": 1.4216155889536313,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "BEN",
+    "gwp_kg_par_kwh": 0.5841599731445313,
+    "adpe_kgsb_par_kwh": 2.39702e-8,
+    "pe_mj_par_kwh": 13.8784,
+    "eau_l_par_kwh": 1.3040181700352584,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "BFA",
+    "gwp_kg_par_kwh": 0.5621300048828125,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.6072733132122647,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "BGD",
+    "gwp_kg_par_kwh": 0.6961300048828125,
+    "adpe_kgsb_par_kwh": 3.94158e-8,
+    "pe_mj_par_kwh": 12.702,
+    "eau_l_par_kwh": 1.5422884090953308,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "BGR",
+    "gwp_kg_par_kwh": 0.27554998779296874,
+    "adpe_kgsb_par_kwh": 8.23611e-8,
+    "pe_mj_par_kwh": 12.118,
+    "eau_l_par_kwh": 2.868158516082352,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "BHR",
+    "gwp_kg_par_kwh": 0.902239990234375,
+    "adpe_kgsb_par_kwh": 1.35014e-8,
+    "pe_mj_par_kwh": 14.0361,
+    "eau_l_par_kwh": 0.7739745151797152,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "BHS",
+    "gwp_kg_par_kwh": 0.6533300170898437,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.0989905531914075,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "BIH",
+    "gwp_kg_par_kwh": 0.5706400146484375,
+    "adpe_kgsb_par_kwh": 1.48007e-7,
+    "pe_mj_par_kwh": 14.868,
+    "eau_l_par_kwh": 7.707140544495568,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "BLR",
+    "gwp_kg_par_kwh": 0.30925,
+    "adpe_kgsb_par_kwh": 8.40478e-8,
+    "pe_mj_par_kwh": 13.0352,
+    "eau_l_par_kwh": 1.842821202743895,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "BLZ",
+    "gwp_kg_par_kwh": 0.17021000671386718,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 9.79285987599981,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "BMU",
+    "gwp_kg_par_kwh": 0.6393400268554688,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.1098088947560343,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "BOL",
+    "gwp_kg_par_kwh": 0.4812900085449219,
+    "adpe_kgsb_par_kwh": 9.69793e-8,
+    "pe_mj_par_kwh": 9.2001,
+    "eau_l_par_kwh": 5.33769996822853,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "BRA",
+    "gwp_kg_par_kwh": 0.10994999694824219,
+    "adpe_kgsb_par_kwh": 1.0962e-7,
+    "pe_mj_par_kwh": 1.7701,
+    "eau_l_par_kwh": 9.17982180383767,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "BRB",
+    "gwp_kg_par_kwh": 0.5945999755859375,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 2.7818685400500986,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "BRN",
+    "gwp_kg_par_kwh": 0.8920900268554688,
+    "adpe_kgsb_par_kwh": 1.85641e-8,
+    "pe_mj_par_kwh": 15.6889,
+    "eau_l_par_kwh": 1.1567361320484477,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "BTN",
+    "gwp_kg_par_kwh": 0.023639999389648437,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 17.000284321944,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "BWA",
+    "gwp_kg_par_kwh": 0.8513099975585937,
+    "adpe_kgsb_par_kwh": 8.66014e-8,
+    "pe_mj_par_kwh": 19.6029,
+    "eau_l_par_kwh": 2.6006771133928908,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "CAF",
+    "gwp_kg_par_kwh": 0,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 17.000284321944,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2023,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "CAN",
+    "gwp_kg_par_kwh": 0.19072000122070312,
+    "adpe_kgsb_par_kwh": 9.93179e-8,
+    "pe_mj_par_kwh": 4.19546,
+    "eau_l_par_kwh": 9.62993521648937,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "CHE",
+    "gwp_kg_par_kwh": 0.03922000122070313,
+    "adpe_kgsb_par_kwh": 1.00467e-7,
+    "pe_mj_par_kwh": 4.73617,
+    "eau_l_par_kwh": 9.74410472924727,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "CHL",
+    "gwp_kg_par_kwh": 0.289489990234375,
+    "adpe_kgsb_par_kwh": 1.05851e-7,
+    "pe_mj_par_kwh": 6.43404,
+    "eau_l_par_kwh": 4.4988248438538,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "CHN",
+    "gwp_kg_par_kwh": 0.5253400268554688,
+    "adpe_kgsb_par_kwh": 8.51552e-8,
+    "pe_mj_par_kwh": 10.6736,
+    "eau_l_par_kwh": 3.868133137549121,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "CIV",
+    "gwp_kg_par_kwh": 0.405010009765625,
+    "adpe_kgsb_par_kwh": 9.49004e-8,
+    "pe_mj_par_kwh": 12.5653,
+    "eau_l_par_kwh": 5.302063899935368,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "CMR",
+    "gwp_kg_par_kwh": 0.22589999389648438,
+    "adpe_kgsb_par_kwh": 1.46313e-7,
+    "pe_mj_par_kwh": 5.14394,
+    "eau_l_par_kwh": 12.580075492263164,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "COD",
+    "gwp_kg_par_kwh": 0.027639999389648437,
+    "adpe_kgsb_par_kwh": 1.74647e-7,
+    "pe_mj_par_kwh": 0.0969636,
+    "eau_l_par_kwh": 14.311195996689243,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "COG",
+    "gwp_kg_par_kwh": 0.7161199951171875,
+    "adpe_kgsb_par_kwh": 2.65575e-7,
+    "pe_mj_par_kwh": 11.4735,
+    "eau_l_par_kwh": 4.17531620910085,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "COK",
+    "gwp_kg_par_kwh": 0.25,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 1.5652677726839999,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "COL",
+    "gwp_kg_par_kwh": 0.18680999755859376,
+    "adpe_kgsb_par_kwh": 1.22031e-7,
+    "pe_mj_par_kwh": 2.71273,
+    "eau_l_par_kwh": 12.176143901145778,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "COM",
+    "gwp_kg_par_kwh": 0.6428599853515625,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.126750133584,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2023,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "CPV",
+    "gwp_kg_par_kwh": 0.4615400085449219,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 2.165255687268733,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "CRI",
+    "gwp_kg_par_kwh": 0.024200000762939454,
+    "adpe_kgsb_par_kwh": 8.63908e-8,
+    "pe_mj_par_kwh": 1.05791,
+    "eau_l_par_kwh": 12.730330986015298,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "CUB",
+    "gwp_kg_par_kwh": 0.6428200073242187,
+    "adpe_kgsb_par_kwh": 2.99542e-8,
+    "pe_mj_par_kwh": 16.5378,
+    "eau_l_par_kwh": 2.8233677706089164,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "CYM",
+    "gwp_kg_par_kwh": 0.6337999877929688,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 2.994793961737125,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "CYP",
+    "gwp_kg_par_kwh": 0.489,
+    "adpe_kgsb_par_kwh": 4.48771e-8,
+    "pe_mj_par_kwh": 11.9763,
+    "eau_l_par_kwh": 2.281219936655995,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "CZE",
+    "gwp_kg_par_kwh": 0.4014599914550781,
+    "adpe_kgsb_par_kwh": 8.17565e-8,
+    "pe_mj_par_kwh": 11.103,
+    "eau_l_par_kwh": 2.593939220551615,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "DEU",
+    "gwp_kg_par_kwh": 0.32964999389648436,
+    "adpe_kgsb_par_kwh": 8.78733e-8,
+    "pe_mj_par_kwh": 8.74769,
+    "eau_l_par_kwh": 1.6587808673587028,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "DJI",
+    "gwp_kg_par_kwh": 0.45,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 2.0323875868296,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "DMA",
+    "gwp_kg_par_kwh": 0.6,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 4.976554157792735,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2023,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "DNK",
+    "gwp_kg_par_kwh": 0.11441000366210938,
+    "adpe_kgsb_par_kwh": 1.57411e-8,
+    "pe_mj_par_kwh": 6.64536,
+    "eau_l_par_kwh": 0.6354524319113984,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "DOM",
+    "gwp_kg_par_kwh": 0.53747998046875,
+    "adpe_kgsb_par_kwh": 4.29285e-8,
+    "pe_mj_par_kwh": 11.121,
+    "eau_l_par_kwh": 2.7659342789538424,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "DZA",
+    "gwp_kg_par_kwh": 0.6329400024414062,
+    "adpe_kgsb_par_kwh": 2.16438e-8,
+    "pe_mj_par_kwh": 16.2778,
+    "eau_l_par_kwh": 0.7793324313904998,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ECU",
+    "gwp_kg_par_kwh": 0.15902000427246094,
+    "adpe_kgsb_par_kwh": 1.27168e-7,
+    "pe_mj_par_kwh": 8.32126,
+    "eau_l_par_kwh": 13.842079837622162,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "EEE",
+    "gwp_kg_par_kwh": 0.27119000244140623,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.8443630997787706,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "EGY",
+    "gwp_kg_par_kwh": 0.56322998046875,
+    "adpe_kgsb_par_kwh": 3.3925e-8,
+    "pe_mj_par_kwh": 9.35887,
+    "eau_l_par_kwh": 1.8948621072460294,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ERI",
+    "gwp_kg_par_kwh": 0.577780029296875,
+    "adpe_kgsb_par_kwh": 5.12406e-8,
+    "pe_mj_par_kwh": 13.1822,
+    "eau_l_par_kwh": 2.779754185933002,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ESH",
+    "gwp_kg_par_kwh": 0.6666699829101562,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.126750133584,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2009,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ESP",
+    "gwp_kg_par_kwh": 0.15360000610351562,
+    "adpe_kgsb_par_kwh": 5.18326e-8,
+    "pe_mj_par_kwh": 7.48386,
+    "eau_l_par_kwh": 2.743067643260149,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "EST",
+    "gwp_kg_par_kwh": 0.31914999389648435,
+    "adpe_kgsb_par_kwh": 9.90171e-8,
+    "pe_mj_par_kwh": 14.2926,
+    "eau_l_par_kwh": 1.7730658047696917,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ETH",
+    "gwp_kg_par_kwh": 0.023079999923706053,
+    "adpe_kgsb_par_kwh": 1.74161e-7,
+    "pe_mj_par_kwh": 2.31252,
+    "eau_l_par_kwh": 16.399818475056744,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "FIN",
+    "gwp_kg_par_kwh": 0.05747000122070312,
+    "adpe_kgsb_par_kwh": 8.05114e-8,
+    "pe_mj_par_kwh": 6.2915,
+    "eau_l_par_kwh": 3.9334288633413035,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "FJI",
+    "gwp_kg_par_kwh": 0.278260009765625,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 10.230125234269668,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "FLK",
+    "gwp_kg_par_kwh": 1,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.126750133584,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2023,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "FRA",
+    "gwp_kg_par_kwh": 0.04143999862670898,
+    "adpe_kgsb_par_kwh": 4.85798e-8,
+    "pe_mj_par_kwh": 9.31353,
+    "eau_l_par_kwh": 3.6480034465034215,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "FRO",
+    "gwp_kg_par_kwh": 0.34694000244140627,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 6.212092216440642,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2023,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "GAB",
+    "gwp_kg_par_kwh": 0.5230800170898438,
+    "adpe_kgsb_par_kwh": 1.13843e-7,
+    "pe_mj_par_kwh": 8.95565,
+    "eau_l_par_kwh": 6.9387623567267,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "GBR",
+    "gwp_kg_par_kwh": 0.21741000366210939,
+    "adpe_kgsb_par_kwh": 3.70973e-8,
+    "pe_mj_par_kwh": 9.09764,
+    "eau_l_par_kwh": 1.3156173107408158,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "GEO",
+    "gwp_kg_par_kwh": 0.14592999267578124,
+    "adpe_kgsb_par_kwh": 1.37999e-7,
+    "pe_mj_par_kwh": 2.01194,
+    "eau_l_par_kwh": 13.556827782890581,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "GHA",
+    "gwp_kg_par_kwh": 0.4688900146484375,
+    "adpe_kgsb_par_kwh": 1.56003e-7,
+    "pe_mj_par_kwh": 5.76524,
+    "eau_l_par_kwh": 6.5759167891329495,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "GIB",
+    "gwp_kg_par_kwh": 0.5909099731445312,
+    "adpe_kgsb_par_kwh": 2.86211e-8,
+    "pe_mj_par_kwh": 11.9066,
+    "eau_l_par_kwh": 1.2034168296931305,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "GIN",
+    "gwp_kg_par_kwh": 0.18113999938964845,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 13.431194059963833,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "GLP",
+    "gwp_kg_par_kwh": 0.497010009765625,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.7543641135314254,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe",
+      "eau"
+    ],
+    "annee_owid": 2023,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "GMB",
+    "gwp_kg_par_kwh": 0.6666699829101562,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.126750133584,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "GNB",
+    "gwp_kg_par_kwh": 0.625,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.126750133584,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "GNQ",
+    "gwp_kg_par_kwh": 0.6442999877929687,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 5.1472963690883,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "GRC",
+    "gwp_kg_par_kwh": 0.31508999633789064,
+    "adpe_kgsb_par_kwh": 6.91645e-8,
+    "pe_mj_par_kwh": 10.5179,
+    "eau_l_par_kwh": 1.6688929861399253,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "GRD",
+    "gwp_kg_par_kwh": 0.6666699829101562,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.126750133584,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "GRL",
+    "gwp_kg_par_kwh": 0.15,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 13.942680149074095,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "GTM",
+    "gwp_kg_par_kwh": 0.3014599914550781,
+    "adpe_kgsb_par_kwh": 8.03251e-8,
+    "pe_mj_par_kwh": 6.92612,
+    "eau_l_par_kwh": 8.154980482368039,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "GUF",
+    "gwp_kg_par_kwh": 0.24489999389648437,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.7543641135314254,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe",
+      "eau"
+    ],
+    "annee_owid": 2023,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "GUM",
+    "gwp_kg_par_kwh": 0.607530029296875,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 2.858108024911345,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "GUY",
+    "gwp_kg_par_kwh": 0.6449299926757812,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.0494784899311513,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "HKG",
+    "gwp_kg_par_kwh": 0.67547998046875,
+    "adpe_kgsb_par_kwh": 8.16213e-8,
+    "pe_mj_par_kwh": 10.8916,
+    "eau_l_par_kwh": 1.4191867289562223,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "HND",
+    "gwp_kg_par_kwh": 0.3221199951171875,
+    "adpe_kgsb_par_kwh": 6.49373e-8,
+    "pe_mj_par_kwh": 7.86534,
+    "eau_l_par_kwh": 6.7096941911554975,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "HRV",
+    "gwp_kg_par_kwh": 0.1585,
+    "adpe_kgsb_par_kwh": 1.53989e-7,
+    "pe_mj_par_kwh": 6.45485,
+    "eau_l_par_kwh": 7.090480690261028,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "HTI",
+    "gwp_kg_par_kwh": 0.5348800048828125,
+    "adpe_kgsb_par_kwh": 9.37057e-8,
+    "pe_mj_par_kwh": 16.2948,
+    "eau_l_par_kwh": 5.707872621332719,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "HUN",
+    "gwp_kg_par_kwh": 0.16302000427246094,
+    "adpe_kgsb_par_kwh": 6.44587e-8,
+    "pe_mj_par_kwh": 10.5942,
+    "eau_l_par_kwh": 1.5177525788616537,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "IDN",
+    "gwp_kg_par_kwh": 0.68025,
+    "adpe_kgsb_par_kwh": 6.10451e-8,
+    "pe_mj_par_kwh": 9.7582,
+    "eau_l_par_kwh": 3.1739038801738464,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "IND",
+    "gwp_kg_par_kwh": 0.6701300048828125,
+    "adpe_kgsb_par_kwh": 1.00099e-7,
+    "pe_mj_par_kwh": 16.6775,
+    "eau_l_par_kwh": 3.408711646145292,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "IRL",
+    "gwp_kg_par_kwh": 0.25654000854492187,
+    "adpe_kgsb_par_kwh": 2.19257e-8,
+    "pe_mj_par_kwh": 8.06139,
+    "eau_l_par_kwh": 0.9079325005719481,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "IRN",
+    "gwp_kg_par_kwh": 0.659530029296875,
+    "adpe_kgsb_par_kwh": 2.20304e-8,
+    "pe_mj_par_kwh": 14.1505,
+    "eau_l_par_kwh": 1.4497433086521077,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "IRQ",
+    "gwp_kg_par_kwh": 0.6830999755859375,
+    "adpe_kgsb_par_kwh": 4.04306e-8,
+    "pe_mj_par_kwh": 19.0682,
+    "eau_l_par_kwh": 2.0580963060834225,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ISL",
+    "gwp_kg_par_kwh": 0.027819999694824217,
+    "adpe_kgsb_par_kwh": 7.81905e-8,
+    "pe_mj_par_kwh": 0.0127787,
+    "eau_l_par_kwh": 12.028354569942332,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ISR",
+    "gwp_kg_par_kwh": 0.49269000244140626,
+    "adpe_kgsb_par_kwh": 6.10194e-8,
+    "pe_mj_par_kwh": 9.77261,
+    "eau_l_par_kwh": 0.7115449591617471,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ITA",
+    "gwp_kg_par_kwh": 0.2847799987792969,
+    "adpe_kgsb_par_kwh": 5.439e-8,
+    "pe_mj_par_kwh": 7.93507,
+    "eau_l_par_kwh": 3.287170717613995,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "JAM",
+    "gwp_kg_par_kwh": 0.563010009765625,
+    "adpe_kgsb_par_kwh": 1.96047e-8,
+    "pe_mj_par_kwh": 13.5858,
+    "eau_l_par_kwh": 1.835193738422747,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "JOR",
+    "gwp_kg_par_kwh": 0.5297899780273437,
+    "adpe_kgsb_par_kwh": 1.47031e-8,
+    "pe_mj_par_kwh": 13.0065,
+    "eau_l_par_kwh": 0.9318637960276778,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "JPN",
+    "gwp_kg_par_kwh": 0.477260009765625,
+    "adpe_kgsb_par_kwh": 5.96578e-8,
+    "pe_mj_par_kwh": 9.11048,
+    "eau_l_par_kwh": 2.7292638993164116,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "KAZ",
+    "gwp_kg_par_kwh": 0.8053200073242187,
+    "adpe_kgsb_par_kwh": 1.35386e-7,
+    "pe_mj_par_kwh": 11.7616,
+    "eau_l_par_kwh": 3.292136491393813,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "KEN",
+    "gwp_kg_par_kwh": 0.09544000244140625,
+    "adpe_kgsb_par_kwh": 9.58533e-8,
+    "pe_mj_par_kwh": 6.41661,
+    "eau_l_par_kwh": 3.9426629621133453,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "KGZ",
+    "gwp_kg_par_kwh": 0.15272999572753906,
+    "adpe_kgsb_par_kwh": 1.81827e-7,
+    "pe_mj_par_kwh": 2.04559,
+    "eau_l_par_kwh": 14.774872019857037,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "KHM",
+    "gwp_kg_par_kwh": 0.4988699951171875,
+    "adpe_kgsb_par_kwh": 3.19202e-8,
+    "pe_mj_par_kwh": 18.2978,
+    "eau_l_par_kwh": 3.7543641135314254,
+    "valeurs_mondiales": [
+      "eau"
+    ],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "KIR",
+    "gwp_kg_par_kwh": 0.5,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 2.3460089531339996,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "KNA",
+    "gwp_kg_par_kwh": 0.6087000122070313,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 2.8550232866479415,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "KOR",
+    "gwp_kg_par_kwh": 0.41705999755859374,
+    "adpe_kgsb_par_kwh": 5.18017e-8,
+    "pe_mj_par_kwh": 9.91356,
+    "eau_l_par_kwh": 1.9781884538214218,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "KWT",
+    "gwp_kg_par_kwh": 0.6353099975585937,
+    "adpe_kgsb_par_kwh": 1.41168e-8,
+    "pe_mj_par_kwh": 12.7407,
+    "eau_l_par_kwh": 1.5991627864128382,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "LAO",
+    "gwp_kg_par_kwh": 0.23208000183105468,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 13.606775657411404,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "LBN",
+    "gwp_kg_par_kwh": 0.389510009765625,
+    "adpe_kgsb_par_kwh": 1.82134e-8,
+    "pe_mj_par_kwh": 11.995,
+    "eau_l_par_kwh": 3.997997344159162,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "LBR",
+    "gwp_kg_par_kwh": 0.3157900085449219,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 10.373821543636616,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "LBY",
+    "gwp_kg_par_kwh": 0.8268300170898437,
+    "adpe_kgsb_par_kwh": 2.06592e-8,
+    "pe_mj_par_kwh": 19.116,
+    "eau_l_par_kwh": 1.3738353039765971,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "LCA",
+    "gwp_kg_par_kwh": 0.65,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.048675776986896,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "LKA",
+    "gwp_kg_par_kwh": 0.32927999877929687,
+    "adpe_kgsb_par_kwh": 9.86932e-8,
+    "pe_mj_par_kwh": 8.75993,
+    "eau_l_par_kwh": 3.7543641135314254,
+    "valeurs_mondiales": [
+      "eau"
+    ],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "LSO",
+    "gwp_kg_par_kwh": 0.020829999923706054,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 17.000284321944,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2022,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "LTU",
+    "gwp_kg_par_kwh": 0.13836000061035156,
+    "adpe_kgsb_par_kwh": 2.94596e-8,
+    "pe_mj_par_kwh": 10.6476,
+    "eau_l_par_kwh": 1.1907908385409636,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "LUX",
+    "gwp_kg_par_kwh": 0.12337999725341797,
+    "adpe_kgsb_par_kwh": 1.05692e-7,
+    "pe_mj_par_kwh": 8.0213,
+    "eau_l_par_kwh": 1.2963806812263146,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "LVA",
+    "gwp_kg_par_kwh": 0.13875999450683593,
+    "adpe_kgsb_par_kwh": 1.53757e-7,
+    "pe_mj_par_kwh": 3.7781,
+    "eau_l_par_kwh": 8.376374091748396,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MAC",
+    "gwp_kg_par_kwh": 0.4743599853515625,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 1.3320282197510704,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MAR",
+    "gwp_kg_par_kwh": 0.5964000244140625,
+    "adpe_kgsb_par_kwh": 6.41089e-8,
+    "pe_mj_par_kwh": 9.96974,
+    "eau_l_par_kwh": 2.147123874239348,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MDA",
+    "gwp_kg_par_kwh": 0.6331199951171875,
+    "adpe_kgsb_par_kwh": 1.10674e-7,
+    "pe_mj_par_kwh": 17.4518,
+    "eau_l_par_kwh": 1.7458613755053254,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MDG",
+    "gwp_kg_par_kwh": 0.4321000061035156,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 8.015554904827745,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MDV",
+    "gwp_kg_par_kwh": 0.61177001953125,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 2.9063055930353796,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MEX",
+    "gwp_kg_par_kwh": 0.47401998901367187,
+    "adpe_kgsb_par_kwh": 5.78358e-8,
+    "pe_mj_par_kwh": 9.97318,
+    "eau_l_par_kwh": 2.328289950108188,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MKD",
+    "gwp_kg_par_kwh": 0.4413500061035156,
+    "adpe_kgsb_par_kwh": 1.19873e-7,
+    "pe_mj_par_kwh": 12.1032,
+    "eau_l_par_kwh": 4.4306246229728625,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MLI",
+    "gwp_kg_par_kwh": 0.5385900268554688,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 5.167087353197187,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MLT",
+    "gwp_kg_par_kwh": 0.4840199890136719,
+    "adpe_kgsb_par_kwh": 4.9475e-8,
+    "pe_mj_par_kwh": 16.3514,
+    "eau_l_par_kwh": 0.6836039096023481,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MMR",
+    "gwp_kg_par_kwh": 0.502989990234375,
+    "adpe_kgsb_par_kwh": 1.52699e-7,
+    "pe_mj_par_kwh": 6.67008,
+    "eau_l_par_kwh": 8.375149999980541,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MNE",
+    "gwp_kg_par_kwh": 0.26423001098632815,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 10.585888943279484,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MNG",
+    "gwp_kg_par_kwh": 0.8163099975585938,
+    "adpe_kgsb_par_kwh": 1.76361e-7,
+    "pe_mj_par_kwh": 14.5244,
+    "eau_l_par_kwh": 2.5194906122388003,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MOZ",
+    "gwp_kg_par_kwh": 0.12936000061035155,
+    "adpe_kgsb_par_kwh": 1.48382e-7,
+    "pe_mj_par_kwh": 0.0336206,
+    "eau_l_par_kwh": 14.162453988278223,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MRT",
+    "gwp_kg_par_kwh": 0.5120800170898437,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 4.141771109244849,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MSR",
+    "gwp_kg_par_kwh": 1,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.126750133584,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MTQ",
+    "gwp_kg_par_kwh": 0.5297999877929688,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.7543641135314254,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe",
+      "eau"
+    ],
+    "annee_owid": 2023,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MUS",
+    "gwp_kg_par_kwh": 0.64222998046875,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.105680606704956,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MWI",
+    "gwp_kg_par_kwh": 0.054650001525878907,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 15.893621006106352,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "MYS",
+    "gwp_kg_par_kwh": 0.601969970703125,
+    "adpe_kgsb_par_kwh": 4.4938e-8,
+    "pe_mj_par_kwh": 10.5875,
+    "eau_l_par_kwh": 4.397411181629654,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "NAM",
+    "gwp_kg_par_kwh": 0.048779998779296875,
+    "adpe_kgsb_par_kwh": 1.28285e-7,
+    "pe_mj_par_kwh": 3.27705,
+    "eau_l_par_kwh": 10.430794341218615,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "NCL",
+    "gwp_kg_par_kwh": 0.5609000244140625,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 5.035350219157283,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "NER",
+    "gwp_kg_par_kwh": 0.6736799926757813,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 2.810249909716179,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "NGA",
+    "gwp_kg_par_kwh": 0.4557099914550781,
+    "adpe_kgsb_par_kwh": 6.21e-8,
+    "pe_mj_par_kwh": 9.18115,
+    "eau_l_par_kwh": 5.782601664561589,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "NIC",
+    "gwp_kg_par_kwh": 0.3008900146484375,
+    "adpe_kgsb_par_kwh": 4.14983e-8,
+    "pe_mj_par_kwh": 11.5328,
+    "eau_l_par_kwh": 4.0415970544292055,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "NLD",
+    "gwp_kg_par_kwh": 0.25355999755859376,
+    "adpe_kgsb_par_kwh": 3.29318e-8,
+    "pe_mj_par_kwh": 7.48147,
+    "eau_l_par_kwh": 0.7645056213332084,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "NOR",
+    "gwp_kg_par_kwh": 0.028110000610351564,
+    "adpe_kgsb_par_kwh": 1.27486e-7,
+    "pe_mj_par_kwh": 0.138646,
+    "eau_l_par_kwh": 15.32591062615212,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "NPL",
+    "gwp_kg_par_kwh": 0.024260000228881837,
+    "adpe_kgsb_par_kwh": 2.38273e-7,
+    "pe_mj_par_kwh": 0.136678,
+    "eau_l_par_kwh": 16.801759344603703,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "NRU",
+    "gwp_kg_par_kwh": 0.6,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 2.502157189224,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "NZL",
+    "gwp_kg_par_kwh": 0.09276000213623047,
+    "adpe_kgsb_par_kwh": 7.20474e-8,
+    "pe_mj_par_kwh": 3.98174,
+    "eau_l_par_kwh": 9.508137044429061,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "OMN",
+    "gwp_kg_par_kwh": 0.544469970703125,
+    "adpe_kgsb_par_kwh": 3.74073e-8,
+    "pe_mj_par_kwh": 22.3058,
+    "eau_l_par_kwh": 0.8254547681488941,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "PAK",
+    "gwp_kg_par_kwh": 0.34655999755859374,
+    "adpe_kgsb_par_kwh": 8.42952e-8,
+    "pe_mj_par_kwh": 10.886,
+    "eau_l_par_kwh": 4.595175872204169,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "PAN",
+    "gwp_kg_par_kwh": 0.22114999389648438,
+    "adpe_kgsb_par_kwh": 7.90553e-8,
+    "pe_mj_par_kwh": 5.46562,
+    "eau_l_par_kwh": 9.524966772212881,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "PER",
+    "gwp_kg_par_kwh": 0.23825,
+    "adpe_kgsb_par_kwh": 9.52688e-8,
+    "pe_mj_par_kwh": 4.09731,
+    "eau_l_par_kwh": 9.839676161630742,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "PHL",
+    "gwp_kg_par_kwh": 0.5882899780273437,
+    "adpe_kgsb_par_kwh": 5.95304e-8,
+    "pe_mj_par_kwh": 8.41763,
+    "eau_l_par_kwh": 3.466474300851433,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "PNG",
+    "gwp_kg_par_kwh": 0.513739990234375,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 5.533895995581142,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "POL",
+    "gwp_kg_par_kwh": 0.5885999755859375,
+    "adpe_kgsb_par_kwh": 1.01946e-7,
+    "pe_mj_par_kwh": 11.1352,
+    "eau_l_par_kwh": 1.8094209885650296,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "PRI",
+    "gwp_kg_par_kwh": 0.6546599731445313,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 2.1904460932932497,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "PRK",
+    "gwp_kg_par_kwh": 0.3405899963378906,
+    "adpe_kgsb_par_kwh": 1.17457e-7,
+    "pe_mj_par_kwh": 7.96882,
+    "eau_l_par_kwh": 11.630905005838892,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "PRT",
+    "gwp_kg_par_kwh": 0.12791000366210936,
+    "adpe_kgsb_par_kwh": 3.41863e-8,
+    "pe_mj_par_kwh": 6.58133,
+    "eau_l_par_kwh": 5.40046623597359,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "PRY",
+    "gwp_kg_par_kwh": 0.024700000762939454,
+    "adpe_kgsb_par_kwh": 1.49181e-7,
+    "pe_mj_par_kwh": 0.0195104,
+    "eau_l_par_kwh": 16.921394891938927,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "PSE",
+    "gwp_kg_par_kwh": 0.4141400146484375,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 1.8964914048653998,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "PYF",
+    "gwp_kg_par_kwh": 0.43055999755859375,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 6.527574369657996,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "QAT",
+    "gwp_kg_par_kwh": 0.58152001953125,
+    "adpe_kgsb_par_kwh": 1.324e-8,
+    "pe_mj_par_kwh": 11.8805,
+    "eau_l_par_kwh": 0.7495048231598725,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "REU",
+    "gwp_kg_par_kwh": 0.3941400146484375,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.7543641135314254,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe",
+      "eau"
+    ],
+    "annee_owid": 2023,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ROU",
+    "gwp_kg_par_kwh": 0.25075,
+    "adpe_kgsb_par_kwh": 9.81761e-8,
+    "pe_mj_par_kwh": 9.13293,
+    "eau_l_par_kwh": 5.173488204247321,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "RUS",
+    "gwp_kg_par_kwh": 0.44973001098632814,
+    "adpe_kgsb_par_kwh": 9.60312e-8,
+    "pe_mj_par_kwh": 10.9691,
+    "eau_l_par_kwh": 4.177732995426503,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "RWA",
+    "gwp_kg_par_kwh": 0.35398001098632814,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 8.697234368191092,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SAU",
+    "gwp_kg_par_kwh": 0.6919500122070312,
+    "adpe_kgsb_par_kwh": 1.34206e-8,
+    "pe_mj_par_kwh": 14.0581,
+    "eau_l_par_kwh": 3.7543641135314254,
+    "valeurs_mondiales": [
+      "eau"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SCG",
+    "gwp_kg_par_kwh": 0.45829000854492186,
+    "adpe_kgsb_par_kwh": 1.32772e-7,
+    "pe_mj_par_kwh": 10.311,
+    "eau_l_par_kwh": 3.7543641135314254,
+    "valeurs_mondiales": [
+      "gwp",
+      "eau"
+    ],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SDN",
+    "gwp_kg_par_kwh": 0.15369000244140624,
+    "adpe_kgsb_par_kwh": 9.55701e-8,
+    "pe_mj_par_kwh": 12.8292,
+    "eau_l_par_kwh": 13.887230153920425,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SEN",
+    "gwp_kg_par_kwh": 0.539969970703125,
+    "adpe_kgsb_par_kwh": 4.70662e-8,
+    "pe_mj_par_kwh": 13.0059,
+    "eau_l_par_kwh": 3.216121450343151,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SGP",
+    "gwp_kg_par_kwh": 0.49708999633789064,
+    "adpe_kgsb_par_kwh": 1.98459e-8,
+    "pe_mj_par_kwh": 10.3089,
+    "eau_l_par_kwh": 3.7543641135314254,
+    "valeurs_mondiales": [
+      "eau"
+    ],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SHN",
+    "gwp_kg_par_kwh": 1,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.126750133584,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2023,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SLB",
+    "gwp_kg_par_kwh": 0.6363599853515625,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 2.842844401586602,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SLE",
+    "gwp_kg_par_kwh": 0.04761999893188477,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 14.720927135747766,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SLV",
+    "gwp_kg_par_kwh": 0.13932000732421876,
+    "adpe_kgsb_par_kwh": 4.72135e-8,
+    "pe_mj_par_kwh": 5.11384,
+    "eau_l_par_kwh": 3.7543641135314254,
+    "valeurs_mondiales": [
+      "eau"
+    ],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SOM",
+    "gwp_kg_par_kwh": 0.5116300048828125,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 2.473018188599872,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SPM",
+    "gwp_kg_par_kwh": 0.6,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.126750133584,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2023,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SRB",
+    "gwp_kg_par_kwh": 0.6957999877929687,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 5.556490776138409,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SSD",
+    "gwp_kg_par_kwh": 0.6428599853515625,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.0709829404872266,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "STP",
+    "gwp_kg_par_kwh": 0.5555599975585938,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 4.6682537542109115,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2023,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SUR",
+    "gwp_kg_par_kwh": 0.3218399963378906,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 10.251808598104791,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SVK",
+    "gwp_kg_par_kwh": 0.0948499984741211,
+    "adpe_kgsb_par_kwh": 6.06109e-8,
+    "pe_mj_par_kwh": 8.81838,
+    "eau_l_par_kwh": 3.843202499024303,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SVN",
+    "gwp_kg_par_kwh": 0.18328999328613282,
+    "adpe_kgsb_par_kwh": 9.92283e-8,
+    "pe_mj_par_kwh": 8.42927,
+    "eau_l_par_kwh": 6.100461278006923,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SWE",
+    "gwp_kg_par_kwh": 0.035259998321533204,
+    "adpe_kgsb_par_kwh": 7.77062e-8,
+    "pe_mj_par_kwh": 4.73005,
+    "eau_l_par_kwh": 7.656397427222055,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SWZ",
+    "gwp_kg_par_kwh": 0.13114999389648438,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 10.560367878425938,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SYC",
+    "gwp_kg_par_kwh": 0.5555599975585938,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 2.6309813465674448,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "SYR",
+    "gwp_kg_par_kwh": 0.7061900024414063,
+    "adpe_kgsb_par_kwh": 2.68396e-8,
+    "pe_mj_par_kwh": 16.0882,
+    "eau_l_par_kwh": 2.3028845264661686,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "TCA",
+    "gwp_kg_par_kwh": 0.6296300048828125,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.0110844996128123,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "TCD",
+    "gwp_kg_par_kwh": 0.6216199951171875,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.0143130013484396,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "TGO",
+    "gwp_kg_par_kwh": 0.42254000854492185,
+    "adpe_kgsb_par_kwh": 1.34255e-7,
+    "pe_mj_par_kwh": 5.91196,
+    "eau_l_par_kwh": 2.462703654220643,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "THA",
+    "gwp_kg_par_kwh": 0.545739990234375,
+    "adpe_kgsb_par_kwh": 5.69593e-8,
+    "pe_mj_par_kwh": 9.04947,
+    "eau_l_par_kwh": 1.6655500328052126,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "TJK",
+    "gwp_kg_par_kwh": 0.07255999755859376,
+    "adpe_kgsb_par_kwh": 1.52621e-7,
+    "pe_mj_par_kwh": 0.47913,
+    "eau_l_par_kwh": 16.1712017002876,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "TKM",
+    "gwp_kg_par_kwh": 1.30627001953125,
+    "adpe_kgsb_par_kwh": 1.31822e-7,
+    "pe_mj_par_kwh": 23.3003,
+    "eau_l_par_kwh": 0.7809244135724094,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "TLS",
+    "gwp_kg_par_kwh": 0.6666699829101562,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.126750133584,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "TON",
+    "gwp_kg_par_kwh": 0.5714299926757812,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 2.6806123502577144,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "TTO",
+    "gwp_kg_par_kwh": 0.6816799926757813,
+    "adpe_kgsb_par_kwh": 6.4552e-8,
+    "pe_mj_par_kwh": 14.289,
+    "eau_l_par_kwh": 0.7850468432456364,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "TUN",
+    "gwp_kg_par_kwh": 0.5602899780273437,
+    "adpe_kgsb_par_kwh": 1.77021e-8,
+    "pe_mj_par_kwh": 12.5148,
+    "eau_l_par_kwh": 0.7766542236524723,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "TUR",
+    "gwp_kg_par_kwh": 0.474739990234375,
+    "adpe_kgsb_par_kwh": 7.49765e-8,
+    "pe_mj_par_kwh": 8.78547,
+    "eau_l_par_kwh": 3.8767941370402497,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "TWN",
+    "gwp_kg_par_kwh": 0.6332100219726563,
+    "adpe_kgsb_par_kwh": 5.78088e-8,
+    "pe_mj_par_kwh": 10.9587,
+    "eau_l_par_kwh": 1.7404036456190035,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "TZA",
+    "gwp_kg_par_kwh": 0.34501998901367187,
+    "adpe_kgsb_par_kwh": 1.32261e-7,
+    "pe_mj_par_kwh": 5.85267,
+    "eau_l_par_kwh": 6.022906959874122,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "UGA",
+    "gwp_kg_par_kwh": 0.05852000045776367,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 14.891131975145093,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "UKR",
+    "gwp_kg_par_kwh": 0.2504700012207031,
+    "adpe_kgsb_par_kwh": 6.47907e-8,
+    "pe_mj_par_kwh": 12.2117,
+    "eau_l_par_kwh": 3.7220234691178375,
+    "valeurs_mondiales": [],
+    "annee_owid": 2022,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "URY",
+    "gwp_kg_par_kwh": 0.08040000152587891,
+    "adpe_kgsb_par_kwh": 1.04586e-7,
+    "pe_mj_par_kwh": 3.76496,
+    "eau_l_par_kwh": 5.21636410122836,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "USA",
+    "gwp_kg_par_kwh": 0.3843999938964844,
+    "adpe_kgsb_par_kwh": 9.85548e-8,
+    "pe_mj_par_kwh": 9.68839,
+    "eau_l_par_kwh": 2.1291181261926613,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "UZB",
+    "gwp_kg_par_kwh": 1,
+    "adpe_kgsb_par_kwh": 1.03681e-7,
+    "pe_mj_par_kwh": 12.9214,
+    "eau_l_par_kwh": 2.0218641143719713,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "VCT",
+    "gwp_kg_par_kwh": 0.6,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 4.976554157792735,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "VEN",
+    "gwp_kg_par_kwh": 0.08586000061035157,
+    "adpe_kgsb_par_kwh": 1.12811e-7,
+    "pe_mj_par_kwh": 4.91294,
+    "eau_l_par_kwh": 15.659029726553639,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "VGB",
+    "gwp_kg_par_kwh": 0.6470599975585938,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.126750133584,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2023,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "VIR",
+    "gwp_kg_par_kwh": 0.6323499755859375,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.03489820193457,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2023,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "VNM",
+    "gwp_kg_par_kwh": 0.4607300109863281,
+    "adpe_kgsb_par_kwh": 9.45573e-8,
+    "pe_mj_par_kwh": 6.90029,
+    "eau_l_par_kwh": 6.926930793836489,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "VUT",
+    "gwp_kg_par_kwh": 0.5,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 4.4705713169040004,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2023,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "WOR",
+    "gwp_kg_par_kwh": 0.45829000854492186,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 3.7543641135314254,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "WSM",
+    "gwp_kg_par_kwh": 0.375,
+    "adpe_kgsb_par_kwh": 7.37708e-8,
+    "pe_mj_par_kwh": 6.47232,
+    "eau_l_par_kwh": 5.0778934392755515,
+    "valeurs_mondiales": [
+      "adpe",
+      "pe"
+    ],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "YEM",
+    "gwp_kg_par_kwh": 0.5923800048828125,
+    "adpe_kgsb_par_kwh": 1.63908e-8,
+    "pe_mj_par_kwh": 14.4784,
+    "eau_l_par_kwh": 2.74892282056734,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ZAF",
+    "gwp_kg_par_kwh": 0.6992899780273437,
+    "adpe_kgsb_par_kwh": 8.62445e-8,
+    "pe_mj_par_kwh": 11.357,
+    "eau_l_par_kwh": 2.3803410273301546,
+    "valeurs_mondiales": [],
+    "annee_owid": 2025,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ZMB",
+    "gwp_kg_par_kwh": 0.11968000030517578,
+    "adpe_kgsb_par_kwh": 1.62193e-7,
+    "pe_mj_par_kwh": 0.0899182,
+    "eau_l_par_kwh": 14.998746800257003,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  },
+  {
+    "zone": "ZWE",
+    "gwp_kg_par_kwh": 0.38401998901367185,
+    "adpe_kgsb_par_kwh": 1.09502e-7,
+    "pe_mj_par_kwh": 7.75488,
+    "eau_l_par_kwh": 10.584357809730072,
+    "valeurs_mondiales": [],
+    "annee_owid": 2024,
+    "source_id": "owid_energie",
+    "sources": [
+      "owid_energie",
+      "boavizta",
+      "hypotheses"
+    ]
+  }
+]

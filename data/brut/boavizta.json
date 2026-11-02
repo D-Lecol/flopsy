@@ -1,0 +1,1590 @@
+{
+ "version": "2.5.0",
+ "instance": {
+  "provider": "aws",
+  "instance_type": "p5.48xlarge",
+  "impacts": {
+   "gwp": {
+    "unit": "kgCO2eq",
+    "description": "Total climate change",
+    "embedded": {
+     "value": 10300,
+     "min": 7673,
+     "max": 16800,
+     "warnings": [
+      "End of life is not included in the calculation"
+     ]
+    },
+    "use": {
+     "value": 17000,
+     "min": 406.5,
+     "max": 82230
+    }
+   },
+   "adp": {
+    "unit": "kgSbeq",
+    "description": "Use of minerals and fossil ressources",
+    "embedded": {
+     "value": 0.41,
+     "min": 0.3099,
+     "max": 0.6377,
+     "warnings": [
+      "End of life is not included in the calculation"
+     ]
+    },
+    "use": {
+     "value": 0.003,
+     "min": 0.000234,
+     "max": 0.0193
+    }
+   },
+   "pe": {
+    "unit": "MJ",
+    "description": "Consumption of primary energy",
+    "embedded": {
+     "value": 130000,
+     "min": 102400,
+     "max": 216200,
+     "warnings": [
+      "End of life is not included in the calculation"
+     ]
+    },
+    "use": {
+     "value": 600000,
+     "min": 229.8,
+     "max": 34020000
+    }
+   }
+  },
+  "gpu": {
+   "impacts": {
+    "gwp": {
+     "unit": "kgCO2eq",
+     "description": "Total climate change",
+     "embedded": {
+      "value": 4601,
+      "min": 4601,
+      "max": 4601
+     },
+     "use": "not implemented"
+    },
+    "adp": {
+     "unit": "kgSbeq",
+     "description": "Use of minerals and fossil ressources",
+     "embedded": {
+      "value": 0.04665,
+      "min": 0.04665,
+      "max": 0.04665
+     },
+     "use": "not implemented"
+    },
+    "pe": {
+     "unit": "MJ",
+     "description": "Consumption of primary energy",
+     "embedded": {
+      "value": 63300,
+      "min": 63300,
+      "max": 63300
+     },
+     "use": "not implemented"
+    }
+   },
+   "units": {
+    "value": 8,
+    "status": "ARCHETYPE"
+   },
+   "name": {
+    "value": "NVIDIA H100 SXM 80GB",
+    "status": "COMPLETED",
+    "source": "fuzzy match"
+   },
+   "manufacturer": {
+    "value": "NVIDIA",
+    "status": "COMPLETED",
+    "source": "Completed from name based on None."
+   },
+   "weight": {
+    "value": 1.69,
+    "status": "COMPLETED",
+    "unit": "kg",
+    "source": "Completed from name based on None.",
+    "min": 1.69,
+    "max": 1.69
+   },
+   "heatsink_weight": {
+    "value": 0.90077,
+    "status": "COMPLETED",
+    "unit": "kg",
+    "source": "Completed from name based on None.",
+    "min": 0.90077,
+    "max": 0.90077
+   },
+   "pwb_surface": {
+    "value": 296.37,
+    "status": "COMPLETED",
+    "unit": "cm2",
+    "source": "Completed from name based on None.",
+    "min": 296.37,
+    "max": 296.37
+   },
+   "casing_weight": {
+    "value": 0.78923,
+    "status": "COMPLETED",
+    "unit": "kg",
+    "source": "Completed from name based on None.",
+    "min": 0.78923,
+    "max": 0.78923
+   },
+   "gpu_surface": {
+    "value": 2808.45,
+    "status": "COMPLETED",
+    "unit": "mm2",
+    "source": "Completed from name based on None.",
+    "min": 2808.45,
+    "max": 2808.45
+   },
+   "vram": {
+    "value": 80,
+    "status": "COMPLETED",
+    "unit": "gb",
+    "source": "Completed from name based on None.",
+    "min": 80,
+    "max": 80
+   },
+   "vram_dies": {
+    "value": 6,
+    "status": "COMPLETED",
+    "source": "Completed from name based on None.",
+    "min": 6,
+    "max": 6
+   },
+   "vram_surface": {
+    "value": 2343.1715216882158,
+    "status": "COMPLETED",
+    "unit": "mm2",
+    "min": 2343.1715216882158,
+    "max": 2343.1715216882158
+   },
+   "transport_boat": {
+    "value": 19000,
+    "status": "COMPLETED",
+    "unit": "km",
+    "source": "Completed from name based on None.",
+    "min": 19000,
+    "max": 19000
+   },
+   "transport_truck": {
+    "value": 1000,
+    "status": "COMPLETED",
+    "unit": "km",
+    "source": "Completed from name based on None.",
+    "min": 1000,
+    "max": 1000
+   },
+   "transport_plane": {
+    "value": 0,
+    "status": "COMPLETED",
+    "unit": "km",
+    "source": "Completed from name based on None.",
+    "min": 0,
+    "max": 0
+   },
+   "duration": {
+    "value": 52560,
+    "unit": "hours"
+   }
+  }
+ },
+ "facteurs": {
+  "AGO": {
+   "adpe": {
+    "valeur": 1.24074e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 5.04069,
+    "statut": "COMPLETED"
+   }
+  },
+  "ALB": {
+   "adpe": {
+    "valeur": 2.29556e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 0.2005,
+    "statut": "COMPLETED"
+   }
+  },
+  "ANT": {
+   "adpe": {
+    "valeur": 4.49103e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 14.1087,
+    "statut": "COMPLETED"
+   }
+  },
+  "ARE": {
+   "adpe": {
+    "valeur": 1.41548e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 18.9746,
+    "statut": "COMPLETED"
+   }
+  },
+  "ARG": {
+   "adpe": {
+    "valeur": 7.68612e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 7.88884,
+    "statut": "COMPLETED"
+   }
+  },
+  "ARM": {
+   "adpe": {
+    "valeur": 8.54245e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 9.07189,
+    "statut": "COMPLETED"
+   }
+  },
+  "AUS": {
+   "adpe": {
+    "valeur": 7.90846e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 12.2247,
+    "statut": "COMPLETED"
+   }
+  },
+  "AUT": {
+   "adpe": {
+    "valeur": 1.41124e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 2.83632,
+    "statut": "COMPLETED"
+   }
+  },
+  "AZE": {
+   "adpe": {
+    "valeur": 9.2567e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 11.7022,
+    "statut": "COMPLETED"
+   }
+  },
+  "BEL": {
+   "adpe": {
+    "valeur": 3.37201e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 8.98759,
+    "statut": "COMPLETED"
+   }
+  },
+  "BEN": {
+   "adpe": {
+    "valeur": 2.39702e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 13.8784,
+    "statut": "COMPLETED"
+   }
+  },
+  "BGD": {
+   "adpe": {
+    "valeur": 3.94158e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 12.702,
+    "statut": "COMPLETED"
+   }
+  },
+  "BGR": {
+   "adpe": {
+    "valeur": 8.23611e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 12.118,
+    "statut": "COMPLETED"
+   }
+  },
+  "BHR": {
+   "adpe": {
+    "valeur": 1.35014e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 14.0361,
+    "statut": "COMPLETED"
+   }
+  },
+  "BIH": {
+   "adpe": {
+    "valeur": 1.48007e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 14.868,
+    "statut": "COMPLETED"
+   }
+  },
+  "BLR": {
+   "adpe": {
+    "valeur": 8.40478e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 13.0352,
+    "statut": "COMPLETED"
+   }
+  },
+  "BOL": {
+   "adpe": {
+    "valeur": 9.69793e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 9.2001,
+    "statut": "COMPLETED"
+   }
+  },
+  "BRA": {
+   "adpe": {
+    "valeur": 1.0962e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 1.7701,
+    "statut": "COMPLETED"
+   }
+  },
+  "BRN": {
+   "adpe": {
+    "valeur": 1.85641e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 15.6889,
+    "statut": "COMPLETED"
+   }
+  },
+  "BWA": {
+   "adpe": {
+    "valeur": 8.66014e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 19.6029,
+    "statut": "COMPLETED"
+   }
+  },
+  "CAN": {
+   "adpe": {
+    "valeur": 9.93179e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 4.19546,
+    "statut": "COMPLETED"
+   }
+  },
+  "CHE": {
+   "adpe": {
+    "valeur": 1.00467e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 4.73617,
+    "statut": "COMPLETED"
+   }
+  },
+  "CHL": {
+   "adpe": {
+    "valeur": 1.05851e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 6.43404,
+    "statut": "COMPLETED"
+   }
+  },
+  "CHN": {
+   "adpe": {
+    "valeur": 8.51552e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 10.6736,
+    "statut": "COMPLETED"
+   }
+  },
+  "CIV": {
+   "adpe": {
+    "valeur": 9.49004e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 12.5653,
+    "statut": "COMPLETED"
+   }
+  },
+  "CMR": {
+   "adpe": {
+    "valeur": 1.46313e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 5.14394,
+    "statut": "COMPLETED"
+   }
+  },
+  "COD": {
+   "adpe": {
+    "valeur": 1.74647e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 0.0969636,
+    "statut": "COMPLETED"
+   }
+  },
+  "COG": {
+   "adpe": {
+    "valeur": 2.65575e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 11.4735,
+    "statut": "COMPLETED"
+   }
+  },
+  "COL": {
+   "adpe": {
+    "valeur": 1.22031e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 2.71273,
+    "statut": "COMPLETED"
+   }
+  },
+  "CRI": {
+   "adpe": {
+    "valeur": 8.63908e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 1.05791,
+    "statut": "COMPLETED"
+   }
+  },
+  "CUB": {
+   "adpe": {
+    "valeur": 2.99542e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 16.5378,
+    "statut": "COMPLETED"
+   }
+  },
+  "CYP": {
+   "adpe": {
+    "valeur": 4.48771e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 11.9763,
+    "statut": "COMPLETED"
+   }
+  },
+  "CZE": {
+   "adpe": {
+    "valeur": 8.17565e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 11.103,
+    "statut": "COMPLETED"
+   }
+  },
+  "DEU": {
+   "adpe": {
+    "valeur": 8.78733e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 8.74769,
+    "statut": "COMPLETED"
+   }
+  },
+  "DNK": {
+   "adpe": {
+    "valeur": 1.57411e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 6.64536,
+    "statut": "COMPLETED"
+   }
+  },
+  "DOM": {
+   "adpe": {
+    "valeur": 4.29285e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 11.121,
+    "statut": "COMPLETED"
+   }
+  },
+  "DZA": {
+   "adpe": {
+    "valeur": 2.16438e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 16.2778,
+    "statut": "COMPLETED"
+   }
+  },
+  "ECU": {
+   "adpe": {
+    "valeur": 1.27168e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 8.32126,
+    "statut": "COMPLETED"
+   }
+  },
+  "EEE": {
+   "adpe": {
+    "valeur": 6.42317e-8,
+    "statut": "DEFAULT"
+   },
+   "adpf": {
+    "valeur": 8.54775,
+    "statut": "DEFAULT"
+   }
+  },
+  "EGY": {
+   "adpe": {
+    "valeur": 3.3925e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 9.35887,
+    "statut": "COMPLETED"
+   }
+  },
+  "ERI": {
+   "adpe": {
+    "valeur": 5.12406e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 13.1822,
+    "statut": "COMPLETED"
+   }
+  },
+  "ESP": {
+   "adpe": {
+    "valeur": 5.18326e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 7.48386,
+    "statut": "COMPLETED"
+   }
+  },
+  "EST": {
+   "adpe": {
+    "valeur": 9.90171e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 14.2926,
+    "statut": "COMPLETED"
+   }
+  },
+  "ETH": {
+   "adpe": {
+    "valeur": 1.74161e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 2.31252,
+    "statut": "COMPLETED"
+   }
+  },
+  "FIN": {
+   "adpe": {
+    "valeur": 8.05114e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 6.2915,
+    "statut": "COMPLETED"
+   }
+  },
+  "FRA": {
+   "adpe": {
+    "valeur": 4.85798e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 9.31353,
+    "statut": "COMPLETED"
+   }
+  },
+  "GAB": {
+   "adpe": {
+    "valeur": 1.13843e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 8.95565,
+    "statut": "COMPLETED"
+   }
+  },
+  "GBR": {
+   "adpe": {
+    "valeur": 3.70973e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 9.09764,
+    "statut": "COMPLETED"
+   }
+  },
+  "GEO": {
+   "adpe": {
+    "valeur": 1.37999e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 2.01194,
+    "statut": "COMPLETED"
+   }
+  },
+  "GHA": {
+   "adpe": {
+    "valeur": 1.56003e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 5.76524,
+    "statut": "COMPLETED"
+   }
+  },
+  "GIB": {
+   "adpe": {
+    "valeur": 2.86211e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 11.9066,
+    "statut": "COMPLETED"
+   }
+  },
+  "GRC": {
+   "adpe": {
+    "valeur": 6.91645e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 10.5179,
+    "statut": "COMPLETED"
+   }
+  },
+  "GTM": {
+   "adpe": {
+    "valeur": 8.03251e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 6.92612,
+    "statut": "COMPLETED"
+   }
+  },
+  "HKG": {
+   "adpe": {
+    "valeur": 8.16213e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 10.8916,
+    "statut": "COMPLETED"
+   }
+  },
+  "HND": {
+   "adpe": {
+    "valeur": 6.49373e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 7.86534,
+    "statut": "COMPLETED"
+   }
+  },
+  "HRV": {
+   "adpe": {
+    "valeur": 1.53989e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 6.45485,
+    "statut": "COMPLETED"
+   }
+  },
+  "HTI": {
+   "adpe": {
+    "valeur": 9.37057e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 16.2948,
+    "statut": "COMPLETED"
+   }
+  },
+  "HUN": {
+   "adpe": {
+    "valeur": 6.44587e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 10.5942,
+    "statut": "COMPLETED"
+   }
+  },
+  "IDN": {
+   "adpe": {
+    "valeur": 6.10451e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 9.7582,
+    "statut": "COMPLETED"
+   }
+  },
+  "IND": {
+   "adpe": {
+    "valeur": 1.00099e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 16.6775,
+    "statut": "COMPLETED"
+   }
+  },
+  "IRL": {
+   "adpe": {
+    "valeur": 2.19257e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 8.06139,
+    "statut": "COMPLETED"
+   }
+  },
+  "IRN": {
+   "adpe": {
+    "valeur": 2.20304e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 14.1505,
+    "statut": "COMPLETED"
+   }
+  },
+  "IRQ": {
+   "adpe": {
+    "valeur": 4.04306e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 19.0682,
+    "statut": "COMPLETED"
+   }
+  },
+  "ISL": {
+   "adpe": {
+    "valeur": 7.81905e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 0.0127787,
+    "statut": "COMPLETED"
+   }
+  },
+  "ISR": {
+   "adpe": {
+    "valeur": 6.10194e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 9.77261,
+    "statut": "COMPLETED"
+   }
+  },
+  "ITA": {
+   "adpe": {
+    "valeur": 5.439e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 7.93507,
+    "statut": "COMPLETED"
+   }
+  },
+  "JAM": {
+   "adpe": {
+    "valeur": 1.96047e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 13.5858,
+    "statut": "COMPLETED"
+   }
+  },
+  "JOR": {
+   "adpe": {
+    "valeur": 1.47031e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 13.0065,
+    "statut": "COMPLETED"
+   }
+  },
+  "JPN": {
+   "adpe": {
+    "valeur": 5.96578e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 9.11048,
+    "statut": "COMPLETED"
+   }
+  },
+  "KAZ": {
+   "adpe": {
+    "valeur": 1.35386e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 11.7616,
+    "statut": "COMPLETED"
+   }
+  },
+  "KEN": {
+   "adpe": {
+    "valeur": 9.58533e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 6.41661,
+    "statut": "COMPLETED"
+   }
+  },
+  "KGZ": {
+   "adpe": {
+    "valeur": 1.81827e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 2.04559,
+    "statut": "COMPLETED"
+   }
+  },
+  "KHM": {
+   "adpe": {
+    "valeur": 3.19202e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 18.2978,
+    "statut": "COMPLETED"
+   }
+  },
+  "KOR": {
+   "adpe": {
+    "valeur": 5.18017e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 9.91356,
+    "statut": "COMPLETED"
+   }
+  },
+  "KWT": {
+   "adpe": {
+    "valeur": 1.41168e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 12.7407,
+    "statut": "COMPLETED"
+   }
+  },
+  "LBN": {
+   "adpe": {
+    "valeur": 1.82134e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 11.995,
+    "statut": "COMPLETED"
+   }
+  },
+  "LBY": {
+   "adpe": {
+    "valeur": 2.06592e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 19.116,
+    "statut": "COMPLETED"
+   }
+  },
+  "LKA": {
+   "adpe": {
+    "valeur": 9.86932e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 8.75993,
+    "statut": "COMPLETED"
+   }
+  },
+  "LTU": {
+   "adpe": {
+    "valeur": 2.94596e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 10.6476,
+    "statut": "COMPLETED"
+   }
+  },
+  "LUX": {
+   "adpe": {
+    "valeur": 1.05692e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 8.0213,
+    "statut": "COMPLETED"
+   }
+  },
+  "LVA": {
+   "adpe": {
+    "valeur": 1.53757e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 3.7781,
+    "statut": "COMPLETED"
+   }
+  },
+  "MAR": {
+   "adpe": {
+    "valeur": 6.41089e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 9.96974,
+    "statut": "COMPLETED"
+   }
+  },
+  "MDA": {
+   "adpe": {
+    "valeur": 1.10674e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 17.4518,
+    "statut": "COMPLETED"
+   }
+  },
+  "MEX": {
+   "adpe": {
+    "valeur": 5.78358e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 9.97318,
+    "statut": "COMPLETED"
+   }
+  },
+  "MKD": {
+   "adpe": {
+    "valeur": 1.19873e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 12.1032,
+    "statut": "COMPLETED"
+   }
+  },
+  "MLT": {
+   "adpe": {
+    "valeur": 4.9475e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 16.3514,
+    "statut": "COMPLETED"
+   }
+  },
+  "MMR": {
+   "adpe": {
+    "valeur": 1.52699e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 6.67008,
+    "statut": "COMPLETED"
+   }
+  },
+  "MNG": {
+   "adpe": {
+    "valeur": 1.76361e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 14.5244,
+    "statut": "COMPLETED"
+   }
+  },
+  "MOZ": {
+   "adpe": {
+    "valeur": 1.48382e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 0.0336206,
+    "statut": "COMPLETED"
+   }
+  },
+  "MYS": {
+   "adpe": {
+    "valeur": 4.4938e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 10.5875,
+    "statut": "COMPLETED"
+   }
+  },
+  "NAM": {
+   "adpe": {
+    "valeur": 1.28285e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 3.27705,
+    "statut": "COMPLETED"
+   }
+  },
+  "NGA": {
+   "adpe": {
+    "valeur": 6.21e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 9.18115,
+    "statut": "COMPLETED"
+   }
+  },
+  "NIC": {
+   "adpe": {
+    "valeur": 4.14983e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 11.5328,
+    "statut": "COMPLETED"
+   }
+  },
+  "NLD": {
+   "adpe": {
+    "valeur": 3.29318e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 7.48147,
+    "statut": "COMPLETED"
+   }
+  },
+  "NOR": {
+   "adpe": {
+    "valeur": 1.27486e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 0.138646,
+    "statut": "COMPLETED"
+   }
+  },
+  "NPL": {
+   "adpe": {
+    "valeur": 2.38273e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 0.136678,
+    "statut": "COMPLETED"
+   }
+  },
+  "NZL": {
+   "adpe": {
+    "valeur": 7.20474e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 3.98174,
+    "statut": "COMPLETED"
+   }
+  },
+  "OMN": {
+   "adpe": {
+    "valeur": 3.74073e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 22.3058,
+    "statut": "COMPLETED"
+   }
+  },
+  "PAK": {
+   "adpe": {
+    "valeur": 8.42952e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 10.886,
+    "statut": "COMPLETED"
+   }
+  },
+  "PAN": {
+   "adpe": {
+    "valeur": 7.90553e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 5.46562,
+    "statut": "COMPLETED"
+   }
+  },
+  "PER": {
+   "adpe": {
+    "valeur": 9.52688e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 4.09731,
+    "statut": "COMPLETED"
+   }
+  },
+  "PHL": {
+   "adpe": {
+    "valeur": 5.95304e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 8.41763,
+    "statut": "COMPLETED"
+   }
+  },
+  "POL": {
+   "adpe": {
+    "valeur": 1.01946e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 11.1352,
+    "statut": "COMPLETED"
+   }
+  },
+  "PRK": {
+   "adpe": {
+    "valeur": 1.17457e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 7.96882,
+    "statut": "COMPLETED"
+   }
+  },
+  "PRT": {
+   "adpe": {
+    "valeur": 3.41863e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 6.58133,
+    "statut": "COMPLETED"
+   }
+  },
+  "PRY": {
+   "adpe": {
+    "valeur": 1.49181e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 0.0195104,
+    "statut": "COMPLETED"
+   }
+  },
+  "QAT": {
+   "adpe": {
+    "valeur": 1.324e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 11.8805,
+    "statut": "COMPLETED"
+   }
+  },
+  "ROU": {
+   "adpe": {
+    "valeur": 9.81761e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 9.13293,
+    "statut": "COMPLETED"
+   }
+  },
+  "RUS": {
+   "adpe": {
+    "valeur": 9.60312e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 10.9691,
+    "statut": "COMPLETED"
+   }
+  },
+  "SAU": {
+   "adpe": {
+    "valeur": 1.34206e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 14.0581,
+    "statut": "COMPLETED"
+   }
+  },
+  "SCG": {
+   "adpe": {
+    "valeur": 1.32772e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 10.311,
+    "statut": "COMPLETED"
+   }
+  },
+  "SDN": {
+   "adpe": {
+    "valeur": 9.55701e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 12.8292,
+    "statut": "COMPLETED"
+   }
+  },
+  "SEN": {
+   "adpe": {
+    "valeur": 4.70662e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 13.0059,
+    "statut": "COMPLETED"
+   }
+  },
+  "SGP": {
+   "adpe": {
+    "valeur": 1.98459e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 10.3089,
+    "statut": "COMPLETED"
+   }
+  },
+  "SLV": {
+   "adpe": {
+    "valeur": 4.72135e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 5.11384,
+    "statut": "COMPLETED"
+   }
+  },
+  "SVK": {
+   "adpe": {
+    "valeur": 6.06109e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 8.81838,
+    "statut": "COMPLETED"
+   }
+  },
+  "SVN": {
+   "adpe": {
+    "valeur": 9.92283e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 8.42927,
+    "statut": "COMPLETED"
+   }
+  },
+  "SWE": {
+   "adpe": {
+    "valeur": 7.77062e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 4.73005,
+    "statut": "COMPLETED"
+   }
+  },
+  "SYR": {
+   "adpe": {
+    "valeur": 2.68396e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 16.0882,
+    "statut": "COMPLETED"
+   }
+  },
+  "TGO": {
+   "adpe": {
+    "valeur": 1.34255e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 5.91196,
+    "statut": "COMPLETED"
+   }
+  },
+  "THA": {
+   "adpe": {
+    "valeur": 5.69593e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 9.04947,
+    "statut": "COMPLETED"
+   }
+  },
+  "TJK": {
+   "adpe": {
+    "valeur": 1.52621e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 0.47913,
+    "statut": "COMPLETED"
+   }
+  },
+  "TKM": {
+   "adpe": {
+    "valeur": 1.31822e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 23.3003,
+    "statut": "COMPLETED"
+   }
+  },
+  "TTO": {
+   "adpe": {
+    "valeur": 6.4552e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 14.289,
+    "statut": "COMPLETED"
+   }
+  },
+  "TUN": {
+   "adpe": {
+    "valeur": 1.77021e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 12.5148,
+    "statut": "COMPLETED"
+   }
+  },
+  "TUR": {
+   "adpe": {
+    "valeur": 7.49765e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 8.78547,
+    "statut": "COMPLETED"
+   }
+  },
+  "TWN": {
+   "adpe": {
+    "valeur": 5.78088e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 10.9587,
+    "statut": "COMPLETED"
+   }
+  },
+  "TZA": {
+   "adpe": {
+    "valeur": 1.32261e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 5.85267,
+    "statut": "COMPLETED"
+   }
+  },
+  "UKR": {
+   "adpe": {
+    "valeur": 6.47907e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 12.2117,
+    "statut": "COMPLETED"
+   }
+  },
+  "URY": {
+   "adpe": {
+    "valeur": 1.04586e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 3.76496,
+    "statut": "COMPLETED"
+   }
+  },
+  "USA": {
+   "adpe": {
+    "valeur": 9.85548e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 9.68839,
+    "statut": "COMPLETED"
+   }
+  },
+  "UZB": {
+   "adpe": {
+    "valeur": 1.03681e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 12.9214,
+    "statut": "COMPLETED"
+   }
+  },
+  "VEN": {
+   "adpe": {
+    "valeur": 1.12811e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 4.91294,
+    "statut": "COMPLETED"
+   }
+  },
+  "VNM": {
+   "adpe": {
+    "valeur": 9.45573e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 6.90029,
+    "statut": "COMPLETED"
+   }
+  },
+  "WOR": {
+   "adpe": {
+    "valeur": 7.37708e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 6.47232,
+    "statut": "COMPLETED"
+   }
+  },
+  "YEM": {
+   "adpe": {
+    "valeur": 1.63908e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 14.4784,
+    "statut": "COMPLETED"
+   }
+  },
+  "ZAF": {
+   "adpe": {
+    "valeur": 8.62445e-8,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 11.357,
+    "statut": "COMPLETED"
+   }
+  },
+  "ZMB": {
+   "adpe": {
+    "valeur": 1.62193e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 0.0899182,
+    "statut": "COMPLETED"
+   }
+  },
+  "ZWE": {
+   "adpe": {
+    "valeur": 1.09502e-7,
+    "statut": "COMPLETED"
+   },
+   "adpf": {
+    "valeur": 7.75488,
+    "statut": "COMPLETED"
+   }
+  }
+ }
+}

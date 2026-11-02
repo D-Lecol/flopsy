@@ -1,0 +1,74 @@
+[
+  {
+    "id": "hypotheses",
+    "url": "data/hypotheses.json",
+    "fichier": "/Users/colin/Documents/ecologits-ts/data/hypotheses.json",
+    "octets": 11325,
+    "sha256": "1ced7919ad5b53b0bacefaea9daf7b01fe02e2a266ef9cfe9014ed0ec937d48e",
+    "telechargeLe": "2026-11-02T12:46:29.727Z"
+  },
+  {
+    "id": "owid_energie",
+    "url": "https://owid-public.owid.io/data/energy/owid-energy-data.csv",
+    "fichier": "owid-energy-data.csv",
+    "octets": 15926881,
+    "sha256": "77b3db513f02f5fffb69fe02832907ce70b01d3906fc2c5dd40fa47e3ee7d0f3",
+    "telechargeLe": "2026-11-02T12:46:53.495Z"
+  },
+  {
+    "id": "boavizta",
+    "url": "https://api.boavizta.org/v1/cloud/instance",
+    "fichier": "boavizta.json",
+    "octets": 25480,
+    "sha256": "a8fab229242c314c0bfeec45be01add0b7c3179b638da365285502588491fd4e",
+    "telechargeLe": "2026-11-02T12:46:32.861Z"
+  },
+  {
+    "id": "tableur_modeles",
+    "url": "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0/export?format=csv&gid=803926269",
+    "fichier": "tableur-modeles.csv",
+    "octets": 14135,
+    "sha256": "fcbb497c31de97155fcaf8c40f91bd9eb4a128bda81577a41aad9896b31dde4e",
+    "telechargeLe": "2026-11-02T12:46:33.923Z"
+  },
+  {
+    "id": "tableur_fournisseurs",
+    "url": "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0/export?format=csv&gid=122417664",
+    "fichier": "tableur-fournisseurs.csv",
+    "octets": 3865,
+    "sha256": "13671b39f2ffb96796a37c2b96ba95d862e59b6830f8c3d249acfc3522803251",
+    "telechargeLe": "2026-11-02T12:46:34.359Z"
+  },
+  {
+    "id": "openrouter_modeles",
+    "url": "https://openrouter.ai/api/v1/models",
+    "fichier": "openrouter-modeles.json",
+    "octets": 805541,
+    "sha256": "cb6edfaa6b82a4132a4c857a57febb89742c888b993b9f8eb80655fa90b16c7e",
+    "telechargeLe": "2026-11-02T12:54:19.452Z"
+  },
+  {
+    "id": "openrouter_vitesses",
+    "url": "https://openrouter.ai/api/v1/models/{modele}/endpoints",
+    "fichier": "openrouter-vitesses.json",
+    "octets": 150741,
+    "sha256": "693d3b7dfb9bd67d4e53b75de6b55582e2e5738f52fa941f98d99665441ad0ba",
+    "telechargeLe": "2026-11-02T12:54:22.793Z"
+  },
+  {
+    "id": "huggingface",
+    "url": "https://huggingface.co/api/models/{modele}",
+    "fichier": "huggingface.json",
+    "octets": 44644,
+    "sha256": "48b8235477d5e96aec83f1290511fa4aa502efbba1e299239532a3439532b579",
+    "telechargeLe": "2026-11-02T12:52:29.088Z"
+  },
+  {
+    "id": "impactco2",
+    "url": "https://impactco2.fr/api/v1",
+    "fichier": "impactco2.json",
+    "octets": 32872,
+    "sha256": "04726f9163615da544992f8d2a2cbb0296d5ab54151580d3667191ebd41026b3",
+    "telechargeLe": "2026-11-02T12:46:42.524Z"
+  }
+]

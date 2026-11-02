@@ -1,0 +1,36 @@
+{
+  "name": "ecologits-ts",
+  "version": "0.1.0",
+  "description": "Le moteur de calcul d'EcoLogits en TypeScript, avec ses données dans PostgreSQL",
+  "private": true,
+  "type": "module",
+  "license": "MPL-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:migrer": "tsx src/scripts/migrer.ts",
+    "donnees:telecharger": "tsx src/scripts/telecharger.ts",
+    "donnees:transformer": "tsx src/scripts/transformer.ts",
+    "donnees:charger": "tsx src/scripts/charger.ts",
+    "donnees": "tsx src/scripts/pipeline.ts",
+    "donnees:maj": "tsx src/scripts/telecharger.ts --forcer && tsx src/scripts/transformer.ts",
+    "api": "tsx src/api/serveur.ts",
+    "calculer": "tsx src/cli/calculer.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "fastify": "^5.12.7",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  }
+}

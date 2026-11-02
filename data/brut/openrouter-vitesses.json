@@ -1,0 +1,7569 @@
+{
+ "particle-ai/particle-1": [
+  {
+   "provider_name": "Particle AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-6.1-terra-pro": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-6.1-terra": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "moonshotai/kimi-k3.1-pro": [
+  {
+   "provider_name": "Moonshot AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Moonshot AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "minimax/minimax-m3.1-flash": [
+  {
+   "provider_name": "Tenstorrent",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "InferenceNet",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Nebius",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SambaNova",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "ModelRun",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "InferenceNet",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Together",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Minimax",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "deepseek/deepseek-v4.1-flash-1017": [
+  {
+   "provider_name": "OpenInference",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Relace",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Morph",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Particle AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Reka",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "InferenceNet",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "InferenceNet",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cloudflare",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Sail Research",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Sail Research",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepSeek",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Makora",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Ionstream",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cohere",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StepFun",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Phala",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "PrimeIntellect",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Modal",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Baidu",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Crusoe",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Relace",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Near AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Nebius",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Together",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "elorian/glimpse": [
+  {
+   "provider_name": "Together",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "reflection/beam-1.0-501b-a23b": [
+  {
+   "provider_name": "Nebius",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Together",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "inception/mercury-3": [
+  {
+   "provider_name": "Inception",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "prism-ml/ternary-bonsai-2-9b": [
+  {
+   "provider_name": "Darkbloom",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "moondream/moondream3-preview": [
+  {
+   "provider_name": "PrimeIntellect",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "moondream/moondream3.1-9b-a2b": [
+  {
+   "provider_name": "PrimeIntellect",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "meta/muse-spark-open": [
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Makora",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Modal",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Together",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Nebius",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "nvidia/nemotron-3.5-super-vl": [
+  {
+   "provider_name": "Darkbloom",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Crusoe",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "PrimeIntellect",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Io Net",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Together",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "unbiased/pareto-26.10": [
+  {
+   "provider_name": "Unbiased",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "~unbiased/pareto-latest": [],
+ "unbiased/pareto-26.9": [
+  {
+   "provider_name": "Unbiased",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "liquid/lfm-2.5-24b-a2b": [
+  {
+   "provider_name": "Liquid",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemini-4-argon": [
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "scaledown/summarize": [
+  {
+   "provider_name": "ScaleDown",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "scaledown/extract": [
+  {
+   "provider_name": "ScaleDown",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "meta/muse-wonder": [
+  {
+   "provider_name": "Meta",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "stepfun/step-5-preview": [
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Featherless",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StepFun",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "anthropic/claude-haiku-5.5": [
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Claude Platform on AWS",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Anthropic",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/mistral-large-4-0": [
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "inclusionai/ling-3.1-flash": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-6.1-sol-pro": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-6.1-sol": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "anthropic/claude-sonnet-5.5": [
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Claude Platform on AWS",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Anthropic",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "perceptron/perceptron-mk1.5": [
+  {
+   "provider_name": "Perceptron",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "fireworks/ember-1": [
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "z-ai/glm-5.3-prime": [
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.8-max-prime": [
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "aion-labs/aion-3.5-mini": [
+  {
+   "provider_name": "AionLabs",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "aion-labs/aion-3.5": [
+  {
+   "provider_name": "AionLabs",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "upstage/solar-mini4": [
+  {
+   "provider_name": "Upstage",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Upstage",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "cohere/command-a-plus": [
+  {
+   "provider_name": "Cohere",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-6-luna-pro": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-6-luna": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-6-sol-pro": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-6-sol": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "anthropic/claude-opus-5.5": [
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Claude Platform on AWS",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Anthropic",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Anthropic",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "xiaomi/mimo-v2.6-pro-ultraspeed": [
+  {
+   "provider_name": "Xiaomi",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "xiaomi/mimo-v2.6-flash": [
+  {
+   "provider_name": "Io Net",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Darkbloom",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Makora",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cohere",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Xiaomi",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "xiaomi/mimo-v2.6-pro": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Xiaomi",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "x-ai/grok-4.7": [
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.8-omni-flash": [
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "prism-ml/ternary-bonsai-2-27b": [
+  {
+   "provider_name": "Darkbloom",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "z-ai/glm-5.3-flashx": [
+  {
+   "provider_name": "Z.AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "~deepseek/deepseek-pro-latest": [],
+ "~deepseek/deepseek-flash-latest": [],
+ "inference-net/schematron-v2-turbo": [
+  {
+   "provider_name": "InferenceNet",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "InferenceNet",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "inference-net/schematron-v2-small": [
+  {
+   "provider_name": "InferenceNet",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "InferenceNet",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "~openai/gpt-astra-latest": [],
+ "~openai/gpt-sol-latest": [],
+ "~openai/gpt-terra-latest": [],
+ "~openai/gpt-luna-latest": [],
+ "sakana/fugu-ultra-v2": [
+  {
+   "provider_name": "Sakana AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "sakana/fugu-max": [
+  {
+   "provider_name": "Sakana AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "inclusionai/ling-3.0-flash-vl": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "deepseek/deepseek-v4.1-flash": [
+  {
+   "provider_name": "OpenInference",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Relace",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Morph",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Sail Research",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Sail Research",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "InferenceNet",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "InferenceNet",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Reka",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mancer 2",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Phala",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "PrimeIntellect",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Makora",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Crusoe",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Relace",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Nebius",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cohere",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Baidu",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Together",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Modal",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "inception/mercury-2.5": [
+  {
+   "provider_name": "Inception",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "nex-agi/nex-n2.5-mini": [
+  {
+   "provider_name": "Nex AGI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "nex-agi/nex-n2.5-pro": [
+  {
+   "provider_name": "Nex AGI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-6-astra": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-6-astra-pro": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.8-max-0902": [
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "meta/muse-spark-1.3-contributor": [
+  {
+   "provider_name": "Meta",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "meta/muse-spark-1.3": [
+  {
+   "provider_name": "Meta",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemini-3.8-flash": [
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "anthropic/claude-fable-5.1": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Anthropic",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "ibm-granite/granite-4.2-8b": [
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "tencent/hy4-preview": [
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cohere",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Tencent",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "~z-ai/glm-flash-latest": [],
+ "qwen/qwen3.8-flash": [
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "z-ai/glm-5.3-flash": [
+  {
+   "provider_name": "Relace",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenInference",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Morph",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Darkbloom",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Near AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Particle AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "InferenceNet",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "InferenceNet",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "NextBit",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Phala",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Reka",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Makora",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cohere",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "PrimeIntellect",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Nebius",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Modal",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Crusoe",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Friendli",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Together",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Z.AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Inceptron",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Sail Research",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Sail Research",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "meta/muse-spark-1.2-contributor": [
+  {
+   "provider_name": "Meta",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "deepseek/deepseek-v4-flash-vision-exp": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "tencent/hy-mt2-1.8b": [
+  {
+   "provider_name": "Tencent",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "tencent/hy-mt2-30b-a3b": [
+  {
+   "provider_name": "Tencent",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "~z-ai/glm-latest": [],
+ "tencent/hy-mt2-7b": [
+  {
+   "provider_name": "Tencent",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "z-ai/glm-5.3": [
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Relace",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Morph",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "InferenceNet",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "InferenceNet",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Reka",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Makora",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Io Net",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DekaLLM",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AkashML",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Baidu",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Sail Research",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Sail Research",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "PrimeIntellect",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Phala",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Decart",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Friendli",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Inceptron",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Nebius",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Crusoe",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Together",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Modal",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cloudflare",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Z.AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.8-27b": [
+  {
+   "provider_name": "PrimeIntellect",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Darkbloom",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Chutes",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Near AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Ionstream",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Reka",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Modal",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DekaLLM",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Tenstorrent",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mancer 2",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "ModelRun",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Phala",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AkashML",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cloudflare",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cerebras",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemini-3.7-flash": [
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "bytedance-seed/seed-2-1-turbo": [
+  {
+   "provider_name": "Seed",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.8-2.4t-a95b": [
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Together",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "bytedance-seed/seed-2.0-code": [
+  {
+   "provider_name": "Seed",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "deepseek/deepseek-v4-pro-0813": [
+  {
+   "provider_name": "Relace",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Ionstream",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepSeek",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Sail Research",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Sail Research",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DekaLLM",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Phala",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Nebius",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Baidu",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Together",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cloudflare",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "x-ai/grok-4.6": [
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "liquid/lfm-2.5-2.6b": [
+  {
+   "provider_name": "Liquid",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "nvidia/nemotron-3.5-lightning": [
+  {
+   "provider_name": "Darkbloom",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Io Net",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "sakana/sakana-namazu": [
+  {
+   "provider_name": "Sakana AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "upstage/solar-pro4": [
+  {
+   "provider_name": "Upstage",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Upstage",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "meta/muse-glimmer-30b": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "meta/muse-spark-1.2": [
+  {
+   "provider_name": "Meta",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "~deepseek/deepseek-v4-flash-latest": [],
+ "deepseek/deepseek-v4-flash-0731": [
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Relace",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Relace",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "PrimeIntellect",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Reka",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Inceptron",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cohere",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Sail Research",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Sail Research",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mancer 2",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Phala",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Chutes",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Baidu",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cloudflare",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "thinkingmachines/inkling-small": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.7-flash": [
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "anthropic/claude-opus-5": [
+  {
+   "provider_name": "Claude Platform on AWS",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Anthropic",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Anthropic",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "inclusionai/ling-3.0-flash": [
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemini-3.6-flash": [
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemini-3.5-flash-lite": [
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "meituan/longcat-2.0": [
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "thinkingmachines/inkling": [
+  {
+   "provider_name": "Together",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "moonshotai/kimi-k3": [
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Sail Research",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Relace",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Sail Research",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "InferenceNet",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "InferenceNet",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Makora",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "InferenceNet",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "InferenceNet",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AkashML",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Morph",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Chutes",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Phala",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "ParetoAlpha",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Modal",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Together",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Moonshot AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "meta/muse-spark-1.1": [
+  {
+   "provider_name": "Meta",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.6-luna-pro": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.6-luna": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.6-terra-pro": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.6-terra": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.6-sol-pro": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.6-sol": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "x-ai/grok-4.5": [
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "~x-ai/grok-latest": [],
+ "aion-labs/aion-3.0-mini": [
+  {
+   "provider_name": "AionLabs",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "aion-labs/aion-3.0": [
+  {
+   "provider_name": "AionLabs",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "tencent/hy3": [
+  {
+   "provider_name": "Tencent",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Phala",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "anthropic/claude-sonnet-5": [
+  {
+   "provider_name": "Claude Platform on AWS",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Anthropic",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "sakana/fugu-ultra": [
+  {
+   "provider_name": "Sakana AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "z-ai/glm-5.2": [
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Relace",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Morph",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cloudflare",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Ambient",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Nebius",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Inceptron",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Together",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Baidu",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Friendli",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Z.AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Baidu",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "moonshotai/kimi-k2.7-code": [
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Inceptron",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Nebius",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cloudflare",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Moonshot AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Moonshot AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "~anthropic/claude-fable-latest": [],
+ "anthropic/claude-fable-5": [
+  {
+   "provider_name": "Claude Platform on AWS",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Anthropic",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "nvidia/nemotron-3.5-content-safety": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "nvidia/nemotron-3-ultra-550b-a55b": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.7-plus": [
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "minimax/minimax-m3": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Together",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Minimax",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "ModelRun",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mara",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "stepfun/step-3.7-flash": [
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StepFun",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "anthropic/claude-opus-4.8": [
+  {
+   "provider_name": "Claude Platform on AWS",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Anthropic",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Anthropic",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.7-max": [
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "x-ai/grok-build-0.1": [
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemini-3.5-flash": [
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "perceptron/perceptron-mk1": [
+  {
+   "provider_name": "Perceptron",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemini-3.1-flash-lite": [
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-chat-latest": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "x-ai/grok-4.3": [
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/mistral-medium-3-5": [
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "~anthropic/claude-haiku-latest": [],
+ "~openai/gpt-mini-latest": [],
+ "~google/gemini-pro-latest": [],
+ "~moonshotai/kimi-latest": [],
+ "~google/gemini-flash-latest": [],
+ "~anthropic/claude-sonnet-latest": [],
+ "qwen/qwen3.5-plus-20260420": [
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.6-flash": [
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.6-35b-a3b": [
+  {
+   "provider_name": "PrimeIntellect",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Darkbloom",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AkashML",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DekaLLM",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Phala",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.6-27b": [
+  {
+   "provider_name": "Reka",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Chutes",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Phala",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.5-pro": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.5": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "deepseek/deepseek-v4-pro": [
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Baidu",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Relace",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cloudflare",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Crusoe",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "deepseek/deepseek-v4-flash": [
+  {
+   "provider_name": "Relace",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Fireworks",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Crusoe",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Baidu",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mancer 2",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cloudflare",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Wafer",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "tencent/hy3-preview": [
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "xiaomi/mimo-v2.5-pro": [
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "xiaomi/mimo-v2.5": [
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "~anthropic/claude-opus-latest": [],
+ "moonshotai/kimi-k2.6": [
+  {
+   "provider_name": "Baidu",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Chutes",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Crusoe",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Inceptron",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cloudflare",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Moonshot AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Phala",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "anthropic/claude-opus-4.7": [
+  {
+   "provider_name": "Claude Platform on AWS",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Anthropic",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "z-ai/glm-5.1": [
+  {
+   "provider_name": "Chutes",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Phala",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Nebius",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Baidu",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Friendli",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Z.AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemma-4-26b-a4b-it": [
+  {
+   "provider_name": "Darkbloom",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "PrimeIntellect",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DekaLLM",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AkashML",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Makora",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "NextBit",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Io Net",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cloudflare",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemma-4-31b-it": [
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Chutes",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DekaLLM",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Crusoe",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Friendli",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "PrimeIntellect",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Io Net",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SambaNova",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "ModelRun",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.6-plus": [
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "z-ai/glm-5v-turbo": [
+  {
+   "provider_name": "Z.AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "x-ai/grok-4.20-multi-agent": [
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "x-ai/grok-4.20": [
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "xAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "rekaai/reka-edge": [
+  {
+   "provider_name": "Reka",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "minimax/minimax-m2.7": [
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Minimax",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Groq",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Minimax",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.4-nano": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.4-mini": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/mistral-small-2603": [
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "z-ai/glm-5-turbo": [
+  {
+   "provider_name": "Z.AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "nvidia/nemotron-3-super-120b-a12b": [
+  {
+   "provider_name": "DekaLLM",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Crusoe",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "bytedance-seed/seed-2.0-lite": [
+  {
+   "provider_name": "Seed",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.5-9b": [
+  {
+   "provider_name": "PrimeIntellect",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Darkbloom",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Together",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.4-pro": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.4": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "inception/mercury-2": [
+  {
+   "provider_name": "Inception",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemini-3.1-flash-lite-preview": [
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "bytedance-seed/seed-2.0-mini": [
+  {
+   "provider_name": "Seed",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.5-35b-a3b": [
+  {
+   "provider_name": "Darkbloom",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.5-27b": [
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Phala",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.5-122b-a10b": [
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.5-flash-02-23": [
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemini-3.1-pro-preview-customtools": [
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.3-codex": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "aion-labs/aion-2.0": [
+  {
+   "provider_name": "AionLabs",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemini-3.1-pro-preview": [
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "anthropic/claude-sonnet-4.6": [
+  {
+   "provider_name": "Claude Platform on AWS",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Anthropic",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.5-plus-02-15": [
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3.5-397b-a17b": [
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Phala",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "minimax/minimax-m2.5": [
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Minimax",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Minimax",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "z-ai/glm-5": [
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Baidu",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Z.AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "anthropic/claude-opus-4.6": [
+  {
+   "provider_name": "Claude Platform on AWS",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Anthropic",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3-coder-next": [
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "stepfun/step-3.5-flash": [
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "moonshotai/kimi-k2.5": [
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "minimax/minimax-m2-her": [
+  {
+   "provider_name": "Minimax",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "writer/palmyra-x5": [
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "z-ai/glm-4.7-flash": [
+  {
+   "provider_name": "Cloudflare",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.2-codex": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "bytedance-seed/seed-1.6-flash": [
+  {
+   "provider_name": "Seed",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "bytedance-seed/seed-1.6": [
+  {
+   "provider_name": "Seed",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "minimax/minimax-m2.1": [
+  {
+   "provider_name": "Minimax",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Minimax",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "z-ai/glm-4.7": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Z.AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mancer 2",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemini-3-flash-preview": [
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "nvidia/nemotron-3-nano-30b-a3b": [
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Nebius",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.2-chat": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.2-pro": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.2": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/devstral-2512": [
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "relace/relace-search": [
+  {
+   "provider_name": "Relace",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "z-ai/glm-4.6v": [
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Z.AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.1-codex-max": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "amazon/nova-2-lite-v1": [
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/ministral-14b-2512": [
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/ministral-8b-2512": [
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/ministral-3b-2512": [
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/mistral-large-2512": [
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "deepseek/deepseek-v3.2": [
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AtlasCloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Baidu",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Phala",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mara",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SambaNova",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "anthropic/claude-opus-4.5": [
+  {
+   "provider_name": "Claude Platform on AWS",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Anthropic",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.1": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.1-codex": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5.1-codex-mini": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "moonshotai/kimi-k2-thinking": [
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "amazon/nova-premier-v1": [
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "perplexity/sonar-pro-search": [
+  {
+   "provider_name": "Perplexity",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/voxtral-small-24b-2507": [
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-oss-safeguard-20b": [
+  {
+   "provider_name": "Groq",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "minimax/minimax-m2": [
+  {
+   "provider_name": "Minimax",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "anthropic/claude-haiku-4.5": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Anthropic",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3-vl-8b-instruct": [
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3-vl-30b-a3b-thinking": [
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3-vl-30b-a3b-instruct": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5-pro": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "z-ai/glm-4.6": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Z.AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "anthropic/claude-sonnet-4.5": [
+  {
+   "provider_name": "Claude Platform on AWS",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Anthropic",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "deepseek/deepseek-v3.2-exp": [
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "thedrummer/cydonia-24b-v4.1": [
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "relace/relace-apply-3": [
+  {
+   "provider_name": "Relace",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3-vl-235b-a22b-instruct": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "deepseek/deepseek-v3.1-terminus": [
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3-coder-flash": [
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3-next-80b-a3b-instruct": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "moonshotai/kimi-k2-0905": [
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "nousresearch/hermes-4-405b": [
+  {
+   "provider_name": "Nebius",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "deepseek/deepseek-chat-v3.1": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mara",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SambaNova",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/mistral-medium-3.1": [
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "z-ai/glm-4.5v": [
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Z.AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5-mini": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-5-nano": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-oss-120b": [
+  {
+   "provider_name": "PrimeIntellect",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Near AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DekaLLM",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AkashML",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Crusoe",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mancer 2",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Sail Research",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "BaseTen",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SambaNova",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Nebius",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Phala",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Together",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Groq",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mara",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cerebras",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-oss-20b": [
+  {
+   "provider_name": "PrimeIntellect",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Darkbloom",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AkashML",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DekaLLM",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Groq",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "anthropic/claude-opus-4.1": [
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/codestral-2508": [
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3-coder-30b-a3b-instruct": [
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3-30b-a3b-instruct-2507": [
+  {
+   "provider_name": "DekaLLM",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Nebius",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "z-ai/glm-4.5": [
+  {
+   "provider_name": "Z.AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "z-ai/glm-4.5-air": [
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Z.AI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3-235b-a22b-thinking-2507": [
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3-coder": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "bytedance/ui-tars-1.5-7b": [
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemini-2.5-flash-lite": [
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3-235b-a22b-2507": [
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "moonshotai/kimi-k2": [
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "cognitivecomputations/dolphin-mistral-24b-venice-edition": [
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "tencent/hunyuan-a13b-instruct": [
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "morph/morph-v3-large": [
+  {
+   "provider_name": "Morph",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "morph/morph-v3-fast": [
+  {
+   "provider_name": "Morph",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/mistral-small-3.2-24b-instruct": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Venice",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "minimax/minimax-m1": [
+  {
+   "provider_name": "Minimax",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemini-2.5-flash": [
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemini-2.5-pro": [
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/o3-pro": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemini-2.5-pro-preview": [
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google AI Studio",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "deepseek/deepseek-r1-0528": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/mistral-medium-3": [
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "meta-llama/llama-guard-4-12b": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3-30b-a3b": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3-14b": [
+  {
+   "provider_name": "NextBit",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen3-32b": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Tenstorrent",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/o3": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-4.1": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-4.1-mini": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-4.1-nano": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "meta-llama/llama-4-maverick": [
+  {
+   "provider_name": "DigitalOcean",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "meta-llama/llama-4-scout": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "deepseek/deepseek-chat-v3-0324": [
+  {
+   "provider_name": "SiliconFlow",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "GMICloud",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/mistral-small-3.1-24b-instruct": [
+  {
+   "provider_name": "Cloudflare",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemma-3-4b-it": [
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemma-3-12b-it": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "NextBit",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "cohere/command-a": [
+  {
+   "provider_name": "Cohere",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "rekaai/reka-flash-3": [
+  {
+   "provider_name": "Reka",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemma-3-27b-it": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "NextBit",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Nebius",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "thedrummer/skyfall-36b-v2": [
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "perplexity/sonar-reasoning-pro": [
+  {
+   "provider_name": "Perplexity",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "perplexity/sonar-pro": [
+  {
+   "provider_name": "Perplexity",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "perplexity/sonar-deep-research": [
+  {
+   "provider_name": "Perplexity",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/mistral-saba": [
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "aion-labs/aion-rp-llama-3.1-8b": [
+  {
+   "provider_name": "AionLabs",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen2.5-vl-72b-instruct": [
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen-plus": [
+  {
+   "provider_name": "Alibaba",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/mistral-small-24b-instruct-2501": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "perplexity/sonar": [
+  {
+   "provider_name": "Perplexity",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "minimax/minimax-01": [
+  {
+   "provider_name": "Minimax",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "microsoft/phi-4": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "deepseek/deepseek-chat": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "StreamLake",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "cohere/command-r7b-12-2024": [
+  {
+   "provider_name": "Cohere",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "meta-llama/llama-3.3-70b-instruct": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "AkashML",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cloudflare",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "SambaNova",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Groq",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Google",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "amazon/nova-lite-v1": [
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "amazon/nova-micro-v1": [
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "amazon/nova-pro-v1": [
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-4o-2024-11-20": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/mistral-large-2407": [
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen-2.5-coder-32b-instruct": [
+  {
+   "provider_name": "Cloudflare",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "thedrummer/unslopnemo-12b": [
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "anthracite-org/magnum-v4-72b": [
+  {
+   "provider_name": "Mancer 2",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen-2.5-7b-instruct": [
+  {
+   "provider_name": "Phala",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "meta-llama/llama-3.2-1b-instruct": [
+  {
+   "provider_name": "Cloudflare",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "meta-llama/llama-3.2-3b-instruct": [
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cloudflare",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "qwen/qwen-2.5-72b-instruct": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "cohere/command-r-08-2024": [
+  {
+   "provider_name": "Cohere",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "cohere/command-r-plus-08-2024": [
+  {
+   "provider_name": "Cohere",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "sao10k/l3.1-euryale-70b": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "nousresearch/hermes-3-llama-3.1-70b": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "nousresearch/hermes-3-llama-3.1-405b": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "sao10k/l3-lunaris-8b": [
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-4o-2024-08-06": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "meta-llama/llama-3.1-70b-instruct": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Amazon Bedrock",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "meta-llama/llama-3.1-8b-instruct": [
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Novita",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Groq",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Cloudflare",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "CoreWeave",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/mistral-nemo": [
+  {
+   "provider_name": "Io Net",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DekaLLM",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "DeepInfra",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-4o-mini": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-4o-mini-2024-07-18": [
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "google/gemma-2-27b-it": [
+  {
+   "provider_name": "NextBit",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-4o": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "OpenAI",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-4o-2024-05-13": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/mixtral-8x22b-instruct": [
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mistralai/mistral-large": [
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mistral",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-3.5-turbo-0613": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-3.5-turbo-16k": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "mancer/weaver": [
+  {
+   "provider_name": "Mancer 2",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "undi95/remm-slerp-l2-13b": [
+  {
+   "provider_name": "Mancer 2",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "gryphe/mythomax-l2-13b": [
+  {
+   "provider_name": "Parasail",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  },
+  {
+   "provider_name": "Mancer 2",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "openai/gpt-4": [
+  {
+   "provider_name": "Azure",
+   "latency_last_30m": null,
+   "throughput_last_30m": null
+  }
+ ],
+ "typesafe/jev-router": [],
+ "nvidia/switchyard": [],
+ "openrouter/fusion": [],
+ "openrouter/pareto-code": [],
+ "openrouter/free": [],
+ "openrouter/bodybuilder": []
+}

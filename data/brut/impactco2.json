@@ -1,0 +1,1413 @@
+{
+ "transportParKm": {
+  "data": [
+   {
+    "id": 1,
+    "name": "Avion trajet court",
+    "value": 0.2242
+   },
+   {
+    "id": 2,
+    "name": "TGV",
+    "value": 0.0023
+   },
+   {
+    "id": 3,
+    "name": "Intercités",
+    "value": 0.0058
+   },
+   {
+    "id": 22,
+    "name": "Covoiturage thermique (2 personnes)",
+    "value": 0.05527888002781515
+   },
+   {
+    "id": 23,
+    "name": "Covoiturage thermique (3 personnes)",
+    "value": 0.0368525866852101
+   },
+   {
+    "id": 24,
+    "name": "Covoiturage thermique (4 personnes)",
+    "value": 0.027639440013907574
+   },
+   {
+    "id": 25,
+    "name": "Covoiturage thermique (5 personnes)",
+    "value": 0.022111552011126058
+   },
+   {
+    "id": 4,
+    "name": "Voiture thermique",
+    "value": 0.1105577600556303
+   },
+   {
+    "id": 26,
+    "name": "Covoiturage électrique (2 personnes)",
+    "value": 0.006044180027815155
+   },
+   {
+    "id": 27,
+    "name": "Covoiturage électrique (3 personnes)",
+    "value": 0.0040294533518767705
+   },
+   {
+    "id": 28,
+    "name": "Covoiturage électrique (4 personnes)",
+    "value": 0.0030220900139075776
+   },
+   {
+    "id": 29,
+    "name": "Covoiturage électrique (5 personnes)",
+    "value": 0.002417672011126062
+   },
+   {
+    "id": 5,
+    "name": "Voiture électrique",
+    "value": 0.01208836005563031
+   },
+   {
+    "id": 6,
+    "name": "Autocar thermique",
+    "value": 0.03314
+   },
+   {
+    "id": 30,
+    "name": "Marche",
+    "value": 0
+   },
+   {
+    "id": 7,
+    "name": "Vélo mécanique",
+    "value": 0
+   },
+   {
+    "id": 8,
+    "name": "Vélo à assistance électrique",
+    "value": 0.00223
+   },
+   {
+    "id": 9,
+    "name": "Bus thermique",
+    "value": 0.1135
+   },
+   {
+    "id": 10,
+    "name": "Tramway",
+    "value": 0.0038
+   },
+   {
+    "id": 11,
+    "name": "Métro",
+    "value": 0.0042
+   },
+   {
+    "id": 12,
+    "name": "Scooter thermique",
+    "value": 0.0604
+   },
+   {
+    "id": 13,
+    "name": "Moto thermique (> 250 cm³)",
+    "value": 0.14
+   },
+   {
+    "id": 14,
+    "name": "RER ou Transilien",
+    "value": 0.0066
+   },
+   {
+    "id": 15,
+    "name": "TER",
+    "value": 0.0229
+   },
+   {
+    "id": 16,
+    "name": "Bus électrique",
+    "value": 0.0095
+   },
+   {
+    "id": 17,
+    "name": "Trottinette à assistance électrique",
+    "value": 0.002
+   },
+   {
+    "id": 31,
+    "name": "Camping-car",
+    "value": 0.3771932716693085
+   },
+   {
+    "id": 32,
+    "name": "Moto thermique (<= 250 cm³)",
+    "value": 0.053
+   },
+   {
+    "id": 33,
+    "name": "Scooter électrique",
+    "value": 0.0207
+   },
+   {
+    "id": 34,
+    "name": "Vélo cargo triporteur",
+    "value": 0.002997
+   },
+   {
+    "id": 35,
+    "name": "Van",
+    "value": 0.2371460116693085
+   },
+   {
+    "id": 101,
+    "name": "Covoiturage thermique (Petite - Essence - 2 personnes)",
+    "value": 0.05849053002781515
+   },
+   {
+    "id": 102,
+    "name": "Covoiturage thermique (Petite - Essence - 3 personnes)",
+    "value": 0.038993686685210104
+   },
+   {
+    "id": 103,
+    "name": "Covoiturage thermique (Petite - Essence - 4 personnes)",
+    "value": 0.029245265013907576
+   },
+   {
+    "id": 104,
+    "name": "Covoiturage thermique (Petite - Essence - 5 personnes)",
+    "value": 0.02339621201112606
+   },
+   {
+    "id": 100,
+    "name": "Voiture thermique (Petite - Essence)",
+    "value": 0.1169810600556303
+   },
+   {
+    "id": 106,
+    "name": "Covoiturage thermique (Petite - Diesel - 2 personnes)",
+    "value": 0.04708485815281516
+   },
+   {
+    "id": 107,
+    "name": "Covoiturage thermique (Petite - Diesel - 3 personnes)",
+    "value": 0.03138990543521011
+   },
+   {
+    "id": 108,
+    "name": "Covoiturage thermique (Petite - Diesel - 4 personnes)",
+    "value": 0.02354242907640758
+   },
+   {
+    "id": 109,
+    "name": "Covoiturage thermique (Petite - Diesel - 5 personnes)",
+    "value": 0.018833943261126064
+   },
+   {
+    "id": 105,
+    "name": "Voiture thermique (Petite - Diesel)",
+    "value": 0.09416971630563031
+   },
+   {
+    "id": 111,
+    "name": "Covoiturage électrique (Petite - 2 personnes)",
+    "value": 0.005752242527815156
+   },
+   {
+    "id": 112,
+    "name": "Covoiturage électrique (Petite - 3 personnes)",
+    "value": 0.0038348283518767705
+   },
+   {
+    "id": 113,
+    "name": "Covoiturage électrique (Petite - 4 personnes)",
+    "value": 0.002876121263907578
+   },
+   {
+    "id": 114,
+    "name": "Covoiturage électrique (Petite - 5 personnes)",
+    "value": 0.0023008970111260624
+   },
+   {
+    "id": 110,
+    "name": "Voiture électrique (Petite)",
+    "value": 0.011504485055630311
+   },
+   {
+    "id": 116,
+    "name": "Covoiturage hybride (Petite - Non rechargeable - 2 personnes)",
+    "value": 0.05302571752781515
+   },
+   {
+    "id": 117,
+    "name": "Covoiturage hybride (Petite - Non rechargeable - 3 personnes)",
+    "value": 0.03535047835187677
+   },
+   {
+    "id": 118,
+    "name": "Covoiturage hybride (Petite - Non rechargeable - 4 personnes)",
+    "value": 0.026512858763907576
+   },
+   {
+    "id": 119,
+    "name": "Covoiturage hybride (Petite - Non rechargeable - 5 personnes)",
+    "value": 0.02121028701112606
+   },
+   {
+    "id": 115,
+    "name": "Voiture hybride (Petite - Non rechargeable)",
+    "value": 0.1060514350556303
+   },
+   {
+    "id": 121,
+    "name": "Covoiturage hybride (Petite - Rechargeable - 2 personnes)",
+    "value": 0.046058580027815155
+   },
+   {
+    "id": 122,
+    "name": "Covoiturage hybride (Petite - Rechargeable - 3 personnes)",
+    "value": 0.030705720018543436
+   },
+   {
+    "id": 123,
+    "name": "Covoiturage hybride (Petite - Rechargeable - 4 personnes)",
+    "value": 0.023029290013907577
+   },
+   {
+    "id": 124,
+    "name": "Covoiturage hybride (Petite - Rechargeable - 5 personnes)",
+    "value": 0.018423432011126062
+   },
+   {
+    "id": 120,
+    "name": "Voiture hybride (Petite - Rechargeable)",
+    "value": 0.09211716005563031
+   },
+   {
+    "id": 126,
+    "name": "Covoiturage thermique (Moyenne - Essence - 2 personnes)",
+    "value": 0.06900618627781516
+   },
+   {
+    "id": 127,
+    "name": "Covoiturage thermique (Moyenne - Essence - 3 personnes)",
+    "value": 0.046004124185210105
+   },
+   {
+    "id": 128,
+    "name": "Covoiturage thermique (Moyenne - Essence - 4 personnes)",
+    "value": 0.03450309313890758
+   },
+   {
+    "id": 129,
+    "name": "Covoiturage thermique (Moyenne - Essence - 5 personnes)",
+    "value": 0.027602474511126063
+   },
+   {
+    "id": 125,
+    "name": "Voiture thermique (Moyenne - Essence)",
+    "value": 0.1380123725556303
+   },
+   {
+    "id": 131,
+    "name": "Covoiturage thermique (Moyenne - Diesel - 2 personnes)",
+    "value": 0.05527888002781515
+   },
+   {
+    "id": 132,
+    "name": "Covoiturage thermique (Moyenne - Diesel - 3 personnes)",
+    "value": 0.0368525866852101
+   },
+   {
+    "id": 133,
+    "name": "Covoiturage thermique (Moyenne - Diesel - 4 personnes)",
+    "value": 0.027639440013907574
+   },
+   {
+    "id": 134,
+    "name": "Covoiturage thermique (Moyenne - Diesel - 5 personnes)",
+    "value": 0.022111552011126058
+   },
+   {
+    "id": 130,
+    "name": "Voiture thermique (Moyenne - Diesel)",
+    "value": 0.1105577600556303
+   },
+   {
+    "id": 136,
+    "name": "Covoiturage électrique (Moyenne - 2 personnes)",
+    "value": 0.006044180027815155
+   },
+   {
+    "id": 137,
+    "name": "Covoiturage électrique (Moyenne - 3 personnes)",
+    "value": 0.0040294533518767705
+   },
+   {
+    "id": 138,
+    "name": "Covoiturage électrique (Moyenne - 4 personnes)",
+    "value": 0.0030220900139075776
+   },
+   {
+    "id": 139,
+    "name": "Covoiturage électrique (Moyenne - 5 personnes)",
+    "value": 0.002417672011126062
+   },
+   {
+    "id": 135,
+    "name": "Voiture électrique (Moyenne)",
+    "value": 0.01208836005563031
+   },
+   {
+    "id": 141,
+    "name": "Covoiturage hybride (Moyenne - Non rechargeable - 2 personnes)",
+    "value": 0.05670971752781515
+   },
+   {
+    "id": 142,
+    "name": "Covoiturage hybride (Moyenne - Non rechargeable - 3 personnes)",
+    "value": 0.03780647835187677
+   },
+   {
+    "id": 143,
+    "name": "Covoiturage hybride (Moyenne - Non rechargeable - 4 personnes)",
+    "value": 0.028354858763907576
+   },
+   {
+    "id": 144,
+    "name": "Covoiturage hybride (Moyenne - Non rechargeable - 5 personnes)",
+    "value": 0.02268388701112606
+   },
+   {
+    "id": 140,
+    "name": "Voiture hybride (Moyenne - Non rechargeable)",
+    "value": 0.1134194350556303
+   },
+   {
+    "id": 146,
+    "name": "Covoiturage hybride (Moyenne - Rechargeable - 2 personnes)",
+    "value": 0.04658406752781515
+   },
+   {
+    "id": 147,
+    "name": "Covoiturage hybride (Moyenne - Rechargeable - 3 personnes)",
+    "value": 0.031056045018543435
+   },
+   {
+    "id": 148,
+    "name": "Covoiturage hybride (Moyenne - Rechargeable - 4 personnes)",
+    "value": 0.023292033763907576
+   },
+   {
+    "id": 149,
+    "name": "Covoiturage hybride (Moyenne - Rechargeable - 5 personnes)",
+    "value": 0.01863362701112606
+   },
+   {
+    "id": 145,
+    "name": "Voiture hybride (Moyenne - Rechargeable)",
+    "value": 0.0931681350556303
+   },
+   {
+    "id": 151,
+    "name": "Covoiturage thermique (Berline - Essence - 2 personnes)",
+    "value": 0.07482553002781515
+   },
+   {
+    "id": 152,
+    "name": "Covoiturage thermique (Berline - Essence - 3 personnes)",
+    "value": 0.0498836866852101
+   },
+   {
+    "id": 153,
+    "name": "Covoiturage thermique (Berline - Essence - 4 personnes)",
+    "value": 0.03741276501390758
+   },
+   {
+    "id": 154,
+    "name": "Covoiturage thermique (Berline - Essence - 5 personnes)",
+    "value": 0.029930212011126063
+   },
+   {
+    "id": 150,
+    "name": "Voiture thermique (Berline - Essence)",
+    "value": 0.1496510600556303
+   },
+   {
+    "id": 156,
+    "name": "Covoiturage thermique (Berline - Diesel - 2 personnes)",
+    "value": 0.07189141752781515
+   },
+   {
+    "id": 157,
+    "name": "Covoiturage thermique (Berline - Diesel - 3 personnes)",
+    "value": 0.0479276116852101
+   },
+   {
+    "id": 158,
+    "name": "Covoiturage thermique (Berline - Diesel - 4 personnes)",
+    "value": 0.035945708763907576
+   },
+   {
+    "id": 159,
+    "name": "Covoiturage thermique (Berline - Diesel - 5 personnes)",
+    "value": 0.028756567011126062
+   },
+   {
+    "id": 155,
+    "name": "Voiture thermique (Berline - Diesel)",
+    "value": 0.1437828350556303
+   },
+   {
+    "id": 161,
+    "name": "Covoiturage électrique (Berline - 2 personnes)",
+    "value": 0.0073676300278151564
+   },
+   {
+    "id": 162,
+    "name": "Covoiturage électrique (Berline - 3 personnes)",
+    "value": 0.004911753351876771
+   },
+   {
+    "id": 163,
+    "name": "Covoiturage électrique (Berline - 4 personnes)",
+    "value": 0.0036838150139075782
+   },
+   {
+    "id": 164,
+    "name": "Covoiturage électrique (Berline - 5 personnes)",
+    "value": 0.0029470520111260627
+   },
+   {
+    "id": 160,
+    "name": "Voiture électrique (Berline)",
+    "value": 0.014735260055630313
+   },
+   {
+    "id": 166,
+    "name": "Covoiturage hybride (Berline - Non rechargeable - 2 personnes)",
+    "value": 0.06488359252781514
+   },
+   {
+    "id": 167,
+    "name": "Covoiturage hybride (Berline - Non rechargeable - 3 personnes)",
+    "value": 0.043255728351876764
+   },
+   {
+    "id": 168,
+    "name": "Covoiturage hybride (Berline - Non rechargeable - 4 personnes)",
+    "value": 0.03244179626390757
+   },
+   {
+    "id": 169,
+    "name": "Covoiturage hybride (Berline - Non rechargeable - 5 personnes)",
+    "value": 0.025953437011126058
+   },
+   {
+    "id": 165,
+    "name": "Voiture hybride (Berline - Non rechargeable)",
+    "value": 0.12976718505563029
+   },
+   {
+    "id": 171,
+    "name": "Covoiturage hybride (Berline - Rechargeable - 2 personnes)",
+    "value": 0.05790429565281516
+   },
+   {
+    "id": 172,
+    "name": "Covoiturage hybride (Berline - Rechargeable - 3 personnes)",
+    "value": 0.03860286376854344
+   },
+   {
+    "id": 173,
+    "name": "Covoiturage hybride (Berline - Rechargeable - 4 personnes)",
+    "value": 0.02895214782640758
+   },
+   {
+    "id": 174,
+    "name": "Covoiturage hybride (Berline - Rechargeable - 5 personnes)",
+    "value": 0.023161718261126063
+   },
+   {
+    "id": 170,
+    "name": "Voiture hybride (Berline - Rechargeable)",
+    "value": 0.11580859130563032
+   },
+   {
+    "id": 176,
+    "name": "Covoiturage thermique (SUV - Essence - 2 personnes)",
+    "value": 0.10330968627781514
+   },
+   {
+    "id": 177,
+    "name": "Covoiturage thermique (SUV - Essence - 3 personnes)",
+    "value": 0.06887312418521009
+   },
+   {
+    "id": 178,
+    "name": "Covoiturage thermique (SUV - Essence - 4 personnes)",
+    "value": 0.05165484313890757
+   },
+   {
+    "id": 179,
+    "name": "Covoiturage thermique (SUV - Essence - 5 personnes)",
+    "value": 0.041323874511126055
+   },
+   {
+    "id": 175,
+    "name": "Voiture thermique (SUV - Essence)",
+    "value": 0.2066193725556303
+   },
+   {
+    "id": 181,
+    "name": "Covoiturage thermique (SUV - Diesel - 2 personnes)",
+    "value": 0.06504435815281515
+   },
+   {
+    "id": 182,
+    "name": "Covoiturage thermique (SUV - Diesel - 3 personnes)",
+    "value": 0.0433629054352101
+   },
+   {
+    "id": 183,
+    "name": "Covoiturage thermique (SUV - Diesel - 4 personnes)",
+    "value": 0.03252217907640757
+   },
+   {
+    "id": 184,
+    "name": "Covoiturage thermique (SUV - Diesel - 5 personnes)",
+    "value": 0.026017743261126058
+   },
+   {
+    "id": 180,
+    "name": "Voiture thermique (SUV - Diesel)",
+    "value": 0.1300887163056303
+   },
+   {
+    "id": 186,
+    "name": "Covoiturage électrique (SUV - 2 personnes)",
+    "value": 0.007056230027815156
+   },
+   {
+    "id": 187,
+    "name": "Covoiturage électrique (SUV - 3 personnes)",
+    "value": 0.004704153351876771
+   },
+   {
+    "id": 188,
+    "name": "Covoiturage électrique (SUV - 4 personnes)",
+    "value": 0.003528115013907578
+   },
+   {
+    "id": 189,
+    "name": "Covoiturage électrique (SUV - 5 personnes)",
+    "value": 0.002822492011126062
+   },
+   {
+    "id": 185,
+    "name": "Voiture électrique (SUV)",
+    "value": 0.014112460055630311
+   },
+   {
+    "id": 191,
+    "name": "Covoiturage hybride (SUV - Non rechargeable - 2 personnes)",
+    "value": 0.07040959252781515
+   },
+   {
+    "id": 192,
+    "name": "Covoiturage hybride (SUV - Non rechargeable - 3 personnes)",
+    "value": 0.046939728351876764
+   },
+   {
+    "id": 193,
+    "name": "Covoiturage hybride (SUV - Non rechargeable - 4 personnes)",
+    "value": 0.03520479626390757
+   },
+   {
+    "id": 194,
+    "name": "Covoiturage hybride (SUV - Non rechargeable - 5 personnes)",
+    "value": 0.02816383701112606
+   },
+   {
+    "id": 190,
+    "name": "Voiture hybride (SUV - Non rechargeable)",
+    "value": 0.1408191850556303
+   },
+   {
+    "id": 196,
+    "name": "Covoiturage hybride (SUV - Rechargeable - 2 personnes)",
+    "value": 0.06866206752781515
+   },
+   {
+    "id": 197,
+    "name": "Covoiturage hybride (SUV - Rechargeable - 3 personnes)",
+    "value": 0.0457747116852101
+   },
+   {
+    "id": 198,
+    "name": "Covoiturage hybride (SUV - Rechargeable - 4 personnes)",
+    "value": 0.03433103376390757
+   },
+   {
+    "id": 199,
+    "name": "Covoiturage hybride (SUV - Rechargeable - 5 personnes)",
+    "value": 0.02746482701112606
+   },
+   {
+    "id": 195,
+    "name": "Voiture hybride (SUV - Rechargeable)",
+    "value": 0.1373241350556303
+   },
+   {
+    "id": 201,
+    "name": "Covoiturage hybride (2 personnes)",
+    "value": 0.05670971752781515
+   },
+   {
+    "id": 202,
+    "name": "Covoiturage hybride (3 personnes)",
+    "value": 0.03780647835187677
+   },
+   {
+    "id": 203,
+    "name": "Covoiturage hybride (4 personnes)",
+    "value": 0.028354858763907576
+   },
+   {
+    "id": 204,
+    "name": "Covoiturage hybride (5 personnes)",
+    "value": 0.02268388701112606
+   },
+   {
+    "id": 200,
+    "name": "Voiture hybride",
+    "value": 0.1134194350556303
+   }
+  ],
+  "warning": "La requete n'est pas authentifiée. Nous nous reservons le droit de couper cette API aux utilisateurs anonymes, veuillez nous contacter à impactco2@ademe.fr pour obtenir une clé d'API gratuite."
+ },
+ "transportParisNewYork": {
+  "km": 5837,
+  "data": [
+   {
+    "id": 1,
+    "name": "Avion trajet long",
+    "value": 1036.6512
+   },
+   {
+    "id": 2,
+    "name": "TGV",
+    "value": 13.4251
+   },
+   {
+    "id": 3,
+    "name": "Intercités",
+    "value": 33.8546
+   },
+   {
+    "id": 22,
+    "name": "Covoiturage thermique (2 personnes)",
+    "value": 322.662822722357
+   },
+   {
+    "id": 23,
+    "name": "Covoiturage thermique (3 personnes)",
+    "value": 215.10854848157135
+   },
+   {
+    "id": 24,
+    "name": "Covoiturage thermique (4 personnes)",
+    "value": 161.3314113611785
+   },
+   {
+    "id": 25,
+    "name": "Covoiturage thermique (5 personnes)",
+    "value": 129.0651290889428
+   },
+   {
+    "id": 4,
+    "name": "Voiture thermique",
+    "value": 645.325645444714
+   },
+   {
+    "id": 26,
+    "name": "Covoiturage électrique (2 personnes)",
+    "value": 35.27987882235706
+   },
+   {
+    "id": 27,
+    "name": "Covoiturage électrique (3 personnes)",
+    "value": 23.519919214904707
+   },
+   {
+    "id": 28,
+    "name": "Covoiturage électrique (4 personnes)",
+    "value": 17.63993941117853
+   },
+   {
+    "id": 29,
+    "name": "Covoiturage électrique (5 personnes)",
+    "value": 14.111951528942825
+   },
+   {
+    "id": 5,
+    "name": "Voiture électrique",
+    "value": 70.55975764471413
+   },
+   {
+    "id": 6,
+    "name": "Autocar thermique",
+    "value": 193.43818000000002
+   },
+   {
+    "id": 30,
+    "name": "Marche",
+    "value": 0
+   },
+   {
+    "id": 7,
+    "name": "Vélo mécanique",
+    "value": 0
+   },
+   {
+    "id": 8,
+    "name": "Vélo à assistance électrique",
+    "value": 13.016510000000002
+   },
+   {
+    "id": 9,
+    "name": "Bus thermique",
+    "value": 662.4995
+   },
+   {
+    "id": 10,
+    "name": "Tramway",
+    "value": 22.1806
+   },
+   {
+    "id": 11,
+    "name": "Métro",
+    "value": 24.5154
+   },
+   {
+    "id": 12,
+    "name": "Scooter thermique",
+    "value": 352.5548
+   },
+   {
+    "id": 13,
+    "name": "Moto thermique (> 250 cm³)",
+    "value": 817.1800000000001
+   },
+   {
+    "id": 14,
+    "name": "RER ou Transilien",
+    "value": 38.5242
+   },
+   {
+    "id": 15,
+    "name": "TER",
+    "value": 133.6673
+   },
+   {
+    "id": 16,
+    "name": "Bus électrique",
+    "value": 55.451499999999996
+   },
+   {
+    "id": 17,
+    "name": "Trottinette à assistance électrique",
+    "value": 11.674
+   },
+   {
+    "id": 31,
+    "name": "Camping-car",
+    "value": 2201.6771267337535
+   },
+   {
+    "id": 32,
+    "name": "Moto thermique (<= 250 cm³)",
+    "value": 309.361
+   },
+   {
+    "id": 33,
+    "name": "Scooter électrique",
+    "value": 120.8259
+   },
+   {
+    "id": 34,
+    "name": "Vélo cargo triporteur",
+    "value": 17.493489
+   },
+   {
+    "id": 35,
+    "name": "Van",
+    "value": 1384.2212701137537
+   },
+   {
+    "id": 101,
+    "name": "Covoiturage thermique (Petite - Essence - 2 personnes)",
+    "value": 341.40922377235705
+   },
+   {
+    "id": 102,
+    "name": "Covoiturage thermique (Petite - Essence - 3 personnes)",
+    "value": 227.60614918157137
+   },
+   {
+    "id": 103,
+    "name": "Covoiturage thermique (Petite - Essence - 4 personnes)",
+    "value": 170.70461188617853
+   },
+   {
+    "id": 104,
+    "name": "Covoiturage thermique (Petite - Essence - 5 personnes)",
+    "value": 136.56368950894282
+   },
+   {
+    "id": 100,
+    "name": "Voiture thermique (Petite - Essence)",
+    "value": 682.8184475447141
+   },
+   {
+    "id": 106,
+    "name": "Covoiturage thermique (Petite - Diesel - 2 personnes)",
+    "value": 274.8343170379821
+   },
+   {
+    "id": 107,
+    "name": "Covoiturage thermique (Petite - Diesel - 3 personnes)",
+    "value": 183.2228780253214
+   },
+   {
+    "id": 108,
+    "name": "Covoiturage thermique (Petite - Diesel - 4 personnes)",
+    "value": 137.41715851899104
+   },
+   {
+    "id": 109,
+    "name": "Covoiturage thermique (Petite - Diesel - 5 personnes)",
+    "value": 109.93372681519284
+   },
+   {
+    "id": 105,
+    "name": "Voiture thermique (Petite - Diesel)",
+    "value": 549.6686340759642
+   },
+   {
+    "id": 111,
+    "name": "Covoiturage électrique (Petite - 2 personnes)",
+    "value": 33.57583963485706
+   },
+   {
+    "id": 112,
+    "name": "Covoiturage électrique (Petite - 3 personnes)",
+    "value": 22.383893089904706
+   },
+   {
+    "id": 113,
+    "name": "Covoiturage électrique (Petite - 4 personnes)",
+    "value": 16.78791981742853
+   },
+   {
+    "id": 114,
+    "name": "Covoiturage électrique (Petite - 5 personnes)",
+    "value": 13.430335853942825
+   },
+   {
+    "id": 110,
+    "name": "Voiture électrique (Petite)",
+    "value": 67.15167926971412
+   },
+   {
+    "id": 116,
+    "name": "Covoiturage hybride (Petite - Non rechargeable - 2 personnes)",
+    "value": 309.51111320985706
+   },
+   {
+    "id": 117,
+    "name": "Covoiturage hybride (Petite - Non rechargeable - 3 personnes)",
+    "value": 206.3407421399047
+   },
+   {
+    "id": 118,
+    "name": "Covoiturage hybride (Petite - Non rechargeable - 4 personnes)",
+    "value": 154.75555660492853
+   },
+   {
+    "id": 119,
+    "name": "Covoiturage hybride (Petite - Non rechargeable - 5 personnes)",
+    "value": 123.80444528394283
+   },
+   {
+    "id": 115,
+    "name": "Voiture hybride (Petite - Non rechargeable)",
+    "value": 619.0222264197141
+   },
+   {
+    "id": 121,
+    "name": "Covoiturage hybride (Petite - Rechargeable - 2 personnes)",
+    "value": 268.84393162235705
+   },
+   {
+    "id": 122,
+    "name": "Covoiturage hybride (Petite - Rechargeable - 3 personnes)",
+    "value": 179.22928774823802
+   },
+   {
+    "id": 123,
+    "name": "Covoiturage hybride (Petite - Rechargeable - 4 personnes)",
+    "value": 134.42196581117852
+   },
+   {
+    "id": 124,
+    "name": "Covoiturage hybride (Petite - Rechargeable - 5 personnes)",
+    "value": 107.53757264894281
+   },
+   {
+    "id": 120,
+    "name": "Voiture hybride (Petite - Rechargeable)",
+    "value": 537.6878632447141
+   },
+   {
+    "id": 126,
+    "name": "Covoiturage thermique (Moyenne - Essence - 2 personnes)",
+    "value": 402.78910930360706
+   },
+   {
+    "id": 127,
+    "name": "Covoiturage thermique (Moyenne - Essence - 3 personnes)",
+    "value": 268.52607286907136
+   },
+   {
+    "id": 128,
+    "name": "Covoiturage thermique (Moyenne - Essence - 4 personnes)",
+    "value": 201.39455465180353
+   },
+   {
+    "id": 129,
+    "name": "Covoiturage thermique (Moyenne - Essence - 5 personnes)",
+    "value": 161.11564372144284
+   },
+   {
+    "id": 125,
+    "name": "Voiture thermique (Moyenne - Essence)",
+    "value": 805.5782186072141
+   },
+   {
+    "id": 131,
+    "name": "Covoiturage thermique (Moyenne - Diesel - 2 personnes)",
+    "value": 322.662822722357
+   },
+   {
+    "id": 132,
+    "name": "Covoiturage thermique (Moyenne - Diesel - 3 personnes)",
+    "value": 215.10854848157135
+   },
+   {
+    "id": 133,
+    "name": "Covoiturage thermique (Moyenne - Diesel - 4 personnes)",
+    "value": 161.3314113611785
+   },
+   {
+    "id": 134,
+    "name": "Covoiturage thermique (Moyenne - Diesel - 5 personnes)",
+    "value": 129.0651290889428
+   },
+   {
+    "id": 130,
+    "name": "Voiture thermique (Moyenne - Diesel)",
+    "value": 645.325645444714
+   },
+   {
+    "id": 136,
+    "name": "Covoiturage électrique (Moyenne - 2 personnes)",
+    "value": 35.27987882235706
+   },
+   {
+    "id": 137,
+    "name": "Covoiturage électrique (Moyenne - 3 personnes)",
+    "value": 23.519919214904707
+   },
+   {
+    "id": 138,
+    "name": "Covoiturage électrique (Moyenne - 4 personnes)",
+    "value": 17.63993941117853
+   },
+   {
+    "id": 139,
+    "name": "Covoiturage électrique (Moyenne - 5 personnes)",
+    "value": 14.111951528942825
+   },
+   {
+    "id": 135,
+    "name": "Voiture électrique (Moyenne)",
+    "value": 70.55975764471413
+   },
+   {
+    "id": 141,
+    "name": "Covoiturage hybride (Moyenne - Non rechargeable - 2 personnes)",
+    "value": 331.01462120985707
+   },
+   {
+    "id": 142,
+    "name": "Covoiturage hybride (Moyenne - Non rechargeable - 3 personnes)",
+    "value": 220.67641413990472
+   },
+   {
+    "id": 143,
+    "name": "Covoiturage hybride (Moyenne - Non rechargeable - 4 personnes)",
+    "value": 165.50731060492853
+   },
+   {
+    "id": 144,
+    "name": "Covoiturage hybride (Moyenne - Non rechargeable - 5 personnes)",
+    "value": 132.40584848394283
+   },
+   {
+    "id": 140,
+    "name": "Voiture hybride (Moyenne - Non rechargeable)",
+    "value": 662.0292424197141
+   },
+   {
+    "id": 146,
+    "name": "Covoiturage hybride (Moyenne - Rechargeable - 2 personnes)",
+    "value": 271.91120215985705
+   },
+   {
+    "id": 147,
+    "name": "Covoiturage hybride (Moyenne - Rechargeable - 3 personnes)",
+    "value": 181.27413477323805
+   },
+   {
+    "id": 148,
+    "name": "Covoiturage hybride (Moyenne - Rechargeable - 4 personnes)",
+    "value": 135.95560107992853
+   },
+   {
+    "id": 149,
+    "name": "Covoiturage hybride (Moyenne - Rechargeable - 5 personnes)",
+    "value": 108.76448086394282
+   },
+   {
+    "id": 145,
+    "name": "Voiture hybride (Moyenne - Rechargeable)",
+    "value": 543.8224043197141
+   },
+   {
+    "id": 151,
+    "name": "Covoiturage thermique (Berline - Essence - 2 personnes)",
+    "value": 436.75661877235706
+   },
+   {
+    "id": 152,
+    "name": "Covoiturage thermique (Berline - Essence - 3 personnes)",
+    "value": 291.1710791815714
+   },
+   {
+    "id": 153,
+    "name": "Covoiturage thermique (Berline - Essence - 4 personnes)",
+    "value": 218.37830938617853
+   },
+   {
+    "id": 154,
+    "name": "Covoiturage thermique (Berline - Essence - 5 personnes)",
+    "value": 174.70264750894282
+   },
+   {
+    "id": 150,
+    "name": "Voiture thermique (Berline - Essence)",
+    "value": 873.5132375447141
+   },
+   {
+    "id": 156,
+    "name": "Covoiturage thermique (Berline - Diesel - 2 personnes)",
+    "value": 419.63020410985706
+   },
+   {
+    "id": 157,
+    "name": "Covoiturage thermique (Berline - Diesel - 3 personnes)",
+    "value": 279.75346940657136
+   },
+   {
+    "id": 158,
+    "name": "Covoiturage thermique (Berline - Diesel - 4 personnes)",
+    "value": 209.81510205492853
+   },
+   {
+    "id": 159,
+    "name": "Covoiturage thermique (Berline - Diesel - 5 personnes)",
+    "value": 167.85208164394282
+   },
+   {
+    "id": 155,
+    "name": "Voiture thermique (Berline - Diesel)",
+    "value": 839.2604082197141
+   },
+   {
+    "id": 161,
+    "name": "Covoiturage électrique (Berline - 2 personnes)",
+    "value": 43.00485647235707
+   },
+   {
+    "id": 162,
+    "name": "Covoiturage électrique (Berline - 3 personnes)",
+    "value": 28.669904314904713
+   },
+   {
+    "id": 163,
+    "name": "Covoiturage électrique (Berline - 4 personnes)",
+    "value": 21.502428236178535
+   },
+   {
+    "id": 164,
+    "name": "Covoiturage électrique (Berline - 5 personnes)",
+    "value": 17.201942588942828
+   },
+   {
+    "id": 160,
+    "name": "Voiture électrique (Berline)",
+    "value": 86.00971294471414
+   },
+   {
+    "id": 166,
+    "name": "Covoiturage hybride (Berline - Non rechargeable - 2 personnes)",
+    "value": 378.725529584857
+   },
+   {
+    "id": 167,
+    "name": "Covoiturage hybride (Berline - Non rechargeable - 3 personnes)",
+    "value": 252.48368638990465
+   },
+   {
+    "id": 168,
+    "name": "Covoiturage hybride (Berline - Non rechargeable - 4 personnes)",
+    "value": 189.3627647924285
+   },
+   {
+    "id": 169,
+    "name": "Covoiturage hybride (Berline - Non rechargeable - 5 personnes)",
+    "value": 151.4902118339428
+   },
+   {
+    "id": 165,
+    "name": "Voiture hybride (Berline - Non rechargeable)",
+    "value": 757.451059169714
+   },
+   {
+    "id": 171,
+    "name": "Covoiturage hybride (Berline - Rechargeable - 2 personnes)",
+    "value": 337.9873737254821
+   },
+   {
+    "id": 172,
+    "name": "Covoiturage hybride (Berline - Rechargeable - 3 personnes)",
+    "value": 225.32491581698807
+   },
+   {
+    "id": 173,
+    "name": "Covoiturage hybride (Berline - Rechargeable - 4 personnes)",
+    "value": 168.99368686274104
+   },
+   {
+    "id": 174,
+    "name": "Covoiturage hybride (Berline - Rechargeable - 5 personnes)",
+    "value": 135.19494949019284
+   },
+   {
+    "id": 170,
+    "name": "Voiture hybride (Berline - Rechargeable)",
+    "value": 675.9747474509642
+   },
+   {
+    "id": 176,
+    "name": "Covoiturage thermique (SUV - Essence - 2 personnes)",
+    "value": 603.018638803607
+   },
+   {
+    "id": 177,
+    "name": "Covoiturage thermique (SUV - Essence - 3 personnes)",
+    "value": 402.01242586907136
+   },
+   {
+    "id": 178,
+    "name": "Covoiturage thermique (SUV - Essence - 4 personnes)",
+    "value": 301.5093194018035
+   },
+   {
+    "id": 179,
+    "name": "Covoiturage thermique (SUV - Essence - 5 personnes)",
+    "value": 241.2074555214428
+   },
+   {
+    "id": 175,
+    "name": "Voiture thermique (SUV - Essence)",
+    "value": 1206.037277607214
+   },
+   {
+    "id": 181,
+    "name": "Covoiturage thermique (SUV - Diesel - 2 personnes)",
+    "value": 379.663918537982
+   },
+   {
+    "id": 182,
+    "name": "Covoiturage thermique (SUV - Diesel - 3 personnes)",
+    "value": 253.10927902532134
+   },
+   {
+    "id": 183,
+    "name": "Covoiturage thermique (SUV - Diesel - 4 personnes)",
+    "value": 189.831959268991
+   },
+   {
+    "id": 184,
+    "name": "Covoiturage thermique (SUV - Diesel - 5 personnes)",
+    "value": 151.8655674151928
+   },
+   {
+    "id": 180,
+    "name": "Voiture thermique (SUV - Diesel)",
+    "value": 759.327837075964
+   },
+   {
+    "id": 186,
+    "name": "Covoiturage électrique (SUV - 2 personnes)",
+    "value": 41.187214672357065
+   },
+   {
+    "id": 187,
+    "name": "Covoiturage électrique (SUV - 3 personnes)",
+    "value": 27.45814311490471
+   },
+   {
+    "id": 188,
+    "name": "Covoiturage électrique (SUV - 4 personnes)",
+    "value": 20.593607336178533
+   },
+   {
+    "id": 189,
+    "name": "Covoiturage électrique (SUV - 5 personnes)",
+    "value": 16.474885868942827
+   },
+   {
+    "id": 185,
+    "name": "Voiture électrique (SUV)",
+    "value": 82.37442934471413
+   },
+   {
+    "id": 191,
+    "name": "Covoiturage hybride (SUV - Non rechargeable - 2 personnes)",
+    "value": 410.980791584857
+   },
+   {
+    "id": 192,
+    "name": "Covoiturage hybride (SUV - Non rechargeable - 3 personnes)",
+    "value": 273.9871943899047
+   },
+   {
+    "id": 193,
+    "name": "Covoiturage hybride (SUV - Non rechargeable - 4 personnes)",
+    "value": 205.4903957924285
+   },
+   {
+    "id": 194,
+    "name": "Covoiturage hybride (SUV - Non rechargeable - 5 personnes)",
+    "value": 164.3923166339428
+   },
+   {
+    "id": 190,
+    "name": "Voiture hybride (SUV - Non rechargeable)",
+    "value": 821.961583169714
+   },
+   {
+    "id": 196,
+    "name": "Covoiturage hybride (SUV - Rechargeable - 2 personnes)",
+    "value": 400.780488159857
+   },
+   {
+    "id": 197,
+    "name": "Covoiturage hybride (SUV - Rechargeable - 3 personnes)",
+    "value": 267.1869921065713
+   },
+   {
+    "id": 198,
+    "name": "Covoiturage hybride (SUV - Rechargeable - 4 personnes)",
+    "value": 200.3902440799285
+   },
+   {
+    "id": 199,
+    "name": "Covoiturage hybride (SUV - Rechargeable - 5 personnes)",
+    "value": 160.31219526394278
+   },
+   {
+    "id": 195,
+    "name": "Voiture hybride (SUV - Rechargeable)",
+    "value": 801.560976319714
+   },
+   {
+    "id": 201,
+    "name": "Covoiturage hybride (2 personnes)",
+    "value": 331.01462120985707
+   },
+   {
+    "id": 202,
+    "name": "Covoiturage hybride (3 personnes)",
+    "value": 220.67641413990472
+   },
+   {
+    "id": 203,
+    "name": "Covoiturage hybride (4 personnes)",
+    "value": 165.50731060492853
+   },
+   {
+    "id": 204,
+    "name": "Covoiturage hybride (5 personnes)",
+    "value": 132.40584848394283
+   },
+   {
+    "id": 200,
+    "name": "Voiture hybride",
+    "value": 662.0292424197141
+   }
+  ],
+  "warning": "La requete n'est pas authentifiée. Nous nous reservons le droit de couper cette API aux utilisateurs anonymes, veuillez nous contacter à impactco2@ademe.fr pour obtenir une clé d'API gratuite."
+ },
+ "numerique": {
+  "data": [
+   {
+    "name": "Email",
+    "slug": "email",
+    "ecv": 0.00246181262
+   },
+   {
+    "name": "Spam",
+    "slug": "spam",
+    "ecv": 0.00373863698
+   },
+   {
+    "name": "Go de données (1 an de stockage dans le cloud)",
+    "slug": "stockagedonnee",
+    "ecv": 0.00023533417
+   },
+   {
+    "name": "Recherche sur le web",
+    "slug": "rechercheweb",
+    "ecv": 0.0012300000000000002
+   },
+   {
+    "name": "Streaming vidéo",
+    "slug": "streamingvideo",
+    "ecv": 0.06401675291000002
+   },
+   {
+    "name": "Visioconférence",
+    "slug": "visioconference",
+    "ecv": 0.05706336546216
+   },
+   {
+    "name": "Go de données (téléchargement)",
+    "slug": "telechargement",
+    "ecv": 0.00950468087
+   }
+  ],
+  "warning": "La requete n'est pas authentifiée. Nous nous reservons le droit de couper cette API aux utilisateurs anonymes, veuillez nous contacter à impactco2@ademe.fr pour obtenir une clé d'API gratuite."
+ }
+}
