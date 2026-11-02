@@ -7,7 +7,7 @@
  * - la vitesse : délai du 1er token et débit médians mesurés par OpenRouter (absents = estimation par la taille).
  * Un modèle sans taille connue est écarté (la liste est dans le rapport de transformation).
  */
-import type { LigneModele } from '../lignes.js';
+import type { CalculExperts, DetailModele, LigneModele } from '../lignes.js';
 import { lireCsv } from './csv.js';
 import { CHAMPS_CONFIG, modelesDeTexte, type ModeleOpenRouter } from '../sources.js';
 
@@ -39,6 +39,7 @@ interface Taille {
   publiee: boolean;
   source: string;
   lien: string;
+  detail: DetailModele['taille'];
 }
 
 // — Tableur : modèles fermés ——————————————————————————————————————————————————————————
@@ -80,6 +81,7 @@ function lireTableur(csv: string): Map<string, Taille> {
       publiee: false,
       source: 'tableur_modeles',
       lien: 'https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0',
+      detail: { source: 'tableur', ligne: r.Model.trim(), misAJour: r['Updated at'] ?? '', notes: r.Notes ?? '' },
     });
   }
   return tailles;
@@ -103,7 +105,7 @@ const actifsDansLeNom = (nom: string) => nombre(/[-_]A(\d+(?:\.\d+)?)B\b/i.exec(
  * Une architecture inhabituelle (calcul impossible) laisse le modèle de côté plutôt que de deviner.
  * Renvoie null pour un modèle dense, undefined si on ne sait pas compter.
  */
-export function parametresActifsMd(totalMd: number, config: Config, nom: string): number | null | undefined {
+export function compterActifs(totalMd: number, config: Config, nom: string): { actifs: number; calcul: CalculExperts } | null | undefined {
   const experts = nombre(config.num_local_experts ?? config.n_routed_experts ?? config.num_experts);
   if (!experts || experts <= 1) return null;
   const actifs = nombre(config.num_experts_per_tok ?? config.num_experts_per_token ?? config.moe_topk);
@@ -117,21 +119,36 @@ export function parametresActifsMd(totalMd: number, config: Config, nom: string)
     const couchesExperts = Math.floor(couches / pas) - sansExperts + mtp;
     const inutilisesMd = (couchesExperts * Math.max(experts - actifs, 0) * 3 * largeur * intermediaire) / 1e9;
     const resultat = totalMd - inutilisesMd;
-    if (resultat > 0 && resultat < totalMd) return resultat;
+    if (resultat > 0 && resultat < totalMd) {
+      return { actifs: resultat, calcul: { methode: 'config', couchesExperts, experts, expertsActifs: actifs, largeur, intermediaire, inutilisesMd } };
+    }
   }
-  return actifsDansLeNom(nom) ?? undefined;
+  const dansLeNom = actifsDansLeNom(nom);
+  return dansLeNom === null ? undefined : { actifs: dansLeNom, calcul: { methode: 'nom' } };
+}
+
+/** Le nombre seul de paramètres actifs (voir compterActifs). */
+export function parametresActifsMd(totalMd: number, config: Config, nom: string): number | null | undefined {
+  const r = compterActifs(totalMd, config, nom);
+  return r && r.actifs;
 }
 
 function tailleHuggingFace(id: string, info: InfoHuggingFace | undefined): Taille | undefined {
   if (!info?.parametres) return undefined;
   const totalMd = info.parametres / 1e9;
   const config = info.text_config && Object.keys(info.text_config).length > 0 ? { ...info.config, ...info.text_config } : (info.config ?? {});
-  const actifs = parametresActifsMd(totalMd, config, id);
-  if (actifs === undefined) return undefined;
-  const lien = `https://huggingface.co/${id}`;
-  return actifs === null
-    ? { architecture: 'dense', actifs: [totalMd, totalMd], total: [totalMd, totalMd], publiee: true, source: 'huggingface', lien }
-    : { architecture: 'moe', actifs: [actifs, actifs], total: [totalMd, totalMd], publiee: true, source: 'huggingface', lien };
+  const moe = compterActifs(totalMd, config, id);
+  if (moe === undefined) return undefined;
+  const actifs = moe?.actifs ?? totalMd;
+  return {
+    architecture: moe ? 'moe' : 'dense',
+    actifs: [actifs, actifs],
+    total: [totalMd, totalMd],
+    publiee: true,
+    source: 'huggingface',
+    lien: `https://huggingface.co/${id}`,
+    detail: { source: 'huggingface', depot: id, parametres: info.parametres, experts: moe?.calcul ?? null },
+  };
 }
 
 // — OpenRouter : vitesses ————————————————————————————————————————————————————————————————
@@ -144,13 +161,14 @@ const mediane = (valeurs: number[]): number | null => {
 };
 
 /** Débit et délai médians : ceux de l'éditeur du modèle s'il est hébergeur, sinon de tous les hébergeurs. */
-export function vitesse(auteur: string, points: PointDAcces[] = []): { tps: number | null; ttft: number | null } {
+export function vitesse(auteur: string, points: PointDAcces[] = []): { tps: number | null; ttft: number | null; hebergeurs: string[] } {
   const mesures = points.filter((p) => p.throughput_last_30m?.p50 && p.latency_last_30m?.p50);
   const editeur = mesures.filter((p) => p.provider_name.toLowerCase().replace(/\s/g, '').includes(auteur.replace(/-/g, '')));
   const retenus = editeur.length > 0 ? editeur : mesures;
   return {
     tps: mediane(retenus.map((p) => p.throughput_last_30m!.p50)),
     ttft: mediane(retenus.map((p) => p.latency_last_30m!.p50)),
+    hebergeurs: retenus.map((p) => p.provider_name),
   };
 }
 
@@ -184,7 +202,7 @@ export function extraireModeles(
       ecartes.push(m.id);
       return [];
     }
-    const { tps, ttft } = vitesse(auteur, vitesses[m.id]);
+    const { tps, ttft, hebergeurs } = vitesse(auteur, vitesses[m.id]);
     return [{
       fournisseur: auteur,
       nom,
@@ -201,6 +219,7 @@ export function extraireModeles(
       liens: [`https://openrouter.ai/${m.id}`, t.lien],
       source_id: 'openrouter_modeles',
       sources: ['openrouter_modeles', t.source, ...(tps ? ['openrouter_vitesses'] : [])],
+      detail: { taille: t.detail, vitesse: tps ? { hebergeurs } : null },
     }];
   });
   return { modeles, ecartes };

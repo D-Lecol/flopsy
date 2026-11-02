@@ -20,7 +20,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "parametres": 763205315794,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 43,
+          "experts": 384,
+          "expertsActifs": 6,
+          "largeur": 5120,
+          "intermediaire": 2304,
+          "inutilisesMd": 575.21995776
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "reflection",
@@ -43,7 +60,18 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "reflection/Beam-1.0-501B-A23B",
+        "parametres": 501267612352,
+        "experts": {
+          "methode": "nom"
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "moondream",
@@ -66,7 +94,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "moondream/moondream3-preview",
+        "parametres": 9268626928,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "moondream",
@@ -89,7 +126,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "moondream/moondream3.1-9B-A2B",
+        "parametres": 9273869808,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "meta",
@@ -112,7 +158,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "meta-models/Muse-Spark-Open-816B-A42B",
+        "parametres": 822036529664,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "liquid",
@@ -135,7 +190,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "LiquidAI/LFM2.5-24B-A2B",
+        "parametres": 23971585280,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 40,
+          "experts": 64,
+          "expertsActifs": 4,
+          "largeur": 2048,
+          "intermediaire": 1536,
+          "inutilisesMd": 22.6492416
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "stepfun",
@@ -158,7 +230,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "stepfun-ai/Step-5-Preview",
+        "parametres": 604339504832,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "anthropic",
@@ -181,7 +262,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "claude-haiku-5.5",
+        "misAJour": "10/14/2026",
+        "notes": "We consider that Claude Haiku 5.5 has the same architecture as Claude Haiku 4.5."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -204,7 +294,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-6.1-sol",
+        "misAJour": "9/29/2026",
+        "notes": "We consider that GPT-6.1 Sol has the same architecture as GPT-6 Sol"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "anthropic",
@@ -227,7 +326,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "claude-sonnet-5.5",
+        "misAJour": "9/29/2026",
+        "notes": "We consider that Claude Sonnet 5.5 has the same architecture as Claude Sonnet 5."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -250,7 +358,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-6-luna",
+        "misAJour": "9/28/2026",
+        "notes": "We consider GPT-6 Luna as scaled down version of GPT-5.6 Luna. We use pricing information (at release date) to consider the upscaling factor. GPT-5.6 Luna output: $1.2/MTok / GPT-6 Sol output: $0.25/MTok"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -273,7 +390,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-6-sol",
+        "misAJour": "9/28/2026",
+        "notes": "We consider GPT-6 Sol as scaled down version of GPT-5.6 Terra. We use pricing information (at release date) to consider the upscaling factor. GPT-5.6 Terra output: $12/MTok / GPT-6 Sol output: $10/MTok"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "anthropic",
@@ -296,7 +422,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "claude-opus-5.5",
+        "misAJour": "9/28/2026",
+        "notes": "We consider that Claude Opus 5.5 has the same architecture as Claude Opus 5."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "xiaomi",
@@ -319,7 +454,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+        "parametres": 1024216603392,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 70,
+          "experts": 384,
+          "expertsActifs": 8,
+          "largeur": 6144,
+          "intermediaire": 2048,
+          "inutilisesMd": 993.54673152
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "inclusionai",
@@ -342,7 +494,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "inclusionAI/Ling-3.0-flash-VL",
+        "parametres": 124848460496,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 40,
+          "experts": 512,
+          "expertsActifs": 8,
+          "largeur": 2560,
+          "intermediaire": 768,
+          "inutilisesMd": 118.9085184
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "deepseek",
@@ -365,7 +534,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "parametres": 763205315794,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 43,
+          "experts": 384,
+          "expertsActifs": 6,
+          "largeur": 5120,
+          "intermediaire": 2304,
+          "inutilisesMd": 575.21995776
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "nex-agi",
@@ -388,7 +574,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "nex-agi/Nex-N2.5-mini",
+        "parametres": 35107181936,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 40,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 2048,
+          "intermediaire": 512,
+          "inutilisesMd": 31.20562176
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "nex-agi",
@@ -411,7 +614,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "nex-agi/Nex-N2.5-Pro",
+        "parametres": 396802360816,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 60,
+          "experts": 512,
+          "expertsActifs": 10,
+          "largeur": 4096,
+          "intermediaire": 1024,
+          "inutilisesMd": 378.99730944
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -434,7 +654,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-6-astra",
+        "misAJour": "9/21/2026",
+        "notes": "We consider GPT-6 Astra as a scaled up version of GPT-5.6 Sol. We use output pricing at release to estimate the scaling factor. GPT-5.6 Sol output: $30/MTok (before promotional pricing) / GPT-6 Astra output: $50/MTok."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "google",
@@ -457,7 +686,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gemini-3.8-flash",
+        "misAJour": "9/21/2026",
+        "notes": "We consider that Gemini 3.7 Flash has the same architecture as Gemini 3.6 Flash"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "anthropic",
@@ -480,7 +718,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "claude-fable-5.1",
+        "misAJour": "9/21/2026",
+        "notes": "We consider that Claude Fable 5.1 has the same architecture as Claude Fable 5."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "ibm-granite",
@@ -503,7 +750,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "ibm-granite/granite-4.2-8b",
+        "parametres": 8791592960,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "tencent",
@@ -526,7 +782,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "tencent/Hy4-preview",
+        "parametres": 779960992733,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 79,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 6144,
+          "intermediaire": 2048,
+          "inutilisesMd": 739.573235712
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -549,7 +822,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3.8-Flash-Next",
+        "parametres": 179999981459,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 48,
+          "experts": 512,
+          "expertsActifs": 10,
+          "largeur": 2560,
+          "intermediaire": 640,
+          "inutilisesMd": 118.4366592
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "z-ai",
@@ -572,7 +862,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "zai-org/GLM-5.3-Flash",
+        "parametres": 321323031390,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 43,
+          "experts": 288,
+          "expertsActifs": 8,
+          "largeur": 4096,
+          "intermediaire": 2048,
+          "inutilisesMd": 302.99652096
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "deepseek",
@@ -595,7 +902,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+        "parametres": 304646824126,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 46,
+          "experts": 256,
+          "expertsActifs": 6,
+          "largeur": 4096,
+          "intermediaire": 2048,
+          "inutilisesMd": 289.406976
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "tencent",
@@ -618,7 +942,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "tencent/Hy-MT2-1.8B",
+        "parametres": 2038515712,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "tencent",
@@ -641,7 +974,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "tencent/Hy-MT2-30B-A3B",
+        "parametres": 30064725888,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 47,
+          "experts": 128,
+          "expertsActifs": 8,
+          "largeur": 2048,
+          "intermediaire": 768,
+          "inutilisesMd": 26.61285888
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "tencent",
@@ -664,7 +1014,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "tencent/Hy-MT2-7B",
+        "parametres": 8029540352,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "z-ai",
@@ -687,7 +1046,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "zai-org/GLM-5.3",
+        "parametres": 753329940480,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 76,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 6144,
+          "intermediaire": 2048,
+          "inutilisesMd": 711.488176128
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -710,7 +1086,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3.8-27B",
+        "parametres": 27781427952,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "google",
@@ -733,7 +1118,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gemini-3.7-flash",
+        "misAJour": "9/21/2026",
+        "notes": "We consider that Gemini 3.7 Flash has the same architecture as Gemini 3.6 Flash"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -756,7 +1150,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3.8-2.4T-A95B",
+        "parametres": 2446182725504,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 92,
+          "experts": 512,
+          "expertsActifs": 10,
+          "largeur": 8192,
+          "intermediaire": 2048,
+          "inutilisesMd": 2324.516831232
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "deepseek",
@@ -779,7 +1190,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "deepseek-ai/DeepSeek-V4-Pro-0813",
+        "parametres": 1650497936906,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 62,
+          "experts": 384,
+          "expertsActifs": 6,
+          "largeur": 7168,
+          "intermediaire": 3072,
+          "inutilisesMd": 1548.188909568
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "liquid",
@@ -802,7 +1230,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "LiquidAI/LFM2.5-2.6B",
+        "parametres": 2697198592,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "nvidia",
@@ -825,7 +1262,18 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+        "parametres": 31577937344,
+        "experts": {
+          "methode": "nom"
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "meta",
@@ -848,7 +1296,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "meta-models/Muse-Glimmer-30B",
+        "parametres": 29776626688,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "deepseek",
@@ -871,7 +1328,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "parametres": 304180418494,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 44,
+          "experts": 256,
+          "expertsActifs": 6,
+          "largeur": 4096,
+          "intermediaire": 2048,
+          "inutilisesMd": 276.824064
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "thinkingmachines",
@@ -894,7 +1368,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "thinkingmachines/Inkling-Small",
+        "parametres": 265956439090,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 42,
+          "experts": 256,
+          "expertsActifs": 6,
+          "largeur": 4096,
+          "intermediaire": 2048,
+          "inutilisesMd": 264.241152
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "anthropic",
@@ -917,7 +1408,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "claude-opus-5",
+        "misAJour": "9/21/2026",
+        "notes": "We consider that Claude Opus 5 has the same architecture as Claude Opus 4.5."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "inclusionai",
@@ -940,7 +1440,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "inclusionAI/Ling-3.0-flash",
+        "parametres": 127486405600,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 41,
+          "experts": 512,
+          "expertsActifs": 8,
+          "largeur": 2560,
+          "intermediaire": 768,
+          "inutilisesMd": 121.88123136
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "google",
@@ -963,7 +1480,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gemini-3.6-flash",
+        "misAJour": "9/21/2026",
+        "notes": "We consider that Gemini 3.6 Flash as a scaled down version of Gemini 3.5 Flash. We use pricing information (at release date) to consider the downscaling factor. Gemini 3.5 Flash output: $9/MTok / Gemini 3.6 Flash output: $7.5/MTok"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "thinkingmachines",
@@ -986,7 +1512,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "thinkingmachines/Inkling",
+        "parametres": 952377623626,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 66,
+          "experts": 256,
+          "expertsActifs": 6,
+          "largeur": 6144,
+          "intermediaire": 3072,
+          "inutilisesMd": 934.281216
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -1009,7 +1552,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-5.6-luna",
+        "misAJour": "9/21/2026",
+        "notes": "We consider GPT-5.6 Luna as a scaled down version of GPT-5.5. We use pricing information (at release date) to consider the upscaling factor. GPT-5.5 output: $30/MTok / GPT-5.6 Luna output: $6/MTok."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -1032,7 +1584,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-5.6-terra",
+        "misAJour": "9/21/2026",
+        "notes": "We consider GPT-5.6 Terra as a scaled down version of GPT-5.5. We use pricing information (at release date) to consider the upscaling factor. GPT-5.5 output: $30/MTok / GPT-5.6 Terra output: $15/MTok."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -1055,7 +1616,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-5.6-sol",
+        "misAJour": "9/21/2026",
+        "notes": "We consider GPT-5.6 Sol as a scaled up version of GPT-5.5. We use pricing information (at release date) to consider the upscaling factor. GPT-5.5 output: $30/MTok / GPT-5.6 Sol output: $30/MTok (before the August 21 promotional price reduction)."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "tencent",
@@ -1078,7 +1648,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "tencent/Hy3",
+        "parametres": 298786155776,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 80,
+          "experts": 192,
+          "expertsActifs": 8,
+          "largeur": 4096,
+          "intermediaire": 1536,
+          "inutilisesMd": 277.83069696
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "anthropic",
@@ -1101,7 +1688,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "claude-sonnet-5",
+        "misAJour": "9/21/2026",
+        "notes": "We consider Claude Sonnet 5 as a scaled down version of Claude Sonnet 4.6. We use pricing information (at release date) to consider the downscaling factor. Claude Sonnet 4.6 output: $15/MTok / Claude Sonnet 5 output: $10/MTok"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "z-ai",
@@ -1124,7 +1720,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "zai-org/GLM-5.2",
+        "parametres": 753329940480,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 76,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 6144,
+          "intermediaire": 2048,
+          "inutilisesMd": 711.488176128
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "moonshotai",
@@ -1147,7 +1760,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "moonshotai/Kimi-K2.7-Code",
+        "parametres": 1026879376368,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 60,
+          "experts": 384,
+          "expertsActifs": 8,
+          "largeur": 7168,
+          "intermediaire": 2048,
+          "inutilisesMd": 993.54673152
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "anthropic",
@@ -1170,7 +1800,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "claude-fable-5",
+        "misAJour": "9/21/2026",
+        "notes": "We consider that Claude Fable 5 a scaled up version of Claude Opus 4.8. We use pricing information (at release date) to consider the upscaling factor. Claude Opus 4.8 output: $25/MTok / Claude Fable 5: $50/MTok"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "nvidia",
@@ -1193,7 +1832,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "nvidia/Nemotron-3.5-Content-Safety",
+        "parametres": 4300079472,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "nvidia",
@@ -1216,7 +1864,18 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+        "parametres": 560524578816,
+        "experts": {
+          "methode": "nom"
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "stepfun",
@@ -1239,7 +1898,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "stepfun-ai/Step-3.7-Flash",
+        "parametres": 201365316160,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "anthropic",
@@ -1262,7 +1930,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "claude-opus-4-8",
+        "misAJour": "6/2/2026",
+        "notes": "We consider that Claude Opus 4.8 has the same architecture as Claude Opus 4.5."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "google",
@@ -1285,7 +1962,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gemini-3.5-flash",
+        "misAJour": "6/2/2026",
+        "notes": "We consider that Gemini 3.5 Flash as a scaled down version of Gemini 3 Pro. We use pricing information (at release date) to consider the downscaling factor. Gemini 3 Pro output: $12/MTok / Gemini 3.5 Flash output: $9/MTok"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "google",
@@ -1308,7 +1994,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gemini-3.1-flash-lite",
+        "misAJour": "3/9/2026",
+        "notes": "We consider Gemini 3.1 Flash Lite as a scaled up version of Gemini 2.5 Flash Lite. We use pricing information (at release date) to consider the upscaling factor. Gemini 2.5 Flash Lite output: $0.4/MTok / Gemini 3.1 Flash Lite output: $1.5/MTok"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -1331,7 +2026,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3.6-35B-A3B",
+        "parametres": 35951822704,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 40,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 2048,
+          "intermediaire": 512,
+          "inutilisesMd": 31.20562176
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -1354,7 +2066,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3.6-27B",
+        "parametres": 27781427952,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -1377,7 +2098,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-5.5-pro",
+        "misAJour": "6/2/2026",
+        "notes": "We consider that GPT-5.5 pro has the same architecture as GPT 5.4 pro."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -1400,7 +2130,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-5.5",
+        "misAJour": "6/2/2026",
+        "notes": "We consider GPT-5.5 as a scaled up version of GPT-5.4. We use pricing information (at release date) to consider the upscaling factor. GPT-5.4 output: $15/MTok / GPT-5.5 output: $30/MTok."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "deepseek",
@@ -1423,7 +2162,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "deepseek-ai/DeepSeek-V4-Pro",
+        "parametres": 1598839674782,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 62,
+          "experts": 384,
+          "expertsActifs": 6,
+          "largeur": 7168,
+          "intermediaire": 3072,
+          "inutilisesMd": 1548.188909568
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "deepseek",
@@ -1446,7 +2202,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "deepseek-ai/DeepSeek-V4-Flash",
+        "parametres": 290944616402,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 44,
+          "experts": 256,
+          "expertsActifs": 6,
+          "largeur": 4096,
+          "intermediaire": 2048,
+          "inutilisesMd": 276.824064
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "tencent",
@@ -1469,7 +2242,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "tencent/Hy3-preview",
+        "parametres": 298786155776,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 80,
+          "experts": 192,
+          "expertsActifs": 8,
+          "largeur": 4096,
+          "intermediaire": 1536,
+          "inutilisesMd": 277.83069696
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "xiaomi",
@@ -1492,7 +2282,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "XiaomiMiMo/MiMo-V2.5-Pro",
+        "parametres": 1023182841600,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 70,
+          "experts": 384,
+          "expertsActifs": 8,
+          "largeur": 6144,
+          "intermediaire": 2048,
+          "inutilisesMd": 993.54673152
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "xiaomi",
@@ -1515,7 +2322,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "XiaomiMiMo/MiMo-V2.5",
+        "parametres": 310756322688,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 48,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 4096,
+          "intermediaire": 2048,
+          "inutilisesMd": 299.573968896
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "moonshotai",
@@ -1538,7 +2362,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "moonshotai/Kimi-K2.6",
+        "parametres": 1026879376368,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 60,
+          "experts": 384,
+          "expertsActifs": 8,
+          "largeur": 7168,
+          "intermediaire": 2048,
+          "inutilisesMd": 993.54673152
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "anthropic",
@@ -1561,7 +2402,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "claude-opus-4-7",
+        "misAJour": "6/2/2026",
+        "notes": "We consider that Claude Opus 4.7 has the same architecture as Claude Opus 4.5."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "z-ai",
@@ -1584,7 +2434,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "zai-org/GLM-5.1",
+        "parametres": 753864139008,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 76,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 6144,
+          "intermediaire": 2048,
+          "inutilisesMd": 711.488176128
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "google",
@@ -1607,7 +2474,18 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "google/gemma-4-26B-A4B-it",
+        "parametres": 25805936206,
+        "experts": {
+          "methode": "nom"
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "google",
@@ -1630,7 +2508,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "google/gemma-4-31B-it",
+        "parametres": 31273088876,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "rekaai",
@@ -1653,7 +2540,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "RekaAI/reka-edge-2603",
+        "parametres": 7128509568,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "minimax",
@@ -1676,7 +2572,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "MiniMaxAI/MiniMax-M2.7",
+        "parametres": 228689764864,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 62,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 3072,
+          "intermediaire": 1536,
+          "inutilisesMd": 217.659211776
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -1699,7 +2612,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-5.4-nano",
+        "misAJour": "3/18/2026",
+        "notes": "We consider GPT-5.4 nano as a scaled up version of GPT-5 nano. We use pricing information (at release date) to consider the upscaling factor. GPT-5 nano output: $0.40/MTok / GPT-5.4 nano output: $1.25/MTok."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -1722,7 +2644,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-5.4-mini",
+        "misAJour": "3/18/2026",
+        "notes": "We consider GPT-5.4 mini as a scaled up version of GPT-5 mini. We use pricing information (at release date) to consider the upscaling factor. GPT-5 mini output: $2/MTok / GPT-5.4 mini output: $4.50/MTok."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "mistralai",
@@ -1745,7 +2676,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "mistralai/Mistral-Small-4-119B-2603",
+        "parametres": 119401317376,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 36,
+          "experts": 128,
+          "expertsActifs": 4,
+          "largeur": 4096,
+          "intermediaire": 2048,
+          "inutilisesMd": 112.340238336
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "nvidia",
@@ -1768,7 +2716,18 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+        "parametres": 123611012096,
+        "experts": {
+          "methode": "nom"
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -1791,7 +2750,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3.5-9B",
+        "parametres": 9653104368,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -1814,7 +2782,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-5.4-pro",
+        "misAJour": "3/9/2026",
+        "notes": "We consider GPT-5.4 pro as a scaled up version of GPT-5.2 pro. We use pricing information (at release date) to consider the upscaling factor. GPT-5.2 pro output: $168/MTok / GPT-5.4 pro output: $180/MTok."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -1837,7 +2814,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-5.4",
+        "misAJour": "3/9/2026",
+        "notes": "We consider GPT-5.4 as a scaled up version of GPT-5.3. We use pricing information (at release date) to consider the upscaling factor. GPT-5.3 output: $14/MTok / GPT-5.4 output: $15/MTok."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "google",
@@ -1860,7 +2846,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gemini-3.1-flash-lite",
+        "misAJour": "3/9/2026",
+        "notes": "We consider Gemini 3.1 Flash Lite as a scaled up version of Gemini 2.5 Flash Lite. We use pricing information (at release date) to consider the upscaling factor. Gemini 2.5 Flash Lite output: $0.4/MTok / Gemini 3.1 Flash Lite output: $1.5/MTok"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -1883,7 +2878,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3.5-35B-A3B",
+        "parametres": 35951822704,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 40,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 2048,
+          "intermediaire": 512,
+          "inutilisesMd": 31.20562176
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -1906,7 +2918,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3.5-27B",
+        "parametres": 27781427952,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -1929,7 +2950,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3.5-122B-A10B",
+        "parametres": 125086497008,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 48,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 3072,
+          "intermediaire": 1024,
+          "inutilisesMd": 112.340238336
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "google",
@@ -1952,7 +2990,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gemini-3.1-pro",
+        "misAJour": "2/21/2026",
+        "notes": "We consider that Gemini 3.1 Pro has the same architecture as Gemini 3 Pro."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "anthropic",
@@ -1975,7 +3022,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "claude-sonnet-4-6",
+        "misAJour": "2/21/2026",
+        "notes": "We consider that Claude Sonnet 4.6 has the same architecture as Claude Sonnet 4.5."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -1998,7 +3054,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3.5-397B-A17B",
+        "parametres": 403397928944,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 60,
+          "experts": 512,
+          "expertsActifs": 10,
+          "largeur": 4096,
+          "intermediaire": 1024,
+          "inutilisesMd": 378.99730944
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "minimax",
@@ -2021,7 +3094,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "MiniMaxAI/MiniMax-M2.5",
+        "parametres": 228689764864,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 62,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 3072,
+          "intermediaire": 1536,
+          "inutilisesMd": 217.659211776
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "z-ai",
@@ -2044,7 +3134,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "zai-org/GLM-5",
+        "parametres": 753864139008,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 76,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 6144,
+          "intermediaire": 2048,
+          "inutilisesMd": 711.488176128
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "anthropic",
@@ -2067,7 +3174,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "claude-opus-4-6",
+        "misAJour": "2/21/2026",
+        "notes": "We consider that Claude Opus 4.6 has the same architecture as Claude Opus 4.5."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -2090,7 +3206,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3-Coder-Next",
+        "parametres": 79674391296,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 48,
+          "experts": 512,
+          "expertsActifs": 10,
+          "largeur": 2048,
+          "intermediaire": 512,
+          "inutilisesMd": 75.799461888
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "stepfun",
@@ -2113,7 +3246,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "stepfun-ai/Step-3.5-Flash",
+        "parametres": 199384301376,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "moonshotai",
@@ -2136,7 +3278,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "moonshotai/Kimi-K2.5",
+        "parametres": 1026879376368,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 60,
+          "experts": 384,
+          "expertsActifs": 8,
+          "largeur": 7168,
+          "intermediaire": 2048,
+          "inutilisesMd": 993.54673152
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "z-ai",
@@ -2159,7 +3318,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "zai-org/GLM-4.7-Flash",
+        "parametres": 31221488576,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 47,
+          "experts": 64,
+          "expertsActifs": 4,
+          "largeur": 2048,
+          "intermediaire": 1536,
+          "inutilisesMd": 26.61285888
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "minimax",
@@ -2182,7 +3358,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "MiniMaxAI/MiniMax-M2.1",
+        "parametres": 228689764864,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 62,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 3072,
+          "intermediaire": 1536,
+          "inutilisesMd": 217.659211776
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "z-ai",
@@ -2205,7 +3398,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "zai-org/GLM-4.7",
+        "parametres": 358337791296,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 90,
+          "experts": 160,
+          "expertsActifs": 8,
+          "largeur": 5120,
+          "intermediaire": 1536,
+          "inutilisesMd": 322.7516928
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "google",
@@ -2228,7 +3438,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gemini-3-flash",
+        "misAJour": "1/24/2026",
+        "notes": "We consider that Gemini 3 Flash as a scaled down version of Gemini 3 Pro. We use pricing information (at release date) to consider the downscaling factor. Gemini 3 Pro output: $12/MTok / Gemini 3 Flash output: $3/MTok"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "nvidia",
@@ -2251,7 +3470,18 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+        "parametres": 31577937344,
+        "experts": {
+          "methode": "nom"
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -2274,7 +3504,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-5.2-pro",
+        "misAJour": "1/24/2026",
+        "notes": "We consider GPT-5.2 pro as a scaled up version of GPT-5.2. We use pricing information (at release date) to consider the updscaling factor. GPT-5.2 output: $14/MTok / GPT-5.2 pro output: $168/MTok"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -2297,7 +3536,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-5.2",
+        "misAJour": "1/24/2026",
+        "notes": "We consider GPT 5.2 as a scaled up version of GPT 5.1. We use pricing information (at realease date) to consider the upscaling factor. GPT 5.1 output: $10/MTok / GPT 5.2 output: $14/MTok"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "mistralai",
@@ -2320,7 +3568,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "mistralai/Devstral-2-123B-Instruct-2512",
+        "parametres": 125025988608,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "z-ai",
@@ -2343,7 +3600,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "zai-org/GLM-4.6V",
+        "parametres": 107710933120,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 45,
+          "experts": 128,
+          "expertsActifs": 8,
+          "largeur": 4096,
+          "intermediaire": 1408,
+          "inutilisesMd": 93.4281216
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "mistralai",
@@ -2366,7 +3640,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "mistralai/Ministral-3-14B-Instruct-2512",
+        "parametres": 13945031680,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "mistralai",
@@ -2389,7 +3672,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "mistralai/Ministral-3-8B-Instruct-2512",
+        "parametres": 8918026240,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "mistralai",
@@ -2412,7 +3704,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "mistralai/Ministral-3-3B-Instruct-2512",
+        "parametres": 3849090048,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "deepseek",
@@ -2435,7 +3736,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "deepseek-ai/DeepSeek-V3.2",
+        "parametres": 685355329792,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 59,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 7168,
+          "intermediaire": 2048,
+          "inutilisesMd": 644.396089344
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "anthropic",
@@ -2458,7 +3776,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "claude-opus-4-5",
+        "misAJour": "1/24/2026",
+        "notes": "We consider Claude Opus 4.5 as a scaled down version of Claude Opus 4.1. We use pricing information (at release date) to consider the downscaling factor. Claude Opus 4.1 output: $75/MTok / Claude Opus 4.5 output: $25/MTok"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -2481,7 +3808,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-5.1",
+        "misAJour": "1/24/2026",
+        "notes": "We consider that GPT 5.1 has the same architecture as GPT 5. Same pricing."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "moonshotai",
@@ -2504,7 +3840,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "moonshotai/Kimi-K2-Thinking",
+        "parametres": 1026408240256,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 60,
+          "experts": 384,
+          "expertsActifs": 8,
+          "largeur": 7168,
+          "intermediaire": 2048,
+          "inutilisesMd": 993.54673152
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "mistralai",
@@ -2527,7 +3880,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "mistralai/Voxtral-Small-24B-2507",
+        "parametres": 24261800960,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -2550,7 +3912,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "openai/gpt-oss-safeguard-20b",
+        "parametres": 21511953984,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 24,
+          "experts": 32,
+          "expertsActifs": 4,
+          "largeur": 2880,
+          "intermediaire": 2880,
+          "inutilisesMd": 16.7215104
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "minimax",
@@ -2573,7 +3952,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "MiniMaxAI/MiniMax-M2",
+        "parametres": 228689764864,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 62,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 3072,
+          "intermediaire": 1536,
+          "inutilisesMd": 217.659211776
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "anthropic",
@@ -2596,7 +3992,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "clause-haiku-4-5",
+        "misAJour": "10/27/2025",
+        "notes": "We consider Claude Haiku 4.5 a scaled up version of Claude Haiku 3.5. We use pricing information (at release date) to consider the upscaling factor. Claude Haiku 3.5: $4/MTok / Claude Haiku 4.5: $5/MTok"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -2619,7 +4024,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3-VL-8B-Instruct",
+        "parametres": 8767123696,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -2642,7 +4056,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3-VL-30B-A3B-Thinking",
+        "parametres": 31070754032,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 48,
+          "experts": 128,
+          "expertsActifs": 8,
+          "largeur": 2048,
+          "intermediaire": 768,
+          "inutilisesMd": 27.17908992
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -2665,7 +4096,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+        "parametres": 31070754032,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 48,
+          "experts": 128,
+          "expertsActifs": 8,
+          "largeur": 2048,
+          "intermediaire": 768,
+          "inutilisesMd": 27.17908992
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -2688,7 +4136,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-5-pro",
+        "misAJour": "1/24/2026",
+        "notes": "We consider GPT-5 pro as a scaled up version of GPT-5. We use pricing information (at release date) to consider the updscaling factor. GPT-5 output: $10/MTok / GPT-5 pro output: $120/MTok"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "z-ai",
@@ -2711,7 +4168,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "zai-org/GLM-4.6",
+        "parametres": 356785898816,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 90,
+          "experts": 160,
+          "expertsActifs": 8,
+          "largeur": 5120,
+          "intermediaire": 1536,
+          "inutilisesMd": 322.7516928
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "anthropic",
@@ -2734,7 +4208,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "claude-sonnet-4-5",
+        "misAJour": "10/27/2025",
+        "notes": "We consider that Claude Sonnet 4.5 has the same architecture as the 4 version. It has the same pricing as Claude Sonnet 4 ($15/MTok)."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "deepseek",
@@ -2757,7 +4240,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "deepseek-ai/DeepSeek-V3.2-Exp",
+        "parametres": 685396921376,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 59,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 7168,
+          "intermediaire": 2048,
+          "inutilisesMd": 644.396089344
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "thedrummer",
@@ -2780,7 +4280,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "thedrummer/cydonia-24b-v4.1",
+        "parametres": 23572403200,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -2803,7 +4312,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3-VL-235B-A22B-Instruct",
+        "parametres": 235670022896,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 94,
+          "experts": 128,
+          "expertsActifs": 8,
+          "largeur": 4096,
+          "intermediaire": 1536,
+          "inutilisesMd": 212.90287104
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "deepseek",
@@ -2826,7 +4352,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "deepseek-ai/DeepSeek-V3.1-Terminus",
+        "parametres": 684531386000,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 59,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 7168,
+          "intermediaire": 2048,
+          "inutilisesMd": 644.396089344
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -2849,7 +4392,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+        "parametres": 81324862720,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 48,
+          "experts": 512,
+          "expertsActifs": 10,
+          "largeur": 2048,
+          "intermediaire": 512,
+          "inutilisesMd": 75.799461888
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "moonshotai",
@@ -2872,7 +4432,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "moonshotai/Kimi-K2-Instruct-0905",
+        "parametres": 1026408240256,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 60,
+          "experts": 384,
+          "expertsActifs": 8,
+          "largeur": 7168,
+          "intermediaire": 2048,
+          "inutilisesMd": 993.54673152
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "nousresearch",
@@ -2895,7 +4472,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "NousResearch/Hermes-4-405B",
+        "parametres": 405853388800,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "deepseek",
@@ -2918,7 +4504,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "deepseek-ai/DeepSeek-V3.1",
+        "parametres": 684531386000,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 59,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 7168,
+          "intermediaire": 2048,
+          "inutilisesMd": 644.396089344
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "z-ai",
@@ -2941,7 +4544,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "zai-org/GLM-4.5V",
+        "parametres": 107710933120,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 45,
+          "experts": 128,
+          "expertsActifs": 8,
+          "largeur": 4096,
+          "intermediaire": 1408,
+          "inutilisesMd": 93.4281216
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -2964,7 +4584,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-5",
+        "misAJour": "8/16/2025",
+        "notes": "We consider GPT-5 as a scaled down version of GPT-4.1. We use pricing information (at release date) to consider the downscaling factor. GPT-4.1 output: $12/MTok / GPT-5 output: $10/MTok"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -2987,7 +4616,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-5-mini",
+        "misAJour": "8/16/2025",
+        "notes": "We consider GPT-5 mini as a scaled down version of GPT-4.1 mini. We use pricing information (at release date) to consider the downscaling factor. GPT-4.1 mini output: $3.2/MTok / GPT-5 mini output: $2/MTok"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -3010,7 +4648,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-5-nano",
+        "misAJour": "8/16/2025",
+        "notes": "We consider GPT-5 nano as a scaled down version of GPT-4.1 nano. We use pricing information (at release date) to consider the downscaling factor. GPT-4.1 nano output: $0.8/MTok / GPT-5 nano output: $0.4/MTok"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -3033,7 +4680,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "openai/gpt-oss-120b",
+        "parametres": 116829156672,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 36,
+          "experts": 128,
+          "expertsActifs": 4,
+          "largeur": 2880,
+          "intermediaire": 2880,
+          "inutilisesMd": 111.0786048
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -3056,7 +4720,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "openai/gpt-oss-20b",
+        "parametres": 20914757184,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 24,
+          "experts": 32,
+          "expertsActifs": 4,
+          "largeur": 2880,
+          "intermediaire": 2880,
+          "inutilisesMd": 16.7215104
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "anthropic",
@@ -3079,7 +4760,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "claude-opus-4-1",
+        "misAJour": "8/16/2025",
+        "notes": "We consider that Claude Opus 4.1 has the same architecture as Claude Opus 4."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -3102,7 +4792,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+        "parametres": 30532122624,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 48,
+          "experts": 128,
+          "expertsActifs": 8,
+          "largeur": 2048,
+          "intermediaire": 768,
+          "inutilisesMd": 27.17908992
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -3125,7 +4832,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+        "parametres": 30532122624,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 48,
+          "experts": 128,
+          "expertsActifs": 8,
+          "largeur": 2048,
+          "intermediaire": 768,
+          "inutilisesMd": 27.17908992
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "z-ai",
@@ -3148,7 +4872,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "zai-org/GLM-4.5",
+        "parametres": 358337791296,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 90,
+          "experts": 160,
+          "expertsActifs": 8,
+          "largeur": 5120,
+          "intermediaire": 1536,
+          "inutilisesMd": 322.7516928
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "z-ai",
@@ -3171,7 +4912,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "zai-org/GLM-4.5-Air",
+        "parametres": 110468824832,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 46,
+          "experts": 128,
+          "expertsActifs": 8,
+          "largeur": 4096,
+          "intermediaire": 1408,
+          "inutilisesMd": 95.50430208
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -3194,7 +4952,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+        "parametres": 235093634560,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 94,
+          "experts": 128,
+          "expertsActifs": 8,
+          "largeur": 4096,
+          "intermediaire": 1536,
+          "inutilisesMd": 212.90287104
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -3217,7 +4992,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+        "parametres": 480154875392,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 62,
+          "experts": 160,
+          "expertsActifs": 8,
+          "largeur": 6144,
+          "intermediaire": 2560,
+          "inutilisesMd": 444.68011008
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "bytedance",
@@ -3240,7 +5032,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "ByteDance-Seed/UI-TARS-1.5-7B",
+        "parametres": 8292166656,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "google",
@@ -3263,7 +5064,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gemini-2.5-flash-lite",
+        "misAJour": "8/1/2025",
+        "notes": "We consider that Gemini 2.5 Flash Lite is comparable in size to GPT-4o Mini."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -3286,7 +5096,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+        "parametres": 235093634560,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 94,
+          "experts": 128,
+          "expertsActifs": 8,
+          "largeur": 4096,
+          "intermediaire": 1536,
+          "inutilisesMd": 212.90287104
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "moonshotai",
@@ -3309,7 +5136,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "moonshotai/Kimi-K2-Instruct",
+        "parametres": 1026408235864,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 60,
+          "experts": 384,
+          "expertsActifs": 8,
+          "largeur": 7168,
+          "intermediaire": 2048,
+          "inutilisesMd": 993.54673152
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "cognitivecomputations",
@@ -3332,7 +5176,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "cognitivecomputations/Dolphin-Mistral-24B-Venice-Edition",
+        "parametres": 24011361280,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "tencent",
@@ -3355,7 +5208,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "tencent/Hunyuan-A13B-Instruct",
+        "parametres": 80393183232,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 32,
+          "experts": 64,
+          "expertsActifs": 8,
+          "largeur": 4096,
+          "intermediaire": 3072,
+          "inutilisesMd": 67.645734912
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "mistralai",
@@ -3378,7 +5248,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+        "parametres": 24011361280,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "google",
@@ -3401,7 +5280,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gemini-2.5-flash",
+        "misAJour": "8/1/2025",
+        "notes": "We consider that Gemini 2.5 Flash is comparable in size to GPT-4o or Claude 3.x Sonnet."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "google",
@@ -3424,7 +5312,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gemini-2.5-pro",
+        "misAJour": "8/1/2025",
+        "notes": "We consider that Gemini 2.5 Pro is comparable in size to GPT-4 or Claude 3.x Opus."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "google",
@@ -3447,7 +5344,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gemini-2.5-pro",
+        "misAJour": "8/1/2025",
+        "notes": "We consider that Gemini 2.5 Pro is comparable in size to GPT-4 or Claude 3.x Opus."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "deepseek",
@@ -3470,7 +5376,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "deepseek-ai/DeepSeek-R1-0528",
+        "parametres": 684531386000,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 59,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 7168,
+          "intermediaire": 2048,
+          "inutilisesMd": 644.396089344
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "meta-llama",
@@ -3493,7 +5416,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "meta-llama/Llama-Guard-4-12B",
+        "parametres": 12001097216,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -3516,7 +5448,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3-30B-A3B",
+        "parametres": 30532122624,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 48,
+          "experts": 128,
+          "expertsActifs": 8,
+          "largeur": 2048,
+          "intermediaire": 768,
+          "inutilisesMd": 27.17908992
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -3539,7 +5488,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3-14B",
+        "parametres": 14768307200,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -3562,7 +5520,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen3-32B",
+        "parametres": 32762123264,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -3585,7 +5552,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-4.1",
+        "misAJour": "7/22/2025",
+        "notes": "We assume GPT-4.1 is of comparable size as GPT-4o. We use pricining information (at release data) to consider a downscaling factor. GPT-4o output 1M token: $15/ GPT-4.1 output 1M token: $12"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -3608,7 +5584,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-4.1-mini",
+        "misAJour": "7/22/2025",
+        "notes": "We assume GPT-4.1 mini is between GPT-4.1 nano and GPT-4.1 in terms of model size. We consider both an upscaling and a downscaling factor based on pricing information. GPT-4.1 mini output 1M token: $3.20"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -3631,7 +5616,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-4.1-nano",
+        "misAJour": "7/22/2025",
+        "notes": "We assume GPT-4.1 nano is of comparable size as GPT-4o mini. We use pricining information (at release data) to consider an upscaling factor. GPT-4o mini output 1M token: $0.60 / GPT-4.1 nano output 1M token: $0.80"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "meta-llama",
@@ -3654,7 +5648,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+        "parametres": 401583781376,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "meta-llama",
@@ -3677,7 +5680,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+        "parametres": 108641793536,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "deepseek",
@@ -3700,7 +5712,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "deepseek-ai/DeepSeek-V3-0324",
+        "parametres": 684531386000,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 59,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 7168,
+          "intermediaire": 2048,
+          "inutilisesMd": 644.396089344
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "mistralai",
@@ -3723,7 +5752,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+        "parametres": 24011361280,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "google",
@@ -3746,7 +5784,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "google/gemma-3-4b-it",
+        "parametres": 4300079472,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "google",
@@ -3769,7 +5816,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "google/gemma-3-12b-it",
+        "parametres": 12187325040,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "cohere",
@@ -3792,7 +5848,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "CohereForAI/c4ai-command-a-03-2025",
+        "parametres": 111057580032,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "rekaai",
@@ -3815,7 +5880,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "RekaAI/reka-flash-3",
+        "parametres": 20905482240,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "google",
@@ -3838,7 +5912,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "google/gemma-3-27b-it",
+        "parametres": 27432406640,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "thedrummer",
@@ -3861,7 +5944,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "TheDrummer/Skyfall-36B-v2",
+        "parametres": 36910535680,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -3884,7 +5976,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen2.5-VL-72B-Instruct",
+        "parametres": 73410777344,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "mistralai",
@@ -3907,7 +6008,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "mistralai/Mistral-Small-24B-Instruct-2501",
+        "parametres": 23572403200,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "minimax",
@@ -3930,7 +6040,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "MiniMaxAI/MiniMax-Text-01",
+        "parametres": 456089655296,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 80,
+          "experts": 32,
+          "expertsActifs": 2,
+          "largeur": 6144,
+          "intermediaire": 9216,
+          "inutilisesMd": 407.6863488
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "microsoft",
@@ -3953,7 +6080,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "microsoft/phi-4",
+        "parametres": 14659507200,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "deepseek",
@@ -3976,7 +6112,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "deepseek-ai/DeepSeek-V3",
+        "parametres": 684489845504,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 59,
+          "experts": 256,
+          "expertsActifs": 8,
+          "largeur": 7168,
+          "intermediaire": 2048,
+          "inutilisesMd": 644.396089344
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "meta-llama",
@@ -3999,7 +6152,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "meta-llama/Llama-3.3-70B-Instruct",
+        "parametres": 70553706496,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -4022,7 +6184,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-4o",
+        "misAJour": "11/28/2024",
+        "notes": "We consider GPT-4o as a scaled down version of GPT-4 Turbo. We use pricing information (at release date) to consider the downscaling factor. GPT-4 Turbo output 1M token: $30 / GPT-4o output 1M token: $15"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -4045,7 +6216,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen2.5-Coder-32B-Instruct",
+        "parametres": 32763876352,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "thedrummer",
@@ -4068,7 +6248,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "TheDrummer/UnslopNemo-12B-v4.1",
+        "parametres": 12247782400,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "anthracite-org",
@@ -4091,7 +6280,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "anthracite-org/magnum-v4-72b",
+        "parametres": 72706203648,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -4114,7 +6312,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen2.5-7B-Instruct",
+        "parametres": 7615616512,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "meta-llama",
@@ -4137,7 +6344,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "meta-llama/Llama-3.2-1B-Instruct",
+        "parametres": 1235814400,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "meta-llama",
@@ -4160,7 +6376,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "meta-llama/Llama-3.2-3B-Instruct",
+        "parametres": 3212749824,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "qwen",
@@ -4183,7 +6408,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Qwen/Qwen2.5-72B-Instruct",
+        "parametres": 72706203648,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "nousresearch",
@@ -4206,7 +6440,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "NousResearch/Hermes-3-Llama-3.1-70B",
+        "parametres": 70553706496,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "nousresearch",
@@ -4229,7 +6472,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "NousResearch/Hermes-3-Llama-3.1-405B",
+        "parametres": 405853388800,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "sao10k",
@@ -4252,7 +6504,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "Sao10K/L3-8B-Lunaris-v1",
+        "parametres": 8030261248,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -4275,7 +6536,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-4o",
+        "misAJour": "11/28/2024",
+        "notes": "We consider GPT-4o as a scaled down version of GPT-4 Turbo. We use pricing information (at release date) to consider the downscaling factor. GPT-4 Turbo output 1M token: $30 / GPT-4o output 1M token: $15"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "meta-llama",
@@ -4298,7 +6568,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "meta-llama/Meta-Llama-3.1-70B-Instruct",
+        "parametres": 70553706496,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "meta-llama",
@@ -4321,7 +6600,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+        "parametres": 8030261248,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "mistralai",
@@ -4344,7 +6632,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "mistralai/Mistral-Nemo-Instruct-2407",
+        "parametres": 12247782400,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -4367,7 +6664,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-4o-mini",
+        "misAJour": "11/28/2024",
+        "notes": "We consider GPT-4o mini as scaled down version of GPT-4o. We also assume that it is a small and dense model. We use pricing information (at release date) to consider the downscaling factor. GPT-4o output 1M token: $15 / GPT-4o mini output 1M token: $0.60"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -4390,7 +6696,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-4o-mini",
+        "misAJour": "11/28/2024",
+        "notes": "We consider GPT-4o mini as scaled down version of GPT-4o. We also assume that it is a small and dense model. We use pricing information (at release date) to consider the downscaling factor. GPT-4o output 1M token: $15 / GPT-4o mini output 1M token: $0.60"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "google",
@@ -4413,7 +6728,16 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "google/gemma-2-27b-it",
+        "parametres": 27227128320,
+        "experts": null
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -4436,7 +6760,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-4o",
+        "misAJour": "11/28/2024",
+        "notes": "We consider GPT-4o as a scaled down version of GPT-4 Turbo. We use pricing information (at release date) to consider the downscaling factor. GPT-4 Turbo output 1M token: $30 / GPT-4o output 1M token: $15"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -4459,7 +6792,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-4o",
+        "misAJour": "11/28/2024",
+        "notes": "We consider GPT-4o as a scaled down version of GPT-4 Turbo. We use pricing information (at release date) to consider the downscaling factor. GPT-4 Turbo output 1M token: $30 / GPT-4o output 1M token: $15"
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "mistralai",
@@ -4482,7 +6824,24 @@
     "sources": [
       "openrouter_modeles",
       "huggingface"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "huggingface",
+        "depot": "mistralai/Mixtral-8x22B-Instruct-v0.1",
+        "parametres": 140630071296,
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 56,
+          "experts": 8,
+          "expertsActifs": 2,
+          "largeur": 6144,
+          "intermediaire": 16384,
+          "inutilisesMd": 101.468602368
+        }
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -4505,7 +6864,16 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-3.5-turbo",
+        "misAJour": "11/28/2024",
+        "notes": "Original version of GPT-3.5 was likely a fine-tuned version of GPT-3. We assume that GPT-3.5 Turbo is compressed version of the original model, comparable to Llama 1 65B or Llama 2 70B in terms of performance."
+      },
+      "vitesse": null
+    }
   },
   {
     "fournisseur": "openai",
@@ -4528,6 +6896,15 @@
     "sources": [
       "openrouter_modeles",
       "tableur_modeles"
-    ]
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-4",
+        "misAJour": "11/28/2024",
+        "notes": "Leaked information about GPT-4 stated that the model was a mixture of experts of about 1.8 trillion parameters, composed of 16 experts of 110B parameters. We assume there is between 2 and 8 (half) experts active at inference."
+      },
+      "vitesse": null
+    }
   }
 ]

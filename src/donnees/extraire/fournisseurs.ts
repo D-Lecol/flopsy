@@ -38,7 +38,11 @@ export function extraireFournisseurs(csv: string, sourceId: string): LigneFourni
     if (!id) return [];
     const [pue_bas, pue_haut] = lireFourchette(c[5] ?? '', c[6] ?? '', `PUE de ${id}`);
     const [wue_bas, wue_haut] = lireFourchette(c[7] ?? '', c[8] ?? '', `WUE de ${id}`);
-    return [{ id, pays: (c[3] ?? '').trim(), pue_bas, pue_haut, wue_bas, wue_haut, source_id: sourceId }];
+    const texte = (i: number) => c[i]?.trim() || null;
+    return [{
+      id, pays: (c[3] ?? '').trim(), pue_bas, pue_haut, wue_bas, wue_haut,
+      pays_source: texte(4), pue_source: texte(6), wue_source: texte(8), configuration_de: null, source_id: sourceId,
+    }];
   });
   if (!resultat.some((f) => f.id === PAR_DEFAUT)) throw new Error(`fournisseur ${PAR_DEFAUT} absent du tableur`);
   return resultat;
@@ -48,6 +52,6 @@ export function extraireFournisseurs(csv: string, sourceId: string): LigneFourni
 export function completerFournisseurs(fournisseurs: LigneFournisseur[], auteurs: Iterable<string>): LigneFournisseur[] {
   const connus = new Set(fournisseurs.map((f) => f.id));
   const modele = fournisseurs.find((f) => f.id === PAR_DEFAUT)!;
-  const ajoutes = [...new Set(auteurs)].filter((a) => !connus.has(a)).sort().map((id) => ({ ...modele, id }));
+  const ajoutes = [...new Set(auteurs)].filter((a) => !connus.has(a)).sort().map((id) => ({ ...modele, id, configuration_de: PAR_DEFAUT }));
   return [...fournisseurs, ...ajoutes];
 }

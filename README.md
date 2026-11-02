@@ -88,7 +88,12 @@ Méthodologie complète : <https://ecologits.ai/latest/methodology/llm_inference
 ## Utiliser les calculs
 
 **Page web** : <http://localhost:3000>. On choisit un modèle, un usage et un pays, et on voit chaque étape avec sa
-formule, puis les équivalences.
+formule, puis les équivalences. Un clic sur une étape affiche son **calcul détaillé avec les vraies valeurs** (estimation
+basse et haute) ; au survol d'une valeur, une infobulle donne **sa source** (lien, licence, date de récupération), comment
+elle a été obtenue (année Our World in Data, calcul des experts d'un MoE, justification du tableur…) et des liens pour
+la vérifier. Un résultat d'étape renvoie à l'étape qui l'a calculé. Le calcul détaillé de chaque étape est décrit une
+seule fois dans `src/calcul/etapes.ts` ; la provenance de chaque valeur est construite par `src/services/provenance.ts`
+et renvoyée par `GET /calculs/modele` (champs `provenance` et `provenanceEquivalences`).
 
 **API** (toutes les réponses en JSON) :
 

@@ -36,6 +36,12 @@ export interface LigneFournisseur {
   pue_haut: number;
   wue_bas: number;
   wue_haut: number;
+  /** Justifications citées dans le tableur (rapports environnementaux…). */
+  pays_source: string | null;
+  pue_source: string | null;
+  wue_source: string | null;
+  /** Fournisseur dont la configuration est reprise, faute de configuration propre (sinon null). */
+  configuration_de: string | null;
   source_id: string;
 }
 
@@ -58,6 +64,26 @@ export interface LigneModele {
   source_id: string;
   /** Toutes les sources utilisées pour la ligne. */
   sources: string[];
+  detail: DetailModele;
+}
+
+/** D'où viennent la taille et la vitesse d'un modèle. */
+export interface DetailModele {
+  taille:
+    | { source: 'huggingface'; depot: string; parametres: number; experts: CalculExperts | null }
+    | { source: 'tableur'; ligne: string; misAJour: string; notes: string };
+  vitesse: { hebergeurs: string[] } | null;
+}
+
+/** Le compte des paramètres actifs d'un modèle à experts (MoE), à partir de son config.json. */
+export interface CalculExperts {
+  methode: 'config' | 'nom';
+  couchesExperts?: number;
+  experts?: number;
+  expertsActifs?: number;
+  largeur?: number;
+  intermediaire?: number;
+  inutilisesMd?: number;
 }
 
 export interface LigneMix {
@@ -74,6 +100,16 @@ export interface LigneMix {
   source_id: string;
   /** Toutes les sources utilisées pour la ligne. */
   sources: string[];
+  detail: DetailMix;
+}
+
+/** D'où vient chaque facteur d'un mix électrique. */
+export interface DetailMix {
+  gwp: { annee: number; mondial: boolean };
+  adpe: { statutBoavizta: string | null; mondial: boolean };
+  pe: { statutBoavizta: string | null; mondial: boolean };
+  /** Parts de chaque technologie (%) et eau consommée par technologie (L/kWh). */
+  eau: { annee: number; mondial: boolean; parts: Record<string, number>; eauParTechnologie: Record<string, number> };
 }
 
 export interface LigneElectriciteOwid {

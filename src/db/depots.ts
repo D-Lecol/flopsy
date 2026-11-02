@@ -64,8 +64,11 @@ export async function lireModele(db: Base, fournisseur: string, nom: string): Pr
 
 export const listerFournisseurs = (db: Base) => lignes<LigneFournisseur>(db, 'SELECT * FROM fournisseurs ORDER BY id');
 
+export const lireLigneFournisseur = (db: Base, fournisseur: string) =>
+  uneLigne<LigneFournisseur>(db, 'SELECT * FROM fournisseurs WHERE id = $1', [fournisseur]);
+
 export async function lireDatacenter(db: Base, fournisseur: string): Promise<Datacenter | null> {
-  const l = await uneLigne<LigneFournisseur>(db, 'SELECT * FROM fournisseurs WHERE id = $1', [fournisseur]);
+  const l = await lireLigneFournisseur(db, fournisseur);
   return l && versDatacenter(l);
 }
 
@@ -73,8 +76,11 @@ export async function lireDatacenter(db: Base, fournisseur: string): Promise<Dat
 
 export const listerMix = (db: Base) => lignes<LigneMix>(db, 'SELECT * FROM mix_electriques ORDER BY zone');
 
+export const lireLigneMix = (db: Base, zone: string) =>
+  uneLigne<LigneMix>(db, 'SELECT * FROM mix_electriques WHERE zone = $1', [zone.toUpperCase()]);
+
 export async function lireMix(db: Base, zone: string): Promise<MixElectrique | null> {
-  const l = await uneLigne<LigneMix>(db, 'SELECT * FROM mix_electriques WHERE zone = $1', [zone.toUpperCase()]);
+  const l = await lireLigneMix(db, zone);
   return l && versMix(l);
 }
 

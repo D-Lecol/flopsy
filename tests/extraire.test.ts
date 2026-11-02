@@ -35,11 +35,11 @@ Hugging Face,"AWS, Google",s,USA,s,,"- 1.09 for Google
 Azure OpenAI,Microsoft,s,USA,s,1.20,s,0.569,s
 `;
     const fournisseurs = extraireFournisseurs(csv, 't');
-    expect(fournisseurs).toEqual([
-      { id: 'mistralai', pays: 'SWE', pue_bas: 1.16, pue_haut: 1.16, wue_bas: 0.09, wue_haut: 0.09, source_id: 't' },
-      { id: 'huggingface', pays: 'USA', pue_bas: 1.09, pue_haut: 1.14, wue_bas: 0.5, wue_haut: 0.5, source_id: 't' },
+    expect(fournisseurs).toMatchObject([
+      { id: 'mistralai', pays: 'SWE', pue_bas: 1.16, pue_haut: 1.16, wue_bas: 0.09, wue_haut: 0.09, pue_source: 's', configuration_de: null, source_id: 't' },
+      { id: 'huggingface', pays: 'USA', pue_bas: 1.09, pue_haut: 1.14, wue_bas: 0.5, wue_haut: 0.5, pue_source: '- 1.09 for Google\n- 1.14 for AWS' },
     ]);
-    expect(completerFournisseurs(fournisseurs, ['qwen', 'mistralai']).at(-1)).toMatchObject({ id: 'qwen', pays: 'USA', pue_haut: 1.14 });
+    expect(completerFournisseurs(fournisseurs, ['qwen', 'mistralai']).at(-1)).toMatchObject({ id: 'qwen', pays: 'USA', pue_haut: 1.14, configuration_de: 'huggingface' });
   });
 
   it('tailles estimées et noms comparables', () => {
@@ -104,8 +104,8 @@ describe('modèles', () => {
       { provider_name: 'B', latency_last_30m: { p50: 3 }, throughput_last_30m: { p50: 30 } },
       { provider_name: 'C', latency_last_30m: null, throughput_last_30m: null },
     ];
-    expect(vitesse('qwen', points)).toEqual({ tps: 20, ttft: 2 });
-    expect(vitesse('qwen', [])).toEqual({ tps: null, ttft: null });
+    expect(vitesse('qwen', points)).toEqual({ tps: 20, ttft: 2, hebergeurs: ['A', 'B'] });
+    expect(vitesse('qwen', [])).toEqual({ tps: null, ttft: null, hebergeurs: [] });
   });
 });
 

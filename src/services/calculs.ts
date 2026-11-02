@@ -9,17 +9,22 @@ import type { DetailCalcul, Fourchette, MixElectrique } from '../calcul/types.js
 import type { Base } from '../db/client.js';
 import {
   lireConstantes,
-  lireDatacenter,
   lireEchelle,
+  lireLigneFournisseur,
+  lireLigneMix,
+  lireLigneModele,
   lireMix,
-  lireModele,
   lireScenario,
+  listerConstantes,
   listerEquivalences,
   listerFournisseurs,
+  listerLignesEquivalences,
   listerMix,
   listerModeles,
+  listerSources,
 } from '../db/depots.js';
-import { versDatacenter, versMix, versModele } from '../db/conversions.js';
+import { versConstantes, versDatacenter, versMix, versModele } from '../db/conversions.js';
+import { provenanceDesEquivalences, provenanceDuCalcul } from './provenance.js';
 
 /** Erreur « introuvable » : l'API la transforme en réponse 404. */
 export class Introuvable extends Error {}
@@ -65,19 +70,31 @@ export interface DemandeCalculModele {
   zone?: string;
 }
 
-/** Impacts d'une requête à un modèle connu, en fourchette. */
+/**
+ * Impacts d'une requête à un modèle connu, en fourchette, avec la provenance de chaque valeur d'entrée
+ * (source, précision, liens) pour l'affichage détaillé.
+ */
 export async function calculerPourModele(db: Base, d: DemandeCalculModele) {
-  const modele = exiger(await lireModele(db, d.fournisseur, d.modele), `modèle inconnu : ${d.fournisseur}/${d.modele}`);
-  const datacenter = exiger(await lireDatacenter(db, d.fournisseur), `fournisseur inconnu : ${d.fournisseur}`);
-  const zone = d.zone ?? datacenter.pays;
-  const [constantes, mix, tokens] = await Promise.all([
-    lireConstantes(db),
-    lireMixExige(db, zone),
+  const ligneModele = exiger(await lireLigneModele(db, d.fournisseur, d.modele), `modèle inconnu : ${d.fournisseur}/${d.modele}`);
+  const fournisseur = exiger(await lireLigneFournisseur(db, d.fournisseur), `fournisseur inconnu : ${d.fournisseur}`);
+  const zone = d.zone ?? fournisseur.pays;
+  const [lignesConstantes, ligneMix, tokens, scenario, sources, lignesEquivalences] = await Promise.all([
+    listerConstantes(db),
+    lireLigneMix(db, zone),
     resoudreTokens(db, d.tokens, d.scenario),
+    d.tokens === undefined && d.scenario ? lireScenario(db, d.scenario) : null,
+    listerSources(db),
+    listerLignesEquivalences(db),
   ]);
+  const mix = exiger(ligneMix, `pays inconnu : ${zone}`);
+  const modele = versModele(ligneModele);
+  const datacenter = versDatacenter(fournisseur);
+  const provenance = provenanceDuCalcul({ sources, modele: ligneModele, fournisseur, mix, constantes: lignesConstantes, tokens, scenario });
   return {
-    entrees: { modele, datacenter, zone, tokens },
-    ...(await avecEquivalences(db, calculerModele(constantes, modele, datacenter, mix, tokens))),
+    entrees: { modele, datacenter, zone: mix.zone, tokens },
+    ...(await avecEquivalences(db, calculerModele(versConstantes(lignesConstantes), modele, datacenter, versMix(mix), tokens))),
+    provenance,
+    provenanceEquivalences: provenanceDesEquivalences(lignesEquivalences, sources),
   };
 }
 

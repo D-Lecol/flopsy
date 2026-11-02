@@ -5,31 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EcoLogits — calcul pas à pas</title>
 <style>
-  :root { --fond: #f6f7f4; --texte: #1d2b24; --doux: #5d6b63; --accent: #0b7a50; --ligne: #dfe4dd; }
+  :root { --fond: #f6f7f4; --texte: #1d2b24; --doux: #5d6b63; --accent: #0b7a50; --ligne: #dfe4dd; --surligne: #fff6d6; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--fond); color: var(--texte); }
-  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px; }
   h1 { font-size: 24px; margin: 0 0 4px; }
   p.intro { color: var(--doux); margin: 0 0 24px; }
+  a { color: var(--accent); }
   form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: end;
          background: #fff; border: 1px solid var(--ligne); border-radius: 10px; padding: 16px; }
   label { display: grid; gap: 4px; font-size: 13px; color: var(--doux); }
   select, input, button { font: inherit; padding: 8px 10px; border: 1px solid var(--ligne); border-radius: 6px; background: #fff; }
+  select, input { width: 100%; min-width: 0; }
   button { background: var(--accent); color: #fff; border: 0; cursor: pointer; font-weight: 600; }
-  h2 { font-size: 17px; margin: 32px 0 8px; }
-  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--ligne); border-radius: 10px; overflow: hidden; }
+  button.discret { background: #fff; color: var(--accent); border: 1px solid var(--ligne); font-weight: 500; padding: 4px 10px; font-size: 13px; }
+  h2 { font-size: 17px; margin: 32px 0 8px; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .boite { background: #fff; border: 1px solid var(--ligne); border-radius: 10px; }
+  .tableau { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
   th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--ligne); vertical-align: top; }
   th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--doux); background: #fbfcfa; }
   td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  tr.etape td { background: #eef4ef; font-weight: 600; }
+  tr.groupe td { background: #eef4ef; font-weight: 600; }
+  tr.etape { cursor: pointer; }
+  tr.etape:hover td { background: #f9fbf8; }
+  tr.etape td:first-child::before { content: '▸'; display: inline-block; width: 1em; color: var(--doux); transition: transform .15s; }
+  tr.etape.ouverte td:first-child::before { transform: rotate(90deg); }
+  tr.etape.surligne td { background: var(--surligne); transition: background .2s; }
+  tr.calcul td { background: #fbfcfa; padding: 6px 12px 12px 30px; }
+  tr.calcul[hidden] { display: none; }
   .formule { font-family: ui-monospace, monospace; font-size: 12px; color: var(--doux); }
+  .ligne-calcul { font-family: ui-monospace, monospace; font-size: 13px; line-height: 2; }
+  .ligne-calcul .borne { font-family: system-ui, sans-serif; font-size: 12px; color: var(--doux); margin-right: 6px; }
+  .resultat { font-weight: 700; }
   .erreur { color: #a3261f; margin-top: 16px; }
+
+  /* Une valeur sourcée : survol ou focus = sa source */
+  .v { border-bottom: 1px dashed var(--accent); cursor: help; padding: 0 1px; border-radius: 3px; }
+  .ligne-calcul .v, .resume .v { white-space: nowrap; }
+  .v:hover, .v:focus { background: #e3f1e9; outline: none; }
+  .v.etape-prec { border-bottom-style: dotted; border-bottom-color: var(--doux); cursor: pointer; }
+  .v small { color: var(--doux); margin-left: 2px; }
+  .resume { padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; }
+  .resume span.titre { color: var(--doux); }
+
+  #infobulle { position: absolute; z-index: 10; max-width: min(420px, calc(100vw - 32px)); background: #fff; color: var(--texte);
+               border: 1px solid var(--ligne); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.12); padding: 12px 14px;
+               font: 13px/1.45 system-ui, sans-serif; white-space: normal; }
+  #infobulle[hidden] { display: none; }
+  #infobulle .titre { font-weight: 700; margin-bottom: 2px; }
+  #infobulle .valeur { font-family: ui-monospace, monospace; margin-bottom: 6px; }
+  #infobulle .precision { color: var(--doux); margin-bottom: 8px; white-space: pre-line; }
+  #infobulle .source { border-top: 1px solid var(--ligne); padding-top: 6px; margin-top: 6px; }
+  #infobulle .meta { color: var(--doux); font-size: 12px; }
+  #infobulle ul { margin: 4px 0 0; padding-left: 18px; }
+
+  ul.sources { margin: 0; padding: 12px 16px 12px 32px; }
+  ul.sources li { margin: 4px 0; }
+  ul.sources .meta { color: var(--doux); font-size: 13px; }
 </style>
 </head>
 <body>
 <main>
   <h1>Ce que coûte une requête à une IA</h1>
-  <p class="intro">Le moteur d’EcoLogits, étape par étape. Les données viennent de la base PostgreSQL ; leurs sources sont sur <a href="/sources">/sources</a>.</p>
+  <p class="intro">Le moteur d’EcoLogits, étape par étape. Cliquez une ligne pour voir son calcul ; survolez une valeur pour voir sa source.</p>
 
   <form id="formulaire">
     <label>Fournisseur <select id="fournisseur"></select></label>
@@ -42,6 +81,7 @@
   <div id="erreur" class="erreur"></div>
   <div id="resultat"></div>
 </main>
+<div id="infobulle" role="tooltip" hidden></div>
 
 <script>
 const $ = (id) => document.getElementById(id);
@@ -52,31 +92,171 @@ const api = async (chemin) => {
   return json;
 };
 const option = (valeur, texte) => Object.assign(document.createElement('option'), { value: valeur, textContent: texte });
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const nombre = (v) => (v === 0 ? '0' : Math.abs(v) >= 0.01 && Math.abs(v) < 1e6 ? v.toLocaleString('fr-FR', { maximumSignificantDigits: 4 }) : v.toExponential(3).replace('.', ','));
 const valeurs = (bas, haut) => bas === haut ? nombre(bas) : `${nombre(bas)} – ${nombre(haut)}`;
+const lien = (url, texte) => /^https?:\/\//.test(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(texte)}</a>` : esc(texte);
+const date = (iso) => iso ? new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
 
 let ETAPES = []; // décrites une seule fois côté serveur (src/calcul/etapes.ts), lues sur /etapes
 const lire = (objet, chemin) => chemin.split('.').reduce((o, k) => o[k], objet);
 
+// — Infobulles : une seule, placée près de la valeur survolée ; on peut entrer dedans pour cliquer un lien —
+
+let INFOS = {};        // clé → contenu HTML de l'infobulle, pour le calcul affiché
+let minuteur;
+function montrer(cible) {
+  const contenu = INFOS[cible.dataset.info];
+  if (!contenu) return;
+  clearTimeout(minuteur);
+  const bulle = $('infobulle');
+  bulle.innerHTML = contenu;
+  bulle.hidden = false;
+  const r = cible.getBoundingClientRect();
+  const largeur = bulle.offsetWidth;
+  const gauche = Math.min(Math.max(8, r.left + window.scrollX), window.scrollX + document.documentElement.clientWidth - largeur - 8);
+  const enDessous = r.bottom + bulle.offsetHeight + 8 < window.innerHeight;
+  bulle.style.left = `${gauche}px`;
+  bulle.style.top = `${(enDessous ? r.bottom + 6 : r.top - bulle.offsetHeight - 6) + window.scrollY}px`;
+}
+const cacherBientot = () => { minuteur = setTimeout(() => { $('infobulle').hidden = true; }, 200); };
+document.addEventListener('mouseover', (e) => { const v = e.target.closest('.v'); if (v) montrer(v); });
+document.addEventListener('mouseout', (e) => { if (e.target.closest('.v')) cacherBientot(); });
+document.addEventListener('focusin', (e) => { const v = e.target.closest('.v'); if (v) montrer(v); });
+document.addEventListener('focusout', (e) => { if (e.target.closest('.v')) cacherBientot(); });
+$('infobulle').addEventListener('mouseenter', () => clearTimeout(minuteur));
+$('infobulle').addEventListener('mouseleave', cacherBientot);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('infobulle').hidden = true; });
+
+/** Contenu d'infobulle pour une valeur sourcée (voir src/services/provenance.ts). */
+function infoSourcee(p, borne) {
+  const v = borne ? p.valeur[borne] : null;
+  const affichee = v !== null && v !== undefined ? `${nombre(v)} ${p.unite}` : (p.valeur.bas === null ? 'non mesurée' : `${valeurs(p.valeur.bas, p.valeur.haut)} ${p.unite}`);
+  const sources = p.sources.map((s) => `<div class="source">Source : ${lien(s.page, s.nom)}
+      <div class="meta">${esc(s.licence)}${s.recupereLe ? ` · récupéré le ${date(s.recupereLe)}` : ''}</div></div>`).join('');
+  const liens = p.liens.length ? `<div class="meta">Vérifier :</div><ul>${p.liens.map((l) => `<li>${lien(l.url, l.texte)}</li>`).join('')}</ul>` : '';
+  return `<div class="titre">${esc(p.libelle)}</div><div class="valeur">${esc(affichee)}</div>
+    <div class="precision">${esc(p.precision)}</div>${liens}${sources || '<div class="source meta">Valeur saisie, sans source.</div>'}`;
+}
+
+/** Une valeur cliquable/survolable. `cle` identifie son infobulle. */
+const valeurSourcee = (cle, texte, unite, { classe = '', aller } = {}) =>
+  `<span class="v ${classe}" tabindex="0" data-info="${esc(cle)}"${aller ? ` data-aller="${esc(aller)}"` : ''}>${texte}${unite ? `<small>${esc(unite)}</small>` : ''}</span>`;
+
+// — Calcul détaillé d'une étape ———————————————————————————————————————————————
+
+const etapeDe = (cle) => ETAPES.find((e) => e.cle === cle);
+
+/** Remplace « {cle} » (valeur sourcée) et « {=cle} » (résultat d'une étape) par leurs valeurs pour une borne. */
+function calculDetaille(etape, r, borne) {
+  const { provenance, detail } = r;
+  const modele = typeof etape.calcul === 'string' ? etape.calcul
+    : (provenance[etape.calcul.si]?.valeur[borne] !== null ? etape.calcul.alors : etape.calcul.sinon);
+  const texte = esc(modele).replace(/\{(=?)([^}]+)\}/g, (_, resultat, cle) => {
+    if (resultat) {
+      const e = etapeDe(cle);
+      const id = `res:${borne}:${cle}`;
+      INFOS[id] = `<div class="titre">Résultat de l’étape « ${esc(e?.libelle ?? cle)} »</div>
+        <div class="valeur">${nombre(lire(detail[borne], cle))} ${esc(e?.uniteCalcul ?? '')}</div>
+        <div class="precision">Calculé plus haut. Cliquer pour y aller.</div>`;
+      return valeurSourcee(id, nombre(lire(detail[borne], cle)), e?.uniteCalcul, { classe: 'etape-prec', aller: cle });
+    }
+    const p = provenance[cle];
+    if (!p) return esc(cle);
+    const id = `src:${borne}:${cle}`;
+    INFOS[id] = infoSourcee(p, borne);
+    // Une unité longue (« Wh/token par Md de paramètres ») reste dans l'infobulle pour garder le calcul lisible.
+    return valeurSourcee(id, nombre(p.valeur[borne] ?? 0), p.unite.length <= 12 ? p.unite : '');
+  });
+  return `${texte} = <span class="resultat">${nombre(lire(detail[borne], etape.cle))} ${esc(etape.uniteCalcul)}</span>`;
+}
+
+/** Une ligne de calcul, ou deux (basse et haute) si les valeurs diffèrent. */
+function lignesCalcul(etape, r) {
+  const bas = calculDetaille(etape, r, 'bas');
+  const haut = calculDetaille(etape, r, 'haut');
+  const ligne = (texte, titre) => `<div class="ligne-calcul">${titre ? `<span class="borne">${titre}</span>` : ''}${texte}</div>`;
+  // Les identifiants d'infobulle contiennent la borne : on l'ignore pour comparer les textes.
+  return bas === haut.replaceAll(':haut:', ':bas:') ? ligne(bas) : ligne(bas, 'Estimation basse') + ligne(haut, 'Estimation haute');
+}
+
+// — Affichage ————————————————————————————————————————————————————————————
+
 function afficher(r) {
-  const { entrees, detail, equivalences } = r;
+  INFOS = {};
+  const { entrees, detail, equivalences, provenance, provenanceEquivalences } = r;
+  const resume = (cle) => {
+    const p = provenance[cle];
+    INFOS[`src:resume:${cle}`] = infoSourcee(p);
+    return `<span><span class="titre">${esc(p.libelle)} :</span> ${valeurSourcee(`src:resume:${cle}`, p.valeur.bas === null ? 'non mesurée' : valeurs(p.valeur.bas, p.valeur.haut), p.unite)}</span>`;
+  };
+
   const lignes = ETAPES.map((e, i) =>
-    (e.groupe !== ETAPES[i - 1]?.groupe ? `<tr class="etape"><td colspan="3">${e.groupe}</td></tr>` : '') +
-    `<tr><td>${e.libelle}<div class="formule">${e.formule}</div></td>
-       <td class="n">${valeurs(lire(detail.bas, e.cle) * e.facteur, lire(detail.haut, e.cle) * e.facteur)}</td><td>${e.unite}</td></tr>`,
+    (e.groupe !== ETAPES[i - 1]?.groupe ? `<tr class="groupe"><td colspan="3">${esc(e.groupe)}</td></tr>` : '') +
+    `<tr class="etape" id="etape-${esc(e.cle)}" data-cle="${esc(e.cle)}" tabindex="0" aria-expanded="false">
+       <td>${esc(e.libelle)}<div class="formule">${esc(e.formule)}</div></td>
+       <td class="n">${valeurs(lire(detail.bas, e.cle) * e.facteur, lire(detail.haut, e.cle) * e.facteur)}</td><td>${esc(e.unite)}</td></tr>
+     <tr class="calcul" data-pour="${esc(e.cle)}" hidden><td colspan="3">${lignesCalcul(e, r)}</td></tr>`,
   ).join('');
-  const eq = equivalences.bas.map((e, i) =>
-    `<tr><td>${e.libelle}${e.aGrandeEchelle ? ' <span class="formule">(si 1 % de la population mondiale le faisait chaque jour pendant un an)</span>' : ''}</td>
-       <td class="n">${valeurs(e.valeur, equivalences.haut[i].valeur)}</td><td>${e.unite}</td></tr>`).join('');
+
+  const eq = equivalences.bas.map((e, i) => {
+    const p = provenanceEquivalences[e.cle];
+    if (p) INFOS[`eq:${e.cle}`] = infoSourcee(p);
+    const libelle = p ? valeurSourcee(`eq:${e.cle}`, esc(e.libelle), '') : esc(e.libelle);
+    return `<tr><td>${libelle}${e.aGrandeEchelle ? ' <span class="formule">(si 1 % de la population mondiale le faisait chaque jour pendant un an)</span>' : ''}</td>
+       <td class="n">${valeurs(e.valeur, equivalences.haut[i].valeur)}</td><td>${esc(e.unite)}</td></tr>`;
+  }).join('');
+
+  // Toutes les sources citées par ce calcul, une fois chacune.
+  const citees = new Map();
+  for (const p of [...Object.values(provenance), ...Object.values(provenanceEquivalences)]) for (const s of p.sources) citees.set(s.id, s);
+  const sources = [...citees.values()].map((s) =>
+    `<li>${lien(s.page, s.nom)} <span class="meta">— ${esc(s.licence)}${s.recupereLe ? `, récupéré le ${date(s.recupereLe)}` : ''}</span></li>`).join('');
+
   const m = entrees.modele;
   $('resultat').innerHTML = `
-    <h2>${m.nom} — ${entrees.tokens} tokens, datacenter ${entrees.zone}</h2>
-    <p class="formule">Paramètres actifs ${valeurs(m.paramsActifsMd.bas, m.paramsActifsMd.haut)} Md · total ${valeurs(m.paramsTotalMd.bas, m.paramsTotalMd.haut)} Md ·
-       PUE ${valeurs(entrees.datacenter.pue.bas, entrees.datacenter.pue.haut)} · WUE ${valeurs(entrees.datacenter.wueLParKwh.bas, entrees.datacenter.wueLParKwh.haut)} L/kWh</p>
-    <table><thead><tr><th>Étape</th><th>Valeur (bas – haut)</th><th>Unité</th></tr></thead><tbody>${lignes}</tbody></table>
+    <h2>${esc(m.nom)} — ${entrees.tokens} tokens, électricité ${esc(entrees.zone)}</h2>
+    <div class="boite resume">
+      ${['paramsActifsMd', 'paramsTotalMd', 'tokensParSeconde', 'pue', 'wue', 'mix.gwp', 'mix.adpe', 'mix.pe', 'mix.eau'].map(resume).join('')}
+    </div>
+    <h2>Le calcul <button class="discret" id="tout">Afficher tous les calculs</button></h2>
+    <div class="boite tableau"><table><thead><tr><th>Étape</th><th>Valeur (bas – haut)</th><th>Unité</th></tr></thead><tbody>${lignes}</tbody></table></div>
     <h2>Équivalences</h2>
-    <table><thead><tr><th>Comparaison</th><th>Valeur</th><th>Unité</th></tr></thead><tbody>${eq}</tbody></table>`;
+    <div class="boite tableau"><table><thead><tr><th>Comparaison</th><th>Valeur</th><th>Unité</th></tr></thead><tbody>${eq}</tbody></table></div>
+    <h2>Sources de ce calcul</h2>
+    <div class="boite"><ul class="sources">${sources}</ul></div>`;
+
+  $('tout').onclick = () => {
+    const ouvrir = $('tout').textContent.startsWith('Afficher');
+    document.querySelectorAll('tr.etape').forEach((tr) => basculer(tr, ouvrir));
+    $('tout').textContent = ouvrir ? 'Masquer les calculs' : 'Afficher tous les calculs';
+  };
 }
+
+function basculer(tr, ouvrir = !tr.classList.contains('ouverte')) {
+  tr.classList.toggle('ouverte', ouvrir);
+  tr.setAttribute('aria-expanded', String(ouvrir));
+  document.querySelector(`tr.calcul[data-pour="${CSS.escape(tr.dataset.cle)}"]`).hidden = !ouvrir;
+}
+
+// Clic sur une ligne : déplier son calcul. Clic sur un résultat d'étape : y aller.
+$('resultat').addEventListener('click', (e) => {
+  const aller = e.target.closest('[data-aller]');
+  if (aller) {
+    const tr = $(`etape-${aller.dataset.aller}`);
+    tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    tr.classList.add('surligne');
+    setTimeout(() => tr.classList.remove('surligne'), 1500);
+    return;
+  }
+  if (e.target.closest('a, .v')) return;
+  const tr = e.target.closest('tr.etape');
+  if (tr) basculer(tr);
+});
+$('resultat').addEventListener('keydown', (e) => {
+  const tr = e.target.closest('tr.etape');
+  if (tr && (e.key === 'Enter' || e.key === ' ') && e.target === tr) { e.preventDefault(); basculer(tr); }
+});
 
 async function chargerModeles() {
   const modeles = await api(`/modeles?fournisseur=${encodeURIComponent($('fournisseur').value)}`);

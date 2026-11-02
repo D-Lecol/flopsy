@@ -6,6 +6,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "https://privacy.anthropic.com/en/articles/7996890-where-are-your-servers-located-do-you-host-your-models-on-eu-servers",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": null,
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -15,6 +19,10 @@
     "pue_haut": 1.09,
     "wue_bas": 0.999,
     "wue_haut": 0.999,
+    "pays_source": "https://trustcenter.cohere.com/subprocessors",
+    "pue_source": "Average for US data centers in 2024 (1.06, 1.11, 1.07, 1.10, 1.06, 1.09, 1.09, 1.10, 1.13, 1.09, 1.08, 1.11, 1.10, 1.10, 1.07, 1.09, 1.16)\nhttps://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf (page 109)",
+    "wue_source": "Total data center electricity consumption and water consumption in 2024 are respectively 30,825,600 MWh and 8,135 Million gallons.\nhttps://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf",
+    "configuration_de": null,
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -24,6 +32,10 @@
     "pue_haut": 1.09,
     "wue_bas": 0.999,
     "wue_haut": 0.999,
+    "pays_source": "Assumption",
+    "pue_source": "Average for US data centers in 2024 (1.06, 1.11, 1.07, 1.10, 1.06, 1.09, 1.09, 1.10, 1.13, 1.09, 1.08, 1.11, 1.10, 1.10, 1.07, 1.09, 1.16)\nhttps://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf (page 109)",
+    "wue_source": "Total data center electricity consumption and water consumption in 2024 are respectively 30,825,600 MWh and 8,135 Million gallons.\nhttps://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf",
+    "configuration_de": null,
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -33,6 +45,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": null,
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -42,6 +58,10 @@
     "pue_haut": 1.16,
     "wue_bas": 0.09,
     "wue_haut": 0.09,
+    "pays_source": "Assuming EU hosting for the API is the default. We ignore Norway location because we found no information for Microsoft Azure in this region.\nhttps://trust.mistral.ai/subprocessors",
+    "pue_source": "Only available for Sweden (Norway data center excluded)\nhttps://datacenters.microsoft.com/sustainability/efficiency/",
+    "wue_source": "Only available for Sweden (Norway data center excluded)\nhttps://datacenters.microsoft.com/sustainability/efficiency/",
+    "configuration_de": null,
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -51,6 +71,10 @@
     "pue_haut": 1.2,
     "wue_bas": 0.569,
     "wue_haut": 0.569,
+    "pays_source": "https://openai.com/policies/sub-processor-list/",
+    "pue_source": "Average for US data centers in 2023 (1.18, 1.35, 1.16, 1.28, 1.14, 1.15, 1.11)\nhttps://datacenters.microsoft.com/sustainability/efficiency/",
+    "wue_source": "Average for US data centers in 2023 (1.63, 0.74, 0.14, 0.25, 0.14, 0.95, 0.13)\nhttps://datacenters.microsoft.com/sustainability/efficiency/",
+    "configuration_de": null,
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -60,6 +84,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -69,6 +97,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -78,6 +110,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -87,6 +123,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -96,6 +136,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -105,6 +149,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -114,6 +162,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -123,6 +175,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -132,6 +188,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -141,6 +201,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -150,6 +214,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -159,6 +227,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -168,6 +240,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -177,6 +253,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -186,6 +266,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -195,6 +279,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -204,6 +292,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -213,6 +305,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -222,6 +318,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -231,6 +331,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -240,6 +344,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -249,6 +357,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -258,6 +370,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -267,6 +383,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -276,6 +396,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   },
   {
@@ -285,6 +409,10 @@
     "pue_haut": 1.14,
     "wue_bas": 0.13,
     "wue_haut": 0.999,
+    "pays_source": "Assuming USA hosting for inference endpoints is the default\nhttps://cdn-media.huggingface.co/landing/assets/Subprocessors.pdf",
+    "pue_source": "- 1.09 for Google in 2024, average of US data centers (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)\n- 1.14 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)",
+    "wue_source": "- 0.13 for AWS in 2024 (https://sustainability.aboutamazon.com/products-services/aws-cloud)\n- 0.999 for Google in 2024 (https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf)",
+    "configuration_de": "huggingface",
     "source_id": "tableur_fournisseurs"
   }
 ]

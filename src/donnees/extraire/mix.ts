@@ -42,24 +42,32 @@ const COLONNE_PART: Record<Technologie, string> = {
 const FACULTATIVES: Technologie[] = ['other_renewables'];
 const OBLIGATOIRES = TECHNOLOGIES.filter((t) => !FACULTATIVES.includes(t)).map((t) => COLONNE_PART[t]);
 
-/** Les valeurs d'une zone, ou null pour celles qui manquent. */
+/** Les valeurs d'une zone, ou null pour celles qui manquent, avec de quoi refaire le calcul. */
 interface Valeurs {
   gwp: number | null;
   anneeGwp: number | null;
   adpe: number | null;
   pe: number | null;
   eau: number | null;
+  anneeEau: number | null;
+  /** Part de chaque technologie dans l'électricité (%). */
+  parts: Record<string, number>;
+  statutAdpe: string | null;
+  statutPe: string | null;
 }
 
 export function extraireMix(csvOwid: string, jsonBoavizta: string, hypotheses: Hypotheses): LigneMix[] {
   const owid = lignesParZone(csvOwid);
   const boavizta = JSON.parse(jsonBoavizta) as Boavizta;
-  const eauTechno = hypotheses.eauParTechnologie.valeurs;
+  const eauParTechnologie = Object.fromEntries(
+    TECHNOLOGIES.map((t) => [t, galParMwhEnLParKwh(hypotheses.eauParTechnologie.valeurs[t].valeur)]),
+  ) as Record<Technologie, number>;
 
   const valeurs = (zone: string): Valeurs => {
     const lignes = owid.get(zone);
     const carbone = derniere(lignes, ['carbon_intensity_elec']);
-    const parts = derniere(lignes, OBLIGATOIRES);
+    const ligneParts = derniere(lignes, OBLIGATOIRES);
+    const parts = ligneParts ? Object.fromEntries(TECHNOLOGIES.map((t) => [t, Number(ligneParts[COLONNE_PART[t]] || 0)])) : {};
     const facteurs = boavizta.facteurs[zone];
     const siDuPays = (f: FacteurBoavizta | undefined) => (f && f.statut !== 'DEFAULT' ? f.valeur : null);
     return {
@@ -67,9 +75,11 @@ export function extraireMix(csvOwid: string, jsonBoavizta: string, hypotheses: H
       anneeGwp: carbone ? Number(carbone.year) : null,
       adpe: siDuPays(facteurs?.adpe),
       pe: siDuPays(facteurs?.adpf),
-      eau: parts
-        ? TECHNOLOGIES.reduce((s, t) => s + (Number(parts[COLONNE_PART[t]] || 0) / 100) * galParMwhEnLParKwh(eauTechno[t].valeur), 0)
-        : null,
+      eau: ligneParts ? TECHNOLOGIES.reduce((s, t) => s + (parts[t]! / 100) * eauParTechnologie[t], 0) : null,
+      anneeEau: ligneParts ? Number(ligneParts.year) : null,
+      parts,
+      statutAdpe: facteurs?.adpe.statut ?? null,
+      statutPe: facteurs?.adpf.statut ?? null,
     };
   };
 
@@ -83,6 +93,7 @@ export function extraireMix(csvOwid: string, jsonBoavizta: string, hypotheses: H
     const v = valeurs(zone);
     const valeurOuMonde = (k: 'gwp' | 'adpe' | 'pe' | 'eau') => v[k] ?? monde[k]!;
     const mondiales = (['gwp', 'adpe', 'pe', 'eau'] as const).filter((k) => v[k] === null);
+    const eau = v.eau === null ? monde : v;
     return {
       zone,
       gwp_kg_par_kwh: valeurOuMonde('gwp'),
@@ -93,6 +104,12 @@ export function extraireMix(csvOwid: string, jsonBoavizta: string, hypotheses: H
       annee_owid: v.anneeGwp ?? monde.anneeGwp,
       source_id: 'owid_energie',
       sources: ['owid_energie', 'boavizta', 'hypotheses'],
+      detail: {
+        gwp: { annee: (v.anneeGwp ?? monde.anneeGwp)!, mondial: v.gwp === null },
+        adpe: { statutBoavizta: v.statutAdpe, mondial: v.adpe === null },
+        pe: { statutBoavizta: v.statutPe, mondial: v.pe === null },
+        eau: { annee: eau.anneeEau!, mondial: v.eau === null, parts: eau.parts, eauParTechnologie },
+      },
     };
   });
 }
