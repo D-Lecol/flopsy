@@ -3,3 +3,4 @@ node_modules
 # Fichiers téléchargés et transformés : regénérés par `npm run donnees`
 data/brut/*.csv
 data/propre/electricite_owid.json
+.idea
