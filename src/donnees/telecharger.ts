@@ -44,11 +44,17 @@ export async function telechargerSource(s: Source, forcer: boolean, precedente?:
   };
 }
 
-/** Récupère toutes les sources (dans l'ordre : certaines dépendent des précédentes) et écrit le manifeste. */
-export async function telechargerTout(sources: Source[], forcer = false): Promise<LigneManifeste[]> {
+/**
+ * Récupère toutes les sources (dans l'ordre : certaines dépendent des précédentes) et écrit le manifeste.
+ * `forcer` : true pour tout redemander, ou la liste des sources à redemander.
+ */
+export async function telechargerTout(sources: Source[], forcer: boolean | string[] = false): Promise<LigneManifeste[]> {
   const avant = await lireManifeste();
   const lignes: LigneManifeste[] = [];
-  for (const s of sources) lignes.push(await telechargerSource(s, forcer, avant.find((l) => l.id === s.id)));
+  for (const s of sources) {
+    const redemander = forcer === true || (Array.isArray(forcer) && forcer.includes(s.id));
+    lignes.push(await telechargerSource(s, redemander, avant.find((l) => l.id === s.id)));
+  }
   await ecrireJson(MANIFESTE, lignes);
   return lignes;
 }

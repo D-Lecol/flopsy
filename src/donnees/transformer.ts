@@ -9,7 +9,7 @@ import { equivalencesHypotheses, equivalencesImpactCo2, equivalencesOwid } from 
 import { completerFournisseurs, extraireFournisseurs } from './extraire/fournisseurs.js';
 import { lireHypotheses } from './extraire/hypotheses.js';
 import { extraireMix } from './extraire/mix.js';
-import { extraireModeles } from './extraire/modeles.js';
+import { actifsDansLeNom, extraireModeles } from './extraire/modeles.js';
 import { extraireElectriciteOwid } from './extraire/owid.js';
 import { extrairePrixEia, extrairePrixEurostat, extraireTauxDollarEuro } from './extraire/prix.js';
 import { cheminPropre, ecrireJson, lireJson, lireSourceBrute } from './fichiers.js';
@@ -43,17 +43,31 @@ export function controler(d: DonneesPropres): void {
   const verifier = (ok: boolean, message: string) => ok || erreurs.push(message);
   const fournisseurs = new Set(d.fournisseurs.map((f) => f.id));
   const zones = new Set(d.mix_electriques.map((m) => m.zone));
-  for (const f of d.fournisseurs) verifier(zones.has(f.pays), `pas de mix électrique pour le pays de ${f.id} (${f.pays})`);
+  const positif = (v: number | null) => v !== null && Number.isFinite(v) && v > 0;
+  for (const f of d.fournisseurs) {
+    verifier(zones.has(f.pays), `pas de mix électrique pour le pays de ${f.id} (${f.pays})`);
+    verifier(f.pue_bas >= 1 && f.pue_bas <= f.pue_haut, `PUE incohérent pour ${f.id} (${f.pue_bas} – ${f.pue_haut}) : il vaut au moins 1`);
+    verifier(f.wue_bas >= 0 && f.wue_bas <= f.wue_haut, `WUE incohérent pour ${f.id} (${f.wue_bas} – ${f.wue_haut})`);
+  }
   for (const m of d.modeles) {
     verifier(fournisseurs.has(m.fournisseur), `fournisseur inconnu pour ${m.nom} : ${m.fournisseur}`);
     verifier(m.params_actifs_bas > 0 && m.params_actifs_bas <= m.params_actifs_haut, `paramètres actifs incohérents : ${m.nom}`);
     verifier(m.params_actifs_haut <= m.params_total_haut, `plus de paramètres actifs que de paramètres : ${m.nom}`);
+    const t = m.detail.taille;
+    verifier(!(m.architecture === 'dense' && t.source === 'huggingface' && actifsDansLeNom(t.depot) !== null),
+      `${m.nom} est compté « dense » alors que son nom (${t.source === 'huggingface' ? t.depot : ''}) annonce des experts`);
+    verifier(m.prix_sortie_dollar_par_token === null || positif(m.prix_sortie_dollar_par_token), `prix de vente impossible pour ${m.nom} : ${m.prix_sortie_dollar_par_token}`);
+    verifier(m.tokens_par_seconde === null || positif(m.tokens_par_seconde), `vitesse impossible pour ${m.nom} : ${m.tokens_par_seconde} tokens/s`);
   }
   for (const c of d.constantes) verifier(Number.isFinite(c.valeur), `constante non numérique : ${c.cle}`);
   for (const m of d.mix_electriques) {
     const valeurs = [m.gwp_kg_par_kwh, m.adpe_kgsb_par_kwh, m.pe_mj_par_kwh, m.eau_l_par_kwh];
     verifier(valeurs.every((v) => Number.isFinite(v) && v >= 0), `valeurs incohérentes pour le mix de ${m.zone}`);
   }
+  for (const p of d.prix_electricite) verifier(positif(p.prix_eur_par_kwh), `prix de l’électricité impossible pour ${p.zone} : ${p.prix_eur_par_kwh} €/kWh`);
+  for (const s of d.scenarios) verifier(Number.isInteger(s.tokens) && s.tokens > 0, `usage « ${s.id} » sans tokens (${s.tokens})`);
+  // Une équivalence sert de diviseur : 0 donnerait « Infinity » à l'écran.
+  for (const e of d.equivalences) verifier(positif(e.valeur), `équivalence « ${e.cle} » nulle ou non numérique (${e.valeur})`);
   verifier(zones.has('WOR'), 'pas de mix mondial (WOR)');
   if (erreurs.length > 0) throw new Error(`données incohérentes :\n- ${erreurs.join('\n- ')}`);
 }

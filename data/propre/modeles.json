@@ -35,7 +35,8 @@
           "largeur": 5120,
           "intermediaire": 2304,
           "inutilisesMd": 575.21995776
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -70,7 +71,8 @@
         "parametres": 501267612352,
         "experts": {
           "methode": "nom"
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -103,7 +105,8 @@
         "source": "huggingface",
         "depot": "moondream/moondream3-preview",
         "parametres": 9268626928,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -112,9 +115,9 @@
     "fournisseur": "moondream",
     "nom": "moondream3.1-9b-a2b",
     "alias_de": null,
-    "architecture": "dense",
-    "params_actifs_bas": 9.273869808,
-    "params_actifs_haut": 9.273869808,
+    "architecture": "moe",
+    "params_actifs_bas": 2,
+    "params_actifs_haut": 2,
     "params_total_bas": 9.273869808,
     "params_total_haut": 9.273869808,
     "tokens_par_seconde": null,
@@ -136,7 +139,10 @@
         "source": "huggingface",
         "depot": "moondream/moondream3.1-9B-A2B",
         "parametres": 9273869808,
-        "experts": null
+        "experts": {
+          "methode": "nom"
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -145,9 +151,9 @@
     "fournisseur": "meta",
     "nom": "muse-spark-open",
     "alias_de": null,
-    "architecture": "dense",
-    "params_actifs_bas": 822.036529664,
-    "params_actifs_haut": 822.036529664,
+    "architecture": "moe",
+    "params_actifs_bas": 42,
+    "params_actifs_haut": 42,
     "params_total_bas": 822.036529664,
     "params_total_haut": 822.036529664,
     "tokens_par_seconde": null,
@@ -169,7 +175,10 @@
         "source": "huggingface",
         "depot": "meta-models/Muse-Spark-Open-816B-A42B",
         "parametres": 822036529664,
-        "experts": null
+        "experts": {
+          "methode": "nom"
+        },
+        "configLue": false
       },
       "vitesse": null
     }
@@ -210,7 +219,8 @@
           "largeur": 2048,
           "intermediaire": 1536,
           "inutilisesMd": 22.6492416
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -219,9 +229,9 @@
     "fournisseur": "stepfun",
     "nom": "step-5-preview",
     "alias_de": null,
-    "architecture": "dense",
-    "params_actifs_bas": 604.339504832,
-    "params_actifs_haut": 604.339504832,
+    "architecture": "moe",
+    "params_actifs_bas": 32.97463673599998,
+    "params_actifs_haut": 32.97463673599998,
     "params_total_bas": 604.339504832,
     "params_total_haut": 604.339504832,
     "tokens_par_seconde": null,
@@ -243,7 +253,16 @@
         "source": "huggingface",
         "depot": "stepfun-ai/Step-5-Preview",
         "parametres": 604339504832,
-        "experts": null
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 88,
+          "experts": 352,
+          "expertsActifs": 8,
+          "largeur": 4096,
+          "intermediaire": 1536,
+          "inutilisesMd": 571.364868096
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -482,7 +501,8 @@
           "largeur": 6144,
           "intermediaire": 2048,
           "inutilisesMd": 993.54673152
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -523,7 +543,8 @@
           "largeur": 2560,
           "intermediaire": 768,
           "inutilisesMd": 118.9085184
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -564,7 +585,8 @@
           "largeur": 5120,
           "intermediaire": 2304,
           "inutilisesMd": 575.21995776
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -605,7 +627,8 @@
           "largeur": 2048,
           "intermediaire": 512,
           "inutilisesMd": 31.20562176
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -646,7 +669,8 @@
           "largeur": 4096,
           "intermediaire": 1024,
           "inutilisesMd": 378.99730944
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -778,7 +802,8 @@
         "source": "huggingface",
         "depot": "ibm-granite/granite-4.2-8b",
         "parametres": 8791592960,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -819,7 +844,8 @@
           "largeur": 6144,
           "intermediaire": 2048,
           "inutilisesMd": 739.573235712
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -860,7 +886,8 @@
           "largeur": 2560,
           "intermediaire": 640,
           "inutilisesMd": 118.4366592
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -901,7 +928,8 @@
           "largeur": 4096,
           "intermediaire": 2048,
           "inutilisesMd": 302.99652096
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -942,7 +970,8 @@
           "largeur": 4096,
           "intermediaire": 2048,
           "inutilisesMd": 289.406976
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -975,7 +1004,8 @@
         "source": "huggingface",
         "depot": "tencent/Hy-MT2-1.8B",
         "parametres": 2038515712,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1016,7 +1046,8 @@
           "largeur": 2048,
           "intermediaire": 768,
           "inutilisesMd": 26.61285888
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1049,7 +1080,8 @@
         "source": "huggingface",
         "depot": "tencent/Hy-MT2-7B",
         "parametres": 8029540352,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1090,7 +1122,8 @@
           "largeur": 6144,
           "intermediaire": 2048,
           "inutilisesMd": 711.488176128
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1123,7 +1156,8 @@
         "source": "huggingface",
         "depot": "Qwen/Qwen3.8-27B",
         "parametres": 27781427952,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1197,7 +1231,8 @@
           "largeur": 8192,
           "intermediaire": 2048,
           "inutilisesMd": 2324.516831232
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1238,7 +1273,8 @@
           "largeur": 7168,
           "intermediaire": 3072,
           "inutilisesMd": 1548.188909568
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1271,7 +1307,8 @@
         "source": "huggingface",
         "depot": "LiquidAI/LFM2.5-2.6B",
         "parametres": 2697198592,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1306,7 +1343,8 @@
         "parametres": 31577937344,
         "experts": {
           "methode": "nom"
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1339,7 +1377,8 @@
         "source": "huggingface",
         "depot": "meta-models/Muse-Glimmer-30B",
         "parametres": 29776626688,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1380,7 +1419,8 @@
           "largeur": 4096,
           "intermediaire": 2048,
           "inutilisesMd": 276.824064
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1421,7 +1461,8 @@
           "largeur": 4096,
           "intermediaire": 2048,
           "inutilisesMd": 264.241152
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1495,7 +1536,8 @@
           "largeur": 2560,
           "intermediaire": 768,
           "inutilisesMd": 121.88123136
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1569,7 +1611,8 @@
           "largeur": 6144,
           "intermediaire": 3072,
           "inutilisesMd": 934.281216
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1709,7 +1752,8 @@
           "largeur": 4096,
           "intermediaire": 1536,
           "inutilisesMd": 277.83069696
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1783,7 +1827,8 @@
           "largeur": 6144,
           "intermediaire": 2048,
           "inutilisesMd": 711.488176128
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1824,7 +1869,8 @@
           "largeur": 7168,
           "intermediaire": 2048,
           "inutilisesMd": 993.54673152
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1890,7 +1936,8 @@
         "source": "huggingface",
         "depot": "nvidia/Nemotron-3.5-Content-Safety",
         "parametres": 4300079472,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1925,7 +1972,8 @@
         "parametres": 560524578816,
         "experts": {
           "methode": "nom"
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -1934,9 +1982,9 @@
     "fournisseur": "stepfun",
     "nom": "step-3.7-flash",
     "alias_de": null,
-    "architecture": "dense",
-    "params_actifs_bas": 201.36531616,
-    "params_actifs_haut": 201.36531616,
+    "architecture": "moe",
+    "params_actifs_bas": 16.396509759999986,
+    "params_actifs_haut": 16.396509759999986,
     "params_total_bas": 201.36531616,
     "params_total_haut": 201.36531616,
     "tokens_par_seconde": null,
@@ -1958,7 +2006,16 @@
         "source": "huggingface",
         "depot": "stepfun-ai/Step-3.7-Flash",
         "parametres": 201365316160,
-        "experts": null
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 42,
+          "experts": 288,
+          "expertsActifs": 8,
+          "largeur": 4096,
+          "intermediaire": 1280,
+          "inutilisesMd": 184.9688064
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -2098,7 +2155,8 @@
           "largeur": 2048,
           "intermediaire": 512,
           "inutilisesMd": 31.20562176
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -2131,7 +2189,8 @@
         "source": "huggingface",
         "depot": "Qwen/Qwen3.6-27B",
         "parametres": 27781427952,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -2238,7 +2297,8 @@
           "largeur": 7168,
           "intermediaire": 3072,
           "inutilisesMd": 1548.188909568
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -2279,7 +2339,8 @@
           "largeur": 4096,
           "intermediaire": 2048,
           "inutilisesMd": 276.824064
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -2320,7 +2381,8 @@
           "largeur": 4096,
           "intermediaire": 1536,
           "inutilisesMd": 277.83069696
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -2361,7 +2423,8 @@
           "largeur": 6144,
           "intermediaire": 2048,
           "inutilisesMd": 993.54673152
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -2402,7 +2465,8 @@
           "largeur": 4096,
           "intermediaire": 2048,
           "inutilisesMd": 299.573968896
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -2443,7 +2507,8 @@
           "largeur": 7168,
           "intermediaire": 2048,
           "inutilisesMd": 993.54673152
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -2517,7 +2582,8 @@
           "largeur": 6144,
           "intermediaire": 2048,
           "inutilisesMd": 711.488176128
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -2552,7 +2618,8 @@
         "parametres": 25805936206,
         "experts": {
           "methode": "nom"
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -2585,7 +2652,8 @@
         "source": "huggingface",
         "depot": "google/gemma-4-31B-it",
         "parametres": 31273088876,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -2618,7 +2686,8 @@
         "source": "huggingface",
         "depot": "RekaAI/reka-edge-2603",
         "parametres": 7128509568,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -2659,7 +2728,8 @@
           "largeur": 3072,
           "intermediaire": 1536,
           "inutilisesMd": 217.659211776
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -2766,7 +2836,8 @@
           "largeur": 4096,
           "intermediaire": 2048,
           "inutilisesMd": 112.340238336
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -2801,7 +2872,8 @@
         "parametres": 123611012096,
         "experts": {
           "methode": "nom"
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -2834,7 +2906,8 @@
         "source": "huggingface",
         "depot": "Qwen/Qwen3.5-9B",
         "parametres": 9653104368,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -2974,7 +3047,8 @@
           "largeur": 2048,
           "intermediaire": 512,
           "inutilisesMd": 31.20562176
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3007,7 +3081,8 @@
         "source": "huggingface",
         "depot": "Qwen/Qwen3.5-27B",
         "parametres": 27781427952,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3048,7 +3123,8 @@
           "largeur": 3072,
           "intermediaire": 1024,
           "inutilisesMd": 112.340238336
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3155,7 +3231,8 @@
           "largeur": 4096,
           "intermediaire": 1024,
           "inutilisesMd": 378.99730944
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3196,7 +3273,8 @@
           "largeur": 3072,
           "intermediaire": 1536,
           "inutilisesMd": 217.659211776
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3237,7 +3315,8 @@
           "largeur": 6144,
           "intermediaire": 2048,
           "inutilisesMd": 711.488176128
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3311,7 +3390,8 @@
           "largeur": 2048,
           "intermediaire": 512,
           "inutilisesMd": 75.799461888
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3320,9 +3400,9 @@
     "fournisseur": "stepfun",
     "nom": "step-3.5-flash",
     "alias_de": null,
-    "architecture": "dense",
-    "params_actifs_bas": 199.384301376,
-    "params_actifs_haut": 199.384301376,
+    "architecture": "moe",
+    "params_actifs_bas": 14.41549497599999,
+    "params_actifs_haut": 14.41549497599999,
     "params_total_bas": 199.384301376,
     "params_total_haut": 199.384301376,
     "tokens_par_seconde": null,
@@ -3344,7 +3424,16 @@
         "source": "huggingface",
         "depot": "stepfun-ai/Step-3.5-Flash",
         "parametres": 199384301376,
-        "experts": null
+        "experts": {
+          "methode": "config",
+          "couchesExperts": 42,
+          "experts": 288,
+          "expertsActifs": 8,
+          "largeur": 4096,
+          "intermediaire": 1280,
+          "inutilisesMd": 184.9688064
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3385,7 +3474,8 @@
           "largeur": 7168,
           "intermediaire": 2048,
           "inutilisesMd": 993.54673152
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3426,7 +3516,8 @@
           "largeur": 2048,
           "intermediaire": 1536,
           "inutilisesMd": 26.61285888
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3467,7 +3558,8 @@
           "largeur": 3072,
           "intermediaire": 1536,
           "inutilisesMd": 217.659211776
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3508,7 +3600,8 @@
           "largeur": 5120,
           "intermediaire": 1536,
           "inutilisesMd": 322.7516928
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3576,7 +3669,8 @@
         "parametres": 31577937344,
         "experts": {
           "methode": "nom"
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3675,7 +3769,8 @@
         "source": "huggingface",
         "depot": "mistralai/Devstral-2-123B-Instruct-2512",
         "parametres": 125025988608,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3716,7 +3811,8 @@
           "largeur": 4096,
           "intermediaire": 1408,
           "inutilisesMd": 93.4281216
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3749,7 +3845,8 @@
         "source": "huggingface",
         "depot": "mistralai/Ministral-3-14B-Instruct-2512",
         "parametres": 13945031680,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3782,7 +3879,8 @@
         "source": "huggingface",
         "depot": "mistralai/Ministral-3-8B-Instruct-2512",
         "parametres": 8918026240,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3815,7 +3913,8 @@
         "source": "huggingface",
         "depot": "mistralai/Ministral-3-3B-Instruct-2512",
         "parametres": 3849090048,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3856,7 +3955,8 @@
           "largeur": 7168,
           "intermediaire": 2048,
           "inutilisesMd": 644.396089344
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3963,7 +4063,8 @@
           "largeur": 7168,
           "intermediaire": 2048,
           "inutilisesMd": 993.54673152
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -3996,7 +4097,8 @@
         "source": "huggingface",
         "depot": "mistralai/Voxtral-Small-24B-2507",
         "parametres": 24261800960,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4037,7 +4139,8 @@
           "largeur": 2880,
           "intermediaire": 2880,
           "inutilisesMd": 16.7215104
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4078,7 +4181,8 @@
           "largeur": 3072,
           "intermediaire": 1536,
           "inutilisesMd": 217.659211776
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4144,7 +4248,8 @@
         "source": "huggingface",
         "depot": "Qwen/Qwen3-VL-8B-Instruct",
         "parametres": 8767123696,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4185,7 +4290,8 @@
           "largeur": 2048,
           "intermediaire": 768,
           "inutilisesMd": 27.17908992
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4226,7 +4332,8 @@
           "largeur": 2048,
           "intermediaire": 768,
           "inutilisesMd": 27.17908992
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4300,7 +4407,8 @@
           "largeur": 5120,
           "intermediaire": 1536,
           "inutilisesMd": 322.7516928
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4374,7 +4482,8 @@
           "largeur": 7168,
           "intermediaire": 2048,
           "inutilisesMd": 644.396089344
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4407,7 +4516,8 @@
         "source": "huggingface",
         "depot": "thedrummer/cydonia-24b-v4.1",
         "parametres": 23572403200,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4448,7 +4558,8 @@
           "largeur": 4096,
           "intermediaire": 1536,
           "inutilisesMd": 212.90287104
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4489,7 +4600,8 @@
           "largeur": 7168,
           "intermediaire": 2048,
           "inutilisesMd": 644.396089344
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4530,7 +4642,8 @@
           "largeur": 2048,
           "intermediaire": 512,
           "inutilisesMd": 75.799461888
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4571,7 +4684,8 @@
           "largeur": 7168,
           "intermediaire": 2048,
           "inutilisesMd": 993.54673152
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4604,7 +4718,8 @@
         "source": "huggingface",
         "depot": "NousResearch/Hermes-4-405B",
         "parametres": 405853388800,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4645,7 +4760,8 @@
           "largeur": 7168,
           "intermediaire": 2048,
           "inutilisesMd": 644.396089344
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4686,7 +4802,8 @@
           "largeur": 4096,
           "intermediaire": 1408,
           "inutilisesMd": 93.4281216
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4826,7 +4943,8 @@
           "largeur": 2880,
           "intermediaire": 2880,
           "inutilisesMd": 111.0786048
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4867,7 +4985,8 @@
           "largeur": 2880,
           "intermediaire": 2880,
           "inutilisesMd": 16.7215104
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4941,7 +5060,8 @@
           "largeur": 2048,
           "intermediaire": 768,
           "inutilisesMd": 27.17908992
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -4982,7 +5102,8 @@
           "largeur": 2048,
           "intermediaire": 768,
           "inutilisesMd": 27.17908992
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -5023,7 +5144,8 @@
           "largeur": 5120,
           "intermediaire": 1536,
           "inutilisesMd": 322.7516928
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -5064,7 +5186,8 @@
           "largeur": 4096,
           "intermediaire": 1408,
           "inutilisesMd": 95.50430208
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -5105,7 +5228,8 @@
           "largeur": 4096,
           "intermediaire": 1536,
           "inutilisesMd": 212.90287104
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -5146,7 +5270,8 @@
           "largeur": 6144,
           "intermediaire": 2560,
           "inutilisesMd": 444.68011008
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -5179,7 +5304,8 @@
         "source": "huggingface",
         "depot": "ByteDance-Seed/UI-TARS-1.5-7B",
         "parametres": 8292166656,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -5253,7 +5379,8 @@
           "largeur": 4096,
           "intermediaire": 1536,
           "inutilisesMd": 212.90287104
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -5294,7 +5421,8 @@
           "largeur": 7168,
           "intermediaire": 2048,
           "inutilisesMd": 993.54673152
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -5327,7 +5455,8 @@
         "source": "huggingface",
         "depot": "cognitivecomputations/Dolphin-Mistral-24B-Venice-Edition",
         "parametres": 24011361280,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -5368,7 +5497,8 @@
           "largeur": 4096,
           "intermediaire": 3072,
           "inutilisesMd": 67.645734912
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -5401,7 +5531,8 @@
         "source": "huggingface",
         "depot": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
         "parametres": 24011361280,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -5541,7 +5672,8 @@
           "largeur": 7168,
           "intermediaire": 2048,
           "inutilisesMd": 644.396089344
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -5574,7 +5706,8 @@
         "source": "huggingface",
         "depot": "meta-llama/Llama-Guard-4-12B",
         "parametres": 12001097216,
-        "experts": null
+        "experts": null,
+        "configLue": false
       },
       "vitesse": null
     }
@@ -5615,7 +5748,8 @@
           "largeur": 2048,
           "intermediaire": 768,
           "inutilisesMd": 27.17908992
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -5648,7 +5782,8 @@
         "source": "huggingface",
         "depot": "Qwen/Qwen3-14B",
         "parametres": 14768307200,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -5681,7 +5816,8 @@
         "source": "huggingface",
         "depot": "Qwen/Qwen3-32B",
         "parametres": 32762123264,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -5789,9 +5925,9 @@
     "fournisseur": "meta-llama",
     "nom": "llama-4-maverick",
     "alias_de": null,
-    "architecture": "dense",
-    "params_actifs_bas": 401.583781376,
-    "params_actifs_haut": 401.583781376,
+    "architecture": "moe",
+    "params_actifs_bas": 17,
+    "params_actifs_haut": 17,
     "params_total_bas": 401.583781376,
     "params_total_haut": 401.583781376,
     "tokens_par_seconde": null,
@@ -5813,7 +5949,10 @@
         "source": "huggingface",
         "depot": "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
         "parametres": 401583781376,
-        "experts": null
+        "experts": {
+          "methode": "nom"
+        },
+        "configLue": false
       },
       "vitesse": null
     }
@@ -5822,9 +5961,9 @@
     "fournisseur": "meta-llama",
     "nom": "llama-4-scout",
     "alias_de": null,
-    "architecture": "dense",
-    "params_actifs_bas": 108.641793536,
-    "params_actifs_haut": 108.641793536,
+    "architecture": "moe",
+    "params_actifs_bas": 17,
+    "params_actifs_haut": 17,
     "params_total_bas": 108.641793536,
     "params_total_haut": 108.641793536,
     "tokens_par_seconde": null,
@@ -5846,7 +5985,10 @@
         "source": "huggingface",
         "depot": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
         "parametres": 108641793536,
-        "experts": null
+        "experts": {
+          "methode": "nom"
+        },
+        "configLue": false
       },
       "vitesse": null
     }
@@ -5887,7 +6029,8 @@
           "largeur": 7168,
           "intermediaire": 2048,
           "inutilisesMd": 644.396089344
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -5920,7 +6063,8 @@
         "source": "huggingface",
         "depot": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
         "parametres": 24011361280,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -5953,7 +6097,8 @@
         "source": "huggingface",
         "depot": "google/gemma-3-4b-it",
         "parametres": 4300079472,
-        "experts": null
+        "experts": null,
+        "configLue": false
       },
       "vitesse": null
     }
@@ -5986,7 +6131,8 @@
         "source": "huggingface",
         "depot": "google/gemma-3-12b-it",
         "parametres": 12187325040,
-        "experts": null
+        "experts": null,
+        "configLue": false
       },
       "vitesse": null
     }
@@ -6019,7 +6165,8 @@
         "source": "huggingface",
         "depot": "CohereForAI/c4ai-command-a-03-2025",
         "parametres": 111057580032,
-        "experts": null
+        "experts": null,
+        "configLue": false
       },
       "vitesse": null
     }
@@ -6052,7 +6199,8 @@
         "source": "huggingface",
         "depot": "RekaAI/reka-flash-3",
         "parametres": 20905482240,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -6085,7 +6233,8 @@
         "source": "huggingface",
         "depot": "google/gemma-3-27b-it",
         "parametres": 27432406640,
-        "experts": null
+        "experts": null,
+        "configLue": false
       },
       "vitesse": null
     }
@@ -6118,7 +6267,8 @@
         "source": "huggingface",
         "depot": "TheDrummer/Skyfall-36B-v2",
         "parametres": 36910535680,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -6151,7 +6301,8 @@
         "source": "huggingface",
         "depot": "Qwen/Qwen2.5-VL-72B-Instruct",
         "parametres": 73410777344,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -6184,7 +6335,8 @@
         "source": "huggingface",
         "depot": "mistralai/Mistral-Small-24B-Instruct-2501",
         "parametres": 23572403200,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -6225,7 +6377,8 @@
           "largeur": 6144,
           "intermediaire": 9216,
           "inutilisesMd": 407.6863488
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -6258,7 +6411,8 @@
         "source": "huggingface",
         "depot": "microsoft/phi-4",
         "parametres": 14659507200,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -6299,7 +6453,8 @@
           "largeur": 7168,
           "intermediaire": 2048,
           "inutilisesMd": 644.396089344
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }
@@ -6332,7 +6487,8 @@
         "source": "huggingface",
         "depot": "meta-llama/Llama-3.3-70B-Instruct",
         "parametres": 70553706496,
-        "experts": null
+        "experts": null,
+        "configLue": false
       },
       "vitesse": null
     }
@@ -6398,7 +6554,8 @@
         "source": "huggingface",
         "depot": "Qwen/Qwen2.5-Coder-32B-Instruct",
         "parametres": 32763876352,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -6431,7 +6588,8 @@
         "source": "huggingface",
         "depot": "TheDrummer/UnslopNemo-12B-v4.1",
         "parametres": 12247782400,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -6464,7 +6622,8 @@
         "source": "huggingface",
         "depot": "anthracite-org/magnum-v4-72b",
         "parametres": 72706203648,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -6497,7 +6656,8 @@
         "source": "huggingface",
         "depot": "Qwen/Qwen2.5-7B-Instruct",
         "parametres": 7615616512,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -6530,7 +6690,8 @@
         "source": "huggingface",
         "depot": "meta-llama/Llama-3.2-1B-Instruct",
         "parametres": 1235814400,
-        "experts": null
+        "experts": null,
+        "configLue": false
       },
       "vitesse": null
     }
@@ -6563,7 +6724,8 @@
         "source": "huggingface",
         "depot": "meta-llama/Llama-3.2-3B-Instruct",
         "parametres": 3212749824,
-        "experts": null
+        "experts": null,
+        "configLue": false
       },
       "vitesse": null
     }
@@ -6596,7 +6758,8 @@
         "source": "huggingface",
         "depot": "Qwen/Qwen2.5-72B-Instruct",
         "parametres": 72706203648,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -6629,7 +6792,8 @@
         "source": "huggingface",
         "depot": "NousResearch/Hermes-3-Llama-3.1-70B",
         "parametres": 70553706496,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -6662,7 +6826,8 @@
         "source": "huggingface",
         "depot": "NousResearch/Hermes-3-Llama-3.1-405B",
         "parametres": 405853388800,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -6695,7 +6860,8 @@
         "source": "huggingface",
         "depot": "Sao10K/L3-8B-Lunaris-v1",
         "parametres": 8030261248,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -6761,7 +6927,8 @@
         "source": "huggingface",
         "depot": "meta-llama/Meta-Llama-3.1-70B-Instruct",
         "parametres": 70553706496,
-        "experts": null
+        "experts": null,
+        "configLue": false
       },
       "vitesse": null
     }
@@ -6794,7 +6961,8 @@
         "source": "huggingface",
         "depot": "meta-llama/Meta-Llama-3.1-8B-Instruct",
         "parametres": 8030261248,
-        "experts": null
+        "experts": null,
+        "configLue": false
       },
       "vitesse": null
     }
@@ -6827,7 +6995,8 @@
         "source": "huggingface",
         "depot": "mistralai/Mistral-Nemo-Instruct-2407",
         "parametres": 12247782400,
-        "experts": null
+        "experts": null,
+        "configLue": true
       },
       "vitesse": null
     }
@@ -6926,7 +7095,8 @@
         "source": "huggingface",
         "depot": "google/gemma-2-27b-it",
         "parametres": 27227128320,
-        "experts": null
+        "experts": null,
+        "configLue": false
       },
       "vitesse": null
     }
@@ -7033,7 +7203,8 @@
           "largeur": 6144,
           "intermediaire": 16384,
           "inutilisesMd": 101.468602368
-        }
+        },
+        "configLue": true
       },
       "vitesse": null
     }

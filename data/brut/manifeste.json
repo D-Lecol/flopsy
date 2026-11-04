@@ -2,10 +2,10 @@
   {
     "id": "hypotheses",
     "url": "data/hypotheses.json",
-    "fichier": "/Users/colin/Documents/ecologits-ts/data/hypotheses.json",
-    "octets": 14222,
-    "sha256": "e7095a978e17da91590c4933088f27949abf5bb18866e5b5ae0c5e2ba5fd467b",
-    "telechargeLe": "2026-11-04T14:09:39.831Z"
+    "fichier": "C:\\Users\\colin\\WebstormProjects\\flopsy-2\\data\\hypotheses.json",
+    "octets": 14585,
+    "sha256": "ad8db5cb28a41c8c39d64ca6f2b4ae86ce5b89d57667cb20f105b2a3d6c570c6",
+    "telechargeLe": "2026-11-04T21:10:07.929Z"
   },
   {
     "id": "owid_energie",
@@ -19,9 +19,9 @@
     "id": "boavizta",
     "url": "https://api.boavizta.org/v1/cloud/instance",
     "fichier": "boavizta.json",
-    "octets": 25480,
-    "sha256": "a8fab229242c314c0bfeec45be01add0b7c3179b638da365285502588491fd4e",
-    "telechargeLe": "2026-11-02T12:46:32.861Z"
+    "octets": 27069,
+    "sha256": "638ab4cb574e78fe41ddfc852508efb528fc45ae50b2f65884ed871e6de18c1c",
+    "telechargeLe": "2026-11-04T21:10:08.306Z"
   },
   {
     "id": "tableur_modeles",
@@ -51,25 +51,25 @@
     "id": "openrouter_vitesses",
     "url": "https://openrouter.ai/api/v1/models/{modele}/endpoints",
     "fichier": "openrouter-vitesses.json",
-    "octets": 150741,
-    "sha256": "693d3b7dfb9bd67d4e53b75de6b55582e2e5738f52fa941f98d99665441ad0ba",
-    "telechargeLe": "2026-11-02T12:54:22.793Z"
+    "octets": 158309,
+    "sha256": "76aeeefbdf58560e420bda65aae7524411845d0b1559f7de460e85957e9eb735",
+    "telechargeLe": "2026-11-04T21:10:10.213Z"
   },
   {
     "id": "huggingface",
     "url": "https://huggingface.co/api/models/{modele}",
     "fichier": "huggingface.json",
-    "octets": 44644,
-    "sha256": "48b8235477d5e96aec83f1290511fa4aa502efbba1e299239532a3439532b579",
-    "telechargeLe": "2026-11-02T12:52:29.088Z"
+    "octets": 45352,
+    "sha256": "418be9bd0338fb3a2dd310df1d906e4477cd3644889e8251a3577155ae0a507a",
+    "telechargeLe": "2026-11-04T21:10:15.705Z"
   },
   {
     "id": "impactco2",
     "url": "https://impactco2.fr/api/v1",
     "fichier": "impactco2.json",
-    "octets": 32872,
-    "sha256": "04726f9163615da544992f8d2a2cbb0296d5ab54151580d3667191ebd41026b3",
-    "telechargeLe": "2026-11-02T12:46:42.524Z"
+    "octets": 34284,
+    "sha256": "c96ab25018102b2d87f64ebb2a893369f9ebf778b36f5b34600fc36a328e491b",
+    "telechargeLe": "2026-11-04T21:10:15.705Z"
   },
   {
     "id": "eurostat_electricite",
@@ -83,16 +83,16 @@
     "id": "eia_electricite",
     "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
     "fichier": "eia-electricite.html",
-    "octets": 105640,
-    "sha256": "355f1f08eea792f61ff9bf6c503e7332f20fba5831f3e11179ec7f24879c047c",
-    "telechargeLe": "2026-11-04T14:09:40.265Z"
+    "octets": 106557,
+    "sha256": "6e228feb087269a83f4b75822b4f52764448b06f3ca55bb01d8fc9a1d91beee1",
+    "telechargeLe": "2026-11-04T21:10:15.706Z"
   },
   {
     "id": "bce_change",
     "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=1&format=csvdata",
     "fichier": "bce-change.csv",
     "octets": 534,
-    "sha256": "de6af13d556098a48cbff91982f62f6abc9a88b4a9fb04d2b16382bb3ad17eff",
-    "telechargeLe": "2026-11-04T14:09:40.377Z"
+    "sha256": "558ef2fb7ef12cecbdb192fda84f299482a3b08f8cfcf7254419629794b2f73a",
+    "telechargeLe": "2026-11-04T21:10:15.831Z"
   }
 ]

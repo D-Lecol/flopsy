@@ -90,7 +90,8 @@ async function vitessesOpenRouter(lire: (id: string) => Promise<string>): Promis
 /** Champs de config.json utiles pour compter les paramètres actifs d'un modèle à experts (MoE). */
 export const CHAMPS_CONFIG = [
   'model_type', 'num_hidden_layers', 'hidden_size', 'intermediate_size', 'moe_intermediate_size',
-  'num_local_experts', 'n_routed_experts', 'num_experts', 'num_experts_per_tok', 'num_experts_per_token', 'moe_topk', 'n_shared_experts', 'first_k_dense_replace',
+  'num_local_experts', 'n_routed_experts', 'num_experts', 'moe_num_experts', 'num_experts_per_tok', 'num_experts_per_token', 'moe_topk', 'moe_top_k',
+  'n_shared_experts', 'first_k_dense_replace', 'moe_layers_enum',
   'decoder_sparse_step', 'mlp_only_layers', 'num_nextn_predict_layers', 'mtp_num_layers',
 ] as const;
 

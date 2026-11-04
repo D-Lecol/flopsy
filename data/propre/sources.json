@@ -6,8 +6,8 @@
     "page": "https://ecologits.ai/latest/methodology/llm_inference/",
     "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
     "version": "récupéré le 2026-11-04",
-    "sha256": "e7095a978e17da91590c4933088f27949abf5bb18866e5b5ae0c5e2ba5fd467b",
-    "telecharge_le": "2026-11-04T14:09:39.831Z"
+    "sha256": "ad8db5cb28a41c8c39d64ca6f2b4ae86ce5b89d57667cb20f105b2a3d6c570c6",
+    "telecharge_le": "2026-11-04T21:10:07.929Z"
   },
   {
     "id": "owid_energie",
@@ -25,9 +25,9 @@
     "url": "https://api.boavizta.org/v1/cloud/instance",
     "page": "https://doc.api.boavizta.org/",
     "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
-    "version": "récupéré le 2026-11-02",
-    "sha256": "a8fab229242c314c0bfeec45be01add0b7c3179b638da365285502588491fd4e",
-    "telecharge_le": "2026-11-02T12:46:32.861Z"
+    "version": "récupéré le 2026-11-04",
+    "sha256": "638ab4cb574e78fe41ddfc852508efb528fc45ae50b2f65884ed871e6de18c1c",
+    "telecharge_le": "2026-11-04T21:10:08.306Z"
   },
   {
     "id": "tableur_modeles",
@@ -65,9 +65,9 @@
     "url": "https://openrouter.ai/api/v1/models/{modele}/endpoints",
     "page": "https://openrouter.ai/docs/api-reference/list-endpoints-for-a-model",
     "licence": "Conditions d’utilisation OpenRouter",
-    "version": "récupéré le 2026-11-02",
-    "sha256": "693d3b7dfb9bd67d4e53b75de6b55582e2e5738f52fa941f98d99665441ad0ba",
-    "telecharge_le": "2026-11-02T12:54:22.793Z"
+    "version": "récupéré le 2026-11-04",
+    "sha256": "76aeeefbdf58560e420bda65aae7524411845d0b1559f7de460e85957e9eb735",
+    "telecharge_le": "2026-11-04T21:10:10.213Z"
   },
   {
     "id": "huggingface",
@@ -75,9 +75,9 @@
     "url": "https://huggingface.co/api/models/{modele}",
     "page": "https://huggingface.co/docs/hub/api",
     "licence": "Métadonnées publiques ; licence propre à chaque modèle",
-    "version": "récupéré le 2026-11-02",
-    "sha256": "48b8235477d5e96aec83f1290511fa4aa502efbba1e299239532a3439532b579",
-    "telecharge_le": "2026-11-02T12:52:29.088Z"
+    "version": "récupéré le 2026-11-04",
+    "sha256": "418be9bd0338fb3a2dd310df1d906e4477cd3644889e8251a3577155ae0a507a",
+    "telecharge_le": "2026-11-04T21:10:15.705Z"
   },
   {
     "id": "impactco2",
@@ -85,9 +85,9 @@
     "url": "https://impactco2.fr/api/v1",
     "page": "https://impactco2.fr/",
     "licence": "Données ADEME (voir les conditions d’Impact CO2)",
-    "version": "récupéré le 2026-11-02",
-    "sha256": "04726f9163615da544992f8d2a2cbb0296d5ab54151580d3667191ebd41026b3",
-    "telecharge_le": "2026-11-02T12:46:42.524Z"
+    "version": "récupéré le 2026-11-04",
+    "sha256": "c96ab25018102b2d87f64ebb2a893369f9ebf778b36f5b34600fc36a328e491b",
+    "telecharge_le": "2026-11-04T21:10:15.705Z"
   },
   {
     "id": "eurostat_electricite",
@@ -106,8 +106,8 @@
     "page": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
     "licence": "Domaine public (gouvernement des États-Unis)",
     "version": "récupéré le 2026-11-04",
-    "sha256": "355f1f08eea792f61ff9bf6c503e7332f20fba5831f3e11179ec7f24879c047c",
-    "telecharge_le": "2026-11-04T14:09:40.265Z"
+    "sha256": "6e228feb087269a83f4b75822b4f52764448b06f3ca55bb01d8fc9a1d91beee1",
+    "telecharge_le": "2026-11-04T21:10:15.706Z"
   },
   {
     "id": "bce_change",
@@ -116,7 +116,7 @@
     "page": "https://data.ecb.europa.eu/data/datasets/EXR",
     "licence": "Réutilisation libre avec mention de la source (BCE)",
     "version": "récupéré le 2026-11-04",
-    "sha256": "de6af13d556098a48cbff91982f62f6abc9a88b4a9fb04d2b16382bb3ad17eff",
-    "telecharge_le": "2026-11-04T14:09:40.377Z"
+    "sha256": "558ef2fb7ef12cecbdb192fda84f299482a3b08f8cfcf7254419629794b2f73a",
+    "telecharge_le": "2026-11-04T21:10:15.831Z"
   }
 ]

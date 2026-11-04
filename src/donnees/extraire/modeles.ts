@@ -94,21 +94,48 @@ const nombre = (v: unknown): number | null => {
   return v !== undefined && v !== null && Number.isFinite(n) ? n : null;
 };
 
-/** « Qwen3-235B-A22B » → 22 (milliards de paramètres actifs indiqués dans le nom). */
-const actifsDansLeNom = (nom: string) => nombre(/[-_]A(\d+(?:\.\d+)?)B\b/i.exec(nom)?.[1]);
+/**
+ * Paramètres actifs indiqués dans le nom du modèle, en milliards :
+ * « Qwen3-235B-A22B » → 22 ; « Llama-4-Maverick-17B-128E » → 17 (17 milliards actifs, 128 experts).
+ */
+export const actifsDansLeNom = (nom: string) =>
+  nombre(/[-_]A(\d+(?:\.\d+)?)B\b/i.exec(nom)?.[1] ?? /[-_](\d+(?:\.\d+)?)B-\d+E\b/i.exec(nom)?.[1]);
+
+/** Nombre de couches à experts listées explicitement (« 3,4,5,… » ou [3, 4, 5…]), ou null. */
+const listeDeCouches = (v: unknown): number | null => {
+  const liste = Array.isArray(v) ? v : typeof v === 'string' ? v.split(',') : null;
+  if (!liste) return null;
+  const couches = liste.map((x) => (typeof x === 'string' && x.trim() === '' ? NaN : Number(x)));
+  // Une liste mal formée (valeur non entière) : on ne s'en sert pas.
+  if (couches.length === 0 || !couches.every(Number.isInteger)) return null;
+  return new Set(couches).size;
+};
 
 /**
  * Paramètres actifs d'un modèle à experts : total moins les experts non utilisés pour un token.
  * Un expert est un bloc SwiGLU (3 matrices hidden × intermediate) ; il y en a (experts − experts actifs)
  * d'inutilisés dans chaque couche à experts. Les couches de prédiction multi-token (MTP), qui ne servent
  * pas à générer, sont comptées comme des couches à experts : leurs experts sont alors tous retirés du compte.
+ * Si la config liste elle-même ses couches à experts (`moe_layers_enum`), cette liste fait foi ; ses couches MTP
+ * n'y sont pas et restent comptées comme actives (Step-3.5-Flash : 14,4 Md au lieu des ~11 publiés), donc
+ * l'impact est un peu surestimé, jamais sous-estimé.
  * Une architecture inhabituelle (calcul impossible) laisse le modèle de côté plutôt que de deviner.
+ * Sans config.json (dépôt protégé : `config` vaut null), seul le nom peut annoncer des experts.
  * Renvoie null pour un modèle dense, undefined si on ne sait pas compter.
  */
-export function compterActifs(totalMd: number, config: Config, nom: string): { actifs: number; calcul: CalculExperts } | null | undefined {
-  const experts = nombre(config.num_local_experts ?? config.n_routed_experts ?? config.num_experts);
-  if (!experts || experts <= 1) return null;
-  const actifs = nombre(config.num_experts_per_tok ?? config.num_experts_per_token ?? config.moe_topk);
+export function compterActifs(totalMd: number, config: Config | null, nom: string): { actifs: number; calcul: CalculExperts } | null | undefined {
+  const parLeNom = () => {
+    const dansLeNom = actifsDansLeNom(nom);
+    return dansLeNom === null ? undefined : { actifs: dansLeNom, calcul: { methode: 'nom' as const } };
+  };
+  if (config === null) return parLeNom() ?? null;
+  const experts = nombre(config.num_local_experts ?? config.n_routed_experts ?? config.num_experts ?? config.moe_num_experts);
+  if (!experts || experts <= 1) {
+    // La config parle d'experts sans dire combien : on ne sait pas compter, ce n'est pas pour autant un modèle dense.
+    const indiceExperts = config.moe_intermediate_size !== undefined || actifsDansLeNom(nom) !== null;
+    return indiceExperts ? parLeNom() : null;
+  }
+  const actifs = nombre(config.num_experts_per_tok ?? config.num_experts_per_token ?? config.moe_topk ?? config.moe_top_k);
   const couches = nombre(config.num_hidden_layers);
   const largeur = nombre(config.hidden_size);
   const intermediaire = nombre(config.moe_intermediate_size ?? config.intermediate_size);
@@ -116,19 +143,18 @@ export function compterActifs(totalMd: number, config: Config, nom: string): { a
     const pas = nombre(config.decoder_sparse_step) ?? 1;
     const sansExperts = (nombre(config.first_k_dense_replace) ?? 0) + (Array.isArray(config.mlp_only_layers) ? config.mlp_only_layers.length : 0);
     const mtp = nombre(config.num_nextn_predict_layers ?? config.mtp_num_layers) ?? 0;
-    const couchesExperts = Math.floor(couches / pas) - sansExperts + mtp;
+    const couchesExperts = listeDeCouches(config.moe_layers_enum) ?? Math.floor(couches / pas) - sansExperts + mtp;
     const inutilisesMd = (couchesExperts * Math.max(experts - actifs, 0) * 3 * largeur * intermediaire) / 1e9;
     const resultat = totalMd - inutilisesMd;
     if (resultat > 0 && resultat < totalMd) {
       return { actifs: resultat, calcul: { methode: 'config', couchesExperts, experts, expertsActifs: actifs, largeur, intermediaire, inutilisesMd } };
     }
   }
-  const dansLeNom = actifsDansLeNom(nom);
-  return dansLeNom === null ? undefined : { actifs: dansLeNom, calcul: { methode: 'nom' } };
+  return parLeNom();
 }
 
 /** Le nombre seul de paramètres actifs (voir compterActifs). */
-export function parametresActifsMd(totalMd: number, config: Config, nom: string): number | null | undefined {
+export function parametresActifsMd(totalMd: number, config: Config | null, nom: string): number | null | undefined {
   const r = compterActifs(totalMd, config, nom);
   return r && r.actifs;
 }
@@ -136,7 +162,10 @@ export function parametresActifsMd(totalMd: number, config: Config, nom: string)
 function tailleHuggingFace(id: string, info: InfoHuggingFace | undefined): Taille | undefined {
   if (!info?.parametres) return undefined;
   const totalMd = info.parametres / 1e9;
-  const config = info.text_config && Object.keys(info.text_config).length > 0 ? { ...info.config, ...info.text_config } : (info.config ?? {});
+  // Les deux null : config.json inaccessible (dépôt protégé) ; on ne lit alors que le nom.
+  const configLue = info.config != null || info.text_config != null;
+  const config = !configLue ? null
+    : info.text_config && Object.keys(info.text_config).length > 0 ? { ...info.config, ...info.text_config } : (info.config ?? {});
   const moe = compterActifs(totalMd, config, id);
   if (moe === undefined) return undefined;
   const actifs = moe?.actifs ?? totalMd;
@@ -147,7 +176,7 @@ function tailleHuggingFace(id: string, info: InfoHuggingFace | undefined): Taill
     publiee: true,
     source: 'huggingface',
     lien: `https://huggingface.co/${id}`,
-    detail: { source: 'huggingface', depot: id, parametres: info.parametres, experts: moe?.calcul ?? null },
+    detail: { source: 'huggingface', depot: id, parametres: info.parametres, experts: moe?.calcul ?? null, configLue },
   };
 }
 
@@ -173,6 +202,12 @@ export function vitesse(auteur: string, points: PointDAcces[] = []): { tps: numb
 }
 
 // — Assemblage ———————————————————————————————————————————————————————————————————————————
+
+/** Prix d'un token généré, en dollars : null s'il est absent, vide, nul ou négatif (« -1 » = tarif variable). */
+const prixPublie = (texte: string | undefined): number | null => {
+  const prix = texte?.trim() ? Number(texte) : NaN;
+  return Number.isFinite(prix) && prix > 0 ? prix : null;
+};
 
 export interface ResultatModeles {
   modeles: LigneModele[];
@@ -217,7 +252,7 @@ export function extraireModeles(
       architecture_publiee: t.publiee,
       multimodal: m.architecture.input_modalities.some((x) => x !== 'text'),
       liens: [`https://openrouter.ai/${m.id}`, t.lien],
-      prix_sortie_dollar_par_token: m.pricing?.completion ? Number(m.pricing.completion) : null,
+      prix_sortie_dollar_par_token: prixPublie(m.pricing?.completion),
       source_id: 'openrouter_modeles',
       sources: ['openrouter_modeles', t.source, ...(tps ? ['openrouter_vitesses'] : [])],
       detail: { taille: t.detail, vitesse: tps ? { hebergeurs } : null },

@@ -72,7 +72,8 @@ export interface LigneModele {
 /** D'où viennent la taille et la vitesse d'un modèle. */
 export interface DetailModele {
   taille:
-    | { source: 'huggingface'; depot: string; parametres: number; experts: CalculExperts | null }
+    /** configLue : faux si config.json est inaccessible (dépôt protégé) ; l'architecture vient alors du nom. */
+    | { source: 'huggingface'; depot: string; parametres: number; experts: CalculExperts | null; configLue: boolean }
     | { source: 'tableur'; ligne: string; misAJour: string; notes: string };
   vitesse: { hebergeurs: string[] } | null;
 }

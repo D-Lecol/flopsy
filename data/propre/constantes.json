@@ -321,9 +321,9 @@
   },
   {
     "cle": "prix.dollarsParEuro",
-    "valeur": 1.1179,
+    "valeur": 1.1267,
     "unite": "$ / €",
-    "description": "Taux de référence dollar / euro du 2026-11-03",
+    "description": "Taux de référence dollar / euro du 2026-11-04",
     "nom_origine": "EXR.D.USD.EUR.SP00.A",
     "source_id": "bce_change",
     "reference": "Banque centrale européenne",

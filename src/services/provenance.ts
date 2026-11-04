@@ -96,9 +96,11 @@ export function provenanceDuCalcul(d: DonneesProvenance): Record<string, ValeurS
       libelle: 'Paramètres actifs', valeur: { bas: m.params_actifs_bas, haut: m.params_actifs_haut }, unite: 'Md',
       sources: citer('huggingface'),
       precision: !e
-        ? 'Modèle dense : tous les paramètres servent à chaque token.'
+        ? taille.configLue === false
+          ? 'Modèle supposé dense (tous les paramètres servent à chaque token) : son config.json n’est pas public et son nom n’annonce pas d’experts.'
+          : 'Modèle dense : tous les paramètres servent à chaque token.'
         : e.methode === 'nom'
-          ? 'Modèle à experts : paramètres actifs indiqués dans le nom du modèle (« A…B »).'
+          ? `Modèle à experts : paramètres actifs indiqués dans le nom du modèle (« A…B » ou « …B-…E »)${taille.configLue === false ? ', son config.json n’étant pas public' : ''}.`
           : `Modèle à experts : total − ${e.couchesExperts} couches × (${e.experts} − ${e.expertsActifs}) experts inutilisés × 3 × ${e.largeur} × ${e.intermediaire} = total − ${fr(e.inutilisesMd!)} Md (lu dans config.json).`,
       liens: e ? [depot, config] : [depot],
     };

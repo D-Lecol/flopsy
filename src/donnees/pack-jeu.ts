@@ -35,6 +35,10 @@ export type DonneesDuPack = Omit<DonneesPropres, 'electricite_owid'>;
 
 export function construirePack(d: DonneesDuPack, r: ReglagesJson): Pack {
   const references: Record<string, ValeurSourcee> = {};
+  const citer = (id: string) => {
+    const s = exiger(d.sources.find((x) => x.id === id), `source ${id}`);
+    return [{ id, nom: s.nom, page: s.page, licence: s.licence, recupereLe: s.telecharge_le }];
+  };
   const constantes = versConstantes(d.constantes);
   const fournisseur = (id: string) => exiger(d.fournisseurs.find((f) => f.id === id), `fournisseur ${id}`);
   const mixDe = (zone: string) => exiger(d.mix_electriques.find((m) => m.zone === zone), `mix ${zone}`);
@@ -55,19 +59,15 @@ export function construirePack(d: DonneesDuPack, r: ReglagesJson): Pack {
     for (const champ of ['paramsActifsMd', 'paramsTotalMd', 'tokensParSeconde', 'delaiPremierTokenS']) {
       references[`modele.${choix.palier}.${champ}`] = p[champ]!;
     }
-    const prixParToken = ligne.prix_sortie_dollar_par_token ?? 0;
+    // Sans prix publié, les recettes du jeu seraient fausses : on refuse plutôt que de compter 0 $.
+    const prixParToken = exiger(ligne.prix_sortie_dollar_par_token ?? undefined, `prix de vente de ${choix.fournisseur}/${choix.nom}`);
     references[`modele.${choix.palier}.prix`] = {
       libelle: `Prix de vente de ${choix.libelle}`, valeur: { bas: prixParToken * 1e6, haut: prixParToken * 1e6 }, unite: '$ par million de tokens',
-      sources: p.tokensParSeconde!.sources, precision: 'Prix d’un million de tokens générés, catalogue OpenRouter.',
+      sources: citer('openrouter_modeles'), precision: 'Prix d’un million de tokens générés, catalogue OpenRouter.',
       liens: [{ texte: `openrouter.ai/${choix.fournisseur}/${choix.nom}`, url: `https://openrouter.ai/${choix.fournisseur}/${choix.nom}` }],
     };
     return { palier: choix.palier, libelle: choix.libelle, modele: versModele(ligne), prixParTokenDollar: prixParToken };
   });
-
-  const citer = (id: string) => {
-    const s = exiger(d.sources.find((x) => x.id === id), `source ${id}`);
-    return [{ id, nom: s.nom, page: s.page, licence: s.licence, recupereLe: s.telecharge_le }];
-  };
   const pays = r.pays.map(({ zone, nom }) => {
     const p = provenance(premier, zone);
     for (const critere of ['gwp', 'adpe', 'pe', 'eau']) references[`pays.${zone}.mix.${critere}`] = p[`mix.${critere}`]!;

@@ -44,6 +44,16 @@ Ce que donne chaque table :
 La transformation s'arrête avec un message clair si une réponse change de format, plutôt que de charger une valeur
 fausse. Les modèles sans taille connue sont écartés et listés dans `data/propre/modeles_ecartes.json`.
 
+**Modèles à experts (MoE).** Les paramètres actifs sont comptés à partir du `config.json` du modèle. Quand ce fichier
+n'est pas public (dépôt protégé, comme Llama ou Gemma), seul le nom peut annoncer des experts : « …-A42B » (42 milliards
+actifs) ou « …-17B-128E » (17 milliards actifs, 128 experts) ; sinon le modèle est **supposé** dense, et l'infobulle
+le dit. Une config qui parle d'experts sans dire combien laisse le modèle de côté plutôt que de le croire dense.
+
+**Contrôles bloquants** (`controler`, dans `transformer.ts`) : un modèle « dense » dont le nom annonce des experts, un
+prix de vente ou une vitesse nuls ou négatifs, un prix de l'électricité nul, un PUE sous 1, des bornes inversées
+(bas > haut), un usage sans tokens ou une équivalence nulle arrêtent la transformation. Un prix de modèle absent
+(ou « -1 », tarif variable) reste inconnu (`null`) : le modèle n'est alors pas proposé dans le jeu.
+
 ## Écarts avec le calculateur EcoLogits
 
 Prendre les données à la source donne des résultats proches mais pas toujours identiques :
@@ -61,6 +71,7 @@ Prendre les données à la source donne des résultats proches mais pas toujours
 
 ```bash
 bun run donnees:maj                   # réinterroge toutes les sources et retransforme
+bun run donnees:telecharger -- --source huggingface   # ne redemande qu'une source (id de sources.ts)
 bun run donnees:charger               # recharge la base
 ```
 

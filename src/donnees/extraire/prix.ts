@@ -39,8 +39,9 @@ export function extrairePrixEurostat(json: string, sourceId: string): LignePrixE
 /** Le taux dollar / euro (combien de dollars pour un euro). */
 export function extraireTauxDollarEuro(csv: string, sourceId: string): LigneConstante {
   const ligne = lireCsv(csv)[0];
-  const taux = Number(ligne?.OBS_VALUE);
-  if (!ligne || !Number.isFinite(taux)) throw new Error('BCE : taux dollar / euro introuvable');
+  // Number('') vaut 0 : une cellule vide doit être refusée, pas lue comme un taux nul.
+  const taux = ligne?.OBS_VALUE?.trim() ? Number(ligne.OBS_VALUE) : NaN;
+  if (!ligne || !Number.isFinite(taux) || taux <= 0) throw new Error('BCE : taux dollar / euro introuvable');
   return {
     cle: 'prix.dollarsParEuro', valeur: taux, unite: '$ / €', description: `Taux de référence dollar / euro du ${ligne.TIME_PERIOD}`,
     nom_origine: 'EXR.D.USD.EUR.SP00.A', source_id: sourceId, reference: 'Banque centrale européenne', reference_url: 'https://data.ecb.europa.eu/data/datasets/EXR',
@@ -59,7 +60,8 @@ export function extrairePrixEia(html: string, dollarsParEuro: number, sourceId: 
   const secteurs = entete.slice(1, 6);
   const industriel = secteurs.indexOf('Industrial');
   const mois = entete.find((t) => /^[A-Z][a-z]+ \d{4}$/.test(t)) ?? '';
-  const centimes = Number(cellules[industriel * 2]);
-  if (industriel < 0 || !Number.isFinite(centimes)) throw new Error('EIA : prix industriel introuvable');
+  const cellule = industriel < 0 ? '' : (cellules[industriel * 2] ?? '');
+  const centimes = cellule.trim() ? Number(cellule) : NaN;
+  if (!Number.isFinite(centimes) || centimes <= 0) throw new Error('EIA : prix industriel introuvable');
   return { zone: 'USA', prix_eur_par_kwh: centimes / 100 / dollarsParEuro, periode: mois, source_id: sourceId };
 }
