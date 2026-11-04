@@ -2,13 +2,14 @@
 import type { Pack } from '../../../src/jeu/pack.js';
 import { equivalence, LITRES_PAR_PISCINE, type Fin, type Impacts, type Partie } from '../../../src/jeu/index.js';
 import { date, dollars, entier, esc, lien, nombre } from '../format.js';
+import { ICONES, type NomIcone } from './icones.js';
 
 export function accueil(pack: Pack, zone: string): string {
   const pays = pack.pays.map((p) =>
-    `<button data-action="pays" data-zone="${p.zone}" aria-pressed="${p.zone === zone}" data-info="pays.${p.zone}">
+    `<button data-action="pays" data-zone="${p.zone}" aria-pressed="${p.zone === zone}">
        <span class="n">${esc(p.nom)}</span>
-       <span class="c">${nombre(p.mix.parKwh.gwp * 1000)} gCO₂ / kWh</span>
-       <span class="c">${nombre(p.mix.eauLParKwh)} L d’eau / kWh</span></button>`).join('');
+       <span class="c" style="color: var(--co2)">${ICONES.nuage} ${nombre(p.mix.parKwh.gwp * 1000)} g CO₂ / kWh</span>
+       <span class="c" style="color: var(--eau)">${ICONES.goutte} ${nombre(p.mix.eauLParKwh)} L d’eau / kWh</span></button>`).join('');
   return `<div class="carte">
     <h1>Tu diriges un datacenter.</h1>
     <p>Des milliers de personnes envoient des questions à l’IA. Ton datacenter leur répond, et chaque réponse vendue rapporte de l’argent. Mais chaque réponse consomme aussi de l’électricité, de l’eau et des métaux. Ces coûts sont réels : ils sont calculés avec la méthode d’EcoLogits et des données publiques.</p>
@@ -20,33 +21,37 @@ export function accueil(pack: Pack, zone: string): string {
   </div>`;
 }
 
-/** Les cases de la facture : un total d'impacts traduit en choses qu'on connaît. */
+/** Les cases de la facture : une grande icône, un grand chiffre, trois mots. Le détail est au survol. */
 function cases(pack: Pack, i: Impacts): string {
   const eq = (cle: string) => equivalence(pack, i, cle).valeur;
-  const c = (couleur: string, info: string, gros: string, petit: string) =>
-    `<div class="case" style="--c: var(${couleur})" data-info="${info}"><span class="gros">${gros}</span><span class="petit">${petit}</span></div>`;
+  const c = (couleur: string, info: string, icone: NomIcone, gros: string, petit: string, reel: string) =>
+    `<div class="case" style="--c: var(${couleur})" data-info="${info}">${ICONES[icone]}<span class="gros">${gros}</span><span class="petit">${petit}</span><span class="reel">${reel}</span></div>`;
   return `<div class="facture">
-    ${c('--eau', 'eq.OLYMPIC_POOL', nombre(i.eauL / LITRES_PAR_PISCINE, 2), `piscine olympique d’eau (${nombre(i.eauL / 1000)} m³)`)}
-    ${c('--eau', 'eq.BEER_PINT', nombre(eq('BEER_PINT')), 'pintes d’eau')}
-    ${c('--energie', 'eq.EV_ENERGY_EQ', nombre(eq('EV_ENERGY_EQ')), `km en voiture électrique avec la même électricité (${nombre(i.energieKwh / 1000)} MWh)`)}
-    ${c('--energie', 'eq.STREAMING_GWP_EQ', nombre(eq('STREAMING_GWP_EQ')), 'heures de streaming vidéo pour le même CO₂')}
-    ${c('--co2', 'eq.THERMIC_VEHICLE_GHG_EQ', nombre(eq('THERMIC_VEHICLE_GHG_EQ')), `km en voiture thermique (${nombre(i.gwpKg / 1000)} t CO₂)`)}
-    ${c('--metaux', 'eq.IPHONE', nombre(eq('IPHONE')), 'iPhone fabriqués (métaux)')}
+    ${c('--eau', 'eq.OLYMPIC_POOL', 'piscine', nombre(i.eauL / LITRES_PAR_PISCINE, 2), 'piscine olympique', `${nombre(i.eauL / 1000)} m³ d’eau`)}
+    ${c('--eau', 'eq.BEER_PINT', 'pinte', nombre(eq('BEER_PINT')), 'pintes d’eau', `${nombre(i.eauL)} L`)}
+    ${c('--energie', 'eq.EV_ENERGY_EQ', 'voitureElectrique', nombre(eq('EV_ENERGY_EQ')), 'km en voiture électrique', `${nombre(i.energieKwh / 1000)} MWh`)}
+    ${c('--co2', 'eq.THERMIC_VEHICLE_GHG_EQ', 'voiture', nombre(eq('THERMIC_VEHICLE_GHG_EQ')), 'km en voiture essence', `${nombre(i.gwpKg / 1000)} t de CO₂`)}
+    ${c('--co2', 'eq.STREAMING_GWP_EQ', 'streaming', nombre(eq('STREAMING_GWP_EQ')), 'heures de vidéo', 'même CO₂ en streaming')}
+    ${c('--metaux', 'eq.IPHONE', 'telephone', nombre(eq('IPHONE')), 'iPhone fabriqués', `${nombre(i.adpeKgSb * 1000)} g Sb éq.`)}
   </div>`;
+}
+
+/** Le fantôme sobre : la même partie, chaque requête servie par le plus petit modèle suffisant. */
+function fantome(sobre: Impacts, reel: Impacts, quand: string): string {
+  const baisse = reel.eauL > 0 ? Math.round((1 - sobre.eauL / reel.eauL) * 100) : 0;
+  return `<div class="fantome"><span class="gros">−${baisse} %</span>
+    <span>d’eau ${quand} si chaque requête avait été servie par <b>le plus petit modèle qui suffit</b>.</span>
+    <span class="regle">${ICONES.goutte} ${nombre(sobre.eauL / 1000)} m³ au lieu de ${nombre(reel.eauL / 1000)} · ${ICONES.eclair} ${nombre(sobre.energieKwh / 1000)} MWh au lieu de ${nombre(reel.energieKwh / 1000)}</span></div>`;
 }
 
 export function facture(pack: Pack, p: Partie): string {
   const mois = p.jour / pack.reglages.joursParMois;
   const { impacts, impactsSobres, recettesDollar, servies } = p.mois;
-  const economie = impacts.eauL > 0 ? 1 - impactsSobres.eauL / impacts.eauL : 0;
   return `<div class="carte">
     <h2>Facture du monde réel · mois ${mois}</h2>
-    <p>Ton datacenter a servi <b>${entier(servies)}</b> requêtes et gagné <b>${dollars(recettesDollar)}</b>. Voici ce que ça a coûté :</p>
+    <p>${ICONES.rack} <b>${entier(servies)}</b> requêtes servies · ${ICONES.argent} <b>${dollars(recettesDollar)}</b> gagnés. Ce mois a coûté autant que :</p>
     ${cases(pack, impacts)}
-    <div class="fantome">
-      <span>Et si chaque requête avait été servie par le plus petit modèle qui suffit ?</span>
-      <span><b>${nombre(impactsSobres.eauL / 1000)} m³</b> d’eau au lieu de ${nombre(impacts.eauL / 1000)} m³, <b>${nombre(impactsSobres.energieKwh / 1000)} MWh</b> au lieu de ${nombre(impacts.energieKwh / 1000)}, soit ${Math.round(economie * 100)} % d’eau en moins.</span>
-    </div>
+    ${fantome(impactsSobres, impacts, 'en moins ce mois-ci')}
     <div class="actions"><button class="principal" data-action="continuer">Continuer</button></div>
   </div>`;
 }
@@ -62,10 +67,9 @@ export function fin(pack: Pack, p: Partie): string {
   return `<div class="carte">
     <h1>${esc(f.titre)}</h1>
     <p>${esc(f.texte)}</p>
-    <p>En ${p.jour} jours, ton datacenter a gagné <b>${dollars(p.recettesDollar)}</b>.</p>
+    <p>${ICONES.horloge} ${p.jour} jours · ${ICONES.argent} <b>${dollars(p.recettesDollar)}</b> gagnés. Ta partie a coûté autant que :</p>
     ${cases(pack, p.total)}
-    <div class="fantome"><span>Avec le plus petit modèle suffisant pour chaque requête :</span>
-      <span><b>${nombre(p.totalSobre.eauL / 1000)} m³</b> d’eau au lieu de ${nombre(p.total.eauL / 1000)} m³ et <b>${nombre(p.totalSobre.gwpKg / 1000)} t</b> de CO₂ au lieu de ${nombre(p.total.gwpKg / 1000)}.</span></div>
+    ${fantome(p.totalSobre, p.total, 'en moins sur la partie')}
     <div class="actions"><button class="principal" data-action="rejouer">Rejouer</button><button class="secondaire" data-action="sources">Sources et méthode</button></div>
   </div>`;
 }

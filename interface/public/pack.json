@@ -1,5 +1,5 @@
 {
-  "genereLe": "2026-11-04T11:23:18.734Z",
+  "genereLe": "2026-11-04T11:56:49.089Z",
   "constantes": {
     "bitsParParametre": 16,
     "surcoutMemoire": 1.2,
@@ -345,7 +345,7 @@
     "jours": 365
   },
   "reglages": {
-    "secondesReellesParJour": 1.2,
+    "secondesReellesParJour": 8,
     "joursParMois": 30,
     "moisParPartie": 3,
     "requetesParJourAuDepart": 30000,

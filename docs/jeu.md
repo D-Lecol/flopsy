@@ -2,8 +2,9 @@
 
 [← Documentation](README.md)
 
-Le joueur dirige un datacenter pendant 3 mois de jeu (environ 2 minutes par mois à vitesse ×1). Il doit garder ses
-clients satisfaits sans vider la réserve d'eau qu'il partage avec la ville voisine.
+Le joueur dirige un datacenter pendant 3 mois de jeu. À vitesse ×1, un jour dure 8 secondes et un mois 4 minutes ;
+le curseur de vitesse va de ×¼ à ×8. La partie commence en pause, pour laisser le temps d'explorer l'interface.
+Le but : garder ses clients satisfaits sans vider la réserve d'eau partagée avec la ville voisine.
 
 ## Une partie
 
@@ -15,6 +16,17 @@ clients satisfaits sans vider la réserve d'eau qu'il partage avec la ville vois
    les mêmes requêtes servies chacune par le plus petit modèle suffisant.
 5. **Fin** : la réserve d'eau est vide, les clients partent (satisfaction sous 70 % pendant 7 jours), ou les
    3 mois sont tenus.
+
+## Lire les chiffres
+
+- **Les jauges** (en haut) : une icône, le total, et une équivalence courte (pintes, km, iPhone).
+- **Les infobulles** montrent le calcul avec les valeurs de la partie en cours, par exemple
+  « 0,799 Wh × (0,999 L/kWh + 1,09 × 2,13 L/kWh) = 2,65 mL ». Un clic les garde ouvertes.
+- **Chaque valeur du calcul est cliquable** : l'élément du décor concerné est mis en évidence (halo et faisceau
+  roses) et la source de la valeur s'affiche en une ligne, avec le détail repliable « D'où vient ce chiffre ? ».
+- **Un clic sur le décor** (réserve, tour, centrale, éoliennes, tas de matériel, racks) ouvre le calcul qu'il
+  représente.
+- **La facture du monde réel** : une grande icône, un grand chiffre et trois mots par équivalence.
 
 ## Les décisions du joueur
 

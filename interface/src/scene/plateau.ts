@@ -90,23 +90,25 @@ export class Plateau {
   private readonly fenetres: THREE.MeshStandardMaterial;
   private readonly requetes: THREE.Points;
   private readonly cliquables: THREE.Object3D[] = [];
+  private readonly halos: THREE.Group[] = [];
+  private finHalo = 0;
   private zoom = 1;
 
   constructor(private readonly conteneur: HTMLElement, private readonly emplacements: number) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    this.renderer.setClearColor(0x101827);
+    this.renderer.setClearColor(0xdde8f3);
     conteneur.appendChild(this.renderer.domElement);
 
     this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 400);
     this.camera.position.set(34, 30, 34);
     this.camera.lookAt(0, 0, 0);
 
-    this.scene.fog = new THREE.Fog(0x101827, 70, 120);
-    this.scene.add(new THREE.HemisphereLight(0xa9c4ff, 0x1b2a22, 1.1));
-    const lune = new THREE.DirectionalLight(0xdfe8ff, 1.4);
-    lune.position.set(-20, 30, 10);
-    this.scene.add(lune);
+    this.scene.fog = new THREE.Fog(0xdde8f3, 80, 140);
+    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x7f8f6c, 1.6));
+    const soleil = new THREE.DirectionalLight(0xfff1dc, 2.1);
+    soleil.position.set(-18, 32, 14);
+    this.scene.add(soleil);
 
     this.construireTerrain();
     this.construireDatacenter();
@@ -118,6 +120,7 @@ export class Plateau {
     this.construireEoliennes();
     this.dechets = this.construireDechets();
     this.requetes = this.construireRequetes();
+    this.construireHalos();
 
     new ResizeObserver(() => this.redimensionner()).observe(conteneur);
     this.redimensionner();
@@ -141,6 +144,31 @@ export class Plateau {
     return null;
   }
 
+  /**
+   * Met en évidence un élément du décor pendant quelques secondes : un halo au sol et un faisceau.
+   * Cibles : racks-petit|moyen|grand, tour, centrale, reservoir, eoliennes, dechets, fibre, ville.
+   */
+  surligner(cible: string): void {
+    const ici = (x: number, z: number, r: number) => ({ x, z, r });
+    const racks = (p: string) => this.racks.filter((r) => r.groupe.visible && r.palier === p).map((r) => ici(r.groupe.position.x, r.groupe.position.z, 1.3));
+    const places: Record<string, { x: number; z: number; r: number }[]> = {
+      tour: [ici(12.5, -5, 2.8)],
+      centrale: [ici(13, 12.5, 3.6)],
+      reservoir: [ici(-12, -7, 4.6)],
+      dechets: [ici(6, 4.5, 3)],
+      fibre: [ici(-14, -1.5, 2.2), ici(-9, -1.5, 2.2)],
+      ville: [ici(-12, 3.5, 5)],
+      eoliennes: this.eoliennes.filter((e) => e.visible).map((e) => ici(e.position.x, e.position.z, 1.1)),
+    };
+    const liste = cible.startsWith('racks-') ? racks(cible.slice(6)) : places[cible] ?? [];
+    this.halos.forEach((h, i) => {
+      const p = liste[i];
+      h.visible = !!p;
+      if (p) { h.position.set(p.x, 0.15, p.z); h.scale.setScalar(p.r); }
+    });
+    this.finHalo = this.horloge.elapsedTime + 3.5;
+  }
+
   afficher(vue: VueScene): void {
     this.vue = vue;
     // Racks : on remplit les emplacements dans l'ordre petit, moyen, grand.
@@ -158,7 +186,7 @@ export class Plateau {
     this.eoliennes.forEach((e, i) => { e.visible = i < n; });
     const tas = Math.min(this.dechets.count, Math.round(Math.log10(1 + vue.metauxIphone) * 40));
     this.dechets.count = Math.max(0, tas);
-    this.fenetres.emissive.setHex(vue.restrictionsEau ? 0x5a1d18 : 0xffc66b);
+    this.fenetres.emissive.setHex(vue.restrictionsEau ? 0x7a1f18 : 0xffc66b);
   }
 
   private redimensionner() {
@@ -181,32 +209,32 @@ export class Plateau {
   // — Construction du décor ——————————————————————————————————————————————
 
   private construireTerrain() {
-    const ile = boite(40, 1.2, 30, mat(0x22423a));
+    const ile = boite(40, 1.2, 30, mat(0x9cc58a));
     ile.position.y = -0.6;
     this.scene.add(ile);
-    const socle = boite(41, 3, 31, mat(0x3a2f26));
+    const socle = boite(41, 3, 31, mat(0x9b7653));
     socle.position.y = -2.6;
     this.scene.add(socle);
-    const riviere = boite(40.2, 0.4, 3.2, mat(0x1f6fb2, { roughness: 0.3, metalness: 0.2 }));
+    const riviere = boite(40.2, 0.4, 3.2, mat(0x4a9bdc, { roughness: 0.3, metalness: 0.1 }));
     riviere.position.set(0, -0.05, 8.5);
     this.scene.add(riviere);
     // La fibre qui apporte les requêtes, depuis le bord de l'île.
-    const fibre = boite(12, 0.15, 0.15, mat(0x9fb0cc, { emissive: 0x334466 }));
+    const fibre = boite(12, 0.15, 0.15, mat(0x55657c));
     fibre.position.set(-14, 0.1, -1.5);
     this.scene.add(fibre);
   }
 
   private construireDatacenter() {
     const groupe = new THREE.Group();
-    const dalle = boite(15, 0.4, 10, mat(0x3b4a63));
+    const dalle = boite(15, 0.4, 10, mat(0xc3ccd8));
     dalle.position.set(1.5, 0.2, -2);
     groupe.add(dalle);
-    const mur = boite(15, 1.2, 0.3, mat(0x4b5b78));
+    const mur = boite(15, 1.2, 0.3, mat(0xa9b4c3));
     mur.position.set(1.5, 0.8, -7);
     groupe.add(mur);
     this.cliquable(groupe, 'scene.datacenter');
 
-    const corps = mat(0x1c2433, { metalness: 0.4, roughness: 0.5 });
+    const corps = mat(0x2f3a4b, { metalness: 0.3, roughness: 0.55 });
     for (let i = 0; i < this.emplacements; i++) {
       const col = i % 4, rang = Math.floor(i / 4);
       const g = new THREE.Group();
@@ -224,7 +252,7 @@ export class Plateau {
       this.cliquable(g, 'scene.racks');
       this.racks.push({ groupe: g, led, palier: null });
       // L'emplacement vide reste visible au sol.
-      const marque = boite(1.7, 0.05, 1.2, mat(0x2b3b5c));
+      const marque = boite(1.7, 0.05, 1.2, mat(0x98a5b6));
       marque.position.set(g.position.x, 0.43, g.position.z);
       this.scene.add(marque);
     }
@@ -233,7 +261,7 @@ export class Plateau {
   private construireReservoir(): THREE.Mesh {
     const g = new THREE.Group();
     g.position.set(-12, 0, -7);
-    const bord = mat(0x6d7f93);
+    const bord = mat(0xa7b3c0);
     for (const [x, z, l, p] of [[0, -2.6, 7.4, 0.4], [0, 2.6, 7.4, 0.4], [-3.5, 0, 0.4, 5.2], [3.5, 0, 0.4, 5.2]] as const) {
       const m = boite(l, 1.8, p, bord);
       m.position.set(x, 0.9, z);
@@ -273,12 +301,12 @@ export class Plateau {
       const t = i / 8;
       return new THREE.Vector2(1.9 - Math.sin(t * Math.PI) * 0.7, t * 5.5);
     });
-    const tour = new THREE.Mesh(new THREE.LatheGeometry(profil, 18), mat(0xb7c0cc, { side: THREE.DoubleSide }));
+    const tour = new THREE.Mesh(new THREE.LatheGeometry(profil, 18), mat(0xd3d9e1, { side: THREE.DoubleSide }));
     tour.position.set(12.5, 0, -5);
     const g = new THREE.Group();
     g.add(tour);
     this.cliquable(g, 'scene.tour');
-    const p = new Panache(new THREE.Vector3(12.5, 5.6, -5), 0xe9eef8, 180, 1.1);
+    const p = new Panache(new THREE.Vector3(12.5, 5.6, -5), 0xa9bccf, 180, 1.1);
     this.scene.add(p.points);
     return p;
   }
@@ -293,13 +321,13 @@ export class Plateau {
     cheminee.position.set(1.4, 3.5, 0);
     g.add(cheminee);
     this.cliquable(g, 'scene.centrale');
-    const p = new Panache(new THREE.Vector3(13.4, 7.1, 12.5), 0x6b6660, 160, 1.2);
+    const p = new Panache(new THREE.Vector3(13.4, 7.1, 12.5), 0x4f4b47, 160, 1.2);
     this.scene.add(p.points);
     return p;
   }
 
   private construireEoliennes() {
-    const blanc = mat(0xe9eef8);
+    const blanc = mat(0xf7f9fb);
     for (let i = 0; i < 14; i++) {
       const g = new THREE.Group();
       g.position.set(-17 + i * 2.6, 0, -13 + (i % 2) * 1.2);
@@ -340,6 +368,34 @@ export class Plateau {
     return m;
   }
 
+  private construireHalos() {
+    const couleur = 0xff3d7f;
+    for (let i = 0; i < 16; i++) {
+      const g = new THREE.Group();
+      const anneau = new THREE.Mesh(new THREE.RingGeometry(0.8, 1, 40), new THREE.MeshBasicMaterial({ color: couleur, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false }));
+      anneau.rotation.x = -Math.PI / 2;
+      g.add(anneau);
+      const faisceau = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 14, 24, 1, true), new THREE.MeshBasicMaterial({ color: couleur, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false }));
+      faisceau.position.y = 7;
+      g.add(faisceau);
+      g.visible = false;
+      this.halos.push(g);
+      this.scene.add(g);
+    }
+  }
+
+  private animerHalos(t: number) {
+    const actif = t < this.finHalo;
+    const pulse = 0.55 + 0.45 * Math.sin(t * 7);
+    for (const h of this.halos) {
+      if (!actif) { h.visible = false; continue; }
+      if (!h.visible) continue;
+      const [anneau, faisceau] = h.children as THREE.Mesh[];
+      (anneau!.material as THREE.MeshBasicMaterial).opacity = 0.5 + 0.5 * pulse;
+      (faisceau!.material as THREE.MeshBasicMaterial).opacity = 0.08 + 0.14 * pulse;
+    }
+  }
+
   private construireRequetes(): THREE.Points {
     const n = 90;
     const g = new THREE.BufferGeometry();
@@ -368,6 +424,7 @@ export class Plateau {
       this.fumee.animer(dt, Math.min(1, v.gwpParKwh * 1.8) * (0.2 + 0.8 * v.activite), 0.8);
       this.animerRequetes(dt, v);
     }
+    this.animerHalos(t);
     this.renderer.render(this.scene, this.camera);
   }
 

@@ -5,30 +5,30 @@
 import { PALIERS, type Pack, type Palier } from '../../../src/jeu/pack.js';
 import { copies, equivalence, gpuParCopie, LITRES_PAR_PISCINE, modeleDe, racksUtilises, type Partie } from '../../../src/jeu/index.js';
 import { dollars, entier, esc, nombre, pourcent } from '../format.js';
+import { ICONES, type NomIcone } from './icones.js';
 
 export const NOMS_PALIERS: Record<Palier, string> = { petit: 'Petit', moyen: 'Moyen', grand: 'Grand' };
 
-const jauge = (info: string, nom: string, couleur: string, valeur: string, equiv: string, barre?: number) =>
+const jauge = (info: string, icone: NomIcone, nom: string, couleur: string, valeur: string, equiv: string, barre?: number) =>
   `<button class="jauge" style="--c: var(${couleur})" data-info="${info}">
-     <span class="nom">${esc(nom)}</span><span class="valeur">${valeur}</span>
+     ${ICONES[icone]}<span class="nom">${esc(nom)}</span><span class="valeur">${valeur}</span>
      ${barre === undefined ? '' : `<span class="barre"><i style="width:${Math.round(Math.max(0, Math.min(1, barre)) * 100)}%"></i></span>`}
      <span class="equiv">${equiv}</span></button>`;
 
+/** Les jauges : une icône, un grand chiffre, et une équivalence en deux mots avec la sienne. */
 export function jauges(pack: Pack, p: Partie): string {
   const reserveL = pack.reglages.reserveEauPiscines * LITRES_PAR_PISCINE;
   const reste = Math.max(0, 1 - p.total.eauL / reserveL);
-  const iphone = equivalence(pack, p.total, 'IPHONE').valeur;
-  const voiture = equivalence(pack, p.total, 'THERMIC_VEHICLE_GHG_EQ').valeur;
-  const jours = p.derniereJournee ? p.derniereJournee.impacts.energieKwh * 365 : 0;
-  const eoliennes = jours / 4_200_000;
+  const eq = (cle: string) => equivalence(pack, p.total, cle).valeur;
+  const petite = (icone: NomIcone, texte: string) => `${ICONES[icone]}${texte}`;
   return `
     <div class="marque">Flopsy<small>Datacenter · ${esc(pack.pays.find((x) => x.zone === p.zone)?.nom ?? p.zone)}</small></div>
-    ${jauge('jauge.argent', 'Caisse', '--argent', dollars(p.recettesDollar), 'recettes des réponses vendues')}
-    ${jauge('jauge.satisfaction', 'Clients satisfaits', p.satisfaction < pack.reglages.satisfactionMinimale ? '--alerte' : '--argent', pourcent(p.satisfaction), `minimum ${pourcent(pack.reglages.satisfactionMinimale)}`, p.satisfaction)}
-    ${jauge('jauge.eau', 'Réserve d’eau', reste < 0.25 ? '--alerte' : '--eau', pourcent(reste), `${nombre(p.total.eauL / 1000)} m³ utilisés · ${nombre(p.total.eauL / LITRES_PAR_PISCINE)} piscine`, reste)}
-    ${jauge('jauge.energie', 'Électricité', '--energie', `${nombre(p.total.energieKwh / 1000)} MWh`, `${nombre(eoliennes, 2)} éoliennes à temps plein`)}
-    ${jauge('jauge.co2', 'CO₂', '--co2', `${nombre(p.total.gwpKg / 1000)} t`, `${nombre(voiture)} km en voiture`)}
-    ${jauge('jauge.metaux', 'Métaux', '--metaux', `${nombre(p.total.adpeKgSb * 1000)} g Sb éq.`, `fabrication de ${nombre(iphone)} iPhone`)}`;
+    ${jauge('jauge.argent', 'argent', 'Caisse', '--argent', dollars(p.recettesDollar), 'réponses vendues')}
+    ${jauge('jauge.satisfaction', 'sourire', 'Clients', p.satisfaction < pack.reglages.satisfactionMinimale ? '--alerte' : '--argent', pourcent(p.satisfaction), `satisfaits (min. ${pourcent(pack.reglages.satisfactionMinimale)})`, p.satisfaction)}
+    ${jauge('jauge.eau', 'goutte', 'Réserve d’eau', reste < 0.25 ? '--alerte' : '--eau', pourcent(reste), petite('pinte', `${nombre(eq('BEER_PINT'))} pintes d’eau`), reste)}
+    ${jauge('jauge.energie', 'eclair', 'Électricité', '--energie', `${nombre(p.total.energieKwh / 1000)} MWh`, petite('voitureElectrique', `${nombre(eq('EV_ENERGY_EQ'))} km`))}
+    ${jauge('jauge.co2', 'nuage', 'CO₂', '--co2', `${nombre(p.total.gwpKg / 1000)} t`, petite('voiture', `${nombre(eq('THERMIC_VEHICLE_GHG_EQ'))} km`))}
+    ${jauge('jauge.metaux', 'metal', 'Métaux', '--metaux', `${nombre(p.total.adpeKgSb * 1000)} g`, petite('telephone', `${nombre(eq('IPHONE'))} iPhone`))}`;
 }
 
 export function pilotage(pack: Pack, p: Partie): string {
@@ -74,7 +74,7 @@ export function pilotage(pack: Pack, p: Partie): string {
     <p class="regle">Les impacts viennent du moteur de calcul et de sources publiques (survolez une valeur). Le rythme des requêtes, la part de chaque usage et le modèle minimum sont des choix de jeu.</p>`;
 }
 
-/** Une requête de la journée, détaillée : ce qu'elle a coûté, en choses qu'on connaît. */
+/** Une requête servie à l'instant : ce qu'elle a coûté, en choses qu'on connaît. Un clic ouvre son calcul. */
 export function requete(pack: Pack, p: Partie, usageId: string, detail: { energieKwh: number; eauL: number; total: { gwp: number } }): string {
   const u = pack.usages.find((x) => x.id === usageId)!;
   const palier = p.decisions.routage[usageId]!;
@@ -82,19 +82,31 @@ export function requete(pack: Pack, p: Partie, usageId: string, detail: { energi
   const impacts = { energieKwh: detail.energieKwh, eauL: detail.eauL, gwpKg: detail.total.gwp, adpeKgSb: 0, peMj: 0 };
   const gouttes = equivalence(pack, impacts, 'WATER_DROP').valeur;
   const metres = equivalence(pack, impacts, 'THERMIC_VEHICLE_GHG_EQ').valeur * 1000;
+  const bouton = (info: string, couleur: string, icone: NomIcone, valeur: string, texte: string) =>
+    `<button style="--c: var(${couleur})" data-info="${info}">${ICONES[icone]}<b>${valeur}</b> ${texte}</button>`;
   return `<div class="etiquette">Une requête servie à l’instant</div>
-    <p>« ${esc(u.libelle)} », servie par <span style="color: var(--${palier})" data-info="modele.${palier}">${esc(m.libelle)}</span></p>
+    <p>« ${esc(u.libelle)} », servie par <span style="color: var(--${palier})">${esc(m.libelle)}</span></p>
     <div class="chiffres">
-      <span data-info="detail.eau"><b style="color: var(--eau)">${nombre(gouttes)}</b> gouttes d’eau</span>
-      <span data-info="detail.energie"><b style="color: var(--energie)">${nombre(detail.energieKwh * 1000)}</b> Wh</span>
-      <span data-info="detail.co2"><b style="color: var(--co2)">${nombre(metres)}</b> m en voiture</span>
+      ${bouton('requete.eau', '--eau', 'goutte', nombre(gouttes), 'gouttes')}
+      ${bouton('requete.energie', '--energie', 'eclair', nombre(detail.energieKwh * 1000), 'Wh')}
+      ${bouton('requete.co2', '--co2', 'voiture', nombre(metres), 'm en voiture')}
     </div>`;
 }
 
-export function temps(pack: Pack, p: Partie, vitesse: number): string {
-  const mois = Math.floor(p.jour / pack.reglages.joursParMois) + 1;
+/** Les vitesses proposées : un jour de jeu dure `secondesReellesParJour ÷ vitesse` secondes. */
+export const VITESSES = [0.25, 0.5, 1, 2, 4, 8];
+
+export function temps(pack: Pack, p: Partie, indexVitesse: number, enPause: boolean, fractionDuJour: number): string {
+  const mois = Math.min(Math.floor(p.jour / pack.reglages.joursParMois) + 1, pack.reglages.moisParPartie);
   const jour = (p.jour % pack.reglages.joursParMois) + 1;
-  return `${[0, 1, 2].map((v) => `<button data-action="vitesse" data-vitesse="${v}" aria-pressed="${vitesse === v}" aria-label="${v === 0 ? 'Pause' : `Vitesse ×${v}`}">${v === 0 ? '❚❚' : `×${v}`}</button>`).join('')}
-    <span class="date">Mois ${Math.min(mois, pack.reglages.moisParPartie)} · jour ${jour}</span>
-    <button data-action="sources" aria-label="Sources et méthode">Sources</button>`;
+  const minutes = Math.floor(fractionDuJour * 24 * 60);
+  const heure = `${String(Math.floor(minutes / 60)).padStart(2, '0')} h ${String(minutes % 60).padStart(2, '0')}`;
+  const v = VITESSES[indexVitesse]!;
+  const secondes = pack.reglages.secondesReellesParJour / v;
+  return `<button class="lecture ${enPause ? 'en-pause' : ''}" data-action="lecture" aria-label="${enPause ? 'Lancer le temps' : 'Mettre en pause'}">${enPause ? '▶' : '❚❚'}</button>
+    <label class="vitesse">Vitesse ×${v.toLocaleString('fr-FR')} · 1 jour = ${nombre(secondes, 2)} s
+      <input id="vitesse" type="range" min="0" max="${VITESSES.length - 1}" step="1" value="${indexVitesse}" data-action="vitesse"></label>
+    <span class="horloge"><span class="heure" id="heure">${heure}</span><span class="jour">Mois ${mois} · jour ${jour}</span></span>
+    <button class="lien-sources" data-action="sources">Sources</button>
+    ${enPause && p.jour === 0 ? '<span class="conseil">Le jeu est en pause : prends le temps d’explorer, puis lance le temps avec ▶.</span>' : ''}`;
 }
