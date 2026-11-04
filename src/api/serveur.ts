@@ -10,7 +10,8 @@ const { rows } = await pool.query<{ n: number }>('SELECT count(*)::int AS n FROM
 if (rows[0]!.n === 0) console.warn('⚠ base vide : lancer « bun run donnees:charger » (ou « bun run donnees ») pour la remplir');
 const app = creerApp(pool);
 const port = Number(process.env.PORT ?? 3000);
-const hote = process.env.HOST ?? '0.0.0.0';
+// Par défaut, seulement depuis cet ordinateur (HOST=0.0.0.0 pour l'ouvrir au réseau d'une classe).
+const hote = process.env.HOST ?? '127.0.0.1';
 
 await app.listen({ port, host: hote });
 console.log(`API Flopsy : http://localhost:${port}`);

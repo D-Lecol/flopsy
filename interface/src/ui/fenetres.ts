@@ -6,7 +6,7 @@ import { ICONES, type NomIcone } from './icones.js';
 
 export function accueil(pack: Pack, zone: string): string {
   const pays = pack.pays.map((p) =>
-    `<button data-action="pays" data-zone="${p.zone}" aria-pressed="${p.zone === zone}">
+    `<button data-action="pays" data-zone="${esc(p.zone)}" aria-pressed="${p.zone === zone}">
        <span class="n">${esc(p.nom)}</span>
        <span class="c" style="color: var(--co2)">${ICONES.nuage} ${nombre(p.mix.parKwh.gwp * 1000)} g CO₂ / kWh</span>
        <span class="c" style="color: var(--eau)">${ICONES.goutte} ${nombre(p.mix.eauLParKwh)} L d’eau / kWh</span></button>`).join('');

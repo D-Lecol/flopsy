@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flopsy — préparer une partie</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%224%22 y=%222%22 width=%228%22 height=%2212%22 rx=%221%22 fill=%22%23ff9f43%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="/polices.css">
 <style>
   /* Une page de formulaire en colonne, dans l'ambiance claire du jeu. */
   :root {
@@ -140,7 +140,7 @@ async function init() {
   const d = options.defaut;
   const choisis = new Set(d.pays.map((p) => p.zone));
   $('pays').innerHTML = options.pays.sort((a, b) => a.nom.localeCompare(b.nom, 'fr')).map((p) => `<label data-nom="${esc(p.nom.toLowerCase())}">
-      <input type="checkbox" value="${p.zone}" ${choisis.has(p.zone) ? 'checked' : ''}>
+      <input type="checkbox" value="${esc(p.zone)}" ${choisis.has(p.zone) ? 'checked' : ''}>
       <span>${esc(p.nom)}<small>${fr(p.gwpGParKwh)} g CO₂ · ${fr(p.eauLParKwh)} L · ${fr(p.prixEuroParKwh)} €/kWh</small></span></label>`).join('');
   const compter = () => { $('nb-pays').textContent = `(${document.querySelectorAll('#pays input:checked').length} choisis)`; };
   $('pays').addEventListener('change', compter); compter();
@@ -173,8 +173,8 @@ async function init() {
   $('usages').innerHTML = options.usages.map((u) => {
     const def = d.usages.find((x) => x.id === u.id);
     return `<tr><td>${esc(u.libelle)}</td><td class="n">${u.tokens.toLocaleString('fr-FR')}</td>
-      <td><input id="part-${u.id}" type="number" min="0" max="100" step="1" value="${def ? Math.round(def.part * 100) : 0}" aria-label="Part de « ${esc(u.libelle)} »"></td>
-      <td><select id="min-${u.id}" aria-label="IA minimale pour « ${esc(u.libelle)} »">${PALIERS.map(([p, nom]) => `<option value="${p}" ${(def?.palierMinimum ?? 'grand') === p ? 'selected' : ''}>${nom}</option>`).join('')}</select></td></tr>`;
+      <td><input id="part-${esc(u.id)}" type="number" min="0" max="100" step="1" value="${def ? Math.round(def.part * 100) : 0}" aria-label="Part de « ${esc(u.libelle)} »"></td>
+      <td><select id="min-${esc(u.id)}" aria-label="IA minimale pour « ${esc(u.libelle)} »">${PALIERS.map(([p, nom]) => `<option value="${p}" ${(def?.palierMinimum ?? 'grand') === p ? 'selected' : ''}>${nom}</option>`).join('')}</select></td></tr>`;
   }).join('');
 
   $('essayer').onclick = async () => {
@@ -182,7 +182,7 @@ async function init() {
     if (!r) return;
     const resultats = await r.json();
     $('essai').innerHTML = resultats.flatMap((p) => p.strategies.map((s, i) => `<tr>
-      <td>${i === 0 ? esc(p.nom) : ''}</td><td>${esc(s.nom)}</td><td class="fin-${s.fin}">${FINS[s.fin]}</td>
+      <td>${i === 0 ? esc(p.nom) : ''}</td><td>${esc(s.nom)}</td><td class="fin-${esc(s.fin)}">${esc(FINS[s.fin] ?? s.fin)}</td>
       <td class="n">${s.jours}</td><td class="n">${Math.round(s.coutEuro).toLocaleString('fr-FR')} € (${Math.round(s.budgetUtilise * 100)} %)</td>
       <td class="n">${Math.round(s.eauUtilisee * 100)} %</td></tr>`)).join('');
     $('resultats').hidden = false;

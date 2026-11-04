@@ -27,7 +27,7 @@ export function ligneSource(p: ValeurSourcee | undefined): string {
 }
 
 const pastille = (v: Valeur) =>
-  `<button class="pastille-valeur" ${v.cible ? `data-cible="${v.cible}"` : ''} ${v.ref ? `data-ref="${esc(v.ref)}"` : ''}>
+  `<button class="pastille-valeur" ${v.cible ? `data-cible="${esc(v.cible)}"` : ''} ${v.ref ? `data-ref="${esc(v.ref)}"` : ''}>
      <b>${nombre(v.valeur)}${v.unite ? ` ${esc(v.unite)}` : ''}</b><small>${esc(v.nom)}</small></button>`;
 
 /** Le calcul, ligne par ligne : des pastilles de valeurs reliées par les opérations. */

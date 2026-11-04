@@ -49,7 +49,7 @@ export function pilotage(pack: Pack, p: Partie): string {
       const gouttes = c.eauL / 0.00005;
       const cout = coutEuro(pack, p.zone, c);
       const pourMille = (cout.electriciteEuro + cout.materielEuro) * 1000;
-      return `<button class="choix-ia" style="--p: var(--${palier})" data-action="routage" data-usage="${u.id}" data-palier="${palier}" aria-pressed="${d.routage[u.id] === palier}">
+      return `<button class="choix-ia" style="--p: var(--${palier})" data-action="routage" data-usage="${esc(u.id)}" data-palier="${palier}" aria-pressed="${d.routage[u.id] === palier}">
         <span class="nom-ia">${NOMS_IA[palier]}</span>
         <span class="cout" style="color: var(--eau)">${ICONES.goutte}${nombre(gouttes, 2)}</span>
         <span class="cout" style="color: var(--metaux)">${ICONES.argent}${nombre(pourMille, 2)} €</span>
@@ -66,7 +66,7 @@ export function pilotage(pack: Pack, p: Partie): string {
       : 'Assez de place pour répondre à tout le monde.';
 
   const froids = pack.refroidissements.map((f, i) =>
-    `<button data-action="froid" data-froid="${f.id}" aria-pressed="${d.refroidissement === f.id}">
+    `<button data-action="froid" data-froid="${esc(f.id)}" aria-pressed="${d.refroidissement === f.id}">
        <b>${esc(['Avec de l’eau', 'Mixte', 'Avec de l’air'][i] ?? f.nom)}</b>
        <span class="chiffres"><span style="color: var(--eau)">${ICONES.goutte}${nombre(f.wueLParKwh)} L / kWh</span> <span style="color: var(--energie)">${ICONES.eclair}+${Math.round((f.pue - 1) * 100)} %</span></span></button>`).join('');
 

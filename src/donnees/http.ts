@@ -1,13 +1,20 @@
 /** Appels aux API publiques : quelques essais en cas d'erreur réseau, et un nombre limité d'appels en parallèle. */
 
-const ENTETES = { 'User-Agent': 'ecologits-ts/0.1' };
+const ENTETES = { 'User-Agent': 'flopsy/0.1' };
 const ESSAIS = 3;
+/**
+ * Durée maximale d'un appel, lecture du corps comprise (les gros CSV d'OWID pèsent quelques dizaines de Mo).
+ * Sans elle, un serveur qui ne répond plus bloquerait le téléchargement pour toujours.
+ */
+const DELAI_MAX_MS = 5 * 60_000;
 
 async function appeler(url: string, init: RequestInit = {}): Promise<Response> {
   let derniere: unknown;
   for (let essai = 1; essai <= ESSAIS; essai++) {
     try {
-      const reponse = await fetch(url, { ...init, headers: { ...ENTETES, ...init.headers } });
+      const delai = AbortSignal.timeout(DELAI_MAX_MS);
+      const signal = init.signal ? AbortSignal.any([init.signal, delai]) : delai;
+      const reponse = await fetch(url, { ...init, signal, headers: { ...ENTETES, ...init.headers } });
       if (reponse.ok || (reponse.status < 500 && reponse.status !== 429)) return reponse;
       derniere = new Error(`HTTP ${reponse.status}`);
     } catch (e) {

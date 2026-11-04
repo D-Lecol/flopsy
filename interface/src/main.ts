@@ -2,6 +2,11 @@
  * Point d'entrée de l'interface : charge le pack de données, relie le moteur du jeu (src/jeu/),
  * la scène 3D (scene/) et les panneaux (ui/). Aucune règle du jeu n'est écrite ici.
  */
+// Polices installées avec le jeu (pas de Google Fonts : aucune requête vers un autre site).
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import './style.css';
 import { verifierPack, type Pack, type Palier } from '../../src/jeu/pack.js';
 import {

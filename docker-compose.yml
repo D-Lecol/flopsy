@@ -11,7 +11,8 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ecologits}
       POSTGRES_DB: ${POSTGRES_DB:-ecologits}
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      # Seulement depuis cet ordinateur (127.0.0.1) : la base n’est pas ouverte au réseau local.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - donnees-postgres:/var/lib/postgresql/data
     healthcheck:
@@ -25,8 +26,11 @@ services:
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER:-ecologits}:${POSTGRES_PASSWORD:-ecologits}@db:5432/${POSTGRES_DB:-ecologits}
       PORT: 3000
+      # Dans le conteneur, écouter partout ; c’est la ligne « ports » qui limite l’accès.
+      HOST: 0.0.0.0
     ports:
-      - "${API_PORT:-3000}:3000"
+      # Par défaut, seulement depuis cet ordinateur. API_BIND=0.0.0.0 pour l’ouvrir au réseau (une classe).
+      - "${API_BIND:-127.0.0.1}:${API_PORT:-3000}:3000"
     volumes:
       - ./data:/app/data
     depends_on:
