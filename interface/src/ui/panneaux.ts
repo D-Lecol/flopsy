@@ -4,7 +4,7 @@
  */
 import { PALIERS, type Pack, type Palier } from '../../../src/jeu/pack.js';
 import { coutRequete, equivalence, gpuParCopie, LITRES_PAR_PISCINE, modeleDe, type Partie } from '../../../src/jeu/index.js';
-import { dollars, entier, esc, nombre, pourcent } from '../format.js';
+import { compact, ECHELLES, esc, nombre, pourcent, type Echelon } from '../format.js';
 import { ICONES, type NomIcone } from './icones.js';
 
 
@@ -14,20 +14,22 @@ const jauge = (info: string, icone: NomIcone, nom: string, couleur: string, vale
      ${barre === undefined ? '' : `<span class="barre"><i style="width:${Math.round(Math.max(0, Math.min(1, barre)) * 100)}%"></i></span>`}
      <span class="equiv">${equiv}</span></button>`;
 
-/** Les jauges : une icône, un grand chiffre, et une équivalence en deux mots avec la sienne. */
+/** Les jauges : une icône, un grand chiffre de largeur fixe, et une équivalence avec la sienne. */
 export function jauges(pack: Pack, p: Partie): string {
   const reserveL = pack.reglages.reserveEauPiscines * LITRES_PAR_PISCINE;
   const reste = Math.max(0, 1 - p.total.eauL / reserveL);
   const eq = (cle: string) => equivalence(pack, p.total, cle).valeur;
-  const petite = (icone: NomIcone, texte: string) => `${ICONES[icone]}${texte}`;
+  const valeur = (v: number, echelle: Echelon[]) => { const c = compact(v, echelle); return `<span class="n">${c.nombre}</span><span class="u">${c.unite}</span>`; };
+  const petite = (icone: NomIcone, v: number, texte: string) => { const c = compact(v, ECHELLES.sansUnite); return `${ICONES[icone]}<span class="n">${c.nombre}</span>${c.unite ? ` ${c.unite}` : ''} ${texte}`; };
+  const pct = (v: number) => `<span class="n">${String(Math.round(v * 100)).padStart(3, '\u2007')}</span><span class="u">%</span>`;
   return `
     <div class="marque">Flopsy<small>Datacenter · ${esc(pack.pays.find((x) => x.zone === p.zone)?.nom ?? p.zone)}</small></div>
-    ${jauge('jauge.argent', 'argent', 'Caisse', '--argent', dollars(p.recettesDollar), 'réponses vendues')}
-    ${jauge('jauge.satisfaction', 'sourire', 'Clients', p.satisfaction < pack.reglages.satisfactionMinimale ? '--alerte' : '--argent', pourcent(p.satisfaction), `satisfaits (min. ${pourcent(pack.reglages.satisfactionMinimale)})`, p.satisfaction)}
-    ${jauge('jauge.eau', 'goutte', 'Réserve d’eau', reste < 0.25 ? '--alerte' : '--eau', pourcent(reste), petite('pinte', `${nombre(eq('BEER_PINT'))} pintes d’eau`), reste)}
-    ${jauge('jauge.energie', 'eclair', 'Électricité', '--energie', `${nombre(p.total.energieKwh / 1000)} MWh`, petite('voitureElectrique', `${nombre(eq('EV_ENERGY_EQ'))} km`))}
-    ${jauge('jauge.co2', 'nuage', 'CO₂', '--co2', `${nombre(p.total.gwpKg / 1000)} t`, petite('voiture', `${nombre(eq('THERMIC_VEHICLE_GHG_EQ'))} km`))}
-    ${jauge('jauge.metaux', 'metal', 'Métaux', '--metaux', `${nombre(p.total.adpeKgSb * 1000)} g`, petite('telephone', `${nombre(eq('IPHONE'))} iPhone`))}`;
+    ${jauge('jauge.argent', 'argent', 'Caisse', '--argent', valeur(p.recettesDollar, ECHELLES.dollars), 'réponses vendues')}
+    ${jauge('jauge.satisfaction', 'sourire', 'Clients', p.satisfaction < pack.reglages.satisfactionMinimale ? '--alerte' : '--argent', pct(p.satisfaction), `satisfaits · min. ${pourcent(pack.reglages.satisfactionMinimale)}`, p.satisfaction)}
+    ${jauge('jauge.eau', 'goutte', 'Réserve d’eau', reste < 0.25 ? '--alerte' : '--eau', pct(reste), petite('pinte', eq('BEER_PINT'), 'pintes'), reste)}
+    ${jauge('jauge.energie', 'eclair', 'Électricité', '--energie', valeur(p.total.energieKwh, ECHELLES.energieKwh), petite('voitureElectrique', eq('EV_ENERGY_EQ'), 'km'))}
+    ${jauge('jauge.co2', 'nuage', 'CO₂', '--co2', valeur(p.total.gwpKg, ECHELLES.co2Kg), petite('voiture', eq('THERMIC_VEHICLE_GHG_EQ'), 'km'))}
+    ${jauge('jauge.metaux', 'metal', 'Métaux', '--metaux', valeur(p.total.adpeKgSb, ECHELLES.metauxKg), petite('telephone', eq('IPHONE'), 'iPhone'))}`;
 }
 
 export const NOMS_IA: Record<Palier, string> = { petit: 'Petite IA', moyen: 'IA moyenne', grand: 'Grande IA' };

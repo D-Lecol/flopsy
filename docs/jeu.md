@@ -25,7 +25,8 @@ d'eau baisse.
 
 ## Lire les chiffres
 
-- **Les jauges** (en haut) : une icône, le total, et une équivalence courte (pintes, km, iPhone). Elles avancent en
+- **Les jauges** (en haut) : une icône, le total, et une équivalence courte (pintes, km, iPhone). Leur largeur est
+  fixe : le nombre garde 3 chiffres et c’est l’unité qui change (507 $ → 1,77 k$, 916 kWh → 1,06 MWh). Elles avancent en
   continu pendant la journée, au rythme de la journée en cours calculée par le moteur.
 - **Les infobulles** montrent le calcul avec les valeurs de la partie en cours, par exemple
   « 0,799 Wh × (0,999 L/kWh + 1,09 × 2,13 L/kWh) = 2,65 mL ». Un clic les garde ouvertes.
