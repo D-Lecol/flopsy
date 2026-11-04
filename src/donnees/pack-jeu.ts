@@ -69,6 +69,10 @@ export function construirePack(d: DonneesDuPack, r: ReglagesJson): Pack {
     return { palier: choix.palier, libelle: choix.libelle, modele: versModele(ligne), prixParTokenDollar: prixParToken };
   });
   const pays = r.pays.map(({ zone, nom }) => {
+    // Un pays qui emprunte des valeurs mondiales (faute de données publiées) n'est pas jouable : le jeu dirait
+    // « le mix de ce pays » en montrant en partie celui du monde.
+    const incompletes = mixDe(zone).valeurs_mondiales;
+    if (incompletes.length > 0) throw new Error(`pack du jeu : données incomplètes pour ${nom} (${zone}) : ${incompletes.join(', ')} manquant(s)`);
     const p = provenance(premier, zone);
     for (const critere of ['gwp', 'adpe', 'pe', 'eau']) references[`pays.${zone}.mix.${critere}`] = p[`mix.${critere}`]!;
     const prix = exiger(d.prix_electricite.find((x) => x.zone === zone), `prix de l’électricité de ${zone}`);
@@ -156,9 +160,33 @@ export interface ConfigurationPartie {
 
 /** Applique une configuration aux réglages par défaut. `nomDuPays(zone)` donne le nom affiché d'un pays. */
 export function appliquerConfiguration(defaut: ReglagesJson, c: ConfigurationPartie, nomDuPays: (zone: string) => string): ReglagesJson {
-  const erreur = (m: string) => { throw new Error(`configuration de la partie : ${m}`); };
+  const erreur = (m: string): never => { throw new Error(`configuration de la partie : ${m}`); };
+  const paliers: Palier[] = ['petit', 'moyen', 'grand'];
+  const nom = (c as { nom?: unknown }).nom;
+  if (nom !== undefined && (typeof nom !== 'string' || nom.length > 60)) erreur('le nom de la partie doit être un texte de 60 caractères au plus');
   if (!Array.isArray(c.pays) || c.pays.length < 1 || c.pays.length > 6) erreur('choisir de 1 à 6 pays');
-  for (const p of ['petit', 'moyen', 'grand'] as Palier[]) if (!c.modeles?.[p]?.fournisseur || !c.modeles[p].nom) erreur(`choisir le modèle « ${p} »`);
+  // Les codes de pays et les identifiants finissent dans des attributs HTML du jeu : format strict.
+  if (c.pays.some((z) => typeof z !== 'string' || !/^[A-Z]{3}$/.test(z))) erreur('un code de pays doit faire 3 lettres majuscules (FRA, USA…)');
+  if (new Set(c.pays).size !== c.pays.length) erreur('un pays est choisi deux fois');
+  for (const p of paliers) {
+    const m = c.modeles?.[p];
+    if (typeof m?.fournisseur !== 'string' || typeof m.nom !== 'string' || !m.fournisseur || !m.nom) erreur(`choisir le modèle « ${p} »`);
+    if (m!.libelle !== undefined && (typeof m!.libelle !== 'string' || m!.libelle.length > 40)) erreur(`le nom affiché du modèle « ${p} » doit être un texte de 40 caractères au plus`);
+  }
+  if (c.usages !== undefined) {
+    if (!Array.isArray(c.usages) || c.usages.length === 0) erreur('choisir au moins un usage');
+    for (const u of c.usages) {
+      if (typeof u?.id !== 'string' || !/^[a-z0-9_-]{1,60}$/.test(u.id)) erreur(`identifiant d’usage invalide : ${String(u?.id).slice(0, 20)}`);
+      if (typeof u.part !== 'number' || !(u.part >= 0 && u.part <= 1)) erreur(`la part de l’usage « ${u.id} » doit être un nombre entre 0 et 1`);
+      if (!paliers.includes(u.palierMinimum)) erreur(`modèle minimum inconnu pour l’usage « ${u.id} » : ${String(u.palierMinimum)}`);
+    }
+  }
+  if (c.refroidissements !== undefined) {
+    const connus = new Set(defaut.refroidissements.map((f) => f.id));
+    if (!Array.isArray(c.refroidissements) || c.refroidissements.length === 0) erreur('choisir au moins un refroidissement');
+    const inconnus = c.refroidissements.filter((id) => !connus.has(id));
+    if (inconnus.length > 0) erreur(`refroidissement inconnu : ${inconnus.map(String).join(', ').slice(0, 60)}`);
+  }
   const r = c.reglages ?? {};
   const borne = (v: number | undefined, min: number, max: number, nom: string) => {
     if (v !== undefined && !(v >= min && v <= max)) erreur(`${nom} doit être entre ${min} et ${max}`);

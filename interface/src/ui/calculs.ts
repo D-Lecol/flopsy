@@ -102,8 +102,12 @@ export function argent(c: Contexte): Explication {
     ], resultat: { valeur: cout.materielEuro * 1000, unite: '€' } },
   ];
   if (j) lignes.push({ titre: 'Hier, pour tout le datacenter', termes: [{ valeur: j.couts.electriciteEuro, unite: '€', nom: 'électricité', cible: 'centrale' }, '+', { valeur: j.couts.materielEuro, unite: '€', nom: 'usure des puces', cible: racks(c.palier) }], resultat: { valeur: totalCout(j.couts), unite: '€' } });
+  // Le taux est exigé par verifierPack ; la phrase compare vraiment recettes et coûts de la partie.
+  const recettes = c.partie.recettesDollar / c.pack.references['prix.dollarsParEuro']!.valeur.bas!;
+  const coutPartie = totalCout(c.partie.couts);
+  const comparaison = recettes < coutPartie ? 'moins' : recettes > coutPartie ? 'plus' : 'autant';
   return { titre: 'Coût du datacenter', icone: 'argent', couleur: '--metaux', lignes,
-    note: `${c.partie.recettesDollar > 1 ? `Les clients ont payé ${Math.round(c.partie.recettesDollar / (c.pack.references['prix.dollarsParEuro']?.valeur.bas ?? 1)).toLocaleString('fr-FR')} € jusqu’ici : bien moins que ce que coûte le datacenter. ` : ''}Le budget de ${c.pack.reglages.budgetEuro.toLocaleString('fr-FR')} € est un choix de jeu.` };
+    note: `${c.partie.recettesDollar > 1 ? `Les clients ont payé ${Math.round(recettes).toLocaleString('fr-FR')} € jusqu’ici : ${comparaison} que ce qu’a coûté le datacenter (${Math.round(coutPartie).toLocaleString('fr-FR')} €). ` : ''}Le budget de ${c.pack.reglages.budgetEuro.toLocaleString('fr-FR')} € est un choix de jeu.` };
 }
 
 export function satisfaction(c: Contexte): Explication {

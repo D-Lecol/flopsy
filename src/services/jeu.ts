@@ -21,10 +21,11 @@ export async function optionsDuJeu(db: Base) {
   const prix = new Map(d.prix_electricite.map((p) => [p.zone, p.prix_eur_par_kwh]));
   return {
     pays: d.mix_electriques
-      .filter((m) => prix.has(m.zone))
+      // Seulement les pays aux données complètes (aucune valeur mondiale empruntée), avec un prix connu.
+      .filter((m) => prix.has(m.zone) && m.valeurs_mondiales.length === 0)
       .map((m) => ({ zone: m.zone, nom: defaut.pays.find((p) => p.zone === m.zone)?.nom ?? nomFrancais(m.zone) ?? noms.get(m.zone) ?? m.zone, gwpGParKwh: m.gwp_kg_par_kwh * 1000, eauLParKwh: m.eau_l_par_kwh, prixEuroParKwh: prix.get(m.zone)! })),
     modeles: d.modeles
-      .filter((m) => m.prix_sortie_dollar_par_token !== null)
+      .filter((m) => m.prix_sortie_dollar_par_token !== null && m.prix_sortie_dollar_par_token > 0)
       .map((m) => ({ fournisseur: m.fournisseur, nom: m.nom, actifsMd: m.params_actifs_haut, totalMd: m.params_total_haut, taillePubliee: m.architecture_publiee, prixDollarParMillion: m.prix_sortie_dollar_par_token! * 1e6 }))
       .sort((a, b) => a.actifsMd - b.actifsMd),
     usages: d.scenarios.map((s) => ({ id: s.id, libelle: s.libelle, tokens: s.tokens })),

@@ -90,12 +90,15 @@ export function fantome(sobre: Impacts, reel: Impacts, quand: string, coutSobre?
     <span class="regle">${ICONES.goutte} ${nombre(sobre.eauL / 1000)} m³ au lieu de ${nombre(reel.eauL / 1000)} · ${ICONES.eclair} ${nombre(sobre.energieKwh / 1000)} MWh au lieu de ${nombre(reel.energieKwh / 1000)}${coutSobre && coutReel ? ` · ${ICONES.argent} ${entier(totalCout(coutSobre))} € au lieu de ${entier(totalCout(coutReel))}` : ''}</span></div>`;
 }
 
-/** Ce qu'a coûté le datacenter, et ce que les clients ont payé (moins). */
+/** Ce qu'a coûté le datacenter, et ce que les clients ont payé : la phrase suit les chiffres. */
 function argent(pack: Pack, c: Couts, recettesDollar: number): string {
-  const taux = pack.references['prix.dollarsParEuro']?.valeur.bas ?? 1;
-  return `<div class="cout-total" data-info="jauge.argent"><span class="gros">${ICONES.argent} ${entier(totalCout(c))} €</span>
+  // Le taux est exigé par verifierPack : pas de repli silencieux (des dollars affichés comme des euros).
+  const taux = pack.references['prix.dollarsParEuro']!.valeur.bas!;
+  const recettes = recettesDollar / taux, cout = totalCout(c);
+  const comparaison = recettes < cout ? 'moins que ce que coûte le datacenter' : recettes > cout ? 'plus que ce que coûte le datacenter' : 'autant que ce que coûte le datacenter';
+  return `<div class="cout-total" data-info="jauge.argent"><span class="gros">${ICONES.argent} ${entier(cout)} €</span>
     <span>de coût : ${ICONES.eclair} ${entier(c.electriciteEuro)} € d’électricité + ${ICONES.rack} ${entier(c.materielEuro)} € d’usure des puces</span>
-    <span class="regle">Les clients ont payé ${entier(recettesDollar / taux)} € : moins que ce que coûte le datacenter.</span></div>`;
+    <span class="regle">Les clients ont payé ${entier(recettes)} € : ${comparaison}.</span></div>`;
 }
 
 export function facture(pack: Pack, p: Partie): string {

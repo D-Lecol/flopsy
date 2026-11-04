@@ -207,16 +207,29 @@ async function demarrer() {
 
   // — Avancé : jouer une partie préparée par un professeur ——————————————————————————
   const changerDePack = (nouveau: Pack) => {
-    pack = nouveau;
-    zone = pack.pays[0]!.zone;
-    partie = nouvellePartie(pack, zone);
-    fraction = 0;
-    enPause = true;
-    maxEauParJour = 1;
-    maxEnergieParJour = 1;
-    creerScene();
-    rafraichir();
-    ouvrir('accueil');
+    // On essaie d'abord le nouveau pack dans chaque pays (une partie et une journée).
+    for (const p of nouveau.pays) simulerJournee(nouveau, nouvellePartie(nouveau, p.zone));
+    const avant = { pack, zone, partie, dejaDit, fraction, maxEauParJour, maxEnergieParJour };
+    try {
+      pack = nouveau;
+      zone = pack.pays[0]!.zone;
+      partie = nouvellePartie(pack, zone);
+      dejaDit = new Set();
+      fraction = 0;
+      enPause = true;
+      maxEauParJour = 1;
+      maxEnergieParJour = 1;
+      creerScene();
+      rafraichir();
+      derniereTranche = tranche();
+      ouvrir('accueil');
+    } catch (err) {
+      // Un plantage à l'affichage : on remet la partie d'avant, intacte.
+      ({ pack, zone, partie, dejaDit, fraction, maxEauParJour, maxEnergieParJour } = avant);
+      creerScene();
+      rafraichir();
+      throw err;
+    }
   };
   document.addEventListener('change', async (e) => {
     const champ = e.target as HTMLInputElement;
@@ -224,7 +237,11 @@ async function demarrer() {
     try {
       changerDePack(verifierPack(JSON.parse(await champ.files[0].text())));
     } catch (err) {
-      erreurFichier = err instanceof SyntaxError ? 'Ce fichier n’est pas un fichier JSON.' : String(err instanceof Error ? err.message : err);
+      const message = err instanceof Error ? err.message : String(err);
+      erreurFichier = err instanceof SyntaxError ? 'Ce fichier n’est pas un fichier JSON.'
+        // Les messages de verifierPack disent ce qui manque ; une autre erreur est technique : on ne la montre pas telle quelle.
+        : message.startsWith('ce fichier') ? `${message.charAt(0).toUpperCase()}${message.slice(1)}. Demande à ton professeur de refaire le fichier.`
+        : 'Cette partie ne peut pas être jouée (le fichier est abîmé ou d’une ancienne version). Demande à ton professeur de refaire le fichier.';
       ouvrir('avance');
     }
   });
@@ -263,7 +280,8 @@ async function demarrer() {
     if (!enPause && fenetreOuverte === null) {
       fraction += (dt * VITESSES[indexVitesse]!) / pack.reglages.secondesReellesParJour;
       if (fraction >= 1) {
-        fraction = 0;
+        // On garde le temps en trop (vitesse ×8), sans prendre plus d'une journée de retard.
+        fraction = Math.min(fraction - 1, 0.99);
         partie = avancer(pack, partie);
         rafraichir();
         surveiller();
