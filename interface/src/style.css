@@ -113,7 +113,7 @@ a { color: var(--eau); }
 
 /* — Dernière requête ————————————————————————————————————————— */
 #requete {
-  position: absolute; z-index: 2; grid-area: scene; align-self: end; justify-self: start; margin: 12px; max-width: min(470px, calc(100% - 24px));
+  position: absolute; z-index: 2; grid-area: scene; align-self: end; justify-self: center; margin: 12px; max-width: min(470px, calc(100% - 24px));
   padding: 12px 14px; border-radius: 12px; background: var(--panneau-voile); border: 1px solid var(--trait); box-shadow: 0 4px 16px rgba(21, 35, 58, 0.08);
 }
 #requete .etiquette { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--doux); }

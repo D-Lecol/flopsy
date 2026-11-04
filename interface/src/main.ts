@@ -27,7 +27,8 @@ async function demarrer() {
   let plateau: Plateau | null = null;
   try {
     plateau = new Plateau($('scene'), pack.reglages.emplacementsDeRacks);
-  } catch {
+  } catch (e) {
+    console.error('La scène 3D n’a pas pu démarrer :', e);
     $('scene').innerHTML = '<p class="sans-3d">La vue 3D n’est pas disponible sur cet appareil : le jeu continue avec les panneaux.</p>';
   }
 
@@ -44,6 +45,38 @@ async function demarrer() {
   let dejaDit = new Set<string>();
   let fenetreOuverte: Fenetre = 'accueil';
   let retourSources: Fenetre = null;
+
+  /** La journée en cours, calculée d'avance : les jauges avancent à son rythme pendant que l'horloge tourne. */
+  let enCours = simulerJournee(pack, partie);
+  const recalculer = () => { enCours = simulerJournee(pack, partie); };
+  /** L'état affiché : le total des jours passés, plus la part déjà écoulée de la journée en cours. */
+  const affichee = (): Partie => ({
+    ...partie,
+    recettesDollar: partie.recettesDollar + enCours.recettesDollar * fraction,
+    total: {
+      energieKwh: partie.total.energieKwh + enCours.impacts.energieKwh * fraction,
+      eauL: partie.total.eauL + enCours.impacts.eauL * fraction,
+      gwpKg: partie.total.gwpKg + enCours.impacts.gwpKg * fraction,
+      adpeKgSb: partie.total.adpeKgSb + enCours.impacts.adpeKgSb * fraction,
+      peMj: partie.total.peMj + enCours.impacts.peMj * fraction,
+    },
+  });
+  /** Met à jour les chiffres des jauges sans reconstruire les boutons (un clic en cours n'est pas perdu). */
+  const majJauges = () => {
+    const modele = document.createElement('template');
+    modele.innerHTML = jauges(pack, affichee());
+    for (const nouvelle of modele.content.querySelectorAll<HTMLElement>('.jauge')) {
+      const actuelle = $('jauges').querySelector<HTMLElement>(`.jauge[data-info="${nouvelle.dataset.info}"]`);
+      if (!actuelle) continue;
+      actuelle.style.cssText = nouvelle.style.cssText;
+      for (const sel of ['.valeur', '.equiv']) {
+        const a = actuelle.querySelector(sel), n = nouvelle.querySelector(sel);
+        if (a && n && a.innerHTML !== n.innerHTML) a.innerHTML = n.innerHTML;
+      }
+      const a = actuelle.querySelector<HTMLElement>('.barre i'), n = nouvelle.querySelector<HTMLElement>('.barre i');
+      if (a && n) a.style.width = n.style.width;
+    }
+  };
 
   // La requête montrée change toutes les 3 heures de jeu, en faisant le tour des usages.
   const tranche = () => partie.jour * 8 + Math.floor(fraction * 8);
@@ -86,8 +119,10 @@ async function demarrer() {
   };
 
   const rafraichir = () => {
-    $('jauges').innerHTML = jauges(pack, partie);
-    $('pilotage').innerHTML = pilotage(pack, partie);
+    recalculer();
+    $('jauges').innerHTML = jauges(pack, affichee());
+    // Le premier jour, l'état des machines vient de la journée qui s'annonce.
+    $('pilotage').innerHTML = pilotage(pack, { ...partie, derniereJournee: partie.derniereJournee ?? enCours });
     afficherTemps();
     afficherRequete();
     // Avant le premier jour, on montre la journée qui s'annonce avec les choix en cours.
@@ -179,6 +214,7 @@ async function demarrer() {
   let avant = performance.now();
   let derniereTranche = tranche();
   let derniereMinute = -1;
+  let derniereMaj = 0;
   const boucle = (maintenant: number) => {
     const dt = Math.min(0.25, (maintenant - avant) / 1000);
     avant = maintenant;
@@ -193,6 +229,7 @@ async function demarrer() {
         else if (finDeMois(pack, partie)) { enPause = true; ouvrir('facture'); }
       }
       if (tranche() !== derniereTranche) { derniereTranche = tranche(); afficherRequete(); }
+      if (maintenant - derniereMaj > 150) { derniereMaj = maintenant; majJauges(); }
       const minute = Math.floor(fraction * 24 * 4);
       const heure = document.getElementById('heure');
       if (heure && minute !== derniereMinute) {

@@ -25,7 +25,8 @@ d'eau baisse.
 
 ## Lire les chiffres
 
-- **Les jauges** (en haut) : une icône, le total, et une équivalence courte (pintes, km, iPhone).
+- **Les jauges** (en haut) : une icône, le total, et une équivalence courte (pintes, km, iPhone). Elles avancent en
+  continu pendant la journée, au rythme de la journée en cours calculée par le moteur.
 - **Les infobulles** montrent le calcul avec les valeurs de la partie en cours, par exemple
   « 0,799 Wh × (0,999 L/kWh + 1,09 × 2,13 L/kWh) = 2,65 mL ». Un clic les garde ouvertes.
 - **Chaque valeur du calcul est cliquable** : l'élément du décor concerné est mis en évidence (halo et faisceau
@@ -50,7 +51,8 @@ Chaque choix d'IA affiche son coût avant le clic : les gouttes d'eau pour une q
 
 ## La carte
 
-La carte est fixe. Chaque élément porte une étiquette cliquable qui ouvre son calcul : serveurs, câble internet,
+La carte est fixe, en vue isométrique, et remplit toute la fenêtre : un terrain sans bord (champs, arbres, rivière), avec le datacenter au
+centre, la réserve et la ville à gauche, la tour et la centrale à droite, les éoliennes en haut. Chaque élément porte une étiquette cliquable qui ouvre son calcul : serveurs, câble internet,
 réserve d'eau, tour de refroidissement, centrale électrique, ville voisine, matériel usagé, éoliennes. Des flux
 animés montrent ce qui circule : les questions qui arrivent (bleu) et les réponses qui repartent (vert) par le câble,
 l'électricité qui arrive de la centrale (jaune), l'eau qui va de la réserve aux serveurs puis à la tour (bleu).
