@@ -56,6 +56,20 @@
     "source_id": "owid_energie"
   },
   {
+    "cle": "WATER_PERSON_DAY",
+    "libelle": "Jours d’eau d’un habitant en France",
+    "valeur_origine": 145,
+    "unite_origine": "L",
+    "valeur": 145,
+    "grandeur": "eau",
+    "operation": "diviser",
+    "unite_resultat": "jours d’eau d’un habitant",
+    "commentaire": "Un habitant consomme en moyenne 145 litres d’eau par jour à la maison (2023)",
+    "reference_url": "https://www.ofb.gouv.fr/sites/default/files/Fichiers/Presse/CP_SISPEA_2025_VF.pdf",
+    "a_grande_echelle": false,
+    "source_id": "hypotheses"
+  },
+  {
     "cle": "RUNNING_ENERGY_EQ",
     "libelle": "Course à pied (70 kg, 10 km/h)",
     "valeur_origine": 294,

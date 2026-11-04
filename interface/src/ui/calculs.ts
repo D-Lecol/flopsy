@@ -6,7 +6,7 @@
 import { arrondiPuissanceDeDeux, memoireModeleGo } from '../../../src/calcul/materiel.js';
 import type { DetailCalcul } from '../../../src/calcul/types.js';
 import type { Pack, Palier, UsageDuJeu } from '../../../src/jeu/pack.js';
-import { coutRequete, LITRES_PAR_PISCINE, modeleDe, type Partie } from '../../../src/jeu/index.js';
+import { coutEuro, coutRequete, LITRES_PAR_PISCINE, modeleDe, totalCout, type Partie } from '../../../src/jeu/index.js';
 import type { NomIcone } from './icones.js';
 
 /** Les éléments du décor qu'une valeur peut désigner (voir scene/plateau.ts). */
@@ -88,13 +88,22 @@ export function metaux(c: Contexte): Explication {
 }
 
 export function argent(c: Contexte): Explication {
-  const m = modeleDe(c.pack, c.palier), j = c.partie.derniereJournee;
-  const lignes: Ligne[] = [{ titre: titreRequete(c), termes: [
-    { valeur: c.usage.tokens, unite: 'tokens', nom: 'générés', ref: `usage.${c.usage.id}` }, '×',
-    { valeur: m.prixParTokenDollar * 1e6, unite: '$ / M', nom: `prix de ${m.libelle}`, cible: racks(c.palier), ref: `modele.${c.palier}.prix` }, '÷ 1 000 000',
-  ], resultat: { valeur: c.usage.tokens * m.prixParTokenDollar, unite: '$' } }];
-  if (j) lignes.push({ titre: 'Hier', termes: [{ valeur: j.servies, unite: 'requêtes', nom: 'servies', cible: 'fibre' }], resultat: { valeur: j.recettesDollar, unite: '$' } });
-  return { titre: 'Caisse', icone: 'argent', couleur: '--argent', lignes };
+  const pays = c.pack.pays.find((p) => p.zone === c.partie.zone)!, j = c.partie.derniereJournee;
+  const cout = coutEuro(c.pack, c.partie.zone, c.d);
+  const lignes: Ligne[] = [
+    { titre: `1 000 « ${c.usage.libelle.toLowerCase()} » servis par ${modeleDe(c.pack, c.palier).libelle} : l’électricité`, termes: [
+      { valeur: c.d.energieKwh * 1000, unite: 'kWh', nom: 'électricité pour 1 000', cible: racks(c.palier) }, '×',
+      { valeur: pays.prixElectriciteEuroParKwh, unite: '€/kWh', nom: `prix (${pays.nom})`, cible: 'centrale', ref: `pays.${pays.zone}.prix` },
+    ], resultat: { valeur: cout.electriciteEuro * 1000, unite: '€' } },
+    { titre: 'L’usure des puces (GPU) pour ces 1 000 questions', termes: [
+      { valeur: c.d.partDeVieUtilisee * 1000, unite: '', nom: 'part de leur vie de 3 ans', ref: 'dureeDeVieS' }, '×',
+      { valeur: c.d.nbGpu, unite: 'GPU', nom: 'occupés', cible: racks(c.palier) }, '×',
+      { valeur: c.pack.prixGpuEuro, unite: '€', nom: 'prix d’un GPU', cible: racks(c.palier), ref: 'prix.gpuDollar' },
+    ], resultat: { valeur: cout.materielEuro * 1000, unite: '€' } },
+  ];
+  if (j) lignes.push({ titre: 'Hier, pour tout le datacenter', termes: [{ valeur: j.couts.electriciteEuro, unite: '€', nom: 'électricité', cible: 'centrale' }, '+', { valeur: j.couts.materielEuro, unite: '€', nom: 'usure des puces', cible: racks(c.palier) }], resultat: { valeur: totalCout(j.couts), unite: '€' } });
+  return { titre: 'Coût du datacenter', icone: 'argent', couleur: '--metaux', lignes,
+    note: `${c.partie.recettesDollar > 1 ? `Les clients ont payé ${Math.round(c.partie.recettesDollar / (c.pack.references['prix.dollarsParEuro']?.valeur.bas ?? 1)).toLocaleString('fr-FR')} € jusqu’ici : bien moins que ce que coûte le datacenter. ` : ''}Le budget de ${c.pack.reglages.budgetEuro.toLocaleString('fr-FR')} € est un choix de jeu.` };
 }
 
 export function satisfaction(c: Contexte): Explication {

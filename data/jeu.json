@@ -74,8 +74,8 @@
       "nom": "Pologne"
     },
     {
-      "zone": "BRA",
-      "nom": "Brésil"
+      "zone": "IRL",
+      "nom": "Irlande"
     }
   ],
   "refroidissements": [
@@ -109,5 +109,7 @@
   "reserveEauPiscines": 0.07,
   "satisfactionMinimale": 0.85,
   "serveursParRack": 4,
-  "serveursParRackNote": "Un rack de GPU H100 contient en général 4 serveurs de 8 GPU (32 GPU)."
+  "serveursParRackNote": "Un rack de GPU H100 contient en général 4 serveurs de 8 GPU (32 GPU).",
+  "budgetEuro": 60000,
+  "budgetNote": "Budget de fonctionnement du datacenter pour la partie (choix de jeu)."
 }

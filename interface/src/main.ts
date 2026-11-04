@@ -3,13 +3,13 @@
  * la scène 3D (scene/) et les panneaux (ui/). Aucune règle du jeu n'est écrite ici.
  */
 import './style.css';
-import type { Pack, Palier } from '../../src/jeu/pack.js';
+import { verifierPack, type Pack, type Palier } from '../../src/jeu/pack.js';
 import {
-  avancer, coutRequete, decider, finDeMois, LITRES_PAR_PISCINE, nouveauMois, nouvellePartie, simulerJournee, type Partie,
+  avancer, coutRequete, decider, finDeMois, LITRES_PAR_PISCINE, nouveauMois, nouvellePartie, simulerJournee, totalCout, type Partie,
 } from '../../src/jeu/index.js';
 import { Plateau } from './scene/plateau.js';
 import { contexte, explication, type Cible } from './ui/calculs.js';
-import { accueil, commentJouer, facture, fin, sources } from './ui/fenetres.js';
+import { accueil, avance, commentJouer, facture, fin, sources } from './ui/fenetres.js';
 import { brancherInfobulles, contenuExplication, contenuSource, montrer } from './ui/infobulle.js';
 import { jauges, pilotage, requete, temps, VITESSES } from './ui/panneaux.js';
 
@@ -22,17 +22,25 @@ const CIBLE_DE_LA_SCENE: Record<string, Cible> = {
 };
 
 async function demarrer() {
-  const pack = (await (await fetch('./pack.json')).json()) as Pack;
-  // Sans WebGL (vieille tablette, navigateur bridé), le jeu reste jouable avec ses panneaux.
+  /** Le pack standard (livré avec le jeu), et le pack joué : le standard ou une partie préparée par un professeur. */
+  const packStandard = verifierPack(await (await fetch('./pack.json')).json());
+  let pack: Pack = packStandard;
   let plateau: Plateau | null = null;
-  try {
-    plateau = new Plateau($('scene'), pack.reglages.emplacementsDeRacks);
-  } catch (e) {
-    console.error('La scène 3D n’a pas pu démarrer :', e);
-    $('scene').innerHTML = '<p class="sans-3d">La vue 3D n’est pas disponible sur cet appareil : le jeu continue avec les panneaux.</p>';
-  }
+  /** (Re)crée la scène 3D pour le pack joué. Sans WebGL, le jeu reste jouable avec ses panneaux. */
+  const creerScene = () => {
+    plateau?.detruire();
+    plateau = null;
+    try {
+      plateau = new Plateau($('scene'), pack.reglages.emplacementsDeRacks);
+    } catch (e) {
+      console.error('La scène 3D n’a pas pu démarrer :', e);
+      $('scene').innerHTML = '<p class="sans-3d">La vue 3D n’est pas disponible sur cet appareil : le jeu continue avec les panneaux.</p>';
+    }
+  };
+  creerScene();
 
-  type Fenetre = 'accueil' | 'aide' | 'facture' | 'fin' | 'sources' | null;
+  type Fenetre = 'accueil' | 'aide' | 'avance' | 'facture' | 'fin' | 'sources' | null;
+  let erreurFichier = '';
   let zone = pack.pays[0]!.zone;
   let partie: Partie = nouvellePartie(pack, zone);
   let indexVitesse = VITESSES.indexOf(1);
@@ -53,6 +61,10 @@ async function demarrer() {
   const affichee = (): Partie => ({
     ...partie,
     recettesDollar: partie.recettesDollar + enCours.recettesDollar * fraction,
+    couts: {
+      electriciteEuro: partie.couts.electriciteEuro + enCours.couts.electriciteEuro * fraction,
+      materielEuro: partie.couts.materielEuro + enCours.couts.materielEuro * fraction,
+    },
     total: {
       energieKwh: partie.total.energieKwh + enCours.impacts.energieKwh * fraction,
       eauL: partie.total.eauL + enCours.impacts.eauL * fraction,
@@ -108,7 +120,7 @@ async function demarrer() {
     fenetreOuverte = quoi;
     const f = $('fenetre');
     f.hidden = quoi === null;
-    f.innerHTML = quoi === 'accueil' ? accueil(pack, zone) : quoi === 'aide' ? commentJouer(pack) : quoi === 'facture' ? facture(pack, partie) : quoi === 'fin' ? fin(pack, partie) : quoi === 'sources' ? sources(pack) : '';
+    f.innerHTML = quoi === 'accueil' ? accueil(pack, zone) : quoi === 'aide' ? commentJouer(pack) : quoi === 'avance' ? avance(pack, erreurFichier) : quoi === 'facture' ? facture(pack, partie) : quoi === 'fin' ? fin(pack, partie) : quoi === 'sources' ? sources(pack) : '';
     (f.querySelector('.principal') as HTMLElement | null)?.focus();
   };
 
@@ -161,6 +173,9 @@ async function demarrer() {
       case 'pays': zone = a.zone!; ouvrir('accueil'); return;
       case 'commencer': partie = nouvellePartie(pack, zone); fraction = 0; enPause = true; dejaDit = new Set(); ouvrir('aide'); break;
       case 'compris': ouvrir(null); break;
+      case 'avance': erreurFichier = ''; ouvrir('avance'); return;
+      case 'fermer-avance': ouvrir('accueil'); return;
+      case 'partie-standard': changerDePack(packStandard); return;
       case 'aide': ouvrir('aide'); return;
       case 'rejouer': ouvrir('accueil'); enPause = true; break;
       case 'continuer': partie = nouveauMois(partie); enPause = false; ouvrir(null); break;
@@ -190,6 +205,30 @@ async function demarrer() {
     }
   });
 
+  // — Avancé : jouer une partie préparée par un professeur ——————————————————————————
+  const changerDePack = (nouveau: Pack) => {
+    pack = nouveau;
+    zone = pack.pays[0]!.zone;
+    partie = nouvellePartie(pack, zone);
+    fraction = 0;
+    enPause = true;
+    maxEauParJour = 1;
+    maxEnergieParJour = 1;
+    creerScene();
+    rafraichir();
+    ouvrir('accueil');
+  };
+  document.addEventListener('change', async (e) => {
+    const champ = e.target as HTMLInputElement;
+    if (champ.id !== 'fichier-partie' || !champ.files?.[0]) return;
+    try {
+      changerDePack(verifierPack(JSON.parse(await champ.files[0].text())));
+    } catch (err) {
+      erreurFichier = err instanceof SyntaxError ? 'Ce fichier n’est pas un fichier JSON.' : String(err instanceof Error ? err.message : err);
+      ouvrir('avance');
+    }
+  });
+
   // — Les messages : ce qui ne va pas, dit simplement, une fois par partie ———————————————
   const dire = (cle: string, texte: string, gravite: 'info' | 'alerte' = 'alerte') => {
     if (dejaDit.has(cle)) return;
@@ -206,6 +245,9 @@ async function demarrer() {
     const reste = 1 - partie.total.eauL / (pack.reglages.reserveEauPiscines * LITRES_PAR_PISCINE);
     if (j.occupation > 1) dire('plein', 'Tes machines sont pleines : des questions restent sans réponse. Une petite IA prend beaucoup moins de place.');
     if (j.qualite < pack.reglages.satisfactionMinimale) dire('qualite', 'Des clients sont déçus : certaines questions sont trop difficiles pour l’IA choisie, ou restent sans réponse.');
+    const budget = totalCout(partie.couts) / pack.reglages.budgetEuro;
+    if (budget > 0.5) dire('budget50', 'La moitié du budget est déjà dépensée.');
+    if (budget > 0.8) dire('budget80', 'Attention : 80 % du budget est dépensé !');
     if (reste < 0.5) dire('eau50', 'La moitié de la réserve d’eau est déjà utilisée.');
     if (reste < 0.2) dire('eau20', 'Attention : il ne reste que 20 % de la réserve d’eau !');
   };

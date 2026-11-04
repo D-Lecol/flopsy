@@ -5,9 +5,9 @@
     "url": "data/hypotheses.json",
     "page": "https://ecologits.ai/latest/methodology/llm_inference/",
     "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-    "version": "récupéré le 2026-11-02",
-    "sha256": "1ced7919ad5b53b0bacefaea9daf7b01fe02e2a266ef9cfe9014ed0ec937d48e",
-    "telecharge_le": "2026-11-02T12:46:29.727Z"
+    "version": "récupéré le 2026-11-04",
+    "sha256": "e7095a978e17da91590c4933088f27949abf5bb18866e5b5ae0c5e2ba5fd467b",
+    "telecharge_le": "2026-11-04T14:09:39.831Z"
   },
   {
     "id": "owid_energie",
@@ -88,5 +88,35 @@
     "version": "récupéré le 2026-11-02",
     "sha256": "04726f9163615da544992f8d2a2cbb0296d5ab54151580d3667191ebd41026b3",
     "telecharge_le": "2026-11-02T12:46:42.524Z"
+  },
+  {
+    "id": "eurostat_electricite",
+    "nom": "Eurostat — prix de l’électricité pour les entreprises (nrg_pc_205)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?currency=EUR&tax=X_VAT&unit=KWH&nrg_cons=MWH20000-69999&lastTimePeriod=1&format=JSON&lang=fr",
+    "page": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table",
+    "licence": "CC BY 4.0 (Eurostat)",
+    "version": "récupéré le 2026-11-04",
+    "sha256": "496e45db0837b1ecce6ea528db710d23e1527b0703ecfebee1a087356ccb46de",
+    "telecharge_le": "2026-11-04T14:09:40.024Z"
+  },
+  {
+    "id": "eia_electricite",
+    "nom": "EIA — prix moyen de l’électricité aux États-Unis (Electric Power Monthly, tableau 5.6.A)",
+    "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+    "page": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+    "licence": "Domaine public (gouvernement des États-Unis)",
+    "version": "récupéré le 2026-11-04",
+    "sha256": "355f1f08eea792f61ff9bf6c503e7332f20fba5831f3e11179ec7f24879c047c",
+    "telecharge_le": "2026-11-04T14:09:40.265Z"
+  },
+  {
+    "id": "bce_change",
+    "nom": "Banque centrale européenne — taux de référence dollar / euro",
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=1&format=csvdata",
+    "page": "https://data.ecb.europa.eu/data/datasets/EXR",
+    "licence": "Réutilisation libre avec mention de la source (BCE)",
+    "version": "récupéré le 2026-11-04",
+    "sha256": "de6af13d556098a48cbff91982f62f6abc9a88b4a9fb04d2b16382bb3ad17eff",
+    "telecharge_le": "2026-11-04T14:09:40.377Z"
   }
 ]

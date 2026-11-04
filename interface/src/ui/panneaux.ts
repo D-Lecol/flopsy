@@ -3,7 +3,7 @@
  * Les actions passent par des attributs `data-action` (voir main.ts), les infobulles par `data-info`.
  */
 import { PALIERS, type Pack, type Palier } from '../../../src/jeu/pack.js';
-import { coutRequete, equivalence, gpuParCopie, LITRES_PAR_PISCINE, modeleDe, type Partie } from '../../../src/jeu/index.js';
+import { coutEuro, coutRequete, equivalence, gpuParCopie, LITRES_PAR_PISCINE, modeleDe, totalCout, type Partie } from '../../../src/jeu/index.js';
 import { compact, ECHELLES, esc, nombre, pourcent, type Echelon } from '../format.js';
 import { ICONES, type NomIcone } from './icones.js';
 
@@ -24,7 +24,7 @@ export function jauges(pack: Pack, p: Partie): string {
   const pct = (v: number) => `<span class="n">${String(Math.round(v * 100)).padStart(3, '\u2007')}</span><span class="u">%</span>`;
   return `
     <div class="marque">Flopsy<small>Datacenter · ${esc(pack.pays.find((x) => x.zone === p.zone)?.nom ?? p.zone)}</small></div>
-    ${jauge('jauge.argent', 'argent', 'Caisse', '--argent', valeur(p.recettesDollar, ECHELLES.dollars), 'réponses vendues')}
+    ${jauge('jauge.argent', 'argent', 'Coût', totalCout(p.couts) > 0.8 * pack.reglages.budgetEuro ? '--alerte' : '--metaux', valeur(totalCout(p.couts), ECHELLES.euros), `budget ${compact(pack.reglages.budgetEuro, ECHELLES.euros).nombre} ${compact(pack.reglages.budgetEuro, ECHELLES.euros).unite}`, totalCout(p.couts) / pack.reglages.budgetEuro)}
     ${jauge('jauge.satisfaction', 'sourire', 'Clients', p.satisfaction < pack.reglages.satisfactionMinimale ? '--alerte' : '--argent', pct(p.satisfaction), `satisfaits · min. ${pourcent(pack.reglages.satisfactionMinimale)}`, p.satisfaction)}
     ${jauge('jauge.eau', 'goutte', 'Réserve d’eau', reste < 0.25 ? '--alerte' : '--eau', pct(reste), petite('pinte', eq('BEER_PINT'), 'pintes'), reste)}
     ${jauge('jauge.energie', 'eclair', 'Électricité', '--energie', valeur(p.total.energieKwh, ECHELLES.energieKwh), petite('voitureElectrique', eq('EV_ENERGY_EQ'), 'km'))}
@@ -47,11 +47,12 @@ export function pilotage(pack: Pack, p: Partie): string {
       const trop = PALIERS.indexOf(palier) < PALIERS.indexOf(u.palierMinimum);
       const c = coutRequete(pack, p.zone, d, palier, u);
       const gouttes = c.eauL / 0.00005;
-      const gain = u.tokens * modeleDe(pack, palier).prixParTokenDollar * 1000;
+      const cout = coutEuro(pack, p.zone, c);
+      const pourMille = (cout.electriciteEuro + cout.materielEuro) * 1000;
       return `<button class="choix-ia" style="--p: var(--${palier})" data-action="routage" data-usage="${u.id}" data-palier="${palier}" aria-pressed="${d.routage[u.id] === palier}">
         <span class="nom-ia">${NOMS_IA[palier]}</span>
         <span class="cout" style="color: var(--eau)">${ICONES.goutte}${nombre(gouttes, 2)}</span>
-        <span class="cout" style="color: var(--argent)">${ICONES.argent}${nombre(gain, 2)} $</span>
+        <span class="cout" style="color: var(--metaux)">${ICONES.argent}${nombre(pourMille, 2)} €</span>
         ${trop ? '<span class="trop">trop petite : client déçu</span>' : ''}</button>`;
     }).join('');
     return `<div class="usage"><div class="titre">${ICONES[ICONE_USAGE[u.id] ?? 'bulle']}<b>${esc(u.libelle)}</b>
@@ -74,7 +75,7 @@ export function pilotage(pack: Pack, p: Partie): string {
 
   return `
     <section><h2>Quelle IA répond ?</h2>
-      <p class="aide">Une grande IA sait tout faire, rapporte plus… et consomme bien plus. Une petite IA suffit pour les questions faciles. Sous chaque choix : l’eau pour une question ${ICONES.goutte} et l’argent pour 1 000 questions ${ICONES.argent}.</p>
+      <p class="aide">Une grande IA sait tout faire… mais consomme et coûte bien plus. Une petite IA suffit pour les questions faciles. Sous chaque choix : l’eau pour une question ${ICONES.goutte} et ce que coûtent 1 000 questions ${ICONES.argent} (électricité et usure des puces).</p>
       ${usages}</section>
     <section><h2>Tes machines <span>${pourcent(Math.min(occ, 1))} occupées</span></h2>
       <div class="barre-machines ${occ > 1 ? 'pleine' : occ > 0.8 ? 'presque' : ''}"><i style="width:${Math.round(Math.min(occ, 1) * 100)}%"></i></div>

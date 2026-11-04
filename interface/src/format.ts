@@ -29,6 +29,7 @@ export interface Echelon { seuil: number; facteur: number; unite: string }
 
 /** Échelles des jauges, de la plus petite unité à la plus grande. */
 export const ECHELLES = {
+  euros: [{ seuil: 0, facteur: 1, unite: '€' }, { seuil: 1e3, facteur: 1e3, unite: 'k€' }, { seuil: 1e6, facteur: 1e6, unite: 'M€' }],
   dollars: [{ seuil: 0, facteur: 1, unite: '$' }, { seuil: 1e3, facteur: 1e3, unite: 'k$' }, { seuil: 1e6, facteur: 1e6, unite: 'M$' }],
   energieKwh: [{ seuil: 0, facteur: 1e-3, unite: 'Wh' }, { seuil: 1, facteur: 1, unite: 'kWh' }, { seuil: 1e3, facteur: 1e3, unite: 'MWh' }, { seuil: 1e6, facteur: 1e6, unite: 'GWh' }],
   co2Kg: [{ seuil: 0, facteur: 1e-3, unite: 'g' }, { seuil: 1, facteur: 1, unite: 'kg' }, { seuil: 1e3, facteur: 1e3, unite: 't' }, { seuil: 1e6, facteur: 1e6, unite: 'kt' }],

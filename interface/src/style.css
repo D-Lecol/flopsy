@@ -234,6 +234,18 @@ a { color: var(--eau); }
 .fantome { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 14px; border-radius: 12px; border: 2px dashed var(--argent); }
 .fantome .gros { grid-row: span 2; font: 800 34px/1 var(--titre); color: var(--argent); }
 .fantome b { color: var(--argent); }
+.fantome .gros .icone { width: 40px; height: 40px; }
+.fantome.attention { border-color: var(--energie); }
+.fantome.attention b, .fantome.attention .gros { color: var(--energie); }
+.cout-total { display: grid; gap: 4px; padding: 14px; border-radius: 12px; background: color-mix(in srgb, var(--metaux) 8%, white); border: 1px solid color-mix(in srgb, var(--metaux) 25%, white); cursor: help; }
+.cout-total .gros { font: 800 30px/1.1 var(--titre); color: var(--metaux); display: flex; align-items: center; gap: 8px; }
+.cout-total .gros .icone { width: 32px; height: 32px; }
+.cout-total .icone { width: 15px; height: 15px; }
+.fichier { display: grid; gap: 6px; font-weight: 700; }
+.fichier input { font: inherit; padding: 10px; border: 2px dashed var(--trait); border-radius: 10px; background: var(--fond); }
+.erreur-fichier { color: var(--alerte); font-weight: 700; }
+.partie-prof { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--moyen) 10%, white); color: var(--moyen); }
+.carte code { font-family: var(--chiffre); font-size: 13px; padding: 1px 5px; border-radius: 5px; background: var(--fond); }
 .sources-liste { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13.5px; }
 
 /* — Téléphone : tout s'empile ——————————————————————————————————— */

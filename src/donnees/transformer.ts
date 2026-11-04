@@ -11,6 +11,7 @@ import { lireHypotheses } from './extraire/hypotheses.js';
 import { extraireMix } from './extraire/mix.js';
 import { extraireModeles } from './extraire/modeles.js';
 import { extraireElectriciteOwid } from './extraire/owid.js';
+import { extrairePrixEia, extrairePrixEurostat, extraireTauxDollarEuro } from './extraire/prix.js';
 import { cheminPropre, ecrireJson, lireJson, lireSourceBrute } from './fichiers.js';
 import type { DonneesPropres, LigneSource } from './lignes.js';
 import { source, SOURCES } from './sources.js';
@@ -67,6 +68,11 @@ export async function transformerTout(): Promise<DonneesPropres> {
     await brut('tableur_modeles'),
     await brut('openrouter_vitesses'),
   );
+  const taux = extraireTauxDollarEuro(await brut('bce_change'), 'bce_change');
+  const prix = [
+    ...extrairePrixEurostat(await brut('eurostat_electricite'), 'eurostat_electricite'),
+    extrairePrixEia(await brut('eia_electricite'), taux.valeur, 'eia_electricite'),
+  ];
   const fournisseurs = completerFournisseurs(
     extraireFournisseurs(await brut('tableur_fournisseurs'), 'tableur_fournisseurs'),
     modeles.map((m) => m.fournisseur),
@@ -74,10 +80,11 @@ export async function transformerTout(): Promise<DonneesPropres> {
 
   const donnees: DonneesPropres = {
     sources: await lignesSources(),
-    constantes: [...constantesHypotheses(hypotheses), ...constantesBoavizta(boavizta), ...constantesOwid(owid, hypotheses)],
+    constantes: [...constantesHypotheses(hypotheses), ...constantesBoavizta(boavizta), ...constantesOwid(owid, hypotheses), taux],
     fournisseurs,
     modeles,
     mix_electriques: extraireMix(owid, boavizta, hypotheses),
+    prix_electricite: prix,
     electricite_owid: extraireElectriciteOwid(owid, 'owid_energie'),
     scenarios: hypotheses.scenarios.map((s) => ({ ...s, source_id: 'hypotheses' })),
     equivalences: [
@@ -100,7 +107,7 @@ export async function transformerTout(): Promise<DonneesPropres> {
 
 /** Relit les données propres déjà transformées. */
 export async function lireDonneesPropres(): Promise<DonneesPropres> {
-  const tables = ['sources', 'constantes', 'fournisseurs', 'modeles', 'mix_electriques', 'electricite_owid', 'scenarios', 'equivalences'] as const;
+  const tables = ['sources', 'constantes', 'fournisseurs', 'modeles', 'mix_electriques', 'prix_electricite', 'electricite_owid', 'scenarios', 'equivalences'] as const;
   const entrees = await Promise.all(tables.map(async (t) => [t, await lireJson(cheminPropre(t))] as const));
   return Object.fromEntries(entrees) as unknown as DonneesPropres;
 }

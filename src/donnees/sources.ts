@@ -49,6 +49,8 @@ export interface ModeleOpenRouter {
   name: string;
   hugging_face_id: string | null;
   architecture: { input_modalities: string[]; output_modalities: string[] };
+  /** Prix en dollars par token (chaînes de caractères dans l'API). */
+  pricing?: { prompt?: string; completion?: string };
 }
 
 /** Modèles de texte (on écarte les variantes « :free », « :extended »… qui sont le même modèle). */
@@ -154,6 +156,16 @@ async function impactCo2(lire: (id: string) => Promise<string>): Promise<string>
   });
 }
 
+// — Prix de l'électricité et taux de change ——————————————————————————————————————————
+
+/** Eurostat : prix de l'électricité pour les entreprises (gros consommateurs, 20 à 70 GWh/an), hors TVA, en €/kWh. */
+const EUROSTAT_ELECTRICITE = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205'
+  + '?currency=EUR&tax=X_VAT&unit=KWH&nrg_cons=MWH20000-69999&lastTimePeriod=1&format=JSON&lang=fr';
+/** EIA (États-Unis) : prix moyen de l'électricité par secteur, tableau 5.6.A de l'Electric Power Monthly. */
+const EIA_ELECTRICITE = 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a';
+/** BCE : taux de référence dollar / euro, dernière observation. */
+const BCE_CHANGE = 'https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=1&format=csvdata';
+
 // — La liste ——————————————————————————————————————————————————————————————————————————
 
 export const SOURCES: Source[] = [
@@ -236,6 +248,33 @@ export const SOURCES: Source[] = [
     licence: 'Données ADEME (voir les conditions d’Impact CO2)',
     fichier: 'impactco2.json',
     recuperer: impactCo2,
+  },
+  {
+    id: 'eurostat_electricite',
+    nom: 'Eurostat — prix de l’électricité pour les entreprises (nrg_pc_205)',
+    url: EUROSTAT_ELECTRICITE,
+    page: 'https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table',
+    licence: 'CC BY 4.0 (Eurostat)',
+    fichier: 'eurostat-electricite.json',
+    recuperer: () => texte(EUROSTAT_ELECTRICITE),
+  },
+  {
+    id: 'eia_electricite',
+    nom: 'EIA — prix moyen de l’électricité aux États-Unis (Electric Power Monthly, tableau 5.6.A)',
+    url: EIA_ELECTRICITE,
+    page: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a',
+    licence: 'Domaine public (gouvernement des États-Unis)',
+    fichier: 'eia-electricite.html',
+    recuperer: () => texte(EIA_ELECTRICITE),
+  },
+  {
+    id: 'bce_change',
+    nom: 'Banque centrale européenne — taux de référence dollar / euro',
+    url: BCE_CHANGE,
+    page: 'https://data.ecb.europa.eu/data/datasets/EXR',
+    licence: 'Réutilisation libre avec mention de la source (BCE)',
+    fichier: 'bce-change.csv',
+    recuperer: () => texte(BCE_CHANGE),
   },
 ];
 

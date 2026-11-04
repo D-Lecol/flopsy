@@ -9,6 +9,8 @@ import { provenanceDesEquivalences, provenanceDuCalcul, type ValeurSourcee } fro
 import type { DonneesPropres } from './lignes.js';
 
 export interface ReglagesJson {
+  /** Nom de la partie (pour un pack préparé par un professeur). */
+  nom?: string;
   duree: { secondesReellesParJour: number; joursParMois: number; moisParPartie: number };
   demande: { requetesParJourAuDepart: number; croissanceParJour: number };
   usages: { id: string; part: number; palierMinimum: Palier; attenteMaxS: number }[];
@@ -20,14 +22,7 @@ export interface ReglagesJson {
   serveursParRack: number;
   reserveEauPiscines: number;
   satisfactionMinimale: number;
-}
-
-/** Les prix de vente par token d'OpenRouter, lus dans la réponse brute de l'API. */
-export type PrixOpenRouter = Record<string, number>;
-
-export function lirePrixOpenRouter(json: string): PrixOpenRouter {
-  const { data } = JSON.parse(json) as { data: { id: string; pricing?: { completion?: string } }[] };
-  return Object.fromEntries(data.flatMap((m) => (m.pricing?.completion ? [[m.id, Number(m.pricing.completion)]] : [])));
+  budgetEuro: number;
 }
 
 const exiger = <T>(v: T | undefined, quoi: string): T => {
@@ -35,7 +30,10 @@ const exiger = <T>(v: T | undefined, quoi: string): T => {
   return v;
 };
 
-export function construirePack(d: DonneesPropres, r: ReglagesJson, prix: PrixOpenRouter): Pack {
+/** Les tables utiles au pack (l'historique d'Our World in Data n'en fait pas partie). */
+export type DonneesDuPack = Omit<DonneesPropres, 'electricite_owid'>;
+
+export function construirePack(d: DonneesDuPack, r: ReglagesJson): Pack {
   const references: Record<string, ValeurSourcee> = {};
   const constantes = versConstantes(d.constantes);
   const fournisseur = (id: string) => exiger(d.fournisseurs.find((f) => f.id === id), `fournisseur ${id}`);
@@ -57,7 +55,7 @@ export function construirePack(d: DonneesPropres, r: ReglagesJson, prix: PrixOpe
     for (const champ of ['paramsActifsMd', 'paramsTotalMd', 'tokensParSeconde', 'delaiPremierTokenS']) {
       references[`modele.${choix.palier}.${champ}`] = p[champ]!;
     }
-    const prixParToken = exiger(prix[`${choix.fournisseur}/${choix.nom}`], `prix OpenRouter de ${choix.nom}`);
+    const prixParToken = ligne.prix_sortie_dollar_par_token ?? 0;
     references[`modele.${choix.palier}.prix`] = {
       libelle: `Prix de vente de ${choix.libelle}`, valeur: { bas: prixParToken * 1e6, haut: prixParToken * 1e6 }, unite: '$ par million de tokens',
       sources: p.tokensParSeconde!.sources, precision: 'Prix d’un million de tokens générés, catalogue OpenRouter.',
@@ -66,10 +64,23 @@ export function construirePack(d: DonneesPropres, r: ReglagesJson, prix: PrixOpe
     return { palier: choix.palier, libelle: choix.libelle, modele: versModele(ligne), prixParTokenDollar: prixParToken };
   });
 
+  const citer = (id: string) => {
+    const s = exiger(d.sources.find((x) => x.id === id), `source ${id}`);
+    return [{ id, nom: s.nom, page: s.page, licence: s.licence, recupereLe: s.telecharge_le }];
+  };
   const pays = r.pays.map(({ zone, nom }) => {
     const p = provenance(premier, zone);
     for (const critere of ['gwp', 'adpe', 'pe', 'eau']) references[`pays.${zone}.mix.${critere}`] = p[`mix.${critere}`]!;
-    return { zone, nom, mix: versMix(mixDe(zone)) };
+    const prix = exiger(d.prix_electricite.find((x) => x.zone === zone), `prix de l’électricité de ${zone}`);
+    references[`pays.${zone}.prix`] = {
+      libelle: `Prix de l’électricité (${nom})`, valeur: { bas: prix.prix_eur_par_kwh, haut: prix.prix_eur_par_kwh }, unite: '€ / kWh',
+      sources: citer(prix.source_id),
+      precision: zone === 'USA'
+        ? `Prix moyen pour l’industrie, ${prix.periode}, converti en euros au taux de la BCE.`
+        : `Prix pour une entreprise consommant 20 à 70 GWh par an, hors TVA, ${prix.periode}.`,
+      liens: [{ texte: citer(prix.source_id)[0]!.nom.split(' — ')[0]!, url: citer(prix.source_id)[0]!.page }],
+    };
+    return { zone, nom, mix: versMix(mixDe(zone)), prixElectriciteEuroParKwh: prix.prix_eur_par_kwh };
   });
 
   const refroidissements: Refroidissement[] = r.refroidissements.map((choix) => {
@@ -95,8 +106,11 @@ export function construirePack(d: DonneesPropres, r: ReglagesJson, prix: PrixOpe
   for (const [cle, v] of Object.entries(provenanceDesEquivalences(d.equivalences, d.sources))) references[`eq.${cle}`] = v;
   const valeur = (cle: string) => exiger(d.constantes.find((c) => c.cle === cle), `constante ${cle}`).valeur;
 
+  const prixGpuDollar = valeur('prix.gpuDollar'), dollarsParEuro = valeur('prix.dollarsParEuro');
   return {
+    ...(r.nom ? { nom: r.nom } : {}),
     genereLe: new Date().toISOString(),
+    prixGpuEuro: prixGpuDollar / dollarsParEuro,
     constantes,
     modeles,
     pays,
@@ -112,7 +126,73 @@ export function construirePack(d: DonneesPropres, r: ReglagesJson, prix: PrixOpe
       serveursParRack: r.serveursParRack,
       reserveEauPiscines: r.reserveEauPiscines,
       satisfactionMinimale: r.satisfactionMinimale,
+      budgetEuro: r.budgetEuro,
     },
     references,
+  };
+}
+
+/**
+ * Une partie préparée par un professeur : ce qui change par rapport aux réglages par défaut (data/jeu.json).
+ * Tout est facultatif sauf les pays et les modèles.
+ */
+export interface ConfigurationPartie {
+  pays: string[];
+  /** `libelle` : le nom affiché dans le jeu (par défaut, le nom technique du modèle). */
+  modeles: Record<Palier, { fournisseur: string; nom: string; libelle?: string }>;
+  usages?: { id: string; part: number; palierMinimum: Palier }[];
+  refroidissements?: string[];
+  reglages?: Partial<{
+    moisParPartie: number;
+    secondesReellesParJour: number;
+    requetesParJourAuDepart: number;
+    croissanceParJour: number;
+    emplacementsDeRacks: number;
+    reserveEauPiscines: number;
+    satisfactionMinimale: number;
+    budgetEuro: number;
+  }>;
+}
+
+/** Applique une configuration aux réglages par défaut. `nomDuPays(zone)` donne le nom affiché d'un pays. */
+export function appliquerConfiguration(defaut: ReglagesJson, c: ConfigurationPartie, nomDuPays: (zone: string) => string): ReglagesJson {
+  const erreur = (m: string) => { throw new Error(`configuration de la partie : ${m}`); };
+  if (!Array.isArray(c.pays) || c.pays.length < 1 || c.pays.length > 6) erreur('choisir de 1 à 6 pays');
+  for (const p of ['petit', 'moyen', 'grand'] as Palier[]) if (!c.modeles?.[p]?.fournisseur || !c.modeles[p].nom) erreur(`choisir le modèle « ${p} »`);
+  const r = c.reglages ?? {};
+  const borne = (v: number | undefined, min: number, max: number, nom: string) => {
+    if (v !== undefined && !(v >= min && v <= max)) erreur(`${nom} doit être entre ${min} et ${max}`);
+    return v;
+  };
+  borne(r.moisParPartie, 1, 12, 'la durée (mois)');
+  borne(r.secondesReellesParJour, 1, 60, 'la durée d’un jour (s)');
+  borne(r.requetesParJourAuDepart, 100, 10_000_000, 'la demande de départ');
+  borne(r.croissanceParJour, 0, 0.2, 'la croissance par jour');
+  borne(r.emplacementsDeRacks, 1, 12, 'le nombre de racks');
+  borne(r.reserveEauPiscines, 0.001, 100, 'la réserve d’eau (piscines)');
+  borne(r.satisfactionMinimale, 0, 1, 'la satisfaction minimale');
+  borne(r.budgetEuro, 100, 100_000_000, 'le budget');
+  const usages = c.usages ?? defaut.usages;
+  const parts = usages.reduce((s, u) => s + u.part, 0);
+  if (Math.abs(parts - 1) > 0.01) erreur(`les parts des usages doivent faire 100 % (actuellement ${Math.round(parts * 100)} %)`);
+  return {
+    ...defaut,
+    duree: {
+      ...defaut.duree,
+      ...(r.moisParPartie ? { moisParPartie: r.moisParPartie } : {}),
+      ...(r.secondesReellesParJour ? { secondesReellesParJour: r.secondesReellesParJour } : {}),
+    },
+    demande: {
+      requetesParJourAuDepart: r.requetesParJourAuDepart ?? defaut.demande.requetesParJourAuDepart,
+      croissanceParJour: r.croissanceParJour ?? defaut.demande.croissanceParJour,
+    },
+    usages: usages.map((u) => ({ ...u, attenteMaxS: defaut.usages.find((x) => x.id === u.id)?.attenteMaxS ?? 600 })),
+    modeles: (['petit', 'moyen', 'grand'] as Palier[]).map((palier) => ({ palier, fournisseur: c.modeles[palier].fournisseur, nom: c.modeles[palier].nom, libelle: c.modeles[palier].libelle || c.modeles[palier].nom })),
+    pays: c.pays.map((zone) => ({ zone, nom: defaut.pays.find((p) => p.zone === zone)?.nom ?? nomDuPays(zone) })),
+    refroidissements: c.refroidissements ? defaut.refroidissements.filter((f) => c.refroidissements!.includes(f.id)) : defaut.refroidissements,
+    emplacementsDeRacks: r.emplacementsDeRacks ?? defaut.emplacementsDeRacks,
+    reserveEauPiscines: r.reserveEauPiscines ?? defaut.reserveEauPiscines,
+    satisfactionMinimale: r.satisfactionMinimale ?? defaut.satisfactionMinimale,
+    budgetEuro: r.budgetEuro ?? defaut.budgetEuro,
   };
 }

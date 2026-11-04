@@ -1,5 +1,6 @@
 {
-  "genereLe": "2026-11-04T12:22:40.527Z",
+  "genereLe": "2026-11-04T14:22:29.425Z",
+  "prixGpuEuro": 26836.03184542446,
   "constantes": {
     "bitsParParametre": 16,
     "surcoutMemoire": 1.2,
@@ -100,7 +101,8 @@
           "pe": 9.31353
         },
         "eauLParKwh": 3.6480034465034215
-      }
+      },
+      "prixElectriciteEuroParKwh": 0.0979
     },
     {
       "zone": "USA",
@@ -113,7 +115,8 @@
           "pe": 9.68839
         },
         "eauLParKwh": 2.1291181261926613
-      }
+      },
+      "prixElectriciteEuroParKwh": 0.08623311566329726
     },
     {
       "zone": "SWE",
@@ -126,7 +129,8 @@
           "pe": 4.73005
         },
         "eauLParKwh": 7.656397427222055
-      }
+      },
+      "prixElectriciteEuroParKwh": 0.0962
     },
     {
       "zone": "POL",
@@ -139,20 +143,22 @@
           "pe": 11.1352
         },
         "eauLParKwh": 1.8094209885650296
-      }
+      },
+      "prixElectriciteEuroParKwh": 0.1687
     },
     {
-      "zone": "BRA",
-      "nom": "Brésil",
+      "zone": "IRL",
+      "nom": "Irlande",
       "mix": {
-        "zone": "BRA",
+        "zone": "IRL",
         "parKwh": {
-          "gwp": 0.10994999694824219,
-          "adpe": 1.0962e-7,
-          "pe": 1.7701
+          "gwp": 0.25654000854492187,
+          "adpe": 2.19257e-8,
+          "pe": 8.06139
         },
-        "eauLParKwh": 9.17982180383767
-      }
+        "eauLParKwh": 0.9079325005719481
+      },
+      "prixElectriciteEuroParKwh": 0.206
     }
   ],
   "refroidissements": [
@@ -248,6 +254,15 @@
       "operation": "diviser",
       "uniteResultat": "Irlandes",
       "aGrandeEchelle": true
+    },
+    {
+      "cle": "WATER_PERSON_DAY",
+      "libelle": "Jours d’eau d’un habitant en France",
+      "valeur": 145,
+      "grandeur": "eau",
+      "operation": "diviser",
+      "uniteResultat": "jours d’eau d’un habitant",
+      "aGrandeEchelle": false
     },
     {
       "cle": "RUNNING_ENERGY_EQ",
@@ -361,7 +376,8 @@
     "emplacementsDeRacks": 5,
     "serveursParRack": 4,
     "reserveEauPiscines": 0.07,
-    "satisfactionMinimale": 0.85
+    "satisfactionMinimale": 0.85,
+    "budgetEuro": 60000
   },
   "references": {
     "bitsParParametre": {
@@ -377,7 +393,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Méthodologie EcoLogits (MODEL_QUANTIZATION_BITS).",
@@ -401,7 +417,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "EleutherAI, Transformer Math 101 (model_required_memory (1.2)).",
@@ -425,7 +441,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Méthodologie EcoLogits (GPU du ML.ENERGY Leaderboard) (GPU_MEMORY).",
@@ -449,7 +465,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Méthodologie EcoLogits (SERVER_GPUS).",
@@ -473,7 +489,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Méthodologie EcoLogits (BoaviztAPI, p5.48xlarge) (SERVER_POWER).",
@@ -497,7 +513,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Méthodologie EcoLogits (BATCH_SIZE).",
@@ -521,7 +537,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Ostrouchov et al. (2020) (HARDWARE_LIFESPAN).",
@@ -545,7 +561,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md) (GPU_ENERGY_ALPHA).",
@@ -569,7 +585,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md) (GPU_ENERGY_BETA).",
@@ -593,7 +609,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md) (GPU_ENERGY_GAMMA).",
@@ -617,7 +633,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md) (LATENCY_ALPHA).",
@@ -641,7 +657,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md) (LATENCY_BETA).",
@@ -665,7 +681,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md) (LATENCY_GAMMA).",
@@ -689,7 +705,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "ADEME, Lees-Perasso et al. (2026), ACV de GPU pour l’IA (GPU_EMBODIED_IMPACT_GWP).",
@@ -713,7 +729,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "ADEME, Lees-Perasso et al. (2026), ACV de GPU pour l’IA (GPU_EMBODIED_IMPACT_ADPE).",
@@ -737,7 +753,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "ADEME, Lees-Perasso et al. (2026), ACV de GPU pour l’IA (GPU_EMBODIED_IMPACT_PE).",
@@ -761,7 +777,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Calculateur EcoLogits (DAYS_IN_YEAR).",
@@ -769,6 +785,54 @@
         {
           "texte": "calculator.ecologits.ai",
           "url": "https://calculator.ecologits.ai"
+        }
+      ]
+    },
+    "prix.gpuDollar": {
+      "libelle": "Prix d’achat d’un GPU NVIDIA H100 (ordre de grandeur)",
+      "valeur": {
+        "bas": 30000,
+        "haut": 30000
+      },
+      "unite": "$",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-04T14:09:39.831Z"
+        }
+      ],
+      "precision": "NVIDIA ne publie pas de prix ; les estimations relayées par la presse vont de 25 000 à 40 000 $ selon le format (milieu de fourchette retenu) (prix H100).",
+      "liens": [
+        {
+          "texte": "the-decoder.com",
+          "url": "https://the-decoder.com/nvidias-h100-gpu-sells-like-hot-cakes-with-high-profit-margins/"
+        }
+      ]
+    },
+    "eau.litresParHabitantParJour": {
+      "libelle": "Eau consommée chaque jour par un habitant en France, à la maison (2023)",
+      "valeur": {
+        "bas": 145,
+        "haut": 145
+      },
+      "unite": "L / jour",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-04T14:09:39.831Z"
+        }
+      ],
+      "precision": "OFB, Observatoire des services d’eau et d’assainissement (SISPEA), rapport 2025 sur les données 2023 (consommation domestique moyenne).",
+      "liens": [
+        {
+          "texte": "www.ofb.gouv.fr",
+          "url": "https://www.ofb.gouv.fr/sites/default/files/Fichiers/Presse/CP_SISPEA_2025_VF.pdf"
         }
       ]
     },
@@ -785,7 +849,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Coal, Tower, Generic).",
@@ -809,7 +873,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Natural Gas, Tower, Combined cycle).",
@@ -833,7 +897,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Natural Gas, Tower, Steam (pas de ligne pétrole : même turbine à vapeur)).",
@@ -857,7 +921,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Nuclear, Tower, Generic).",
@@ -881,7 +945,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Hydropower, In-stream and reservoir).",
@@ -905,7 +969,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (PV, Utility scale PV).",
@@ -929,7 +993,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Wind, Wind turbine).",
@@ -953,7 +1017,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Biopower, Tower, Steam).",
@@ -977,7 +1041,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Geothermal, Tower, Flash).",
@@ -1081,6 +1145,30 @@
         {
           "texte": "ourworldindata.org",
           "url": "https://ourworldindata.org/population-growth"
+        }
+      ]
+    },
+    "prix.dollarsParEuro": {
+      "libelle": "Taux de référence dollar / euro du 2026-11-03",
+      "valeur": {
+        "bas": 1.1179,
+        "haut": 1.1179
+      },
+      "unite": "$ / €",
+      "sources": [
+        {
+          "id": "bce_change",
+          "nom": "Banque centrale européenne — taux de référence dollar / euro",
+          "page": "https://data.ecb.europa.eu/data/datasets/EXR",
+          "licence": "Réutilisation libre avec mention de la source (BCE)",
+          "recupereLe": "2026-11-04T14:09:40.377Z"
+        }
+      ],
+      "precision": "Banque centrale européenne (EXR.D.USD.EUR.SP00.A).",
+      "liens": [
+        {
+          "texte": "data.ecb.europa.eu",
+          "url": "https://data.ecb.europa.eu/data/datasets/EXR"
         }
       ]
     },
@@ -1548,7 +1636,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Méthode du WRI : Σ part de la technologie (Our World in Data, 2025) × eau consommée par la technologie (Macknick et al. 2012, L/kWh) = nucléaire 68,79 % × 2,544 + hydraulique 10,42 % × 17 + éolien 8,156 % × 0 + solaire 5,583 % × 0,003785 + gaz 3,026 % × 0,776 + pétrole 1,818 % × 3,127 + bioénergie 1,802 % × 2,093 + charbon 0,3053 % × 2,601 + autres renouvelables 0,1 % × 0,05678.",
@@ -1564,6 +1652,30 @@
         {
           "texte": "Méthode du WRI",
           "url": "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
+        }
+      ]
+    },
+    "pays.FRA.prix": {
+      "libelle": "Prix de l’électricité (France)",
+      "valeur": {
+        "bas": 0.0979,
+        "haut": 0.0979
+      },
+      "unite": "€ / kWh",
+      "sources": [
+        {
+          "id": "eurostat_electricite",
+          "nom": "Eurostat — prix de l’électricité pour les entreprises (nrg_pc_205)",
+          "page": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table",
+          "licence": "CC BY 4.0 (Eurostat)",
+          "recupereLe": "2026-11-04T14:09:40.024Z"
+        }
+      ],
+      "precision": "Prix pour une entreprise consommant 20 à 70 GWh par an, hors TVA, 2026-S1.",
+      "liens": [
+        {
+          "texte": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table"
         }
       ]
     },
@@ -1659,7 +1771,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Méthode du WRI : Σ part de la technologie (Our World in Data, 2025) × eau consommée par la technologie (Macknick et al. 2012, L/kWh) = gaz 39,99 % × 0,776 + nucléaire 17,36 % × 2,544 + charbon 16,31 % × 2,601 + éolien 10,27 % × 0 + solaire 8,603 % × 0,003785 + hydraulique 5,348 % × 17 + bioénergie 1,022 % × 2,093 + pétrole 0,7018 % × 3,127 + autres renouvelables 0,3916 % × 0,05678.",
@@ -1675,6 +1787,30 @@
         {
           "texte": "Méthode du WRI",
           "url": "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
+        }
+      ]
+    },
+    "pays.USA.prix": {
+      "libelle": "Prix de l’électricité (États-Unis)",
+      "valeur": {
+        "bas": 0.08623311566329726,
+        "haut": 0.08623311566329726
+      },
+      "unite": "€ / kWh",
+      "sources": [
+        {
+          "id": "eia_electricite",
+          "nom": "EIA — prix moyen de l’électricité aux États-Unis (Electric Power Monthly, tableau 5.6.A)",
+          "page": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+          "licence": "Domaine public (gouvernement des États-Unis)",
+          "recupereLe": "2026-11-04T14:09:40.265Z"
+        }
+      ],
+      "precision": "Prix moyen pour l’industrie, August 2026, converti en euros au taux de la BCE.",
+      "liens": [
+        {
+          "texte": "EIA",
+          "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a"
         }
       ]
     },
@@ -1770,7 +1906,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Méthode du WRI : Σ part de la technologie (Our World in Data, 2025) × eau consommée par la technologie (Macknick et al. 2012, L/kWh) = hydraulique 39,97 % × 17 + nucléaire 27,59 % × 2,544 + éolien 22,79 % × 0 + bioénergie 5,834 % × 2,093 + solaire 2,595 % × 0,003785 + pétrole 1,154 % × 3,127 + gaz 0,06444 % × 0,776.",
@@ -1786,6 +1922,30 @@
         {
           "texte": "Méthode du WRI",
           "url": "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
+        }
+      ]
+    },
+    "pays.SWE.prix": {
+      "libelle": "Prix de l’électricité (Suède)",
+      "valeur": {
+        "bas": 0.0962,
+        "haut": 0.0962
+      },
+      "unite": "€ / kWh",
+      "sources": [
+        {
+          "id": "eurostat_electricite",
+          "nom": "Eurostat — prix de l’électricité pour les entreprises (nrg_pc_205)",
+          "page": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table",
+          "licence": "CC BY 4.0 (Eurostat)",
+          "recupereLe": "2026-11-04T14:09:40.024Z"
+        }
+      ],
+      "precision": "Prix pour une entreprise consommant 20 à 70 GWh par an, hors TVA, 2026-S1.",
+      "liens": [
+        {
+          "texte": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table"
         }
       ]
     },
@@ -1881,7 +2041,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Méthode du WRI : Σ part de la technologie (Our World in Data, 2025) × eau consommée par la technologie (Macknick et al. 2012, L/kWh) = charbon 50,4 % × 2,601 + gaz 14,33 % × 0,776 + éolien 14,21 % × 0 + solaire 11,28 % × 0,003785 + bioénergie 4,894 % × 2,093 + pétrole 3,769 % × 3,127 + hydraulique 0,9812 % × 17 + autres renouvelables 0,1385 % × 0,05678.",
@@ -1900,11 +2060,35 @@
         }
       ]
     },
-    "pays.BRA.mix.gwp": {
-      "libelle": "CO₂ d’un kWh (BRA)",
+    "pays.POL.prix": {
+      "libelle": "Prix de l’électricité (Pologne)",
       "valeur": {
-        "bas": 0.10994999694824219,
-        "haut": 0.10994999694824219
+        "bas": 0.1687,
+        "haut": 0.1687
+      },
+      "unite": "€ / kWh",
+      "sources": [
+        {
+          "id": "eurostat_electricite",
+          "nom": "Eurostat — prix de l’électricité pour les entreprises (nrg_pc_205)",
+          "page": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table",
+          "licence": "CC BY 4.0 (Eurostat)",
+          "recupereLe": "2026-11-04T14:09:40.024Z"
+        }
+      ],
+      "precision": "Prix pour une entreprise consommant 20 à 70 GWh par an, hors TVA, 2026-S1.",
+      "liens": [
+        {
+          "texte": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table"
+        }
+      ]
+    },
+    "pays.IRL.mix.gwp": {
+      "libelle": "CO₂ d’un kWh (IRL)",
+      "valeur": {
+        "bas": 0.25654000854492187,
+        "haut": 0.25654000854492187
       },
       "unite": "kgCO2eq/kWh",
       "sources": [
@@ -1916,19 +2100,19 @@
           "recupereLe": "2026-11-02T12:46:53.495Z"
         }
       ],
-      "precision": "Intensité carbone de l’électricité (carbon_intensity_elec) en 2025 : 109,9 gCO2eq/kWh.",
+      "precision": "Intensité carbone de l’électricité (carbon_intensity_elec) en 2025 : 256,5 gCO2eq/kWh.",
       "liens": [
         {
-          "texte": "Our World in Data — BRA",
-          "url": "https://ourworldindata.org/grapher/carbon-intensity-electricity?tab=chart&country=BRA"
+          "texte": "Our World in Data — IRL",
+          "url": "https://ourworldindata.org/grapher/carbon-intensity-electricity?tab=chart&country=IRL"
         }
       ]
     },
-    "pays.BRA.mix.adpe": {
-      "libelle": "Métaux d’un kWh (BRA)",
+    "pays.IRL.mix.adpe": {
+      "libelle": "Métaux d’un kWh (IRL)",
       "valeur": {
-        "bas": 1.0962e-7,
-        "haut": 1.0962e-7
+        "bas": 2.19257e-8,
+        "haut": 2.19257e-8
       },
       "unite": "kgSbeq/kWh",
       "sources": [
@@ -1940,7 +2124,7 @@
           "recupereLe": "2026-11-02T12:46:32.861Z"
         }
       ],
-      "precision": "Facteur adp_factor de BoaviztAPI pour BRA, tiré de l’ADEME Base IMPACTS® (épuisement des ressources minérales).",
+      "precision": "Facteur adp_factor de BoaviztAPI pour IRL, tiré de l’ADEME Base IMPACTS® (épuisement des ressources minérales).",
       "liens": [
         {
           "texte": "doc.api.boavizta.org",
@@ -1948,11 +2132,11 @@
         }
       ]
     },
-    "pays.BRA.mix.pe": {
-      "libelle": "Énergie primaire d’un kWh (BRA)",
+    "pays.IRL.mix.pe": {
+      "libelle": "Énergie primaire d’un kWh (IRL)",
       "valeur": {
-        "bas": 1.7701,
-        "haut": 1.7701
+        "bas": 8.06139,
+        "haut": 8.06139
       },
       "unite": "MJ/kWh",
       "sources": [
@@ -1964,7 +2148,7 @@
           "recupereLe": "2026-11-02T12:46:32.861Z"
         }
       ],
-      "precision": "Facteur adpf_factor de BoaviztAPI pour BRA, tiré de l’ADEME Base IMPACTS® (ressources fossiles, ADPf).",
+      "precision": "Facteur adpf_factor de BoaviztAPI pour IRL, tiré de l’ADEME Base IMPACTS® (ressources fossiles, ADPf).",
       "liens": [
         {
           "texte": "doc.api.boavizta.org",
@@ -1972,11 +2156,11 @@
         }
       ]
     },
-    "pays.BRA.mix.eau": {
-      "libelle": "Eau pour produire un kWh (BRA)",
+    "pays.IRL.mix.eau": {
+      "libelle": "Eau pour produire un kWh (IRL)",
       "valeur": {
-        "bas": 9.17982180383767,
-        "haut": 9.17982180383767
+        "bas": 0.9079325005719481,
+        "haut": 0.9079325005719481
       },
       "unite": "L/kWh",
       "sources": [
@@ -1992,14 +2176,14 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
-      "precision": "Méthode du WRI : Σ part de la technologie (Our World in Data, 2025) × eau consommée par la technologie (Macknick et al. 2012, L/kWh) = hydraulique 51,78 % × 17 + éolien 15,67 % × 0 + solaire 11,81 % × 0,003785 + bioénergie 7,344 % × 2,093 + gaz 7,308 % × 0,776 + charbon 2,29 % × 2,601 + nucléaire 2,115 % × 2,544 + pétrole 1,685 % × 3,127.",
+      "precision": "Méthode du WRI : Σ part de la technologie (Our World in Data, 2025) × eau consommée par la technologie (Macknick et al. 2012, L/kWh) = gaz 48,37 % × 0,776 + éolien 38 % × 0 + solaire 4,75 % × 0,003785 + bioénergie 3,296 % × 2,093 + pétrole 2,973 % × 3,127 + hydraulique 2,1 % × 17 + charbon 0,517 % × 2,601.",
       "liens": [
         {
-          "texte": "Our World in Data — BRA",
-          "url": "https://ourworldindata.org/grapher/share-elec-by-source?tab=chart&country=BRA"
+          "texte": "Our World in Data — IRL",
+          "url": "https://ourworldindata.org/grapher/share-elec-by-source?tab=chart&country=IRL"
         },
         {
           "texte": "Macknick et al. (2012)",
@@ -2008,6 +2192,30 @@
         {
           "texte": "Méthode du WRI",
           "url": "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
+        }
+      ]
+    },
+    "pays.IRL.prix": {
+      "libelle": "Prix de l’électricité (Irlande)",
+      "valeur": {
+        "bas": 0.206,
+        "haut": 0.206
+      },
+      "unite": "€ / kWh",
+      "sources": [
+        {
+          "id": "eurostat_electricite",
+          "nom": "Eurostat — prix de l’électricité pour les entreprises (nrg_pc_205)",
+          "page": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table",
+          "licence": "CC BY 4.0 (Eurostat)",
+          "recupereLe": "2026-11-04T14:09:40.024Z"
+        }
+      ],
+      "precision": "Prix pour une entreprise consommant 20 à 70 GWh par an, hors TVA, 2026-S1.",
+      "liens": [
+        {
+          "texte": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table"
         }
       ]
     },
@@ -2339,6 +2547,30 @@
         }
       ]
     },
+    "eq.WATER_PERSON_DAY": {
+      "libelle": "Jours d’eau d’un habitant en France",
+      "valeur": {
+        "bas": 145,
+        "haut": 145
+      },
+      "unite": "L",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-04T14:09:39.831Z"
+        }
+      ],
+      "precision": "Un habitant consomme en moyenne 145 litres d’eau par jour à la maison (2023). Calcul : eau ÷ 145 L.",
+      "liens": [
+        {
+          "texte": "www.ofb.gouv.fr",
+          "url": "https://www.ofb.gouv.fr/sites/default/files/Fichiers/Presse/CP_SISPEA_2025_VF.pdf"
+        }
+      ]
+    },
     "eq.RUNNING_ENERGY_EQ": {
       "libelle": "Course à pied (70 kg, 10 km/h)",
       "valeur": {
@@ -2352,7 +2584,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Courir 1 km à 10 km/h pour 70 kg. Calcul : énergie ÷ 294 kJ / km.",
@@ -2376,7 +2608,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Marcher 1 km à 3 km/h pour 70 kg. Calcul : énergie ÷ 196 kJ / km.",
@@ -2400,7 +2632,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Consommation moyenne d’une voiture électrique. Calcul : énergie ÷ 0,17 kWh / km.",
@@ -2424,7 +2656,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Un réacteur de 900 MW produit environ 500 000 MWh par mois. Calcul : énergie ÷ 6 TWh, après « si 1 % de la population mondiale le faisait chaque jour pendant un an ».",
@@ -2448,7 +2680,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Production annuelle d’une éolienne terrestre de 2 MW. Calcul : énergie ÷ 4,2 GWh, après « si 1 % de la population mondiale le faisait chaque jour pendant un an ».",
@@ -2472,7 +2704,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "ADPe de la fabrication d’un NVIDIA H100 80 Go. Calcul : métaux ÷ 8,95 gSbeq, après « si 1 % de la population mondiale le faisait chaque jour pendant un an ».",
@@ -2496,7 +2728,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Volume d’une piscine olympique. Calcul : eau ÷ 2 500 000 L, après « si 1 % de la population mondiale le faisait chaque jour pendant un an ».",
@@ -2520,7 +2752,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Volume d’une goutte. Calcul : eau ÷ 0,05 mL.",
@@ -2544,7 +2776,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "Une pinte de 50 cL. Calcul : eau ÷ 0,5 L.",
@@ -2563,7 +2795,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-02T12:46:29.727Z"
+          "recupereLe": "2026-11-04T14:09:39.831Z"
         }
       ],
       "precision": "ADPe de la fabrication d’un smartphone. Calcul : métaux ÷ 2 gSbeq, après « si 1 % de la population mondiale le faisait chaque jour pendant un an ».",

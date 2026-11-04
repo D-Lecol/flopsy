@@ -39,6 +39,28 @@ et renvoyée par `GET /calculs/modele` (champs `provenance` et `provenanceEquiva
 | `GET /constantes` · `GET /scenarios` · `GET /equivalences` · `GET /etapes` | Hypothèses, usages types, équivalences, étapes |
 | `GET /sources` · `GET /verifications/mix` | Sources et licences ; CO₂ d'EcoLogits comparé à Our World in Data |
 
+**Mode professeur** :
+
+| Route | Rôle |
+|---|---|
+| `GET /prof` | La page « Préparer une partie » |
+| `GET /jeu/options` | Pays (avec CO₂, eau et prix de l'électricité), modèles, usages, refroidissements, réglages par défaut |
+| `POST /jeu/simulation` | Essaie une partie avec trois stratégies dans chaque pays |
+| `POST /jeu/pack` | Le fichier de partie (`.json`) à charger dans le jeu |
+
+Exemple de configuration (tout est facultatif sauf `pays` et `modeles`) :
+
+```json
+{ "nom": "Classe de 2nde B", "pays": ["FRA", "DEU", "NOR"],
+  "modeles": { "petit": { "fournisseur": "google", "nom": "gemma-4-26b-a4b-it" },
+               "moyen": { "fournisseur": "openai", "nom": "gpt-oss-120b", "libelle": "GPT OSS" },
+               "grand": { "fournisseur": "deepseek", "nom": "deepseek-v3.2" } },
+  "reglages": { "moisParPartie": 2, "budgetEuro": 40000 } }
+```
+
+Pour que les professeurs s'en servent, l'API et la base doivent être hébergées (par exemple avec le
+`docker-compose.yml` du dépôt sur un serveur).
+
 **Ligne de commande** (ajouter `--json` pour une sortie brute) :
 
 ```bash

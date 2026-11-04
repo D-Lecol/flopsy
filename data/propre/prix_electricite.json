@@ -1,0 +1,218 @@
+[
+  {
+    "zone": "BEL",
+    "prix_eur_par_kwh": 0.1332,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "BGR",
+    "prix_eur_par_kwh": 0.1361,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "CZE",
+    "prix_eur_par_kwh": 0.1544,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "DNK",
+    "prix_eur_par_kwh": 0.118,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "DEU",
+    "prix_eur_par_kwh": 0.1464,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "EST",
+    "prix_eur_par_kwh": 0.1227,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "IRL",
+    "prix_eur_par_kwh": 0.206,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "GRC",
+    "prix_eur_par_kwh": 0.1427,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "ESP",
+    "prix_eur_par_kwh": 0.1048,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "FRA",
+    "prix_eur_par_kwh": 0.0979,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "HRV",
+    "prix_eur_par_kwh": 0.1242,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "ITA",
+    "prix_eur_par_kwh": 0.1726,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "CYP",
+    "prix_eur_par_kwh": 0.2167,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "LVA",
+    "prix_eur_par_kwh": 0.1099,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "LTU",
+    "prix_eur_par_kwh": 0.1122,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "LUX",
+    "prix_eur_par_kwh": 0.1043,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "HUN",
+    "prix_eur_par_kwh": 0.1763,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "MLT",
+    "prix_eur_par_kwh": 0.1054,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "NLD",
+    "prix_eur_par_kwh": 0.1391,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "AUT",
+    "prix_eur_par_kwh": 0.1504,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "POL",
+    "prix_eur_par_kwh": 0.1687,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "PRT",
+    "prix_eur_par_kwh": 0.0897,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "ROU",
+    "prix_eur_par_kwh": 0.1599,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "SVN",
+    "prix_eur_par_kwh": 0.1301,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "SVK",
+    "prix_eur_par_kwh": 0.1713,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "FIN",
+    "prix_eur_par_kwh": 0.0757,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "SWE",
+    "prix_eur_par_kwh": 0.0962,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "ISL",
+    "prix_eur_par_kwh": 0.0898,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "NOR",
+    "prix_eur_par_kwh": 0.0965,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "BIH",
+    "prix_eur_par_kwh": 0.101,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "MNE",
+    "prix_eur_par_kwh": 0.0536,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "MKD",
+    "prix_eur_par_kwh": 0.1117,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "ALB",
+    "prix_eur_par_kwh": 0.1337,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "SRB",
+    "prix_eur_par_kwh": 0.1344,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "TUR",
+    "prix_eur_par_kwh": 0.054,
+    "periode": "2026-S1",
+    "source_id": "eurostat_electricite"
+  },
+  {
+    "zone": "USA",
+    "prix_eur_par_kwh": 0.08623311566329726,
+    "periode": "August 2026",
+    "source_id": "eia_electricite"
+  }
+]

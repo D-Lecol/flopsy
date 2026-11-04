@@ -172,6 +172,7 @@ export class Plateau {
   private readonly cliquables: THREE.Object3D[] = [];
   private readonly halos: THREE.Group[] = [];
   private finHalo = 0;
+  private readonly observateur: ResizeObserver;
 
   constructor(private readonly conteneur: HTMLElement, private readonly emplacements: number) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -202,9 +203,19 @@ export class Plateau {
     this.construireHalos();
     this.construireEtiquettes();
 
-    new ResizeObserver(() => this.redimensionner()).observe(conteneur);
+    this.observateur = new ResizeObserver(() => this.redimensionner());
+    this.observateur.observe(conteneur);
     this.redimensionner();
     this.renderer.setAnimationLoop(() => this.animer());
+  }
+
+  /** Arrête l'animation et retire la scène de la page (pour en créer une autre, par exemple avec plus de racks). */
+  detruire(): void {
+    this.observateur.disconnect();
+    this.renderer.setAnimationLoop(null);
+    this.renderer.dispose();
+    this.renderer.domElement.remove();
+    for (const e of this.etiquettes) e.el.remove();
   }
 
   /** Appelé au clic sur la scène : la clé de l'élément touché (ou null). */
@@ -287,13 +298,6 @@ export class Plateau {
     const sol = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), mat(0xa7c98f));
     sol.rotation.x = -Math.PI / 2;
     this.scene.add(sol);
-    // Quelques champs, pour que le sol ne soit pas uni.
-    const champs = [[-34, -16, 14, 10, 0x9dc184], [30, -18, 16, 9, 0xb4d39a], [-36, 18, 12, 12, 0xb9d6a0], [34, 2, 10, 14, 0x98bd80], [-6, 17, 12, 5, 0xb4d39a]] as const;
-    for (const [u, w, lu, lw, c] of champs) {
-      const g = groupeEn(u, w, true);
-      g.add(boite(lu, 0.04, lw, mat(c)));
-      this.scene.add(g);
-    }
     // La rivière traverse toute la carte, en bas.
     const riviere = groupeEn(0, PLACES.riviere.w, true);
     riviere.add(boite(260, 0.3, 5, mat(0x4a9bdc, { roughness: 0.3, metalness: 0.1 })));
@@ -422,16 +426,32 @@ export class Plateau {
     }
   }
 
+  /** Une benne de chantier, et le matériel usagé (cartes de GPU) qui s'y empile à mesure que la partie avance. */
   private construireDechets(): THREE.InstancedMesh {
-    const m = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.12, 0.8), mat(0xe39b62, { metalness: 0.6, roughness: 0.4 }), 220);
+    const benne = groupeEn(PLACES.dechets.u, PLACES.dechets.w);
+    const metal = mat(0x3f6b4f, { metalness: 0.4, roughness: 0.6 });
+    for (const [x, z, l, p] of [[0, -1.5, 4.4, 0.2], [0, 1.5, 4.4, 0.2], [-2.1, 0, 0.2, 3.2], [2.1, 0, 0.2, 3.2]] as const) {
+      const paroi = boite(l, 1.2, p, metal);
+      paroi.position.set(x, 0.6, z);
+      benne.add(paroi);
+    }
+    const fond = boite(4.4, 0.15, 3.2, metal);
+    fond.position.y = 0.08;
+    benne.add(fond);
+    this.cliquable(benne, 'scene.dechets');
+
+    // Les cartes s'empilent en rangées serrées, couche après couche, d'abord dans la benne puis au-dessus.
+    const n = 220;
+    const m = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.14, 0.45), mat(0xe39b62, { metalness: 0.6, roughness: 0.4 }), n);
     const o = new THREE.Object3D();
     const centre = monde(PLACES.dechets.u, PLACES.dechets.w);
     const alea = hasard(7);
-    for (let i = 0; i < 220; i++) {
-      // Un tas conique : plus on en ajoute, plus il monte.
-      const a = i * 2.39996, r = 2.4 * Math.sqrt(1 - i / 220) * (0.4 + 0.6 * alea());
-      o.position.set(centre.x + Math.cos(a) * r, 0.06 + i * 0.012, centre.z + Math.sin(a) * r);
-      o.rotation.set(alea() * 0.4, alea() * Math.PI, alea() * 0.4);
+    for (let i = 0; i < n; i++) {
+      const couche = Math.floor(i / 20), k = i % 20;
+      const retrait = Math.min(couche, 4) * 0.18; // le tas se resserre en montant
+      const x = -1.6 + retrait + (k % 5) * (0.8 - retrait * 0.3), z = -1.1 + retrait + Math.floor(k / 5) * (0.6 - retrait * 0.25);
+      o.position.set(centre.x + x, 0.22 + couche * 0.15, centre.z + z);
+      o.rotation.set(0, (alea() - 0.5) * 0.5, 0);
       o.updateMatrix();
       m.setMatrixAt(i, o.matrix);
     }
@@ -508,6 +528,9 @@ export class Plateau {
     const l = this.conteneur.clientWidth, h = this.conteneur.clientHeight;
     const v = new THREE.Vector3();
     for (const e of this.etiquettes) {
+      // L'étiquette des éoliennes suit la dernière éolienne apparue.
+      const eolienne = e.cle === 'scene.eoliennes' ? this.eoliennes.filter((x) => x.visible).at(-1) : undefined;
+      if (eolienne) e.position.set(eolienne.position.x, 8.6, eolienne.position.z);
       v.copy(e.position).project(this.camera);
       e.el.style.transform = `translate(-50%, -100%) translate(${((v.x + 1) / 2) * l}px, ${((1 - v.y) / 2) * h}px)`;
       if (e.cle === 'scene.eoliennes') e.el.hidden = !this.eoliennes.some((x) => x.visible);

@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  avancer, coutRequete, decider, equivalence, finDeMois, gpuDuDatacenter, gpuParCopie, LITRES_PAR_PISCINE,
-  nouvellePartie, repartirGpu, simulerJournee, type Pack, type Partie,
+  avancer, coutEuro, coutRequete, decider, equivalence, finDeMois, gpuDuDatacenter, gpuParCopie, LITRES_PAR_PISCINE,
+  nouvellePartie, repartirGpu, simulerJournee, totalCout, type Pack, type Partie,
 } from '../src/jeu/index.js';
 
 // Le pack est produit par `npm run jeu:pack` à partir des données sourcées.
@@ -56,13 +56,32 @@ describe('moteur du jeu', () => {
     expect(jouerJusquaLaFin(decider(pack, nouvellePartie(pack, 'USA'), { routage: toutPetit })).fin).toBe('clients');
   });
 
-  it('tout envoyer au grand modèle épuise la réserve d’eau ; router sobrement tient la partie', () => {
-    const gourmand = jouerJusquaLaFin(nouvellePartie(pack, 'USA'));
-    expect(gourmand.fin).toBe('eau');
-    const sobre = jouerJusquaLaFin(decider(pack, nouvellePartie(pack, 'USA'), { routage: SOBRE }));
-    expect(sobre.fin).toBe('terminee');
-    expect(sobre.total.eauL).toBeLessThan(pack.reglages.reserveEauPiscines * LITRES_PAR_PISCINE);
-    expect(sobre.recettesDollar).toBeLessThan(gourmand.recettesDollar * 2);
+  it('le coût d’une question = son électricité au prix du pays + l’usure des GPU qu’elle occupe', () => {
+    const p = nouvellePartie(pack, 'FRA');
+    const mail = pack.usages[0]!;
+    const d = coutRequete(pack, 'FRA', p.decisions, 'grand', mail);
+    const c = coutEuro(pack, 'FRA', d);
+    expect(c.electriciteEuro).toBeCloseTo(d.energieKwh * pack.pays.find((x) => x.zone === 'FRA')!.prixElectriciteEuroParKwh);
+    expect(c.materielEuro).toBeCloseTo(d.partDeVieUtilisee * d.nbGpu * pack.prixGpuEuro);
+    // Le grand modèle coûte bien plus cher que le petit pour le même mail.
+    expect(totalCout(c)).toBeGreaterThan(10 * totalCout(coutEuro(pack, 'FRA', coutRequete(pack, 'FRA', p.decisions, 'petit', mail))));
+  });
+
+  it('tout envoyer au grand modèle fait perdre (budget, ou eau en Suède) ; router sobrement tient la partie', () => {
+    for (const zone of pack.pays.map((x) => x.zone)) {
+      const gourmand = jouerJusquaLaFin(nouvellePartie(pack, zone));
+      expect(['budget', 'eau'], zone).toContain(gourmand.fin);
+      const sobre = jouerJusquaLaFin(decider(pack, nouvellePartie(pack, zone), { routage: SOBRE }));
+      expect(sobre.fin, zone).toBe('terminee');
+      expect(totalCout(sobre.couts)).toBeLessThan(pack.reglages.budgetEuro);
+      expect(sobre.total.eauL).toBeLessThan(pack.reglages.reserveEauPiscines * LITRES_PAR_PISCINE);
+    }
+  });
+
+  it('les clients paient moins que ce que coûte le datacenter', () => {
+    const p = jouerJusquaLaFin(decider(pack, nouvellePartie(pack, 'FRA'), { routage: SOBRE }));
+    const taux = pack.references['prix.dollarsParEuro']!.valeur.bas!;
+    expect(p.recettesDollar / taux).toBeLessThan(totalCout(p.couts));
   });
 
   it('chaque fin de mois tombe tous les 30 jours, et les équivalences se calculent', () => {

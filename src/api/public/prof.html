@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flopsy — préparer une partie</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%224%22 y=%222%22 width=%228%22 height=%2212%22 rx=%221%22 fill=%22%23ff9f43%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+  /* Une page de formulaire en colonne, dans l'ambiance claire du jeu. */
+  :root {
+    color-scheme: light;
+    --fond: #f5f8fb; --panneau: #fff; --trait: #d5dfea; --texte: #15233a; --doux: #5a6b84;
+    --accent: #15233a; --bon: #1c8a50; --alerte: #c62f2f; --attention: #b26a00;
+    --titre: 'Bricolage Grotesque', system-ui, sans-serif; --corps: 'Atkinson Hyperlegible', system-ui, sans-serif; --chiffre: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 15px/1.5 var(--corps); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 16px 64px; display: grid; gap: 18px; }
+  h1 { font: 800 30px/1.1 var(--titre); margin: 0; }
+  h2 { font: 700 18px/1.2 var(--titre); margin: 0 0 8px; }
+  p { margin: 0; max-width: 70ch; }
+  .doux { color: var(--doux); font-size: 13.5px; }
+  section { background: var(--panneau); border: 1px solid var(--trait); border-radius: 12px; padding: 16px; display: grid; gap: 10px; }
+  label { display: grid; gap: 4px; font-size: 13px; color: var(--doux); }
+  input, select, button { font: inherit; padding: 8px 10px; border: 1px solid var(--trait); border-radius: 8px; background: #fff; color: var(--texte); min-width: 0; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .pays-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; max-height: 300px; overflow-y: auto; }
+  .pays-liste label { display: flex; gap: 8px; align-items: flex-start; padding: 7px 9px; border: 1px solid var(--trait); border-radius: 8px; color: var(--texte); cursor: pointer; }
+  .pays-liste label:has(input:checked) { border-color: var(--accent); background: #eef3f8; }
+  .pays-liste small { display: block; color: var(--doux); font-family: var(--chiffre); font-size: 11.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--trait); }
+  td.n { font-family: var(--chiffre); text-align: right; white-space: nowrap; }
+  .tableau { overflow-x: auto; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .principal { background: var(--accent); color: #fff; border: 0; font-weight: 700; padding: 11px 18px; cursor: pointer; }
+  .secondaire { cursor: pointer; padding: 11px 18px; }
+  .fin-terminee { color: var(--bon); font-weight: 700; }
+  .fin-budget, .fin-eau, .fin-clients { color: var(--alerte); font-weight: 700; }
+  #erreur { color: var(--alerte); font-weight: 700; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #e0236b; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>Préparer une partie de Flopsy</h1>
+    <p class="doux">Choisis les pays, les IA et les règles. Essaie la partie pour vérifier qu’elle est jouable, puis télécharge son fichier. Dans le jeu, ouvre « Avancé » et charge ce fichier. Tous les impacts viennent du moteur de calcul de Flopsy et de la base de données.</p>
+  </div>
+
+  <section>
+    <h2>1. Nom de la partie</h2>
+    <label>Affiché dans le jeu <input id="nom" value="Ma classe" maxlength="60"></label>
+  </section>
+
+  <section>
+    <h2>2. Pays proposés aux élèves <span class="doux" id="nb-pays"></span></h2>
+    <p class="doux">De 1 à 6 pays. Sous chaque pays : CO₂ d’un kWh, eau d’un kWh, prix de l’électricité pour un datacenter.</p>
+    <input id="recherche-pays" placeholder="Chercher un pays…" aria-label="Chercher un pays">
+    <div class="pays-liste" id="pays"></div>
+  </section>
+
+  <section>
+    <h2>3. Les trois IA</h2>
+    <p class="doux">Classées de la plus petite à la plus grande (paramètres actifs). Le nom affiché est facultatif.</p>
+    <div class="grille" id="modeles"></div>
+  </section>
+
+  <section>
+    <h2>4. Règles de la partie</h2>
+    <div class="grille">
+      <label>Durée (mois) <input id="moisParPartie" type="number" min="1" max="12" step="1"></label>
+      <label>Durée d’un jour à vitesse ×1 (secondes) <input id="secondesReellesParJour" type="number" min="1" max="60" step="1"></label>
+      <label>Questions par jour au départ <input id="requetesParJourAuDepart" type="number" min="100" step="1000"></label>
+      <label>Croissance de la demande par jour (%) <input id="croissance" type="number" min="0" max="20" step="0.5"></label>
+      <label>Racks de GPU <input id="emplacementsDeRacks" type="number" min="1" max="12" step="1"></label>
+      <label>Budget de la partie (€) <input id="budgetEuro" type="number" min="100" step="1000"></label>
+      <label>Réserve d’eau (m³) <input id="reserve" type="number" min="1" step="5"></label>
+      <label>Clients satisfaits minimum (%) <input id="satisfaction" type="number" min="0" max="100" step="5"></label>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Les questions</h2>
+    <p class="doux">Part de chaque type de question (le total doit faire 100 %) et la plus petite IA qui sait bien y répondre.</p>
+    <div class="tableau"><table><thead><tr><th>Type de question</th><th>Tokens</th><th>Part (%)</th><th>IA minimale</th></tr></thead><tbody id="usages"></tbody></table></div>
+  </section>
+
+  <div class="actions">
+    <button class="secondaire" id="essayer">Essayer la partie</button>
+    <button class="principal" id="telecharger">Télécharger le fichier de partie</button>
+  </div>
+  <div id="erreur" role="alert"></div>
+
+  <section id="resultats" hidden>
+    <h2>Essai : trois façons de jouer, dans chaque pays</h2>
+    <p class="doux">Une partie bien réglée fait perdre les stratégies extrêmes et laisse gagner la plus sobre.</p>
+    <div class="tableau"><table><thead><tr><th>Pays</th><th>Stratégie</th><th>Fin</th><th>Jours</th><th>Coût</th><th>Eau utilisée</th></tr></thead><tbody id="essai"></tbody></table></div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const fr = (v, n = 3) => v.toLocaleString('fr-FR', { maximumSignificantDigits: n });
+const PALIERS = [['petit', 'Petite IA'], ['moyen', 'IA moyenne'], ['grand', 'Grande IA']];
+const FINS = { terminee: 'Partie tenue', budget: 'Budget dépassé', eau: 'Réserve d’eau vide', clients: 'Clients partis' };
+const LITRES_PAR_PISCINE = 2_500_000;
+let options;
+
+function configuration() {
+  const pays = [...document.querySelectorAll('#pays input:checked')].map((i) => i.value);
+  const modeles = Object.fromEntries(PALIERS.map(([p]) => {
+    const [fournisseur, nom] = $(`modele-${p}`).value.split('/');
+    return [p, { fournisseur, nom, libelle: $(`libelle-${p}`).value.trim() || undefined }];
+  }));
+  const usages = options.usages.map((u) => ({ id: u.id, part: Number($(`part-${u.id}`).value) / 100, palierMinimum: $(`min-${u.id}`).value })).filter((u) => u.part > 0);
+  const nombre = (id) => Number($(id).value);
+  return {
+    nom: $('nom').value.trim(), pays, modeles, usages,
+    reglages: {
+      moisParPartie: nombre('moisParPartie'), secondesReellesParJour: nombre('secondesReellesParJour'),
+      requetesParJourAuDepart: nombre('requetesParJourAuDepart'), croissanceParJour: nombre('croissance') / 100,
+      emplacementsDeRacks: nombre('emplacementsDeRacks'), budgetEuro: nombre('budgetEuro'),
+      reserveEauPiscines: (nombre('reserve') * 1000) / LITRES_PAR_PISCINE, satisfactionMinimale: nombre('satisfaction') / 100,
+    },
+  };
+}
+
+async function envoyer(chemin) {
+  $('erreur').textContent = '';
+  const r = await fetch(chemin, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(configuration()) });
+  if (!r.ok) { $('erreur').textContent = (await r.json()).erreur ?? r.statusText; return null; }
+  return r;
+}
+
+async function init() {
+  options = await (await fetch('/jeu/options')).json();
+  const d = options.defaut;
+  const choisis = new Set(d.pays.map((p) => p.zone));
+  $('pays').innerHTML = options.pays.sort((a, b) => a.nom.localeCompare(b.nom, 'fr')).map((p) => `<label data-nom="${esc(p.nom.toLowerCase())}">
+      <input type="checkbox" value="${p.zone}" ${choisis.has(p.zone) ? 'checked' : ''}>
+      <span>${esc(p.nom)}<small>${fr(p.gwpGParKwh)} g CO₂ · ${fr(p.eauLParKwh)} L · ${fr(p.prixEuroParKwh)} €/kWh</small></span></label>`).join('');
+  const compter = () => { $('nb-pays').textContent = `(${document.querySelectorAll('#pays input:checked').length} choisis)`; };
+  $('pays').addEventListener('change', compter); compter();
+  $('recherche-pays').addEventListener('input', (e) => {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll('#pays label').forEach((l) => { l.hidden = q !== '' && !l.dataset.nom.includes(q); });
+  });
+
+  const choix = options.modeles.map((m) => `<option value="${esc(m.fournisseur)}/${esc(m.nom)}">${esc(m.nom)} (${esc(m.fournisseur)}) · ${fr(m.actifsMd)} Md actifs · ${fr(m.prixDollarParMillion)} $/M${m.taillePubliee ? '' : ' · taille estimée'}</option>`).join('');
+  $('modeles').innerHTML = PALIERS.map(([p, nom]) => {
+    const parDefaut = d.modeles.find((m) => m.palier === p);
+    return `<div style="display:grid;gap:6px"><label>${nom}<select id="modele-${p}">${choix}</select></label>
+      <label>Nom affiché <input id="libelle-${p}" placeholder="${esc(parDefaut?.libelle ?? '')}" value="${esc(parDefaut?.libelle ?? '')}"></label></div>`;
+  }).join('');
+  for (const [p] of PALIERS) {
+    const m = d.modeles.find((x) => x.palier === p);
+    if (m) $(`modele-${p}`).value = `${m.fournisseur}/${m.nom}`;
+    $(`modele-${p}`).addEventListener('change', () => { $(`libelle-${p}`).value = ''; });
+  }
+
+  $('moisParPartie').value = d.duree.moisParPartie;
+  $('secondesReellesParJour').value = d.duree.secondesReellesParJour;
+  $('requetesParJourAuDepart').value = d.demande.requetesParJourAuDepart;
+  $('croissance').value = d.demande.croissanceParJour * 100;
+  $('emplacementsDeRacks').value = d.emplacementsDeRacks;
+  $('budgetEuro').value = d.budgetEuro;
+  $('reserve').value = Math.round((d.reserveEauPiscines * LITRES_PAR_PISCINE) / 1000);
+  $('satisfaction').value = Math.round(d.satisfactionMinimale * 100);
+
+  $('usages').innerHTML = options.usages.map((u) => {
+    const def = d.usages.find((x) => x.id === u.id);
+    return `<tr><td>${esc(u.libelle)}</td><td class="n">${u.tokens.toLocaleString('fr-FR')}</td>
+      <td><input id="part-${u.id}" type="number" min="0" max="100" step="1" value="${def ? Math.round(def.part * 100) : 0}" aria-label="Part de « ${esc(u.libelle)} »"></td>
+      <td><select id="min-${u.id}" aria-label="IA minimale pour « ${esc(u.libelle)} »">${PALIERS.map(([p, nom]) => `<option value="${p}" ${(def?.palierMinimum ?? 'grand') === p ? 'selected' : ''}>${nom}</option>`).join('')}</select></td></tr>`;
+  }).join('');
+
+  $('essayer').onclick = async () => {
+    const r = await envoyer('/jeu/simulation');
+    if (!r) return;
+    const resultats = await r.json();
+    $('essai').innerHTML = resultats.flatMap((p) => p.strategies.map((s, i) => `<tr>
+      <td>${i === 0 ? esc(p.nom) : ''}</td><td>${esc(s.nom)}</td><td class="fin-${s.fin}">${FINS[s.fin]}</td>
+      <td class="n">${s.jours}</td><td class="n">${Math.round(s.coutEuro).toLocaleString('fr-FR')} € (${Math.round(s.budgetUtilise * 100)} %)</td>
+      <td class="n">${Math.round(s.eauUtilisee * 100)} %</td></tr>`)).join('');
+    $('resultats').hidden = false;
+    $('resultats').scrollIntoView({ behavior: 'smooth' });
+  };
+  $('telecharger').onclick = async () => {
+    const r = await envoyer('/jeu/pack');
+    if (!r) return;
+    const lien = Object.assign(document.createElement('a'), { href: URL.createObjectURL(await r.blob()), download: `flopsy-${($('nom').value || 'partie').normalize('NFKD').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase()}.json` });
+    lien.click();
+    URL.revokeObjectURL(lien.href);
+  };
+}
+init().catch((e) => { $('erreur').textContent = `L’API ne répond pas : ${e.message}`; });
+</script>
+</body>
+</html>

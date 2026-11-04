@@ -20,6 +20,11 @@ chacune avec sa référence (article, rapport, page de la méthodologie).
 | Vitesse des modèles | OpenRouter, `/endpoints` | médiane (p50) du débit et du délai du 1er token ; absente : estimation par la taille |
 | Voiture, avion, streaming | [Impact CO2](https://impactco2.fr/) (ADEME) | API transport et numérique |
 | Électricité de l'Irlande, population mondiale | Our World in Data | dernière année connue |
+| Prix de l'électricité pour un datacenter (Europe) | [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table), `nrg_pc_205` | entreprises consommant 20 à 70 GWh/an, hors TVA, dernier semestre |
+| Prix de l'électricité (États-Unis) | [EIA](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a), Electric Power Monthly, tableau 5.6.A | prix moyen pour l'industrie, dernier mois, converti en euros |
+| Taux dollar / euro | [BCE](https://data.ecb.europa.eu/data/datasets/EXR) | taux de référence du jour |
+| Eau d'un habitant en France (145 L par jour) | [OFB, SISPEA](https://www.ofb.gouv.fr/sites/default/files/Fichiers/Presse/CP_SISPEA_2025_VF.pdf) | `data/hypotheses.json` : chiffre national publié (les données brutes SISPEA sont par service d'eau) |
+| Prix d'un GPU H100 (30 000 $) | aucun prix officiel | `data/hypotheses.json` : milieu des estimations relayées par la presse (25 000 à 40 000 $) |
 | Régressions énergie / durée, GPU H100, serveur, usages types… | `data/hypotheses.json` | valeurs de la méthodologie EcoLogits, avec leur référence |
 
 Ce que donne chaque table :
@@ -29,6 +34,7 @@ Ce que donne chaque table :
 | `constantes` | Hypothèses du moteur, chacune avec `reference` et `reference_url` (+ eau par technologie) |
 | `fournisseurs` | Pays, PUE et WUE des datacenters ; les auteurs de modèles ouverts prennent la configuration « Hugging Face » |
 | `modeles` | ~200 modèles : paramètres, vitesse, taille publiée ou estimée, et `sources` (toutes les sources de la ligne) |
+| `prix_electricite` | Prix de l'électricité pour un datacenter dans 36 pays (Eurostat, EIA), en €/kWh |
 | `mix_electriques` | ~217 pays : CO₂, métaux, énergie primaire, eau par kWh ; `valeurs_mondiales` dit ce qui a été remplacé |
 | `electricite_owid` | ~7 800 lignes pays × année depuis 1990 : intensité carbone, demande, part du nucléaire |
 | `scenarios` | 5 usages types (mail : 250 tokens… Seigneur des anneaux : 500 000) |

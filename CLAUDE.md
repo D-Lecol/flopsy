@@ -1,0 +1,68 @@
+# Flopsy — notes pour Claude Code
+
+Ce fichier est lu automatiquement par Claude Code. Il permet de reprendre le travail sur une autre machine.
+
+## Le projet
+
+Flopsy est un jeu de gestion d'un datacenter en 3D isométrique (Three.js), pour la fin du collège et le lycée.
+Il fait comprendre les impacts de l'IA : eau, électricité, CO₂, métaux, coût, avec des équivalences parlantes.
+
+- Le **moteur de calcul** (`src/calcul/`) reprend les formules et la méthode d'EcoLogits. On ne l'appelle pas
+  « EcoLogits » : le projet s'appelle Flopsy, et on **cite** EcoLogits comme base de la méthode.
+- Le **moteur du jeu** (`src/jeu/`) ne touche ni au DOM ni à Three.js. L'**interface** est dans `interface/`.
+- Le **pipeline de données** (`src/donnees/`) : sources publiques → `data/brut/` → `data/propre/` → PostgreSQL et
+  `interface/public/pack.json`.
+- L'**API** Fastify (`src/api/`, `src/services/`, `src/db/`) sert le calculateur et le mode professeur (`/prof`).
+
+La documentation détaillée est dans `docs/` (architecture, jeu, moteur de calcul, données, API).
+
+## Règles à respecter
+
+1. **Toujours répondre en français**, simplement, avec des exemples concrets et peu de jargon. Poser les questions
+   dans le texte, numérotées (« 1 : … 2 : … »), jamais avec des onglets à choix.
+2. **Données publiques uniquement** : chaque donnée vient d'une API ou d'un open data primaire déclaré dans
+   `src/donnees/sources.ts` (OWID, BoaviztAPI/ADEME, Hugging Face, OpenRouter, Impact CO2, Eurostat, EIA, BCE,
+   tableur public EcoLogits). Jamais les fichiers JSON/py des dépôts EcoLogits. Ce qui n'a aucune source ouverte va
+   dans `data/hypotheses.json` avec sa référence. Les résultats peuvent différer un peu d'EcoLogits s'ils sont
+   corrects.
+3. **Vue isométrique** : la caméra reste orthographique isométrique ; les objets restent alignés sur la grille 3D.
+4. Commits sur `main`, seulement quand l'utilisateur le demande. Ne jamais lire `.env`.
+5. Garder la séparation calcul / jeu / interface, et la provenance de chaque chiffre (infobulles « D'où vient ce
+   chiffre ? »).
+
+## Commandes
+
+```bash
+npm install
+docker compose up -d db              # PostgreSQL
+npm run donnees                      # télécharger, transformer, charger (voir package.json)
+npm test                             # vitest (38 tests)
+npm run jeu:dev                      # le jeu (Vite)
+npm run jeu:build                    # pack.json + build dans dist/jeu
+npx tsx src/api/serveur.ts           # l'API (port 3000 ; PORT=3001 pour un autre)
+docker compose up -d --build api     # l'API en conteneur
+```
+
+Vite doit rester en 6.4.1 (la 6.3.5 casse vitest 5).
+
+## Où on en est (novembre 2026)
+
+Fait et commité :
+- jeu complet : routage des questions entre 3 IA, taille des paquets, refroidissement, 5 pays (FRA, USA, SWE, POL,
+  IRL), coût du datacenter (électricité + usure des GPU) avec budget, réserve d'eau, satisfaction des clients,
+  facture mensuelle avec équivalences (jours d'eau d'un habitant, d'une classe…), fantôme « sobre » ;
+- mode professeur : page `/prof` → essai de la partie → fichier `.json` à charger dans le jeu (bouton « Avancé ») ;
+- documentation à jour.
+
+Prochaine étape proposée, **en attente de l'accord de l'utilisateur** : intégrer **Compar:IA** (jeu de données
+data.gouv, licence Etalab) comme nouvelle source.
+- `conversations.parquet` (2,6 Go) contient `categories` (thèmes : santé, droit, administration, économie…),
+  `total_conv_a_output_tokens`, `total_conv_a_kwh`, la taille des modèles.
+- Le serveur accepte les lectures partielles : lire à distance avec DuckDB seulement les colonnes utiles et garder
+  dans `data/brut/` des moyennes par thème.
+- Usage : ajouter 2 ou 3 usages professionnels (santé, administration, industrie) avec de vraies longueurs de
+  réponse, et vérifier nos scénarios.
+- Limites à dire dans le jeu : usages grand public (site de comparaison), thèmes attribués par une IA, on ne reprend
+  que les tokens (pas leurs kWh).
+
+Autres pistes mentionnées : refaire la capture `docs/images/jeu.png` ; héberger l'API et la base pour les professeurs.

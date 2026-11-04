@@ -170,6 +170,26 @@
     "source_id": "hypotheses"
   },
   {
+    "cle": "prix.gpuDollar",
+    "valeur": 30000,
+    "unite": "$",
+    "description": "Prix d’achat d’un GPU NVIDIA H100 (ordre de grandeur)",
+    "nom_origine": "prix H100",
+    "reference": "NVIDIA ne publie pas de prix ; les estimations relayées par la presse vont de 25 000 à 40 000 $ selon le format (milieu de fourchette retenu)",
+    "reference_url": "https://the-decoder.com/nvidias-h100-gpu-sells-like-hot-cakes-with-high-profit-margins/",
+    "source_id": "hypotheses"
+  },
+  {
+    "cle": "eau.litresParHabitantParJour",
+    "valeur": 145,
+    "unite": "L / jour",
+    "description": "Eau consommée chaque jour par un habitant en France, à la maison (2023)",
+    "nom_origine": "consommation domestique moyenne",
+    "reference": "OFB, Observatoire des services d’eau et d’assainissement (SISPEA), rapport 2025 sur les données 2023",
+    "reference_url": "https://www.ofb.gouv.fr/sites/default/files/Fichiers/Presse/CP_SISPEA_2025_VF.pdf",
+    "source_id": "hypotheses"
+  },
+  {
     "cle": "eauParTechnologie.coal",
     "valeur": 2.6005778956079997,
     "unite": "L/kWh",
@@ -298,5 +318,15 @@
     "source_id": "owid_energie",
     "reference": "Our World in Data",
     "reference_url": "https://ourworldindata.org/population-growth"
+  },
+  {
+    "cle": "prix.dollarsParEuro",
+    "valeur": 1.1179,
+    "unite": "$ / €",
+    "description": "Taux de référence dollar / euro du 2026-11-03",
+    "nom_origine": "EXR.D.USD.EUR.SP00.A",
+    "source_id": "bce_change",
+    "reference": "Banque centrale européenne",
+    "reference_url": "https://data.ecb.europa.eu/data/datasets/EXR"
   }
 ]

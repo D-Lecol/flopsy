@@ -217,6 +217,7 @@ export function extraireModeles(
       architecture_publiee: t.publiee,
       multimodal: m.architecture.input_modalities.some((x) => x !== 'text'),
       liens: [`https://openrouter.ai/${m.id}`, t.lien],
+      prix_sortie_dollar_par_token: m.pricing?.completion ? Number(m.pricing.completion) : null,
       source_id: 'openrouter_modeles',
       sources: ['openrouter_modeles', t.source, ...(tps ? ['openrouter_vitesses'] : [])],
       detail: { taille: t.detail, vitesse: tps ? { hebergeurs } : null },

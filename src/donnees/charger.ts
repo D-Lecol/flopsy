@@ -15,6 +15,7 @@ export const ORDRE_DES_TABLES: (keyof DonneesPropres)[] = [
   'fournisseurs',
   'modeles',
   'mix_electriques',
+  'prix_electricite',
   'electricite_owid',
   'scenarios',
   'equivalences',

@@ -11,6 +11,7 @@ import type {
   LigneFournisseur,
   LigneMix,
   LigneModele,
+  LignePrixElectricite,
   LigneScenario,
   LigneSource,
 } from '../donnees/lignes.js';
@@ -103,3 +104,24 @@ export const listerEquivalences = async (db: Base): Promise<Equivalence[]> =>
   (await listerLignesEquivalences(db)).map(versEquivalence);
 
 export const listerSources = (db: Base) => lignes<LigneSource>(db, 'SELECT * FROM sources ORDER BY id');
+
+// --- Jeu ------------------------------------------------------------------------
+
+/** Toutes les tables dont le pack du jeu a besoin, lues dans la base. */
+export async function lireDonneesDuPack(db: Base) {
+  const [sources, constantes, fournisseurs, modeles, mix_electriques, prix_electricite, scenarios, equivalences] = await Promise.all([
+    listerSources(db),
+    listerConstantes(db),
+    listerFournisseurs(db),
+    lignes<LigneModele>(db, 'SELECT * FROM modeles ORDER BY fournisseur, nom'),
+    listerMix(db),
+    lignes<LignePrixElectricite>(db, 'SELECT * FROM prix_electricite ORDER BY zone'),
+    listerScenarios(db),
+    listerLignesEquivalences(db),
+  ]);
+  return { sources, constantes, fournisseurs, modeles, mix_electriques, prix_electricite, scenarios, equivalences };
+}
+
+/** Le nom (anglais, Our World in Data) de chaque pays, pour les pays choisis hors de la liste par défaut. */
+export const nomsDesPays = async (db: Base) =>
+  new Map((await lignes<{ zone: string; pays: string }>(db, 'SELECT DISTINCT zone, pays FROM electricite_owid')).map((l) => [l.zone, l.pays]));

@@ -1,23 +1,177 @@
 {
   "description": "Les seules valeurs écrites à la main : celles qui n'existent dans aucune API ni aucun jeu de données ouvert. Chacune cite le document public d'où elle vient.",
   "constantes": [
-    { "cle": "bitsParParametre", "valeur": 16, "unite": "bits", "description": "Bits par poids du modèle (modèles servis en 16 bits)", "nom_origine": "MODEL_QUANTIZATION_BITS", "reference": "Méthodologie EcoLogits", "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/" },
-    { "cle": "surcoutMemoire", "valeur": 1.2, "unite": "facteur", "description": "Mémoire en plus des poids pendant l’inférence", "nom_origine": "model_required_memory (1.2)", "reference": "EleutherAI, Transformer Math 101", "reference_url": "https://blog.eleuther.ai/transformer-math/#total-inference-memory" },
-    { "cle": "memoireGpuGo", "valeur": 80, "unite": "Go", "description": "Mémoire d’un GPU NVIDIA H100 80 Go", "nom_origine": "GPU_MEMORY", "reference": "Méthodologie EcoLogits (GPU du ML.ENERGY Leaderboard)", "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/" },
-    { "cle": "gpuParServeur", "valeur": 8, "unite": "GPU", "description": "GPU par serveur (instance AWS p5.48xlarge)", "nom_origine": "SERVER_GPUS", "reference": "Méthodologie EcoLogits", "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/" },
-    { "cle": "puissanceServeurKw", "valeur": 1.2, "unite": "kW", "description": "Puissance du serveur sans ses GPU", "nom_origine": "SERVER_POWER", "reference": "Méthodologie EcoLogits (BoaviztAPI, p5.48xlarge)", "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/" },
-    { "cle": "tailleBatch", "valeur": 64, "unite": "requêtes", "description": "Requêtes traitées en même temps", "nom_origine": "BATCH_SIZE", "reference": "Méthodologie EcoLogits", "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/" },
-    { "cle": "dureeDeVieS", "valeur": 94608000, "unite": "s", "description": "Durée de vie du matériel (3 ans)", "nom_origine": "HARDWARE_LIFESPAN", "reference": "Ostrouchov et al. (2020)", "reference_url": "https://www.osti.gov/servlets/purl/1771896" },
-    { "cle": "regressionEnergie.alpha", "valeur": 1.1665273170451914e-06, "unite": "Wh/token par Md de paramètres", "description": "Énergie par token : coefficient alpha", "nom_origine": "GPU_ENERGY_ALPHA", "reference": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md)", "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/" },
-    { "cle": "regressionEnergie.beta", "valeur": -0.011205921025579175, "unite": "1/requête", "description": "Énergie par token : coefficient beta", "nom_origine": "GPU_ENERGY_BETA", "reference": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md)", "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/" },
-    { "cle": "regressionEnergie.gamma", "valeur": 4.052928146734005e-05, "unite": "Wh/token", "description": "Énergie par token : coefficient gamma", "nom_origine": "GPU_ENERGY_GAMMA", "reference": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md)", "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/" },
-    { "cle": "regressionLatence.alpha", "valeur": 0.0006785088094353663, "unite": "s/token par Md de paramètres", "description": "Durée par token : coefficient alpha", "nom_origine": "LATENCY_ALPHA", "reference": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md)", "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/" },
-    { "cle": "regressionLatence.beta", "valeur": 0.0003119310311688259, "unite": "s/token par requête", "description": "Durée par token : coefficient beta", "nom_origine": "LATENCY_BETA", "reference": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md)", "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/" },
-    { "cle": "regressionLatence.gamma", "valeur": 0.019473717579473387, "unite": "s/token", "description": "Durée par token : coefficient gamma", "nom_origine": "LATENCY_GAMMA", "reference": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md)", "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/" },
-    { "cle": "fabricationGpu.gwp", "valeur": 273, "unite": "kgCO2eq", "description": "Fabrication d’un GPU H100 (gwp)", "nom_origine": "GPU_EMBODIED_IMPACT_GWP", "reference": "ADEME, Lees-Perasso et al. (2026), ACV de GPU pour l’IA", "reference_url": "https://librairie.ademe.fr/economie-circulaire-et-dechets/9103-analyse-de-cycle-de-vie-de-gpu-cartes-graphiques-pour-l-intelligence-artificielle.html" },
-    { "cle": "fabricationGpu.adpe", "valeur": 0.00895, "unite": "kgSbeq", "description": "Fabrication d’un GPU H100 (adpe)", "nom_origine": "GPU_EMBODIED_IMPACT_ADPE", "reference": "ADEME, Lees-Perasso et al. (2026), ACV de GPU pour l’IA", "reference_url": "https://librairie.ademe.fr/economie-circulaire-et-dechets/9103-analyse-de-cycle-de-vie-de-gpu-cartes-graphiques-pour-l-intelligence-artificielle.html" },
-    { "cle": "fabricationGpu.pe", "valeur": 3721, "unite": "MJ", "description": "Fabrication d’un GPU H100 (pe)", "nom_origine": "GPU_EMBODIED_IMPACT_PE", "reference": "ADEME, Lees-Perasso et al. (2026), ACV de GPU pour l’IA", "reference_url": "https://librairie.ademe.fr/economie-circulaire-et-dechets/9103-analyse-de-cycle-de-vie-de-gpu-cartes-graphiques-pour-l-intelligence-artificielle.html" },
-    { "cle": "echelle.jours", "valeur": 365, "unite": "jours", "description": "Jours dans une année", "nom_origine": "DAYS_IN_YEAR", "reference": "Calculateur EcoLogits", "reference_url": "https://calculator.ecologits.ai" }
+    {
+      "cle": "bitsParParametre",
+      "valeur": 16,
+      "unite": "bits",
+      "description": "Bits par poids du modèle (modèles servis en 16 bits)",
+      "nom_origine": "MODEL_QUANTIZATION_BITS",
+      "reference": "Méthodologie EcoLogits",
+      "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/"
+    },
+    {
+      "cle": "surcoutMemoire",
+      "valeur": 1.2,
+      "unite": "facteur",
+      "description": "Mémoire en plus des poids pendant l’inférence",
+      "nom_origine": "model_required_memory (1.2)",
+      "reference": "EleutherAI, Transformer Math 101",
+      "reference_url": "https://blog.eleuther.ai/transformer-math/#total-inference-memory"
+    },
+    {
+      "cle": "memoireGpuGo",
+      "valeur": 80,
+      "unite": "Go",
+      "description": "Mémoire d’un GPU NVIDIA H100 80 Go",
+      "nom_origine": "GPU_MEMORY",
+      "reference": "Méthodologie EcoLogits (GPU du ML.ENERGY Leaderboard)",
+      "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/"
+    },
+    {
+      "cle": "gpuParServeur",
+      "valeur": 8,
+      "unite": "GPU",
+      "description": "GPU par serveur (instance AWS p5.48xlarge)",
+      "nom_origine": "SERVER_GPUS",
+      "reference": "Méthodologie EcoLogits",
+      "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/"
+    },
+    {
+      "cle": "puissanceServeurKw",
+      "valeur": 1.2,
+      "unite": "kW",
+      "description": "Puissance du serveur sans ses GPU",
+      "nom_origine": "SERVER_POWER",
+      "reference": "Méthodologie EcoLogits (BoaviztAPI, p5.48xlarge)",
+      "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/"
+    },
+    {
+      "cle": "tailleBatch",
+      "valeur": 64,
+      "unite": "requêtes",
+      "description": "Requêtes traitées en même temps",
+      "nom_origine": "BATCH_SIZE",
+      "reference": "Méthodologie EcoLogits",
+      "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/"
+    },
+    {
+      "cle": "dureeDeVieS",
+      "valeur": 94608000,
+      "unite": "s",
+      "description": "Durée de vie du matériel (3 ans)",
+      "nom_origine": "HARDWARE_LIFESPAN",
+      "reference": "Ostrouchov et al. (2020)",
+      "reference_url": "https://www.osti.gov/servlets/purl/1771896"
+    },
+    {
+      "cle": "regressionEnergie.alpha",
+      "valeur": 1.1665273170451914e-06,
+      "unite": "Wh/token par Md de paramètres",
+      "description": "Énergie par token : coefficient alpha",
+      "nom_origine": "GPU_ENERGY_ALPHA",
+      "reference": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md)",
+      "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/"
+    },
+    {
+      "cle": "regressionEnergie.beta",
+      "valeur": -0.011205921025579175,
+      "unite": "1/requête",
+      "description": "Énergie par token : coefficient beta",
+      "nom_origine": "GPU_ENERGY_BETA",
+      "reference": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md)",
+      "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/"
+    },
+    {
+      "cle": "regressionEnergie.gamma",
+      "valeur": 4.052928146734005e-05,
+      "unite": "Wh/token",
+      "description": "Énergie par token : coefficient gamma",
+      "nom_origine": "GPU_ENERGY_GAMMA",
+      "reference": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md)",
+      "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/"
+    },
+    {
+      "cle": "regressionLatence.alpha",
+      "valeur": 0.0006785088094353663,
+      "unite": "s/token par Md de paramètres",
+      "description": "Durée par token : coefficient alpha",
+      "nom_origine": "LATENCY_ALPHA",
+      "reference": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md)",
+      "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/"
+    },
+    {
+      "cle": "regressionLatence.beta",
+      "valeur": 0.0003119310311688259,
+      "unite": "s/token par requête",
+      "description": "Durée par token : coefficient beta",
+      "nom_origine": "LATENCY_BETA",
+      "reference": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md)",
+      "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/"
+    },
+    {
+      "cle": "regressionLatence.gamma",
+      "valeur": 0.019473717579473387,
+      "unite": "s/token",
+      "description": "Durée par token : coefficient gamma",
+      "nom_origine": "LATENCY_GAMMA",
+      "reference": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md)",
+      "reference_url": "https://ecologits.ai/latest/methodology/llm_inference/"
+    },
+    {
+      "cle": "fabricationGpu.gwp",
+      "valeur": 273,
+      "unite": "kgCO2eq",
+      "description": "Fabrication d’un GPU H100 (gwp)",
+      "nom_origine": "GPU_EMBODIED_IMPACT_GWP",
+      "reference": "ADEME, Lees-Perasso et al. (2026), ACV de GPU pour l’IA",
+      "reference_url": "https://librairie.ademe.fr/economie-circulaire-et-dechets/9103-analyse-de-cycle-de-vie-de-gpu-cartes-graphiques-pour-l-intelligence-artificielle.html"
+    },
+    {
+      "cle": "fabricationGpu.adpe",
+      "valeur": 0.00895,
+      "unite": "kgSbeq",
+      "description": "Fabrication d’un GPU H100 (adpe)",
+      "nom_origine": "GPU_EMBODIED_IMPACT_ADPE",
+      "reference": "ADEME, Lees-Perasso et al. (2026), ACV de GPU pour l’IA",
+      "reference_url": "https://librairie.ademe.fr/economie-circulaire-et-dechets/9103-analyse-de-cycle-de-vie-de-gpu-cartes-graphiques-pour-l-intelligence-artificielle.html"
+    },
+    {
+      "cle": "fabricationGpu.pe",
+      "valeur": 3721,
+      "unite": "MJ",
+      "description": "Fabrication d’un GPU H100 (pe)",
+      "nom_origine": "GPU_EMBODIED_IMPACT_PE",
+      "reference": "ADEME, Lees-Perasso et al. (2026), ACV de GPU pour l’IA",
+      "reference_url": "https://librairie.ademe.fr/economie-circulaire-et-dechets/9103-analyse-de-cycle-de-vie-de-gpu-cartes-graphiques-pour-l-intelligence-artificielle.html"
+    },
+    {
+      "cle": "echelle.jours",
+      "valeur": 365,
+      "unite": "jours",
+      "description": "Jours dans une année",
+      "nom_origine": "DAYS_IN_YEAR",
+      "reference": "Calculateur EcoLogits",
+      "reference_url": "https://calculator.ecologits.ai"
+    },
+    {
+      "cle": "prix.gpuDollar",
+      "valeur": 30000,
+      "unite": "$",
+      "description": "Prix d’achat d’un GPU NVIDIA H100 (ordre de grandeur)",
+      "nom_origine": "prix H100",
+      "reference": "NVIDIA ne publie pas de prix ; les estimations relayées par la presse vont de 25 000 à 40 000 $ selon le format (milieu de fourchette retenu)",
+      "reference_url": "https://the-decoder.com/nvidias-h100-gpu-sells-like-hot-cakes-with-high-profit-margins/"
+    },
+    {
+      "cle": "eau.litresParHabitantParJour",
+      "valeur": 145,
+      "unite": "L / jour",
+      "description": "Eau consommée chaque jour par un habitant en France, à la maison (2023)",
+      "nom_origine": "consommation domestique moyenne",
+      "reference": "OFB, Observatoire des services d’eau et d’assainissement (SISPEA), rapport 2025 sur les données 2023",
+      "reference_url": "https://www.ofb.gouv.fr/sites/default/files/Fichiers/Presse/CP_SISPEA_2025_VF.pdf"
+    }
   ],
   "eauParTechnologie": {
     "description": "Eau consommée sur place par une centrale, par MWh produit (médiane, refroidissement par tour). Sert à refaire la méthode du WRI : eau d’un kWh du pays = somme (part de la technologie × eau de la technologie).",
@@ -26,39 +180,184 @@
     "reference_url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802",
     "methode_url": "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity",
     "valeurs": {
-      "coal":             { "valeur": 687,  "ligne": "Coal, Tower, Generic" },
-      "gas":              { "valeur": 205,  "ligne": "Natural Gas, Tower, Combined cycle" },
-      "oil":              { "valeur": 826,  "ligne": "Natural Gas, Tower, Steam (pas de ligne pétrole : même turbine à vapeur)" },
-      "nuclear":          { "valeur": 672,  "ligne": "Nuclear, Tower, Generic" },
-      "hydro":            { "valeur": 4491, "ligne": "Hydropower, In-stream and reservoir" },
-      "solar":            { "valeur": 1,    "ligne": "PV, Utility scale PV" },
-      "wind":             { "valeur": 0,    "ligne": "Wind, Wind turbine" },
-      "biofuel":          { "valeur": 553,  "ligne": "Biopower, Tower, Steam" },
-      "other_renewables": { "valeur": 15,   "ligne": "Geothermal, Tower, Flash" }
+      "coal": {
+        "valeur": 687,
+        "ligne": "Coal, Tower, Generic"
+      },
+      "gas": {
+        "valeur": 205,
+        "ligne": "Natural Gas, Tower, Combined cycle"
+      },
+      "oil": {
+        "valeur": 826,
+        "ligne": "Natural Gas, Tower, Steam (pas de ligne pétrole : même turbine à vapeur)"
+      },
+      "nuclear": {
+        "valeur": 672,
+        "ligne": "Nuclear, Tower, Generic"
+      },
+      "hydro": {
+        "valeur": 4491,
+        "ligne": "Hydropower, In-stream and reservoir"
+      },
+      "solar": {
+        "valeur": 1,
+        "ligne": "PV, Utility scale PV"
+      },
+      "wind": {
+        "valeur": 0,
+        "ligne": "Wind, Wind turbine"
+      },
+      "biofuel": {
+        "valeur": 553,
+        "ligne": "Biopower, Tower, Steam"
+      },
+      "other_renewables": {
+        "valeur": 15,
+        "ligne": "Geothermal, Tower, Flash"
+      }
     }
   },
   "parametres": {
-    "partPopulation": { "valeur": 0.01, "description": "« Si 1 % de la population mondiale le faisait »", "reference_url": "https://calculator.ecologits.ai" },
-    "parisNewYorkKm": { "valeur": 5837, "description": "Distance Paris CDG – New York JFK (orthodromie)", "reference_url": "https://impactco2.fr/outils/transport" },
-    "passagersAvion": { "valeur": 100, "description": "Passagers pour l’équivalence avion du calculateur (aller-retour × 100)", "reference_url": "https://calculator.ecologits.ai" }
+    "partPopulation": {
+      "valeur": 0.01,
+      "description": "« Si 1 % de la population mondiale le faisait »",
+      "reference_url": "https://calculator.ecologits.ai"
+    },
+    "parisNewYorkKm": {
+      "valeur": 5837,
+      "description": "Distance Paris CDG – New York JFK (orthodromie)",
+      "reference_url": "https://impactco2.fr/outils/transport"
+    },
+    "passagersAvion": {
+      "valeur": 100,
+      "description": "Passagers pour l’équivalence avion du calculateur (aller-retour × 100)",
+      "reference_url": "https://calculator.ecologits.ai"
+    }
   },
   "scenarios": [
-    { "id": "write-an-email", "libelle": "Écrire un mail", "tokens": 250 },
-    { "id": "small-conversation-with-a-chatbot", "libelle": "Petite conversation avec un chatbot", "tokens": 400 },
-    { "id": "write-a-5-page-report", "libelle": "Écrire un rapport de 5 pages", "tokens": 5000 },
-    { "id": "assist-application-development", "libelle": "Assister le développement d’une application", "tokens": 100000 },
-    { "id": "re-write-the-lord-of-the-rings-trilogy", "libelle": "Réécrire la trilogie du Seigneur des anneaux", "tokens": 500000 }
+    {
+      "id": "write-an-email",
+      "libelle": "Écrire un mail",
+      "tokens": 250
+    },
+    {
+      "id": "small-conversation-with-a-chatbot",
+      "libelle": "Petite conversation avec un chatbot",
+      "tokens": 400
+    },
+    {
+      "id": "write-a-5-page-report",
+      "libelle": "Écrire un rapport de 5 pages",
+      "tokens": 5000
+    },
+    {
+      "id": "assist-application-development",
+      "libelle": "Assister le développement d’une application",
+      "tokens": 100000
+    },
+    {
+      "id": "re-write-the-lord-of-the-rings-trilogy",
+      "libelle": "Réécrire la trilogie du Seigneur des anneaux",
+      "tokens": 500000
+    }
   ],
   "equivalences": [
-    { "cle": "RUNNING_ENERGY_EQ", "libelle": "Course à pied (70 kg, 10 km/h)", "quantite": "294 kJ / km", "commentaire": "Courir 1 km à 10 km/h pour 70 kg", "reference_url": "https://www.runningtools.com/energyusage.htm", "a_grande_echelle": false },
-    { "cle": "WALKING_ENERGY_EQ", "libelle": "Marche (70 kg, 3 km/h)", "quantite": "196 kJ / km", "commentaire": "Marcher 1 km à 3 km/h pour 70 kg", "reference_url": "https://www.runningtools.com/energyusage.htm", "a_grande_echelle": false },
-    { "cle": "EV_ENERGY_EQ", "libelle": "Voiture électrique", "quantite": "0.17 kWh / km", "commentaire": "Consommation moyenne d’une voiture électrique", "reference_url": "https://selectra.info/energie/actualites/insolite/consommation-vehicules-electriques-france-2040", "a_grande_echelle": false },
-    { "cle": "YEARLY_NUCLEAR_ENERGY_EQ", "libelle": "Réacteurs nucléaires de 900 MW pendant un an", "unite": "réacteurs", "quantite": "6 TWh", "commentaire": "Un réacteur de 900 MW produit environ 500 000 MWh par mois", "reference_url": "https://www.edf.fr/groupe-edf/espaces-dedies/jeunes-enseignants/pour-les-jeunes/lenergie-de-a-a-z/produire-de-lelectricite/le-nucleaire-en-chiffres", "a_grande_echelle": true },
-    { "cle": "YEARLY_WIND_ENERGY_EQ", "libelle": "Éoliennes de 2 MW pendant un an", "unite": "éoliennes", "quantite": "4.2 GWh", "commentaire": "Production annuelle d’une éolienne terrestre de 2 MW", "reference_url": "https://www.ecologie.gouv.fr/eolien-terrestre", "a_grande_echelle": true },
-    { "cle": "NVIDIA_H100", "libelle": "Fabrication de GPU H100 (métaux)", "unite": "GPU", "quantite": "8.95 gSbeq", "commentaire": "ADPe de la fabrication d’un NVIDIA H100 80 Go", "reference_url": "https://librairie.ademe.fr/economie-circulaire-et-dechets/9103-analyse-de-cycle-de-vie-de-gpu-cartes-graphiques-pour-l-intelligence-artificielle.html", "a_grande_echelle": true },
-    { "cle": "OLYMPIC_POOL", "libelle": "Piscines olympiques", "unite": "piscines", "quantite": "2500000 L", "commentaire": "Volume d’une piscine olympique", "reference_url": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool", "a_grande_echelle": true },
-    { "cle": "WATER_DROP", "libelle": "Gouttes d’eau", "unite": "gouttes", "quantite": "0.05 mL", "commentaire": "Volume d’une goutte", "reference_url": "https://en.wikipedia.org/wiki/Drop_(unit)", "a_grande_echelle": false },
-    { "cle": "BEER_PINT", "libelle": "Pintes (50 cL)", "unite": "pintes", "quantite": "0.5 L", "commentaire": "Une pinte de 50 cL", "reference_url": null, "a_grande_echelle": false },
-    { "cle": "IPHONE", "libelle": "Fabrication d’iPhone (métaux)", "unite": "iPhone", "quantite": "2 gSbeq", "commentaire": "ADPe de la fabrication d’un smartphone", "reference_url": "https://www.mdpi.com/2078-1547/8/2/21", "a_grande_echelle": true }
+    {
+      "cle": "WATER_PERSON_DAY",
+      "libelle": "Jours d’eau d’un habitant en France",
+      "unite": "jours d’eau d’un habitant",
+      "quantite": "145 L",
+      "commentaire": "Un habitant consomme en moyenne 145 litres d’eau par jour à la maison (2023)",
+      "reference_url": "https://www.ofb.gouv.fr/sites/default/files/Fichiers/Presse/CP_SISPEA_2025_VF.pdf",
+      "a_grande_echelle": false
+    },
+    {
+      "cle": "RUNNING_ENERGY_EQ",
+      "libelle": "Course à pied (70 kg, 10 km/h)",
+      "quantite": "294 kJ / km",
+      "commentaire": "Courir 1 km à 10 km/h pour 70 kg",
+      "reference_url": "https://www.runningtools.com/energyusage.htm",
+      "a_grande_echelle": false
+    },
+    {
+      "cle": "WALKING_ENERGY_EQ",
+      "libelle": "Marche (70 kg, 3 km/h)",
+      "quantite": "196 kJ / km",
+      "commentaire": "Marcher 1 km à 3 km/h pour 70 kg",
+      "reference_url": "https://www.runningtools.com/energyusage.htm",
+      "a_grande_echelle": false
+    },
+    {
+      "cle": "EV_ENERGY_EQ",
+      "libelle": "Voiture électrique",
+      "quantite": "0.17 kWh / km",
+      "commentaire": "Consommation moyenne d’une voiture électrique",
+      "reference_url": "https://selectra.info/energie/actualites/insolite/consommation-vehicules-electriques-france-2040",
+      "a_grande_echelle": false
+    },
+    {
+      "cle": "YEARLY_NUCLEAR_ENERGY_EQ",
+      "libelle": "Réacteurs nucléaires de 900 MW pendant un an",
+      "unite": "réacteurs",
+      "quantite": "6 TWh",
+      "commentaire": "Un réacteur de 900 MW produit environ 500 000 MWh par mois",
+      "reference_url": "https://www.edf.fr/groupe-edf/espaces-dedies/jeunes-enseignants/pour-les-jeunes/lenergie-de-a-a-z/produire-de-lelectricite/le-nucleaire-en-chiffres",
+      "a_grande_echelle": true
+    },
+    {
+      "cle": "YEARLY_WIND_ENERGY_EQ",
+      "libelle": "Éoliennes de 2 MW pendant un an",
+      "unite": "éoliennes",
+      "quantite": "4.2 GWh",
+      "commentaire": "Production annuelle d’une éolienne terrestre de 2 MW",
+      "reference_url": "https://www.ecologie.gouv.fr/eolien-terrestre",
+      "a_grande_echelle": true
+    },
+    {
+      "cle": "NVIDIA_H100",
+      "libelle": "Fabrication de GPU H100 (métaux)",
+      "unite": "GPU",
+      "quantite": "8.95 gSbeq",
+      "commentaire": "ADPe de la fabrication d’un NVIDIA H100 80 Go",
+      "reference_url": "https://librairie.ademe.fr/economie-circulaire-et-dechets/9103-analyse-de-cycle-de-vie-de-gpu-cartes-graphiques-pour-l-intelligence-artificielle.html",
+      "a_grande_echelle": true
+    },
+    {
+      "cle": "OLYMPIC_POOL",
+      "libelle": "Piscines olympiques",
+      "unite": "piscines",
+      "quantite": "2500000 L",
+      "commentaire": "Volume d’une piscine olympique",
+      "reference_url": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
+      "a_grande_echelle": true
+    },
+    {
+      "cle": "WATER_DROP",
+      "libelle": "Gouttes d’eau",
+      "unite": "gouttes",
+      "quantite": "0.05 mL",
+      "commentaire": "Volume d’une goutte",
+      "reference_url": "https://en.wikipedia.org/wiki/Drop_(unit)",
+      "a_grande_echelle": false
+    },
+    {
+      "cle": "BEER_PINT",
+      "libelle": "Pintes (50 cL)",
+      "unite": "pintes",
+      "quantite": "0.5 L",
+      "commentaire": "Une pinte de 50 cL",
+      "reference_url": null,
+      "a_grande_echelle": false
+    },
+    {
+      "cle": "IPHONE",
+      "libelle": "Fabrication d’iPhone (métaux)",
+      "unite": "iPhone",
+      "quantite": "2 gSbeq",
+      "commentaire": "ADPe de la fabrication d’un smartphone",
+      "reference_url": "https://www.mdpi.com/2078-1547/8/2/21",
+      "a_grande_echelle": true
+    }
   ]
 }

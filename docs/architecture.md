@@ -26,7 +26,13 @@ flowchart TB
     SIM --> F
     PJ -->|interface/public/pack.json| M
     API[src/api, src/services, src/db, src/cli] --> F
+    API -->|mode professeur : fichier de partie .json| M
 ```
+
+Le jeu fonctionne sans serveur : il lit `pack.json`, construit à partir des données propres. Le mode professeur
+(`/prof`) passe par l'API et la base : il construit un pack du même format avec `construirePack` et
+`appliquerConfiguration` (src/donnees/pack-jeu.ts), que le jeu vérifie (`verifierPack`, src/jeu/pack.ts) avant de
+le charger.
 
 ## Les règles
 

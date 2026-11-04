@@ -2,14 +2,18 @@
 
 **Un jeu de gestion pour comprendre ce que coûte l'IA.** Le joueur dirige un datacenter en 3D. Il reçoit des
 questions (un mail, une conversation, un rapport, du code) et décide quelle IA y répond (petite, moyenne ou grande),
-comment refroidir et dans quel pays construire. Chaque réponse vendue rapporte de l'argent, et chaque réponse
-consomme de l'électricité, de l'eau et des métaux. Le décor le montre : la réserve d'eau baisse, la centrale fume,
+comment refroidir et dans quel pays construire. Chaque réponse coûte au datacenter (électricité, usure des puces),
+et consomme de l'électricité, de l'eau et des métaux. Le décor le montre : la réserve d'eau baisse, la centrale fume,
 un tas de matériel usagé grandit. Chaque mois, une « facture du monde réel » traduit ces impacts en piscines, en
 kilomètres de voiture et en iPhone.
 
+Un professeur peut **préparer ses propres parties** (pays, IA, durée, budget, réserve d'eau) sur la page
+`/prof` de l'API, les essayer, et charger le fichier obtenu dans le jeu (bouton « Avancé »).
+
 Les impacts ne sont pas inventés : ils sortent du **moteur de calcul de Flopsy, fondé sur la méthodologie et le
 code source d'[EcoLogits](https://ecologits.ai)**, alimenté par des **données publiques** (Our World in Data,
-ADEME via BoaviztAPI, Hugging Face, OpenRouter, Impact CO2). Chaque chiffre affiché renvoie à sa source.
+ADEME via BoaviztAPI, Hugging Face, OpenRouter, Impact CO2, Eurostat, EIA, BCE). Chaque chiffre affiché renvoie à sa
+source.
 
 Public visé : élèves de fin de collège et de lycée, en classe ou seuls. Une partie dure une dizaine de minutes.
 

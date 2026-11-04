@@ -60,6 +60,8 @@ export interface LigneModele {
   architecture_publiee: boolean;
   multimodal: boolean;
   liens: string[];
+  /** Prix de vente d'un token généré sur OpenRouter, en dollars (null si non publié). */
+  prix_sortie_dollar_par_token: number | null;
   /** Source principale (le catalogue). */
   source_id: string;
   /** Toutes les sources utilisées pour la ligne. */
@@ -149,6 +151,15 @@ export interface LigneEquivalence {
   source_id: string;
 }
 
+export interface LignePrixElectricite {
+  zone: string;
+  /** Prix pour un gros consommateur, hors TVA. */
+  prix_eur_par_kwh: number;
+  /** Période des données (ex. « 2026-S1 », « August 2026 »). */
+  periode: string;
+  source_id: string;
+}
+
 /** Toutes les données propres, table par table, dans l'ordre de chargement. */
 export interface DonneesPropres {
   sources: LigneSource[];
@@ -156,6 +167,7 @@ export interface DonneesPropres {
   fournisseurs: LigneFournisseur[];
   modeles: LigneModele[];
   mix_electriques: LigneMix[];
+  prix_electricite: LignePrixElectricite[];
   electricite_owid: LigneElectriciteOwid[];
   scenarios: LigneScenario[];
   equivalences: LigneEquivalence[];

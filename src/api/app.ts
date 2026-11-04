@@ -30,6 +30,8 @@ import {
   type DemandeCalculModele,
   type DemandeClassement,
 } from '../services/calculs.js';
+import { optionsDuJeu, packPersonnalise, simulerStrategies } from '../services/jeu.js';
+import type { ConfigurationPartie } from '../donnees/pack-jeu.js';
 
 // --- Schémas des paramètres -------------------------------------------------------
 
@@ -73,6 +75,18 @@ export function creerApp(pool: pg.Pool): FastifyInstance {
     console.error(erreur);
     return rep.code(500).send({ erreur: 'erreur interne' });
   });
+
+  // Mode professeur : préparer une partie, l'essayer, télécharger son fichier.
+  app.get('/prof', async (_req, rep) =>
+    rep.type('text/html').send(await readFile(new URL('./public/prof.html', import.meta.url), 'utf-8')),
+  );
+  app.get('/jeu/options', () => optionsDuJeu(pool));
+  app.post<{ Body: ConfigurationPartie & { nom?: string } }>('/jeu/pack', async ({ body }, rep) => {
+    const pack = await packPersonnalise(pool, body);
+    const nom = (body.nom ?? 'partie').normalize('NFKD').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase();
+    return rep.header('Content-Disposition', `attachment; filename="flopsy-${nom}.json"`).send(pack);
+  });
+  app.post<{ Body: ConfigurationPartie }>('/jeu/simulation', async ({ body }) => simulerStrategies(await packPersonnalise(pool, body)));
 
   // Page web pour essayer les calculs.
   app.get('/', async (_req, rep) =>
