@@ -1,6 +1,6 @@
 node_modules
 .env
-# Fichiers téléchargés et transformés : regénérés par `npm run donnees`
+# Fichiers téléchargés et transformés : regénérés par `bun run donnees`
 data/brut/*.csv
 data/propre/electricite_owid.json
 .idea

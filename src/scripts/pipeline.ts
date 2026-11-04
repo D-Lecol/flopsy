@@ -1,4 +1,4 @@
-/** npm run donnees : télécharger → transformer → charger, en une commande. */
+/** bun run donnees : télécharger → transformer → charger, en une commande. */
 import { migrer } from '../db/migrer.js';
 import { chargerTout } from '../donnees/charger.js';
 import { SOURCES } from '../donnees/sources.js';

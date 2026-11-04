@@ -23,7 +23,7 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p interface",
     "jeu:pack": "tsx src/scripts/pack-jeu.ts",
     "jeu:dev": "vite interface",
-    "jeu:build": "npm run jeu:pack && vite build interface",
+    "jeu:build": "bun run jeu:pack && vite build interface",
     "jeu:preview": "vite preview interface"
   },
   "dependencies": {

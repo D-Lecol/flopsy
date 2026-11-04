@@ -1,6 +1,6 @@
 # Lancer la base seule :           docker compose up -d db
 # Lancer la base et l'API :        docker compose up -d
-# Remplir la base depuis Docker :  docker compose run --rm api npm run donnees
+# Remplir la base depuis Docker :  docker compose run --rm api bun src/scripts/pipeline.ts
 name: ecologits
 
 services:

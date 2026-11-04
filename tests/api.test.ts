@@ -1,6 +1,6 @@
 /**
  * Tests de bout en bout sur une vraie base. Ils sont ignorés si la base n'est pas joignable
- * ou vide : lancer d'abord `npm run db:up` puis `npm run donnees`.
+ * ou vide : lancer d'abord `bun run db:up` puis `bun run donnees`.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { creerApp } from '../src/api/app.js';

@@ -1,6 +1,6 @@
 /**
  * Le « pack » de données du jeu : tout ce qu'il faut pour jouer, dans un seul fichier JSON,
- * produit par `npm run jeu:pack` à partir de data/propre/ (sources publiques) et data/jeu.json
+ * produit par `bun run jeu:pack` à partir de data/propre/ (sources publiques) et data/jeu.json
  * (réglages de game design). Le jeu le lit tel quel, sans serveur.
  */
 import type { Echelle, Equivalence } from '../calcul/equivalences.js';

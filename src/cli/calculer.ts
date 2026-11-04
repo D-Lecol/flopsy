@@ -1,10 +1,10 @@
 /**
  * Ligne de commande. Exemples :
- *   npm run calculer -- --fournisseur openai --modele gpt-4o --tokens 400
- *   npm run calculer -- --fournisseur mistralai --modele mistral-small-2603 --scenario write-a-5-page-report --zone FRA
- *   npm run calculer -- --libre --actifs 70 --tokens 400 --pue 1.2 --wue 0.5 --zone FRA
- *   npm run calculer -- --classement --scenario write-an-email --limite 10
- *   npm run calculer -- --modeles --fournisseur mistralai
+ *   bun run calculer -- --fournisseur openai --modele gpt-4o --tokens 400
+ *   bun run calculer -- --fournisseur mistralai --modele mistral-small-2603 --scenario write-a-5-page-report --zone FRA
+ *   bun run calculer -- --libre --actifs 70 --tokens 400 --pue 1.2 --wue 0.5 --zone FRA
+ *   bun run calculer -- --classement --scenario write-an-email --limite 10
+ *   bun run calculer -- --modeles --fournisseur mistralai
  * Ajouter --json pour la sortie brute.
  */
 import { parseArgs } from 'node:util';

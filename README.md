@@ -23,9 +23,9 @@ Public visé : élèves de fin de collège et de lycée, en classe ou seuls. Une
 
 ```mermaid
 flowchart LR
-    S[(Sources publiques<br/>API et open data)] -->|npm run donnees:maj| P[Pipeline de données<br/>src/donnees]
+    S[(Sources publiques<br/>API et open data)] -->|bun run donnees:maj| P[Pipeline de données<br/>src/donnees]
     P --> D[(data/propre<br/>et PostgreSQL)]
-    D -->|npm run jeu:pack| K[Pack du jeu<br/>interface/public/pack.json]
+    D -->|bun run jeu:pack| K[Pack du jeu<br/>interface/public/pack.json]
     C[Moteur de calcul<br/>src/calcul] --> J[Moteur du jeu<br/>src/jeu]
     K --> I[Interface 3D<br/>interface/]
     J --> I
@@ -51,15 +51,15 @@ l'interface n'écrit aucune règle.** Voir [docs/architecture.md](docs/architect
 Il faut Node 20.12 ou plus récent.
 
 ```bash
-npm install
-npm run jeu:dev        # http://localhost:5173 ; le pack de données est déjà dans le dépôt
+bun install
+bun run jeu:dev        # http://localhost:5173 ; le pack de données est déjà dans le dépôt
 ```
 
 Construire la version à déployer (site statique, sans serveur ni compte) :
 
 ```bash
-npm run jeu:build      # régénère le pack, puis produit dist/jeu/
-npm run jeu:preview    # pour l'essayer en local
+bun run jeu:build      # régénère le pack, puis produit dist/jeu/
+bun run jeu:preview    # pour l'essayer en local
 ```
 
 Le dossier `dist/jeu/` se dépose tel quel sur GitHub Pages, Netlify ou Vercel : tous ses chemins sont relatifs.
@@ -67,8 +67,8 @@ Le dossier `dist/jeu/` se dépose tel quel sur GitHub Pages, Netlify ou Vercel :
 ## Mettre à jour les données
 
 ```bash
-npm run donnees:maj    # réinterroge toutes les sources publiques et retransforme (environ 15 s)
-npm run jeu:pack       # reconstruit le pack du jeu
+bun run donnees:maj    # réinterroge toutes les sources publiques et retransforme (environ 15 s)
+bun run jeu:pack       # reconstruit le pack du jeu
 ```
 
 Pour la base PostgreSQL, l'API et la page « calcul pas à pas », voir [docs/api.md](docs/api.md).
@@ -77,16 +77,16 @@ Pour la base PostgreSQL, l'API et la page « calcul pas à pas », voir [docs/ap
 
 | Commande | Rôle |
 |---|---|
-| `npm run jeu:dev` · `jeu:build` · `jeu:preview` | Le jeu : développement, construction, aperçu |
-| `npm run jeu:pack` | `data/propre/` et `data/jeu.json` → `interface/public/pack.json` |
-| `npm run donnees:maj` | Réinterroge les sources et retransforme |
-| `npm run donnees:telecharger [-- --forcer]` | Sources publiques → `data/brut/` (avec un manifeste : date, SHA-256) |
-| `npm run donnees:transformer` | `data/brut/` → `data/propre/*.json`, avec contrôles |
-| `npm run donnees:charger` | `data/propre/` → PostgreSQL |
-| `npm run db:up` · `db:down` | Démarrer / arrêter PostgreSQL (Docker) |
-| `npm run api` | API HTTP et page « calcul pas à pas » (port 3000) |
-| `npm run calculer -- …` | Ligne de commande |
-| `npm test` · `npm run typecheck` | Tests (ceux de l'API demandent une base chargée) · vérification TypeScript |
+| `bun run jeu:dev` · `jeu:build` · `jeu:preview` | Le jeu : développement, construction, aperçu |
+| `bun run jeu:pack` | `data/propre/` et `data/jeu.json` → `interface/public/pack.json` |
+| `bun run donnees:maj` | Réinterroge les sources et retransforme |
+| `bun run donnees:telecharger [-- --forcer]` | Sources publiques → `data/brut/` (avec un manifeste : date, SHA-256) |
+| `bun run donnees:transformer` | `data/brut/` → `data/propre/*.json`, avec contrôles |
+| `bun run donnees:charger` | `data/propre/` → PostgreSQL |
+| `bun run db:up` · `db:down` | Démarrer / arrêter PostgreSQL (Docker) |
+| `bun run api` | API HTTP et page « calcul pas à pas » (port 3000) |
+| `bun run calculer -- …` | Ligne de commande |
+| `bun run test` · `bun run typecheck` | Tests (ceux de l'API demandent une base chargée) · vérification TypeScript |
 
 ## Documentation
 

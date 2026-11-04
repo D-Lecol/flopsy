@@ -11,12 +11,12 @@ Il faut Docker en plus de Node.
 
 ```bash
 cp .env.example .env          # facultatif : pour changer les mots de passe et les ports
-npm run db:up                 # démarre PostgreSQL
-npm run donnees               # télécharge, transforme et charge les données
-npm run api                   # http://localhost:3000
+bun run db:up                 # démarre PostgreSQL
+bun run donnees               # télécharge, transforme et charge les données
+bun run api                   # http://localhost:3000
 ```
 
-Tout dans Docker : `docker compose up -d`, puis `docker compose run --rm api npm run donnees`.
+Tout dans Docker : `docker compose up -d`, puis `docker compose run --rm api bun src/scripts/pipeline.ts`.
 L'API crée ses tables au démarrage ; si la base est vide, elle l'indique dans ses journaux.
 
 **Page web** : <http://localhost:3000>. On choisit un modèle, un usage et un pays, et on voit chaque étape avec sa
@@ -64,11 +64,11 @@ Pour que les professeurs s'en servent, l'API et la base doivent être hébergée
 **Ligne de commande** (ajouter `--json` pour une sortie brute) :
 
 ```bash
-npm run calculer -- --fournisseur openai --modele gpt-4o --tokens 400
-npm run calculer -- --fournisseur mistralai --modele mistral-small-2603 --scenario write-a-5-page-report --zone FRA
-npm run calculer -- --libre --actifs 70 --tokens 400 --pue 1.2 --wue 0.5 --zone FRA
-npm run calculer -- --classement --scenario write-an-email --limite 10
-npm run calculer -- --modeles --fournisseur mistralai
+bun run calculer -- --fournisseur openai --modele gpt-4o --tokens 400
+bun run calculer -- --fournisseur mistralai --modele mistral-small-2603 --scenario write-a-5-page-report --zone FRA
+bun run calculer -- --libre --actifs 70 --tokens 400 --pue 1.2 --wue 0.5 --zone FRA
+bun run calculer -- --classement --scenario write-an-email --limite 10
+bun run calculer -- --modeles --fournisseur mistralai
 ```
 
 **Dans du code** : `src/calcul/` ne dépend de rien. On peut l'importer ailleurs (un jeu, par exemple) et lui passer

@@ -1,4 +1,4 @@
-/** npm run jeu:pack : data/propre/ + data/jeu.json → interface/public/pack.json (les données du jeu). */
+/** bun run jeu:pack : data/propre/ + data/jeu.json → interface/public/pack.json (les données du jeu). */
 import { join } from 'node:path';
 import { RACINE } from '../donnees/chemins.js';
 import { ecrireJson, lireJson } from '../donnees/fichiers.js';

@@ -3,7 +3,7 @@
 [← Documentation](README.md)
 
 Toutes les données viennent d'**API publiques et de jeux de données ouverts**, interrogés par
-`npm run donnees:telecharger` ; leurs réponses sont gardées telles quelles dans `data/brut/`. Seules les valeurs qui
+`bun run donnees:telecharger` ; leurs réponses sont gardées telles quelles dans `data/brut/`. Seules les valeurs qui
 n'existent dans aucune source ouverte sont écrites à la main, dans [`data/hypotheses.json`](data/hypotheses.json),
 chacune avec sa référence (article, rapport, page de la méthodologie).
 
@@ -60,8 +60,8 @@ Prendre les données à la source donne des résultats proches mais pas toujours
 ## Mettre à jour
 
 ```bash
-npm run donnees:maj                   # réinterroge toutes les sources et retransforme
-npm run donnees:charger               # recharge la base
+bun run donnees:maj                   # réinterroge toutes les sources et retransforme
+bun run donnees:charger               # recharge la base
 ```
 
 Les API n'ont pas de numéro de version : le manifeste (`data/brut/manifeste.json`) garde pour chaque source la date de
@@ -70,7 +70,7 @@ récupération et l'empreinte SHA-256 de la réponse, qui sont aussi dans la tab
 
 ## Le pack du jeu
 
-`npm run jeu:pack` assemble ce dont le jeu a besoin dans `interface/public/pack.json` : les 3 modèles, les 5 pays,
+`bun run jeu:pack` assemble ce dont le jeu a besoin dans `interface/public/pack.json` : les 3 modèles, les 5 pays,
 les 3 refroidissements, les usages, les équivalences, les constantes, et la **provenance** de chaque valeur
 (source, lien, licence, date). Le choix des modèles, des pays et des refroidissements est dans `data/jeu.json` ;
 leurs valeurs viennent toutes des tables ci-dessus.

@@ -33,16 +33,17 @@ La documentation détaillée est dans `docs/` (architecture, jeu, moteur de calc
 ## Commandes
 
 ```bash
-npm install
+bun install
 docker compose up -d db              # PostgreSQL
-npm run donnees                      # télécharger, transformer, charger (voir package.json)
-npm test                             # vitest (38 tests)
-npm run jeu:dev                      # le jeu (Vite)
-npm run jeu:build                    # pack.json + build dans dist/jeu
-npx tsx src/api/serveur.ts           # l'API (port 3000 ; PORT=3001 pour un autre)
-docker compose up -d --build api     # l'API en conteneur
+bun run donnees                      # télécharger, transformer, charger (voir package.json)
+bun run test                         # vitest (38 tests) — pas « bun test », qui lance le testeur de Bun
+bun run jeu:dev                      # le jeu (Vite)
+bun run jeu:build                    # pack.json + build dans dist/jeu
+bun run api                          # l'API (port 3000 ; PORT=3001 pour un autre)
+docker compose up -d --build api     # l'API en conteneur (image oven/bun)
 ```
 
+Le gestionnaire de paquets est **Bun** (fichier `bun.lock`), pas npm.
 Vite doit rester en 6.4.1 (la 6.3.5 casse vitest 5).
 
 ## Où on en est (novembre 2026)

@@ -55,11 +55,11 @@ Conséquences :
 
 ## Le chemin d'un chiffre
 
-1. `npm run donnees:telecharger` interroge une source (par exemple Our World in Data) et garde sa réponse brute
+1. `bun run donnees:telecharger` interroge une source (par exemple Our World in Data) et garde sa réponse brute
    dans `data/brut/`, avec sa date et son empreinte SHA-256.
-2. `npm run donnees:transformer` en tire une valeur contrôlée (par exemple le CO₂ d'un kWh en France) dans
+2. `bun run donnees:transformer` en tire une valeur contrôlée (par exemple le CO₂ d'un kWh en France) dans
    `data/propre/`, avec sa provenance.
-3. `npm run jeu:pack` met la valeur et sa provenance dans le pack du jeu.
+3. `bun run jeu:pack` met la valeur et sa provenance dans le pack du jeu.
 4. Pendant la partie, le moteur du jeu appelle le moteur de calcul avec cette valeur et les décisions du joueur.
 5. L'interface affiche le résultat ; une infobulle montre la source, le lien, la licence et la date.
 

@@ -1,4 +1,4 @@
-/** npm run donnees:charger : data/propre/*.json → PostgreSQL (crée les tables si besoin). */
+/** bun run donnees:charger : data/propre/*.json → PostgreSQL (crée les tables si besoin). */
 import { migrer } from '../db/migrer.js';
 import { chargerTout } from '../donnees/charger.js';
 import { lireDonneesPropres } from '../donnees/transformer.js';

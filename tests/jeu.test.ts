@@ -5,7 +5,7 @@ import {
   nouvellePartie, repartirGpu, simulerJournee, totalCout, type Pack, type Partie,
 } from '../src/jeu/index.js';
 
-// Le pack est produit par `npm run jeu:pack` à partir des données sourcées.
+// Le pack est produit par `bun run jeu:pack` à partir des données sourcées.
 const pack = JSON.parse(readFileSync(new URL('../interface/public/pack.json', import.meta.url), 'utf-8')) as Pack;
 
 const SOBRE = {
