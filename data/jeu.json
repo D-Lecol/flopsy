@@ -1,0 +1,113 @@
+{
+  "description": "Choix de game design du jeu Flopsy. Ce ne sont PAS des données sourcées : ce sont des réglages de jeu, affichés comme tels dans l'interface. Les impacts, eux, viennent tous du moteur de calcul et des sources publiques.",
+  "duree": {
+    "secondesReellesParJour": 1.2,
+    "joursParMois": 30,
+    "moisParPartie": 3
+  },
+  "demande": {
+    "requetesParJourAuDepart": 30000,
+    "croissanceParJour": 0.025,
+    "note": "Rythme des requêtes inventé pour le jeu : aucune source ouverte ne donne le trafic d'un datacenter."
+  },
+  "usages": [
+    {
+      "id": "write-an-email",
+      "part": 0.45,
+      "palierMinimum": "petit",
+      "attenteMaxS": 30
+    },
+    {
+      "id": "small-conversation-with-a-chatbot",
+      "part": 0.37,
+      "palierMinimum": "petit",
+      "attenteMaxS": 30
+    },
+    {
+      "id": "write-a-5-page-report",
+      "part": 0.17,
+      "palierMinimum": "moyen",
+      "attenteMaxS": 600
+    },
+    {
+      "id": "assist-application-development",
+      "part": 0.01,
+      "palierMinimum": "moyen",
+      "attenteMaxS": 7200
+    }
+  ],
+  "modeles": [
+    {
+      "palier": "petit",
+      "fournisseur": "google",
+      "nom": "gemma-4-26b-a4b-it",
+      "libelle": "Gemma 4 26B"
+    },
+    {
+      "palier": "moyen",
+      "fournisseur": "qwen",
+      "nom": "qwen3-235b-a22b-2507",
+      "libelle": "Qwen3 235B"
+    },
+    {
+      "palier": "grand",
+      "fournisseur": "moonshotai",
+      "nom": "kimi-k2.5",
+      "libelle": "Kimi K2.5"
+    }
+  ],
+  "pays": [
+    {
+      "zone": "FRA",
+      "nom": "France"
+    },
+    {
+      "zone": "USA",
+      "nom": "États-Unis"
+    },
+    {
+      "zone": "SWE",
+      "nom": "Suède"
+    },
+    {
+      "zone": "POL",
+      "nom": "Pologne"
+    },
+    {
+      "zone": "BRA",
+      "nom": "Brésil"
+    }
+  ],
+  "refroidissements": [
+    {
+      "id": "evaporatif",
+      "nom": "Tours évaporatives",
+      "fournisseur": "google",
+      "description": "Refroidit avec l’évaporation de l’eau : peu d’électricité, beaucoup d’eau (moyenne des datacenters de Google aux États-Unis)."
+    },
+    {
+      "id": "mixte",
+      "nom": "Refroidissement mixte",
+      "fournisseur": "openai",
+      "description": "Un peu d’eau, un peu plus d’électricité (moyenne des datacenters de Microsoft aux États-Unis)."
+    },
+    {
+      "id": "sec",
+      "nom": "Refroidissement à air",
+      "fournisseur": "mistralai",
+      "description": "Presque sans eau, un peu plus d’électricité (moyenne de Microsoft en Suède)."
+    }
+  ],
+  "batchs": [
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "emplacementsDeRacks": 12,
+  "reserveEauPiscines": 0.07,
+  "satisfactionMinimale": 0.7,
+  "serveursParRack": 4,
+  "serveursParRackNote": "Un rack de GPU H100 contient en général 4 serveurs de 8 GPU (32 GPU)."
+}

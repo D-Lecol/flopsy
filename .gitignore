@@ -4,3 +4,4 @@ node_modules
 data/brut/*.csv
 data/propre/electricite_owid.json
 .idea
+dist/

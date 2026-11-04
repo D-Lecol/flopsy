@@ -1,0 +1,228 @@
+/**
+ * Le moteur du jeu : l'état d'une partie et son avancée jour par jour.
+ *
+ * Il ne sait rien de la 3D ni de l'interface. Le coût de chaque requête vient du moteur de calcul
+ * (src/calcul/), avec les décisions du joueur comme paramètres : taille du batch, refroidissement
+ * (PUE, WUE), pays (mix électrique), modèle choisi pour chaque usage.
+ *
+ * Ce qui relève du game design (rythme des requêtes, part de chaque usage, modèle minimum, attente
+ * acceptable, réserve d'eau) vient de data/jeu.json, et l'interface le présente comme tel.
+ */
+import { memoireModeleGo, nombreDeGpu } from '../calcul/materiel.js';
+import { calculerRequete } from '../calcul/requete.js';
+import type { DetailCalcul } from '../calcul/types.js';
+import { PALIERS, type Pack, type Palier, type UsageDuJeu } from './pack.js';
+
+export const LITRES_PAR_PISCINE = 2_500_000;
+
+export interface Decisions {
+  /** Racks attribués à chaque modèle (un rack = `serveursParRack` serveurs de 8 GPU). */
+  racks: Record<Palier, number>;
+  /** Modèle qui répond à chaque usage. */
+  routage: Record<string, Palier>;
+  /** Requêtes traitées en même temps par un modèle. */
+  batch: number;
+  refroidissement: string;
+}
+
+/** Les impacts cumulés, dans les unités du moteur de calcul. */
+export interface Impacts {
+  energieKwh: number;
+  eauL: number;
+  gwpKg: number;
+  adpeKgSb: number;
+  peMj: number;
+}
+
+export const AUCUN_IMPACT: Impacts = { energieKwh: 0, eauL: 0, gwpKg: 0, adpeKgSb: 0, peMj: 0 };
+
+const ajouter = (a: Impacts, b: Impacts, facteur = 1): Impacts => ({
+  energieKwh: a.energieKwh + b.energieKwh * facteur,
+  eauL: a.eauL + b.eauL * facteur,
+  gwpKg: a.gwpKg + b.gwpKg * facteur,
+  adpeKgSb: a.adpeKgSb + b.adpeKgSb * facteur,
+  peMj: a.peMj + b.peMj * facteur,
+});
+
+const impactsDe = (d: DetailCalcul): Impacts => ({
+  energieKwh: d.energieKwh, eauL: d.eauL, gwpKg: d.total.gwp, adpeKgSb: d.total.adpe, peMj: d.total.pe,
+});
+
+/** Ce qui s'est passé pendant un jour. */
+export interface Journee {
+  jour: number;
+  demande: number;
+  servies: number;
+  refusees: number;
+  /** Part des requêtes bien servies : assez bon modèle, à temps. */
+  qualite: number;
+  recettesDollar: number;
+  impacts: Impacts;
+  /** Les mêmes requêtes servies chacune par le plus petit modèle qui suffit. */
+  impactsSobres: Impacts;
+  /** Requêtes servies par modèle, pour l'animation des racks. */
+  chargeParPalier: Record<Palier, number>;
+}
+
+export type Fin = 'eau' | 'clients' | 'terminee';
+
+export interface Partie {
+  zone: string;
+  decisions: Decisions;
+  jour: number;
+  satisfaction: number;
+  /** Jours de suite sous la satisfaction minimale. */
+  joursInsatisfaits: number;
+  recettesDollar: number;
+  total: Impacts;
+  totalSobre: Impacts;
+  /** Le mois en cours (remis à zéro à chaque facture). */
+  mois: { impacts: Impacts; impactsSobres: Impacts; recettesDollar: number; servies: number };
+  derniereJournee: Journee | null;
+  fin: Fin | null;
+}
+
+export function nouvellePartie(pack: Pack, zone: string): Partie {
+  const routage = Object.fromEntries(pack.usages.map((u) => [u.id, 'grand' as Palier]));
+  return {
+    zone,
+    decisions: { racks: { petit: 0, moyen: 2, grand: 6 }, routage, batch: 64, refroidissement: pack.refroidissements[0]!.id },
+    jour: 0,
+    satisfaction: 1,
+    joursInsatisfaits: 0,
+    recettesDollar: 0,
+    total: AUCUN_IMPACT,
+    totalSobre: AUCUN_IMPACT,
+    mois: { impacts: AUCUN_IMPACT, impactsSobres: AUCUN_IMPACT, recettesDollar: 0, servies: 0 },
+    derniereJournee: null,
+    fin: null,
+  };
+}
+
+/** GPU nécessaires pour charger un modèle en mémoire (étape 1 du calcul). */
+export function gpuParCopie(pack: Pack, palier: Palier): number {
+  const m = modeleDe(pack, palier).modele;
+  return nombreDeGpu(memoireModeleGo(m.paramsTotalMd.haut, pack.constantes.bitsParParametre, pack.constantes.surcoutMemoire), pack.constantes.memoireGpuGo);
+}
+
+export const modeleDe = (pack: Pack, palier: Palier) => pack.modeles.find((m) => m.palier === palier)!;
+
+/** Copies du modèle que les racks permettent de faire tourner. */
+export const copies = (pack: Pack, d: Decisions, palier: Palier) =>
+  Math.floor((d.racks[palier] * pack.reglages.serveursParRack * pack.constantes.gpuParServeur) / gpuParCopie(pack, palier));
+
+/** Le détail du calcul d'une requête, pour un usage, un modèle et les décisions en cours. */
+export function coutRequete(pack: Pack, zone: string, d: Decisions, palier: Palier, usage: UsageDuJeu): DetailCalcul {
+  const m = modeleDe(pack, palier).modele;
+  const froid = pack.refroidissements.find((r) => r.id === d.refroidissement)!;
+  const mix = pack.pays.find((p) => p.zone === zone)!.mix;
+  return calculerRequete(
+    { ...pack.constantes, tailleBatch: d.batch },
+    {
+      paramsActifsMd: m.paramsActifsMd.haut,
+      paramsTotalMd: m.paramsTotalMd.haut,
+      tokens: usage.tokens,
+      tokensParSeconde: m.tokensParSeconde,
+      delaiPremierTokenS: m.delaiPremierTokenS,
+    },
+    { pue: froid.pue, wueLParKwh: froid.wueLParKwh },
+    mix,
+  );
+}
+
+export const demandeDuJour = (pack: Pack, jour: number) =>
+  Math.round(pack.reglages.requetesParJourAuDepart * (1 + pack.reglages.croissanceParJour) ** jour);
+
+const rang = (p: Palier) => PALIERS.indexOf(p);
+
+/** Simule une journée : les requêtes de chaque usage vont au modèle choisi, dans la limite de sa capacité. */
+export function simulerJournee(pack: Pack, partie: Partie): Journee {
+  const { decisions: d, zone } = partie;
+  const demande = demandeDuJour(pack, partie.jour);
+  const parPalier = PALIERS.map((palier) => {
+    const usages = pack.usages.filter((u) => d.routage[u.id] === palier);
+    const couts = usages.map((u) => ({ usage: u, detail: coutRequete(pack, zone, d, palier, u), nombre: demande * u.part }));
+    // Capacité : chaque copie traite `batch` requêtes à la fois, 24 h sur 24.
+    const capaciteS = copies(pack, d, palier) * d.batch * 86_400;
+    const besoinS = couts.reduce((s, c) => s + c.nombre * c.detail.latenceS, 0);
+    const servi = besoinS === 0 ? 0 : Math.min(1, capaciteS / besoinS);
+    return { palier, couts, servi };
+  });
+
+  let servies = 0, bienServies = 0, recettes = 0;
+  let impacts = AUCUN_IMPACT, impactsSobres = AUCUN_IMPACT;
+  const chargeParPalier = { petit: 0, moyen: 0, grand: 0 } as Record<Palier, number>;
+  for (const { palier, couts, servi } of parPalier) {
+    for (const { usage, detail, nombre } of couts) {
+      const n = nombre * servi;
+      servies += n;
+      chargeParPalier[palier] += n;
+      if (rang(palier) >= rang(usage.palierMinimum) && detail.latenceS <= usage.attenteMaxS) bienServies += n;
+      recettes += n * usage.tokens * modeleDe(pack, palier).prixParTokenDollar;
+      impacts = ajouter(impacts, impactsDe(detail), n);
+      const palierSobre = PALIERS[Math.max(rang(usage.palierMinimum), 0)]!;
+      impactsSobres = ajouter(impactsSobres, impactsDe(coutRequete(pack, zone, d, palierSobre, usage)), n);
+    }
+  }
+  return {
+    jour: partie.jour,
+    demande,
+    servies,
+    refusees: demande - servies,
+    qualite: demande === 0 ? 1 : bienServies / demande,
+    recettesDollar: recettes,
+    impacts,
+    impactsSobres,
+    chargeParPalier,
+  };
+}
+
+/** Avance d'un jour. Renvoie la nouvelle partie (l'ancienne n'est pas modifiée). */
+export function avancer(pack: Pack, partie: Partie): Partie {
+  if (partie.fin) return partie;
+  const j = simulerJournee(pack, partie);
+  // La satisfaction réagit en quelques jours, pas d'un coup.
+  const satisfaction = partie.satisfaction * 0.7 + j.qualite * 0.3;
+  const joursInsatisfaits = satisfaction < pack.reglages.satisfactionMinimale ? partie.joursInsatisfaits + 1 : 0;
+  const total = ajouter(partie.total, j.impacts);
+  const jour = partie.jour + 1;
+  const fin: Fin | null =
+    total.eauL >= pack.reglages.reserveEauPiscines * LITRES_PAR_PISCINE ? 'eau'
+      : joursInsatisfaits >= 7 ? 'clients'
+        : jour >= pack.reglages.joursParMois * pack.reglages.moisParPartie ? 'terminee'
+          : null;
+  return {
+    ...partie,
+    jour,
+    satisfaction,
+    joursInsatisfaits,
+    recettesDollar: partie.recettesDollar + j.recettesDollar,
+    total,
+    totalSobre: ajouter(partie.totalSobre, j.impactsSobres),
+    mois: {
+      impacts: ajouter(partie.mois.impacts, j.impacts),
+      impactsSobres: ajouter(partie.mois.impactsSobres, j.impactsSobres),
+      recettesDollar: partie.mois.recettesDollar + j.recettesDollar,
+      servies: partie.mois.servies + j.servies,
+    },
+    derniereJournee: j,
+    fin,
+  };
+}
+
+export const finDeMois = (pack: Pack, partie: Partie) => partie.jour > 0 && partie.jour % pack.reglages.joursParMois === 0;
+
+export const nouveauMois = (partie: Partie): Partie => ({
+  ...partie,
+  mois: { impacts: AUCUN_IMPACT, impactsSobres: AUCUN_IMPACT, recettesDollar: 0, servies: 0 },
+});
+
+/** Change une décision ; refuse plus de racks que d'emplacements. */
+export function decider(pack: Pack, partie: Partie, changement: Partial<Decisions>): Partie {
+  const decisions = { ...partie.decisions, ...changement };
+  const racks = PALIERS.reduce((s, p) => s + decisions.racks[p], 0);
+  if (racks > pack.reglages.emplacementsDeRacks || PALIERS.some((p) => decisions.racks[p] < 0)) return partie;
+  return { ...partie, decisions };
+}
+
+export const racksUtilises = (d: Decisions) => PALIERS.reduce((s, p) => s + d.racks[p], 0);

@@ -1,7 +1,7 @@
 {
-  "name": "ecologits-ts",
+  "name": "flopsy",
   "version": "0.1.0",
-  "description": "Le moteur de calcul d'EcoLogits en TypeScript, avec ses données dans PostgreSQL",
+  "description": "Flopsy : un jeu de gestion de datacenter pour comprendre ce que coûte l'IA, avec un moteur de calcul fondé sur la méthodologie EcoLogits et des données publiques",
   "private": true,
   "type": "module",
   "license": "MPL-2.0",
@@ -20,17 +20,24 @@
     "api": "tsx src/api/serveur.ts",
     "calculer": "tsx src/cli/calculer.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p interface",
+    "jeu:pack": "tsx src/scripts/pack-jeu.ts",
+    "jeu:dev": "vite interface",
+    "jeu:build": "npm run jeu:pack && vite build interface",
+    "jeu:preview": "vite preview interface"
   },
   "dependencies": {
     "fastify": "^5.12.7",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "three": "^0.170.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
     "@types/pg": "^8.23.1",
+    "@types/three": "^0.170.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
+    "vite": "^6.4.1",
     "vitest": "^5.0.5"
   }
 }

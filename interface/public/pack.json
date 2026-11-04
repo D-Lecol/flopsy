@@ -1,0 +1,2578 @@
+{
+  "genereLe": "2026-11-04T11:23:18.734Z",
+  "constantes": {
+    "bitsParParametre": 16,
+    "surcoutMemoire": 1.2,
+    "memoireGpuGo": 80,
+    "gpuParServeur": 8,
+    "puissanceServeurKw": 1.2,
+    "tailleBatch": 64,
+    "dureeDeVieS": 94608000,
+    "regressionEnergie": {
+      "alpha": 0.0000011665273170451914,
+      "beta": -0.011205921025579175,
+      "gamma": 0.00004052928146734005
+    },
+    "regressionLatence": {
+      "alpha": 0.0006785088094353663,
+      "beta": 0.0003119310311688259,
+      "gamma": 0.019473717579473387
+    },
+    "fabricationServeur": {
+      "gwp": 5699,
+      "adpe": 0.36334999999999995,
+      "pe": 66700
+    },
+    "fabricationGpu": {
+      "gwp": 273,
+      "adpe": 0.00895,
+      "pe": 3721
+    }
+  },
+  "modeles": [
+    {
+      "palier": "petit",
+      "libelle": "Gemma 4 26B",
+      "modele": {
+        "fournisseur": "google",
+        "nom": "gemma-4-26b-a4b-it",
+        "paramsActifsMd": {
+          "bas": 4,
+          "haut": 4
+        },
+        "paramsTotalMd": {
+          "bas": 25.805936206,
+          "haut": 25.805936206
+        },
+        "tokensParSeconde": null,
+        "delaiPremierTokenS": null
+      },
+      "prixParTokenDollar": 1.95e-7
+    },
+    {
+      "palier": "moyen",
+      "libelle": "Qwen3 235B",
+      "modele": {
+        "fournisseur": "qwen",
+        "nom": "qwen3-235b-a22b-2507",
+        "paramsActifsMd": {
+          "bas": 22.19076351999999,
+          "haut": 22.19076351999999
+        },
+        "paramsTotalMd": {
+          "bas": 235.09363456,
+          "haut": 235.09363456
+        },
+        "tokensParSeconde": null,
+        "delaiPremierTokenS": null
+      },
+      "prixParTokenDollar": 5.5e-7
+    },
+    {
+      "palier": "grand",
+      "libelle": "Kimi K2.5",
+      "modele": {
+        "fournisseur": "moonshotai",
+        "nom": "kimi-k2.5",
+        "paramsActifsMd": {
+          "bas": 33.332644848000086,
+          "haut": 33.332644848000086
+        },
+        "paramsTotalMd": {
+          "bas": 1026.879376368,
+          "haut": 1026.879376368
+        },
+        "tokensParSeconde": null,
+        "delaiPremierTokenS": null
+      },
+      "prixParTokenDollar": 0.0000025
+    }
+  ],
+  "pays": [
+    {
+      "zone": "FRA",
+      "nom": "France",
+      "mix": {
+        "zone": "FRA",
+        "parKwh": {
+          "gwp": 0.04143999862670898,
+          "adpe": 4.85798e-8,
+          "pe": 9.31353
+        },
+        "eauLParKwh": 3.6480034465034215
+      }
+    },
+    {
+      "zone": "USA",
+      "nom": "États-Unis",
+      "mix": {
+        "zone": "USA",
+        "parKwh": {
+          "gwp": 0.3843999938964844,
+          "adpe": 9.85548e-8,
+          "pe": 9.68839
+        },
+        "eauLParKwh": 2.1291181261926613
+      }
+    },
+    {
+      "zone": "SWE",
+      "nom": "Suède",
+      "mix": {
+        "zone": "SWE",
+        "parKwh": {
+          "gwp": 0.035259998321533204,
+          "adpe": 7.77062e-8,
+          "pe": 4.73005
+        },
+        "eauLParKwh": 7.656397427222055
+      }
+    },
+    {
+      "zone": "POL",
+      "nom": "Pologne",
+      "mix": {
+        "zone": "POL",
+        "parKwh": {
+          "gwp": 0.5885999755859375,
+          "adpe": 1.01946e-7,
+          "pe": 11.1352
+        },
+        "eauLParKwh": 1.8094209885650296
+      }
+    },
+    {
+      "zone": "BRA",
+      "nom": "Brésil",
+      "mix": {
+        "zone": "BRA",
+        "parKwh": {
+          "gwp": 0.10994999694824219,
+          "adpe": 1.0962e-7,
+          "pe": 1.7701
+        },
+        "eauLParKwh": 9.17982180383767
+      }
+    }
+  ],
+  "refroidissements": [
+    {
+      "id": "evaporatif",
+      "nom": "Tours évaporatives",
+      "description": "Refroidit avec l’évaporation de l’eau : peu d’électricité, beaucoup d’eau (moyenne des datacenters de Google aux États-Unis).",
+      "pue": 1.09,
+      "wueLParKwh": 0.999
+    },
+    {
+      "id": "mixte",
+      "nom": "Refroidissement mixte",
+      "description": "Un peu d’eau, un peu plus d’électricité (moyenne des datacenters de Microsoft aux États-Unis).",
+      "pue": 1.2,
+      "wueLParKwh": 0.569
+    },
+    {
+      "id": "sec",
+      "nom": "Refroidissement à air",
+      "description": "Presque sans eau, un peu plus d’électricité (moyenne de Microsoft en Suède).",
+      "pue": 1.16,
+      "wueLParKwh": 0.09
+    }
+  ],
+  "usages": [
+    {
+      "id": "write-an-email",
+      "libelle": "Écrire un mail",
+      "tokens": 250,
+      "part": 0.45,
+      "palierMinimum": "petit",
+      "attenteMaxS": 30
+    },
+    {
+      "id": "small-conversation-with-a-chatbot",
+      "libelle": "Petite conversation avec un chatbot",
+      "tokens": 400,
+      "part": 0.37,
+      "palierMinimum": "petit",
+      "attenteMaxS": 30
+    },
+    {
+      "id": "write-a-5-page-report",
+      "libelle": "Écrire un rapport de 5 pages",
+      "tokens": 5000,
+      "part": 0.17,
+      "palierMinimum": "moyen",
+      "attenteMaxS": 600
+    },
+    {
+      "id": "assist-application-development",
+      "libelle": "Assister le développement d’une application",
+      "tokens": 100000,
+      "part": 0.01,
+      "palierMinimum": "moyen",
+      "attenteMaxS": 7200
+    }
+  ],
+  "equivalences": [
+    {
+      "cle": "THERMIC_VEHICLE_GHG_EQ",
+      "libelle": "Voiture thermique",
+      "valeur": 0.1105577600556303,
+      "grandeur": "gwp",
+      "operation": "diviser",
+      "uniteResultat": "km",
+      "aGrandeEchelle": false
+    },
+    {
+      "cle": "AIRPLANE_PARIS_NYC_GWP_EQ",
+      "libelle": "Avions Paris – New York aller-retour (100 passagers)",
+      "valeur": 207330.24,
+      "grandeur": "gwp",
+      "operation": "diviser",
+      "uniteResultat": "vols",
+      "aGrandeEchelle": true
+    },
+    {
+      "cle": "STREAMING_GWP_EQ",
+      "libelle": "Streaming vidéo",
+      "valeur": 15.620911004434756,
+      "grandeur": "gwp",
+      "operation": "multiplier",
+      "uniteResultat": "h",
+      "aGrandeEchelle": false
+    },
+    {
+      "cle": "YEARLY_IRELAND_ELECTRICITY_CONSUMPTION",
+      "libelle": "Consommation électrique annuelle de l’Irlande",
+      "valeur": 37639999389.64844,
+      "grandeur": "energie",
+      "operation": "diviser",
+      "uniteResultat": "Irlandes",
+      "aGrandeEchelle": true
+    },
+    {
+      "cle": "RUNNING_ENERGY_EQ",
+      "libelle": "Course à pied (70 kg, 10 km/h)",
+      "valeur": 0.08166666666666667,
+      "grandeur": "energie",
+      "operation": "diviser",
+      "uniteResultat": "km",
+      "aGrandeEchelle": false
+    },
+    {
+      "cle": "WALKING_ENERGY_EQ",
+      "libelle": "Marche (70 kg, 3 km/h)",
+      "valeur": 0.05444444444444444,
+      "grandeur": "energie",
+      "operation": "diviser",
+      "uniteResultat": "km",
+      "aGrandeEchelle": false
+    },
+    {
+      "cle": "EV_ENERGY_EQ",
+      "libelle": "Voiture électrique",
+      "valeur": 0.17,
+      "grandeur": "energie",
+      "operation": "diviser",
+      "uniteResultat": "km",
+      "aGrandeEchelle": false
+    },
+    {
+      "cle": "YEARLY_NUCLEAR_ENERGY_EQ",
+      "libelle": "Réacteurs nucléaires de 900 MW pendant un an",
+      "valeur": 6000000000,
+      "grandeur": "energie",
+      "operation": "diviser",
+      "uniteResultat": "réacteurs",
+      "aGrandeEchelle": true
+    },
+    {
+      "cle": "YEARLY_WIND_ENERGY_EQ",
+      "libelle": "Éoliennes de 2 MW pendant un an",
+      "valeur": 4200000,
+      "grandeur": "energie",
+      "operation": "diviser",
+      "uniteResultat": "éoliennes",
+      "aGrandeEchelle": true
+    },
+    {
+      "cle": "NVIDIA_H100",
+      "libelle": "Fabrication de GPU H100 (métaux)",
+      "valeur": 0.00895,
+      "grandeur": "adpe",
+      "operation": "diviser",
+      "uniteResultat": "GPU",
+      "aGrandeEchelle": true
+    },
+    {
+      "cle": "OLYMPIC_POOL",
+      "libelle": "Piscines olympiques",
+      "valeur": 2500000,
+      "grandeur": "eau",
+      "operation": "diviser",
+      "uniteResultat": "piscines",
+      "aGrandeEchelle": true
+    },
+    {
+      "cle": "WATER_DROP",
+      "libelle": "Gouttes d’eau",
+      "valeur": 0.00005,
+      "grandeur": "eau",
+      "operation": "diviser",
+      "uniteResultat": "gouttes",
+      "aGrandeEchelle": false
+    },
+    {
+      "cle": "BEER_PINT",
+      "libelle": "Pintes (50 cL)",
+      "valeur": 0.5,
+      "grandeur": "eau",
+      "operation": "diviser",
+      "uniteResultat": "pintes",
+      "aGrandeEchelle": false
+    },
+    {
+      "cle": "IPHONE",
+      "libelle": "Fabrication d’iPhone (métaux)",
+      "valeur": 0.002,
+      "grandeur": "adpe",
+      "operation": "diviser",
+      "uniteResultat": "iPhone",
+      "aGrandeEchelle": true
+    }
+  ],
+  "echelle": {
+    "personnes": 82316131,
+    "jours": 365
+  },
+  "reglages": {
+    "secondesReellesParJour": 1.2,
+    "joursParMois": 30,
+    "moisParPartie": 3,
+    "requetesParJourAuDepart": 30000,
+    "croissanceParJour": 0.025,
+    "note": "Rythme des requêtes inventé pour le jeu : aucune source ouverte ne donne le trafic d'un datacenter.",
+    "batchs": [
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "emplacementsDeRacks": 12,
+    "serveursParRack": 4,
+    "reserveEauPiscines": 0.07,
+    "satisfactionMinimale": 0.7
+  },
+  "references": {
+    "bitsParParametre": {
+      "libelle": "Bits par poids du modèle (modèles servis en 16 bits)",
+      "valeur": {
+        "bas": 16,
+        "haut": 16
+      },
+      "unite": "bits",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Méthodologie EcoLogits (MODEL_QUANTIZATION_BITS).",
+      "liens": [
+        {
+          "texte": "ecologits.ai",
+          "url": "https://ecologits.ai/latest/methodology/llm_inference/"
+        }
+      ]
+    },
+    "surcoutMemoire": {
+      "libelle": "Mémoire en plus des poids pendant l’inférence",
+      "valeur": {
+        "bas": 1.2,
+        "haut": 1.2
+      },
+      "unite": "facteur",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "EleutherAI, Transformer Math 101 (model_required_memory (1.2)).",
+      "liens": [
+        {
+          "texte": "blog.eleuther.ai",
+          "url": "https://blog.eleuther.ai/transformer-math/#total-inference-memory"
+        }
+      ]
+    },
+    "memoireGpuGo": {
+      "libelle": "Mémoire d’un GPU NVIDIA H100 80 Go",
+      "valeur": {
+        "bas": 80,
+        "haut": 80
+      },
+      "unite": "Go",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Méthodologie EcoLogits (GPU du ML.ENERGY Leaderboard) (GPU_MEMORY).",
+      "liens": [
+        {
+          "texte": "ecologits.ai",
+          "url": "https://ecologits.ai/latest/methodology/llm_inference/"
+        }
+      ]
+    },
+    "gpuParServeur": {
+      "libelle": "GPU par serveur (instance AWS p5.48xlarge)",
+      "valeur": {
+        "bas": 8,
+        "haut": 8
+      },
+      "unite": "GPU",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Méthodologie EcoLogits (SERVER_GPUS).",
+      "liens": [
+        {
+          "texte": "ecologits.ai",
+          "url": "https://ecologits.ai/latest/methodology/llm_inference/"
+        }
+      ]
+    },
+    "puissanceServeurKw": {
+      "libelle": "Puissance du serveur sans ses GPU",
+      "valeur": {
+        "bas": 1.2,
+        "haut": 1.2
+      },
+      "unite": "kW",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Méthodologie EcoLogits (BoaviztAPI, p5.48xlarge) (SERVER_POWER).",
+      "liens": [
+        {
+          "texte": "ecologits.ai",
+          "url": "https://ecologits.ai/latest/methodology/llm_inference/"
+        }
+      ]
+    },
+    "tailleBatch": {
+      "libelle": "Requêtes traitées en même temps",
+      "valeur": {
+        "bas": 64,
+        "haut": 64
+      },
+      "unite": "requêtes",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Méthodologie EcoLogits (BATCH_SIZE).",
+      "liens": [
+        {
+          "texte": "ecologits.ai",
+          "url": "https://ecologits.ai/latest/methodology/llm_inference/"
+        }
+      ]
+    },
+    "dureeDeVieS": {
+      "libelle": "Durée de vie du matériel (3 ans)",
+      "valeur": {
+        "bas": 94608000,
+        "haut": 94608000
+      },
+      "unite": "s",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Ostrouchov et al. (2020) (HARDWARE_LIFESPAN).",
+      "liens": [
+        {
+          "texte": "www.osti.gov",
+          "url": "https://www.osti.gov/servlets/purl/1771896"
+        }
+      ]
+    },
+    "regressionEnergie.alpha": {
+      "libelle": "Énergie par token : coefficient alpha",
+      "valeur": {
+        "bas": 0.0000011665273170451914,
+        "haut": 0.0000011665273170451914
+      },
+      "unite": "Wh/token par Md de paramètres",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md) (GPU_ENERGY_ALPHA).",
+      "liens": [
+        {
+          "texte": "ecologits.ai",
+          "url": "https://ecologits.ai/latest/methodology/llm_inference/"
+        }
+      ]
+    },
+    "regressionEnergie.beta": {
+      "libelle": "Énergie par token : coefficient beta",
+      "valeur": {
+        "bas": -0.011205921025579175,
+        "haut": -0.011205921025579175
+      },
+      "unite": "1/requête",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md) (GPU_ENERGY_BETA).",
+      "liens": [
+        {
+          "texte": "ecologits.ai",
+          "url": "https://ecologits.ai/latest/methodology/llm_inference/"
+        }
+      ]
+    },
+    "regressionEnergie.gamma": {
+      "libelle": "Énergie par token : coefficient gamma",
+      "valeur": {
+        "bas": 0.00004052928146734005,
+        "haut": 0.00004052928146734005
+      },
+      "unite": "Wh/token",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md) (GPU_ENERGY_GAMMA).",
+      "liens": [
+        {
+          "texte": "ecologits.ai",
+          "url": "https://ecologits.ai/latest/methodology/llm_inference/"
+        }
+      ]
+    },
+    "regressionLatence.alpha": {
+      "libelle": "Durée par token : coefficient alpha",
+      "valeur": {
+        "bas": 0.0006785088094353663,
+        "haut": 0.0006785088094353663
+      },
+      "unite": "s/token par Md de paramètres",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md) (LATENCY_ALPHA).",
+      "liens": [
+        {
+          "texte": "ecologits.ai",
+          "url": "https://ecologits.ai/latest/methodology/llm_inference/"
+        }
+      ]
+    },
+    "regressionLatence.beta": {
+      "libelle": "Durée par token : coefficient beta",
+      "valeur": {
+        "bas": 0.0003119310311688259,
+        "haut": 0.0003119310311688259
+      },
+      "unite": "s/token par requête",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md) (LATENCY_BETA).",
+      "liens": [
+        {
+          "texte": "ecologits.ai",
+          "url": "https://ecologits.ai/latest/methodology/llm_inference/"
+        }
+      ]
+    },
+    "regressionLatence.gamma": {
+      "libelle": "Durée par token : coefficient gamma",
+      "valeur": {
+        "bas": 0.019473717579473387,
+        "haut": 0.019473717579473387
+      },
+      "unite": "s/token",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md) (LATENCY_GAMMA).",
+      "liens": [
+        {
+          "texte": "ecologits.ai",
+          "url": "https://ecologits.ai/latest/methodology/llm_inference/"
+        }
+      ]
+    },
+    "fabricationGpu.gwp": {
+      "libelle": "Fabrication d’un GPU H100 (gwp)",
+      "valeur": {
+        "bas": 273,
+        "haut": 273
+      },
+      "unite": "kgCO2eq",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "ADEME, Lees-Perasso et al. (2026), ACV de GPU pour l’IA (GPU_EMBODIED_IMPACT_GWP).",
+      "liens": [
+        {
+          "texte": "librairie.ademe.fr",
+          "url": "https://librairie.ademe.fr/economie-circulaire-et-dechets/9103-analyse-de-cycle-de-vie-de-gpu-cartes-graphiques-pour-l-intelligence-artificielle.html"
+        }
+      ]
+    },
+    "fabricationGpu.adpe": {
+      "libelle": "Fabrication d’un GPU H100 (adpe)",
+      "valeur": {
+        "bas": 0.00895,
+        "haut": 0.00895
+      },
+      "unite": "kgSbeq",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "ADEME, Lees-Perasso et al. (2026), ACV de GPU pour l’IA (GPU_EMBODIED_IMPACT_ADPE).",
+      "liens": [
+        {
+          "texte": "librairie.ademe.fr",
+          "url": "https://librairie.ademe.fr/economie-circulaire-et-dechets/9103-analyse-de-cycle-de-vie-de-gpu-cartes-graphiques-pour-l-intelligence-artificielle.html"
+        }
+      ]
+    },
+    "fabricationGpu.pe": {
+      "libelle": "Fabrication d’un GPU H100 (pe)",
+      "valeur": {
+        "bas": 3721,
+        "haut": 3721
+      },
+      "unite": "MJ",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "ADEME, Lees-Perasso et al. (2026), ACV de GPU pour l’IA (GPU_EMBODIED_IMPACT_PE).",
+      "liens": [
+        {
+          "texte": "librairie.ademe.fr",
+          "url": "https://librairie.ademe.fr/economie-circulaire-et-dechets/9103-analyse-de-cycle-de-vie-de-gpu-cartes-graphiques-pour-l-intelligence-artificielle.html"
+        }
+      ]
+    },
+    "echelle.jours": {
+      "libelle": "Jours dans une année",
+      "valeur": {
+        "bas": 365,
+        "haut": 365
+      },
+      "unite": "jours",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Calculateur EcoLogits (DAYS_IN_YEAR).",
+      "liens": [
+        {
+          "texte": "calculator.ecologits.ai",
+          "url": "https://calculator.ecologits.ai"
+        }
+      ]
+    },
+    "eauParTechnologie.coal": {
+      "libelle": "Eau consommée par la production d’électricité (coal) : 687 gal/MWh",
+      "valeur": {
+        "bas": 2.6005778956079997,
+        "haut": 2.6005778956079997
+      },
+      "unite": "L/kWh",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Coal, Tower, Generic).",
+      "liens": [
+        {
+          "texte": "iopscience.iop.org",
+          "url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+        }
+      ]
+    },
+    "eauParTechnologie.gas": {
+      "libelle": "Eau consommée par la production d’électricité (gas) : 205 gal/MWh",
+      "valeur": {
+        "bas": 0.77600941572,
+        "haut": 0.77600941572
+      },
+      "unite": "L/kWh",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Natural Gas, Tower, Combined cycle).",
+      "liens": [
+        {
+          "texte": "iopscience.iop.org",
+          "url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+        }
+      ]
+    },
+    "eauParTechnologie.oil": {
+      "libelle": "Eau consommée par la production d’électricité (oil) : 826 gal/MWh",
+      "valeur": {
+        "bas": 3.126750133584,
+        "haut": 3.126750133584
+      },
+      "unite": "L/kWh",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Natural Gas, Tower, Steam (pas de ligne pétrole : même turbine à vapeur)).",
+      "liens": [
+        {
+          "texte": "iopscience.iop.org",
+          "url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+        }
+      ]
+    },
+    "eauParTechnologie.nuclear": {
+      "libelle": "Eau consommée par la production d’électricité (nuclear) : 672 gal/MWh",
+      "valeur": {
+        "bas": 2.5437967188479997,
+        "haut": 2.5437967188479997
+      },
+      "unite": "L/kWh",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Nuclear, Tower, Generic).",
+      "liens": [
+        {
+          "texte": "iopscience.iop.org",
+          "url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+        }
+      ]
+    },
+    "eauParTechnologie.hydro": {
+      "libelle": "Eau consommée par la production d’électricité (hydro) : 4491 gal/MWh",
+      "valeur": {
+        "bas": 17.000284321944,
+        "haut": 17.000284321944
+      },
+      "unite": "L/kWh",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Hydropower, In-stream and reservoir).",
+      "liens": [
+        {
+          "texte": "iopscience.iop.org",
+          "url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+        }
+      ]
+    },
+    "eauParTechnologie.solar": {
+      "libelle": "Eau consommée par la production d’électricité (solar) : 1 gal/MWh",
+      "valeur": {
+        "bas": 0.0037854117839999997,
+        "haut": 0.0037854117839999997
+      },
+      "unite": "L/kWh",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (PV, Utility scale PV).",
+      "liens": [
+        {
+          "texte": "iopscience.iop.org",
+          "url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+        }
+      ]
+    },
+    "eauParTechnologie.wind": {
+      "libelle": "Eau consommée par la production d’électricité (wind) : 0 gal/MWh",
+      "valeur": {
+        "bas": 0,
+        "haut": 0
+      },
+      "unite": "L/kWh",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Wind, Wind turbine).",
+      "liens": [
+        {
+          "texte": "iopscience.iop.org",
+          "url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+        }
+      ]
+    },
+    "eauParTechnologie.biofuel": {
+      "libelle": "Eau consommée par la production d’électricité (biofuel) : 553 gal/MWh",
+      "valeur": {
+        "bas": 2.093332716552,
+        "haut": 2.093332716552
+      },
+      "unite": "L/kWh",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Biopower, Tower, Steam).",
+      "liens": [
+        {
+          "texte": "iopscience.iop.org",
+          "url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+        }
+      ]
+    },
+    "eauParTechnologie.other_renewables": {
+      "libelle": "Eau consommée par la production d’électricité (other_renewables) : 15 gal/MWh",
+      "valeur": {
+        "bas": 0.05678117676,
+        "haut": 0.05678117676
+      },
+      "unite": "L/kWh",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Geothermal, Tower, Flash).",
+      "liens": [
+        {
+          "texte": "iopscience.iop.org",
+          "url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+        }
+      ]
+    },
+    "fabricationServeur.gwp": {
+      "libelle": "Fabrication du serveur sans ses GPU (gwp) : instance p5.48xlarge moins ses GPU",
+      "valeur": {
+        "bas": 5699,
+        "haut": 5699
+      },
+      "unite": "kgCO2eq",
+      "sources": [
+        {
+          "id": "boavizta",
+          "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
+          "page": "https://doc.api.boavizta.org/",
+          "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
+          "recupereLe": "2026-11-02T12:46:32.861Z"
+        }
+      ],
+      "precision": "BoaviztAPI 2.5.0 (impacts.gwp.embedded − GPU-1.impacts.gwp.embedded).",
+      "liens": [
+        {
+          "texte": "doc.api.boavizta.org",
+          "url": "https://doc.api.boavizta.org/"
+        }
+      ]
+    },
+    "fabricationServeur.adpe": {
+      "libelle": "Fabrication du serveur sans ses GPU (adpe) : instance p5.48xlarge moins ses GPU",
+      "valeur": {
+        "bas": 0.36334999999999995,
+        "haut": 0.36334999999999995
+      },
+      "unite": "kgSbeq",
+      "sources": [
+        {
+          "id": "boavizta",
+          "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
+          "page": "https://doc.api.boavizta.org/",
+          "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
+          "recupereLe": "2026-11-02T12:46:32.861Z"
+        }
+      ],
+      "precision": "BoaviztAPI 2.5.0 (impacts.adp.embedded − GPU-1.impacts.adp.embedded).",
+      "liens": [
+        {
+          "texte": "doc.api.boavizta.org",
+          "url": "https://doc.api.boavizta.org/"
+        }
+      ]
+    },
+    "fabricationServeur.pe": {
+      "libelle": "Fabrication du serveur sans ses GPU (pe) : instance p5.48xlarge moins ses GPU",
+      "valeur": {
+        "bas": 66700,
+        "haut": 66700
+      },
+      "unite": "MJ",
+      "sources": [
+        {
+          "id": "boavizta",
+          "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
+          "page": "https://doc.api.boavizta.org/",
+          "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
+          "recupereLe": "2026-11-02T12:46:32.861Z"
+        }
+      ],
+      "precision": "BoaviztAPI 2.5.0 (impacts.pe.embedded − GPU-1.impacts.pe.embedded).",
+      "liens": [
+        {
+          "texte": "doc.api.boavizta.org",
+          "url": "https://doc.api.boavizta.org/"
+        }
+      ]
+    },
+    "echelle.personnes": {
+      "libelle": "1 % de la population mondiale (2025)",
+      "valeur": {
+        "bas": 82316131,
+        "haut": 82316131
+      },
+      "unite": "personnes",
+      "sources": [
+        {
+          "id": "owid_energie",
+          "nom": "Our World in Data — energy-data (électricité par pays et par année)",
+          "page": "https://ourworldindata.org/energy",
+          "licence": "CC BY 4.0",
+          "recupereLe": "2026-11-02T12:46:53.495Z"
+        }
+      ],
+      "precision": "Our World in Data (population (World)).",
+      "liens": [
+        {
+          "texte": "ourworldindata.org",
+          "url": "https://ourworldindata.org/population-growth"
+        }
+      ]
+    },
+    "modele.petit.paramsActifsMd": {
+      "libelle": "Paramètres actifs",
+      "valeur": {
+        "bas": 4,
+        "haut": 4
+      },
+      "unite": "Md",
+      "sources": [
+        {
+          "id": "huggingface",
+          "nom": "Hugging Face — nombre de paramètres (safetensors) et config.json des modèles ouverts",
+          "page": "https://huggingface.co/docs/hub/api",
+          "licence": "Métadonnées publiques ; licence propre à chaque modèle",
+          "recupereLe": "2026-11-02T12:52:29.088Z"
+        }
+      ],
+      "precision": "Modèle à experts : paramètres actifs indiqués dans le nom du modèle (« A…B »).",
+      "liens": [
+        {
+          "texte": "huggingface.co/google/gemma-4-26B-A4B-it",
+          "url": "https://huggingface.co/google/gemma-4-26B-A4B-it"
+        },
+        {
+          "texte": "config.json",
+          "url": "https://huggingface.co/google/gemma-4-26B-A4B-it/blob/main/config.json"
+        }
+      ]
+    },
+    "modele.petit.paramsTotalMd": {
+      "libelle": "Paramètres totaux",
+      "valeur": {
+        "bas": 25.805936206,
+        "haut": 25.805936206
+      },
+      "unite": "Md",
+      "sources": [
+        {
+          "id": "huggingface",
+          "nom": "Hugging Face — nombre de paramètres (safetensors) et config.json des modèles ouverts",
+          "page": "https://huggingface.co/docs/hub/api",
+          "licence": "Métadonnées publiques ; licence propre à chaque modèle",
+          "recupereLe": "2026-11-02T12:52:29.088Z"
+        }
+      ],
+      "precision": "25 805 936 206 paramètres dans les fichiers safetensors du dépôt google/gemma-4-26B-A4B-it.",
+      "liens": [
+        {
+          "texte": "huggingface.co/google/gemma-4-26B-A4B-it",
+          "url": "https://huggingface.co/google/gemma-4-26B-A4B-it"
+        }
+      ]
+    },
+    "modele.petit.tokensParSeconde": {
+      "libelle": "Tokens par seconde",
+      "valeur": {
+        "bas": null,
+        "haut": null
+      },
+      "unite": "tokens/s",
+      "sources": [
+        {
+          "id": "openrouter_modeles",
+          "nom": "OpenRouter — catalogue des modèles",
+          "page": "https://openrouter.ai/models",
+          "licence": "Conditions d’utilisation OpenRouter",
+          "recupereLe": "2026-11-02T12:54:19.452Z"
+        }
+      ],
+      "precision": "Pas de mesure publiée par OpenRouter : la durée par token est estimée à partir de la taille du modèle (régression ML.ENERGY).",
+      "liens": [
+        {
+          "texte": "openrouter.ai/google/gemma-4-26b-a4b-it",
+          "url": "https://openrouter.ai/google/gemma-4-26b-a4b-it"
+        }
+      ]
+    },
+    "modele.petit.delaiPremierTokenS": {
+      "libelle": "Délai du 1er token",
+      "valeur": {
+        "bas": 0,
+        "haut": 0
+      },
+      "unite": "s",
+      "sources": [
+        {
+          "id": "openrouter_modeles",
+          "nom": "OpenRouter — catalogue des modèles",
+          "page": "https://openrouter.ai/models",
+          "licence": "Conditions d’utilisation OpenRouter",
+          "recupereLe": "2026-11-02T12:54:19.452Z"
+        }
+      ],
+      "precision": "Pas de mesure publiée par OpenRouter : compté 0 s, comme EcoLogits.",
+      "liens": [
+        {
+          "texte": "openrouter.ai/google/gemma-4-26b-a4b-it",
+          "url": "https://openrouter.ai/google/gemma-4-26b-a4b-it"
+        }
+      ]
+    },
+    "modele.petit.prix": {
+      "libelle": "Prix de vente de Gemma 4 26B",
+      "valeur": {
+        "bas": 0.195,
+        "haut": 0.195
+      },
+      "unite": "$ par million de tokens",
+      "sources": [
+        {
+          "id": "openrouter_modeles",
+          "nom": "OpenRouter — catalogue des modèles",
+          "page": "https://openrouter.ai/models",
+          "licence": "Conditions d’utilisation OpenRouter",
+          "recupereLe": "2026-11-02T12:54:19.452Z"
+        }
+      ],
+      "precision": "Prix d’un million de tokens générés, catalogue OpenRouter.",
+      "liens": [
+        {
+          "texte": "openrouter.ai/google/gemma-4-26b-a4b-it",
+          "url": "https://openrouter.ai/google/gemma-4-26b-a4b-it"
+        }
+      ]
+    },
+    "modele.moyen.paramsActifsMd": {
+      "libelle": "Paramètres actifs",
+      "valeur": {
+        "bas": 22.19076351999999,
+        "haut": 22.19076351999999
+      },
+      "unite": "Md",
+      "sources": [
+        {
+          "id": "huggingface",
+          "nom": "Hugging Face — nombre de paramètres (safetensors) et config.json des modèles ouverts",
+          "page": "https://huggingface.co/docs/hub/api",
+          "licence": "Métadonnées publiques ; licence propre à chaque modèle",
+          "recupereLe": "2026-11-02T12:52:29.088Z"
+        }
+      ],
+      "precision": "Modèle à experts : total − 94 couches × (128 − 8) experts inutilisés × 3 × 4096 × 1536 = total − 212,9 Md (lu dans config.json).",
+      "liens": [
+        {
+          "texte": "huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507"
+        },
+        {
+          "texte": "config.json",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507/blob/main/config.json"
+        }
+      ]
+    },
+    "modele.moyen.paramsTotalMd": {
+      "libelle": "Paramètres totaux",
+      "valeur": {
+        "bas": 235.09363456,
+        "haut": 235.09363456
+      },
+      "unite": "Md",
+      "sources": [
+        {
+          "id": "huggingface",
+          "nom": "Hugging Face — nombre de paramètres (safetensors) et config.json des modèles ouverts",
+          "page": "https://huggingface.co/docs/hub/api",
+          "licence": "Métadonnées publiques ; licence propre à chaque modèle",
+          "recupereLe": "2026-11-02T12:52:29.088Z"
+        }
+      ],
+      "precision": "235 093 634 560 paramètres dans les fichiers safetensors du dépôt Qwen/Qwen3-235B-A22B-Instruct-2507.",
+      "liens": [
+        {
+          "texte": "huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507",
+          "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507"
+        }
+      ]
+    },
+    "modele.moyen.tokensParSeconde": {
+      "libelle": "Tokens par seconde",
+      "valeur": {
+        "bas": null,
+        "haut": null
+      },
+      "unite": "tokens/s",
+      "sources": [
+        {
+          "id": "openrouter_modeles",
+          "nom": "OpenRouter — catalogue des modèles",
+          "page": "https://openrouter.ai/models",
+          "licence": "Conditions d’utilisation OpenRouter",
+          "recupereLe": "2026-11-02T12:54:19.452Z"
+        }
+      ],
+      "precision": "Pas de mesure publiée par OpenRouter : la durée par token est estimée à partir de la taille du modèle (régression ML.ENERGY).",
+      "liens": [
+        {
+          "texte": "openrouter.ai/qwen/qwen3-235b-a22b-2507",
+          "url": "https://openrouter.ai/qwen/qwen3-235b-a22b-2507"
+        }
+      ]
+    },
+    "modele.moyen.delaiPremierTokenS": {
+      "libelle": "Délai du 1er token",
+      "valeur": {
+        "bas": 0,
+        "haut": 0
+      },
+      "unite": "s",
+      "sources": [
+        {
+          "id": "openrouter_modeles",
+          "nom": "OpenRouter — catalogue des modèles",
+          "page": "https://openrouter.ai/models",
+          "licence": "Conditions d’utilisation OpenRouter",
+          "recupereLe": "2026-11-02T12:54:19.452Z"
+        }
+      ],
+      "precision": "Pas de mesure publiée par OpenRouter : compté 0 s, comme EcoLogits.",
+      "liens": [
+        {
+          "texte": "openrouter.ai/qwen/qwen3-235b-a22b-2507",
+          "url": "https://openrouter.ai/qwen/qwen3-235b-a22b-2507"
+        }
+      ]
+    },
+    "modele.moyen.prix": {
+      "libelle": "Prix de vente de Qwen3 235B",
+      "valeur": {
+        "bas": 0.55,
+        "haut": 0.55
+      },
+      "unite": "$ par million de tokens",
+      "sources": [
+        {
+          "id": "openrouter_modeles",
+          "nom": "OpenRouter — catalogue des modèles",
+          "page": "https://openrouter.ai/models",
+          "licence": "Conditions d’utilisation OpenRouter",
+          "recupereLe": "2026-11-02T12:54:19.452Z"
+        }
+      ],
+      "precision": "Prix d’un million de tokens générés, catalogue OpenRouter.",
+      "liens": [
+        {
+          "texte": "openrouter.ai/qwen/qwen3-235b-a22b-2507",
+          "url": "https://openrouter.ai/qwen/qwen3-235b-a22b-2507"
+        }
+      ]
+    },
+    "modele.grand.paramsActifsMd": {
+      "libelle": "Paramètres actifs",
+      "valeur": {
+        "bas": 33.332644848000086,
+        "haut": 33.332644848000086
+      },
+      "unite": "Md",
+      "sources": [
+        {
+          "id": "huggingface",
+          "nom": "Hugging Face — nombre de paramètres (safetensors) et config.json des modèles ouverts",
+          "page": "https://huggingface.co/docs/hub/api",
+          "licence": "Métadonnées publiques ; licence propre à chaque modèle",
+          "recupereLe": "2026-11-02T12:52:29.088Z"
+        }
+      ],
+      "precision": "Modèle à experts : total − 60 couches × (384 − 8) experts inutilisés × 3 × 7168 × 2048 = total − 993,5 Md (lu dans config.json).",
+      "liens": [
+        {
+          "texte": "huggingface.co/moonshotai/Kimi-K2.5",
+          "url": "https://huggingface.co/moonshotai/Kimi-K2.5"
+        },
+        {
+          "texte": "config.json",
+          "url": "https://huggingface.co/moonshotai/Kimi-K2.5/blob/main/config.json"
+        }
+      ]
+    },
+    "modele.grand.paramsTotalMd": {
+      "libelle": "Paramètres totaux",
+      "valeur": {
+        "bas": 1026.879376368,
+        "haut": 1026.879376368
+      },
+      "unite": "Md",
+      "sources": [
+        {
+          "id": "huggingface",
+          "nom": "Hugging Face — nombre de paramètres (safetensors) et config.json des modèles ouverts",
+          "page": "https://huggingface.co/docs/hub/api",
+          "licence": "Métadonnées publiques ; licence propre à chaque modèle",
+          "recupereLe": "2026-11-02T12:52:29.088Z"
+        }
+      ],
+      "precision": "1 026 879 376 368 paramètres dans les fichiers safetensors du dépôt moonshotai/Kimi-K2.5.",
+      "liens": [
+        {
+          "texte": "huggingface.co/moonshotai/Kimi-K2.5",
+          "url": "https://huggingface.co/moonshotai/Kimi-K2.5"
+        }
+      ]
+    },
+    "modele.grand.tokensParSeconde": {
+      "libelle": "Tokens par seconde",
+      "valeur": {
+        "bas": null,
+        "haut": null
+      },
+      "unite": "tokens/s",
+      "sources": [
+        {
+          "id": "openrouter_modeles",
+          "nom": "OpenRouter — catalogue des modèles",
+          "page": "https://openrouter.ai/models",
+          "licence": "Conditions d’utilisation OpenRouter",
+          "recupereLe": "2026-11-02T12:54:19.452Z"
+        }
+      ],
+      "precision": "Pas de mesure publiée par OpenRouter : la durée par token est estimée à partir de la taille du modèle (régression ML.ENERGY).",
+      "liens": [
+        {
+          "texte": "openrouter.ai/moonshotai/kimi-k2.5",
+          "url": "https://openrouter.ai/moonshotai/kimi-k2.5"
+        }
+      ]
+    },
+    "modele.grand.delaiPremierTokenS": {
+      "libelle": "Délai du 1er token",
+      "valeur": {
+        "bas": 0,
+        "haut": 0
+      },
+      "unite": "s",
+      "sources": [
+        {
+          "id": "openrouter_modeles",
+          "nom": "OpenRouter — catalogue des modèles",
+          "page": "https://openrouter.ai/models",
+          "licence": "Conditions d’utilisation OpenRouter",
+          "recupereLe": "2026-11-02T12:54:19.452Z"
+        }
+      ],
+      "precision": "Pas de mesure publiée par OpenRouter : compté 0 s, comme EcoLogits.",
+      "liens": [
+        {
+          "texte": "openrouter.ai/moonshotai/kimi-k2.5",
+          "url": "https://openrouter.ai/moonshotai/kimi-k2.5"
+        }
+      ]
+    },
+    "modele.grand.prix": {
+      "libelle": "Prix de vente de Kimi K2.5",
+      "valeur": {
+        "bas": 2.5,
+        "haut": 2.5
+      },
+      "unite": "$ par million de tokens",
+      "sources": [
+        {
+          "id": "openrouter_modeles",
+          "nom": "OpenRouter — catalogue des modèles",
+          "page": "https://openrouter.ai/models",
+          "licence": "Conditions d’utilisation OpenRouter",
+          "recupereLe": "2026-11-02T12:54:19.452Z"
+        }
+      ],
+      "precision": "Prix d’un million de tokens générés, catalogue OpenRouter.",
+      "liens": [
+        {
+          "texte": "openrouter.ai/moonshotai/kimi-k2.5",
+          "url": "https://openrouter.ai/moonshotai/kimi-k2.5"
+        }
+      ]
+    },
+    "pays.FRA.mix.gwp": {
+      "libelle": "CO₂ d’un kWh (FRA)",
+      "valeur": {
+        "bas": 0.04143999862670898,
+        "haut": 0.04143999862670898
+      },
+      "unite": "kgCO2eq/kWh",
+      "sources": [
+        {
+          "id": "owid_energie",
+          "nom": "Our World in Data — energy-data (électricité par pays et par année)",
+          "page": "https://ourworldindata.org/energy",
+          "licence": "CC BY 4.0",
+          "recupereLe": "2026-11-02T12:46:53.495Z"
+        }
+      ],
+      "precision": "Intensité carbone de l’électricité (carbon_intensity_elec) en 2025 : 41,44 gCO2eq/kWh.",
+      "liens": [
+        {
+          "texte": "Our World in Data — FRA",
+          "url": "https://ourworldindata.org/grapher/carbon-intensity-electricity?tab=chart&country=FRA"
+        }
+      ]
+    },
+    "pays.FRA.mix.adpe": {
+      "libelle": "Métaux d’un kWh (FRA)",
+      "valeur": {
+        "bas": 4.85798e-8,
+        "haut": 4.85798e-8
+      },
+      "unite": "kgSbeq/kWh",
+      "sources": [
+        {
+          "id": "boavizta",
+          "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
+          "page": "https://doc.api.boavizta.org/",
+          "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
+          "recupereLe": "2026-11-02T12:46:32.861Z"
+        }
+      ],
+      "precision": "Facteur adp_factor de BoaviztAPI pour FRA, tiré de l’ADEME Base IMPACTS® (épuisement des ressources minérales).",
+      "liens": [
+        {
+          "texte": "doc.api.boavizta.org",
+          "url": "https://doc.api.boavizta.org/"
+        }
+      ]
+    },
+    "pays.FRA.mix.pe": {
+      "libelle": "Énergie primaire d’un kWh (FRA)",
+      "valeur": {
+        "bas": 9.31353,
+        "haut": 9.31353
+      },
+      "unite": "MJ/kWh",
+      "sources": [
+        {
+          "id": "boavizta",
+          "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
+          "page": "https://doc.api.boavizta.org/",
+          "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
+          "recupereLe": "2026-11-02T12:46:32.861Z"
+        }
+      ],
+      "precision": "Facteur adpf_factor de BoaviztAPI pour FRA, tiré de l’ADEME Base IMPACTS® (ressources fossiles, ADPf).",
+      "liens": [
+        {
+          "texte": "doc.api.boavizta.org",
+          "url": "https://doc.api.boavizta.org/"
+        }
+      ]
+    },
+    "pays.FRA.mix.eau": {
+      "libelle": "Eau pour produire un kWh (FRA)",
+      "valeur": {
+        "bas": 3.6480034465034215,
+        "haut": 3.6480034465034215
+      },
+      "unite": "L/kWh",
+      "sources": [
+        {
+          "id": "owid_energie",
+          "nom": "Our World in Data — energy-data (électricité par pays et par année)",
+          "page": "https://ourworldindata.org/energy",
+          "licence": "CC BY 4.0",
+          "recupereLe": "2026-11-02T12:46:53.495Z"
+        },
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Méthode du WRI : Σ part de la technologie (Our World in Data, 2025) × eau consommée par la technologie (Macknick et al. 2012, L/kWh) = nucléaire 68,79 % × 2,544 + hydraulique 10,42 % × 17 + éolien 8,156 % × 0 + solaire 5,583 % × 0,003785 + gaz 3,026 % × 0,776 + pétrole 1,818 % × 3,127 + bioénergie 1,802 % × 2,093 + charbon 0,3053 % × 2,601 + autres renouvelables 0,1 % × 0,05678.",
+      "liens": [
+        {
+          "texte": "Our World in Data — FRA",
+          "url": "https://ourworldindata.org/grapher/share-elec-by-source?tab=chart&country=FRA"
+        },
+        {
+          "texte": "Macknick et al. (2012)",
+          "url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+        },
+        {
+          "texte": "Méthode du WRI",
+          "url": "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
+        }
+      ]
+    },
+    "pays.USA.mix.gwp": {
+      "libelle": "CO₂ d’un kWh (USA)",
+      "valeur": {
+        "bas": 0.3843999938964844,
+        "haut": 0.3843999938964844
+      },
+      "unite": "kgCO2eq/kWh",
+      "sources": [
+        {
+          "id": "owid_energie",
+          "nom": "Our World in Data — energy-data (électricité par pays et par année)",
+          "page": "https://ourworldindata.org/energy",
+          "licence": "CC BY 4.0",
+          "recupereLe": "2026-11-02T12:46:53.495Z"
+        }
+      ],
+      "precision": "Intensité carbone de l’électricité (carbon_intensity_elec) en 2025 : 384,4 gCO2eq/kWh.",
+      "liens": [
+        {
+          "texte": "Our World in Data — USA",
+          "url": "https://ourworldindata.org/grapher/carbon-intensity-electricity?tab=chart&country=USA"
+        }
+      ]
+    },
+    "pays.USA.mix.adpe": {
+      "libelle": "Métaux d’un kWh (USA)",
+      "valeur": {
+        "bas": 9.85548e-8,
+        "haut": 9.85548e-8
+      },
+      "unite": "kgSbeq/kWh",
+      "sources": [
+        {
+          "id": "boavizta",
+          "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
+          "page": "https://doc.api.boavizta.org/",
+          "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
+          "recupereLe": "2026-11-02T12:46:32.861Z"
+        }
+      ],
+      "precision": "Facteur adp_factor de BoaviztAPI pour USA, tiré de l’ADEME Base IMPACTS® (épuisement des ressources minérales).",
+      "liens": [
+        {
+          "texte": "doc.api.boavizta.org",
+          "url": "https://doc.api.boavizta.org/"
+        }
+      ]
+    },
+    "pays.USA.mix.pe": {
+      "libelle": "Énergie primaire d’un kWh (USA)",
+      "valeur": {
+        "bas": 9.68839,
+        "haut": 9.68839
+      },
+      "unite": "MJ/kWh",
+      "sources": [
+        {
+          "id": "boavizta",
+          "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
+          "page": "https://doc.api.boavizta.org/",
+          "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
+          "recupereLe": "2026-11-02T12:46:32.861Z"
+        }
+      ],
+      "precision": "Facteur adpf_factor de BoaviztAPI pour USA, tiré de l’ADEME Base IMPACTS® (ressources fossiles, ADPf).",
+      "liens": [
+        {
+          "texte": "doc.api.boavizta.org",
+          "url": "https://doc.api.boavizta.org/"
+        }
+      ]
+    },
+    "pays.USA.mix.eau": {
+      "libelle": "Eau pour produire un kWh (USA)",
+      "valeur": {
+        "bas": 2.1291181261926613,
+        "haut": 2.1291181261926613
+      },
+      "unite": "L/kWh",
+      "sources": [
+        {
+          "id": "owid_energie",
+          "nom": "Our World in Data — energy-data (électricité par pays et par année)",
+          "page": "https://ourworldindata.org/energy",
+          "licence": "CC BY 4.0",
+          "recupereLe": "2026-11-02T12:46:53.495Z"
+        },
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Méthode du WRI : Σ part de la technologie (Our World in Data, 2025) × eau consommée par la technologie (Macknick et al. 2012, L/kWh) = gaz 39,99 % × 0,776 + nucléaire 17,36 % × 2,544 + charbon 16,31 % × 2,601 + éolien 10,27 % × 0 + solaire 8,603 % × 0,003785 + hydraulique 5,348 % × 17 + bioénergie 1,022 % × 2,093 + pétrole 0,7018 % × 3,127 + autres renouvelables 0,3916 % × 0,05678.",
+      "liens": [
+        {
+          "texte": "Our World in Data — USA",
+          "url": "https://ourworldindata.org/grapher/share-elec-by-source?tab=chart&country=USA"
+        },
+        {
+          "texte": "Macknick et al. (2012)",
+          "url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+        },
+        {
+          "texte": "Méthode du WRI",
+          "url": "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
+        }
+      ]
+    },
+    "pays.SWE.mix.gwp": {
+      "libelle": "CO₂ d’un kWh (SWE)",
+      "valeur": {
+        "bas": 0.035259998321533204,
+        "haut": 0.035259998321533204
+      },
+      "unite": "kgCO2eq/kWh",
+      "sources": [
+        {
+          "id": "owid_energie",
+          "nom": "Our World in Data — energy-data (électricité par pays et par année)",
+          "page": "https://ourworldindata.org/energy",
+          "licence": "CC BY 4.0",
+          "recupereLe": "2026-11-02T12:46:53.495Z"
+        }
+      ],
+      "precision": "Intensité carbone de l’électricité (carbon_intensity_elec) en 2025 : 35,26 gCO2eq/kWh.",
+      "liens": [
+        {
+          "texte": "Our World in Data — SWE",
+          "url": "https://ourworldindata.org/grapher/carbon-intensity-electricity?tab=chart&country=SWE"
+        }
+      ]
+    },
+    "pays.SWE.mix.adpe": {
+      "libelle": "Métaux d’un kWh (SWE)",
+      "valeur": {
+        "bas": 7.77062e-8,
+        "haut": 7.77062e-8
+      },
+      "unite": "kgSbeq/kWh",
+      "sources": [
+        {
+          "id": "boavizta",
+          "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
+          "page": "https://doc.api.boavizta.org/",
+          "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
+          "recupereLe": "2026-11-02T12:46:32.861Z"
+        }
+      ],
+      "precision": "Facteur adp_factor de BoaviztAPI pour SWE, tiré de l’ADEME Base IMPACTS® (épuisement des ressources minérales).",
+      "liens": [
+        {
+          "texte": "doc.api.boavizta.org",
+          "url": "https://doc.api.boavizta.org/"
+        }
+      ]
+    },
+    "pays.SWE.mix.pe": {
+      "libelle": "Énergie primaire d’un kWh (SWE)",
+      "valeur": {
+        "bas": 4.73005,
+        "haut": 4.73005
+      },
+      "unite": "MJ/kWh",
+      "sources": [
+        {
+          "id": "boavizta",
+          "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
+          "page": "https://doc.api.boavizta.org/",
+          "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
+          "recupereLe": "2026-11-02T12:46:32.861Z"
+        }
+      ],
+      "precision": "Facteur adpf_factor de BoaviztAPI pour SWE, tiré de l’ADEME Base IMPACTS® (ressources fossiles, ADPf).",
+      "liens": [
+        {
+          "texte": "doc.api.boavizta.org",
+          "url": "https://doc.api.boavizta.org/"
+        }
+      ]
+    },
+    "pays.SWE.mix.eau": {
+      "libelle": "Eau pour produire un kWh (SWE)",
+      "valeur": {
+        "bas": 7.656397427222055,
+        "haut": 7.656397427222055
+      },
+      "unite": "L/kWh",
+      "sources": [
+        {
+          "id": "owid_energie",
+          "nom": "Our World in Data — energy-data (électricité par pays et par année)",
+          "page": "https://ourworldindata.org/energy",
+          "licence": "CC BY 4.0",
+          "recupereLe": "2026-11-02T12:46:53.495Z"
+        },
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Méthode du WRI : Σ part de la technologie (Our World in Data, 2025) × eau consommée par la technologie (Macknick et al. 2012, L/kWh) = hydraulique 39,97 % × 17 + nucléaire 27,59 % × 2,544 + éolien 22,79 % × 0 + bioénergie 5,834 % × 2,093 + solaire 2,595 % × 0,003785 + pétrole 1,154 % × 3,127 + gaz 0,06444 % × 0,776.",
+      "liens": [
+        {
+          "texte": "Our World in Data — SWE",
+          "url": "https://ourworldindata.org/grapher/share-elec-by-source?tab=chart&country=SWE"
+        },
+        {
+          "texte": "Macknick et al. (2012)",
+          "url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+        },
+        {
+          "texte": "Méthode du WRI",
+          "url": "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
+        }
+      ]
+    },
+    "pays.POL.mix.gwp": {
+      "libelle": "CO₂ d’un kWh (POL)",
+      "valeur": {
+        "bas": 0.5885999755859375,
+        "haut": 0.5885999755859375
+      },
+      "unite": "kgCO2eq/kWh",
+      "sources": [
+        {
+          "id": "owid_energie",
+          "nom": "Our World in Data — energy-data (électricité par pays et par année)",
+          "page": "https://ourworldindata.org/energy",
+          "licence": "CC BY 4.0",
+          "recupereLe": "2026-11-02T12:46:53.495Z"
+        }
+      ],
+      "precision": "Intensité carbone de l’électricité (carbon_intensity_elec) en 2025 : 588,6 gCO2eq/kWh.",
+      "liens": [
+        {
+          "texte": "Our World in Data — POL",
+          "url": "https://ourworldindata.org/grapher/carbon-intensity-electricity?tab=chart&country=POL"
+        }
+      ]
+    },
+    "pays.POL.mix.adpe": {
+      "libelle": "Métaux d’un kWh (POL)",
+      "valeur": {
+        "bas": 1.01946e-7,
+        "haut": 1.01946e-7
+      },
+      "unite": "kgSbeq/kWh",
+      "sources": [
+        {
+          "id": "boavizta",
+          "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
+          "page": "https://doc.api.boavizta.org/",
+          "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
+          "recupereLe": "2026-11-02T12:46:32.861Z"
+        }
+      ],
+      "precision": "Facteur adp_factor de BoaviztAPI pour POL, tiré de l’ADEME Base IMPACTS® (épuisement des ressources minérales).",
+      "liens": [
+        {
+          "texte": "doc.api.boavizta.org",
+          "url": "https://doc.api.boavizta.org/"
+        }
+      ]
+    },
+    "pays.POL.mix.pe": {
+      "libelle": "Énergie primaire d’un kWh (POL)",
+      "valeur": {
+        "bas": 11.1352,
+        "haut": 11.1352
+      },
+      "unite": "MJ/kWh",
+      "sources": [
+        {
+          "id": "boavizta",
+          "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
+          "page": "https://doc.api.boavizta.org/",
+          "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
+          "recupereLe": "2026-11-02T12:46:32.861Z"
+        }
+      ],
+      "precision": "Facteur adpf_factor de BoaviztAPI pour POL, tiré de l’ADEME Base IMPACTS® (ressources fossiles, ADPf).",
+      "liens": [
+        {
+          "texte": "doc.api.boavizta.org",
+          "url": "https://doc.api.boavizta.org/"
+        }
+      ]
+    },
+    "pays.POL.mix.eau": {
+      "libelle": "Eau pour produire un kWh (POL)",
+      "valeur": {
+        "bas": 1.8094209885650296,
+        "haut": 1.8094209885650296
+      },
+      "unite": "L/kWh",
+      "sources": [
+        {
+          "id": "owid_energie",
+          "nom": "Our World in Data — energy-data (électricité par pays et par année)",
+          "page": "https://ourworldindata.org/energy",
+          "licence": "CC BY 4.0",
+          "recupereLe": "2026-11-02T12:46:53.495Z"
+        },
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Méthode du WRI : Σ part de la technologie (Our World in Data, 2025) × eau consommée par la technologie (Macknick et al. 2012, L/kWh) = charbon 50,4 % × 2,601 + gaz 14,33 % × 0,776 + éolien 14,21 % × 0 + solaire 11,28 % × 0,003785 + bioénergie 4,894 % × 2,093 + pétrole 3,769 % × 3,127 + hydraulique 0,9812 % × 17 + autres renouvelables 0,1385 % × 0,05678.",
+      "liens": [
+        {
+          "texte": "Our World in Data — POL",
+          "url": "https://ourworldindata.org/grapher/share-elec-by-source?tab=chart&country=POL"
+        },
+        {
+          "texte": "Macknick et al. (2012)",
+          "url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+        },
+        {
+          "texte": "Méthode du WRI",
+          "url": "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
+        }
+      ]
+    },
+    "pays.BRA.mix.gwp": {
+      "libelle": "CO₂ d’un kWh (BRA)",
+      "valeur": {
+        "bas": 0.10994999694824219,
+        "haut": 0.10994999694824219
+      },
+      "unite": "kgCO2eq/kWh",
+      "sources": [
+        {
+          "id": "owid_energie",
+          "nom": "Our World in Data — energy-data (électricité par pays et par année)",
+          "page": "https://ourworldindata.org/energy",
+          "licence": "CC BY 4.0",
+          "recupereLe": "2026-11-02T12:46:53.495Z"
+        }
+      ],
+      "precision": "Intensité carbone de l’électricité (carbon_intensity_elec) en 2025 : 109,9 gCO2eq/kWh.",
+      "liens": [
+        {
+          "texte": "Our World in Data — BRA",
+          "url": "https://ourworldindata.org/grapher/carbon-intensity-electricity?tab=chart&country=BRA"
+        }
+      ]
+    },
+    "pays.BRA.mix.adpe": {
+      "libelle": "Métaux d’un kWh (BRA)",
+      "valeur": {
+        "bas": 1.0962e-7,
+        "haut": 1.0962e-7
+      },
+      "unite": "kgSbeq/kWh",
+      "sources": [
+        {
+          "id": "boavizta",
+          "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
+          "page": "https://doc.api.boavizta.org/",
+          "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
+          "recupereLe": "2026-11-02T12:46:32.861Z"
+        }
+      ],
+      "precision": "Facteur adp_factor de BoaviztAPI pour BRA, tiré de l’ADEME Base IMPACTS® (épuisement des ressources minérales).",
+      "liens": [
+        {
+          "texte": "doc.api.boavizta.org",
+          "url": "https://doc.api.boavizta.org/"
+        }
+      ]
+    },
+    "pays.BRA.mix.pe": {
+      "libelle": "Énergie primaire d’un kWh (BRA)",
+      "valeur": {
+        "bas": 1.7701,
+        "haut": 1.7701
+      },
+      "unite": "MJ/kWh",
+      "sources": [
+        {
+          "id": "boavizta",
+          "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
+          "page": "https://doc.api.boavizta.org/",
+          "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
+          "recupereLe": "2026-11-02T12:46:32.861Z"
+        }
+      ],
+      "precision": "Facteur adpf_factor de BoaviztAPI pour BRA, tiré de l’ADEME Base IMPACTS® (ressources fossiles, ADPf).",
+      "liens": [
+        {
+          "texte": "doc.api.boavizta.org",
+          "url": "https://doc.api.boavizta.org/"
+        }
+      ]
+    },
+    "pays.BRA.mix.eau": {
+      "libelle": "Eau pour produire un kWh (BRA)",
+      "valeur": {
+        "bas": 9.17982180383767,
+        "haut": 9.17982180383767
+      },
+      "unite": "L/kWh",
+      "sources": [
+        {
+          "id": "owid_energie",
+          "nom": "Our World in Data — energy-data (électricité par pays et par année)",
+          "page": "https://ourworldindata.org/energy",
+          "licence": "CC BY 4.0",
+          "recupereLe": "2026-11-02T12:46:53.495Z"
+        },
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Méthode du WRI : Σ part de la technologie (Our World in Data, 2025) × eau consommée par la technologie (Macknick et al. 2012, L/kWh) = hydraulique 51,78 % × 17 + éolien 15,67 % × 0 + solaire 11,81 % × 0,003785 + bioénergie 7,344 % × 2,093 + gaz 7,308 % × 0,776 + charbon 2,29 % × 2,601 + nucléaire 2,115 % × 2,544 + pétrole 1,685 % × 3,127.",
+      "liens": [
+        {
+          "texte": "Our World in Data — BRA",
+          "url": "https://ourworldindata.org/grapher/share-elec-by-source?tab=chart&country=BRA"
+        },
+        {
+          "texte": "Macknick et al. (2012)",
+          "url": "https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802"
+        },
+        {
+          "texte": "Méthode du WRI",
+          "url": "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
+        }
+      ]
+    },
+    "refroidissement.evaporatif.pue": {
+      "libelle": "PUE du datacenter",
+      "valeur": {
+        "bas": 1.09,
+        "haut": 1.09
+      },
+      "unite": "",
+      "sources": [
+        {
+          "id": "tableur_fournisseurs",
+          "nom": "Tableur public EcoLogits — datacenters des fournisseurs (onglet Providers)",
+          "page": "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0",
+          "licence": "CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:34.359Z"
+        }
+      ],
+      "precision": "Average for US data centers in 2024 (1.06, 1.11, 1.07, 1.10, 1.06, 1.09, 1.09, 1.10, 1.13, 1.09, 1.08, 1.11, 1.10, 1.10, 1.07, 1.09, 1.16)\nhttps://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf (page 109)",
+      "liens": [
+        {
+          "texte": "Tableur EcoLogits, onglet Providers",
+          "url": "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+        },
+        {
+          "texte": "www.gstatic.com",
+          "url": "https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf"
+        }
+      ]
+    },
+    "refroidissement.evaporatif.wue": {
+      "libelle": "Eau consommée sur place (WUE)",
+      "valeur": {
+        "bas": 0.999,
+        "haut": 0.999
+      },
+      "unite": "L/kWh",
+      "sources": [
+        {
+          "id": "tableur_fournisseurs",
+          "nom": "Tableur public EcoLogits — datacenters des fournisseurs (onglet Providers)",
+          "page": "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0",
+          "licence": "CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:34.359Z"
+        }
+      ],
+      "precision": "Total data center electricity consumption and water consumption in 2024 are respectively 30,825,600 MWh and 8,135 Million gallons.\nhttps://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf",
+      "liens": [
+        {
+          "texte": "Tableur EcoLogits, onglet Providers",
+          "url": "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+        },
+        {
+          "texte": "www.gstatic.com",
+          "url": "https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf"
+        }
+      ]
+    },
+    "refroidissement.mixte.pue": {
+      "libelle": "PUE du datacenter",
+      "valeur": {
+        "bas": 1.2,
+        "haut": 1.2
+      },
+      "unite": "",
+      "sources": [
+        {
+          "id": "tableur_fournisseurs",
+          "nom": "Tableur public EcoLogits — datacenters des fournisseurs (onglet Providers)",
+          "page": "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0",
+          "licence": "CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:34.359Z"
+        }
+      ],
+      "precision": "Average for US data centers in 2023 (1.18, 1.35, 1.16, 1.28, 1.14, 1.15, 1.11)\nhttps://datacenters.microsoft.com/sustainability/efficiency/",
+      "liens": [
+        {
+          "texte": "Tableur EcoLogits, onglet Providers",
+          "url": "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+        },
+        {
+          "texte": "datacenters.microsoft.com",
+          "url": "https://datacenters.microsoft.com/sustainability/efficiency/"
+        }
+      ]
+    },
+    "refroidissement.mixte.wue": {
+      "libelle": "Eau consommée sur place (WUE)",
+      "valeur": {
+        "bas": 0.569,
+        "haut": 0.569
+      },
+      "unite": "L/kWh",
+      "sources": [
+        {
+          "id": "tableur_fournisseurs",
+          "nom": "Tableur public EcoLogits — datacenters des fournisseurs (onglet Providers)",
+          "page": "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0",
+          "licence": "CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:34.359Z"
+        }
+      ],
+      "precision": "Average for US data centers in 2023 (1.63, 0.74, 0.14, 0.25, 0.14, 0.95, 0.13)\nhttps://datacenters.microsoft.com/sustainability/efficiency/",
+      "liens": [
+        {
+          "texte": "Tableur EcoLogits, onglet Providers",
+          "url": "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+        },
+        {
+          "texte": "datacenters.microsoft.com",
+          "url": "https://datacenters.microsoft.com/sustainability/efficiency/"
+        }
+      ]
+    },
+    "refroidissement.sec.pue": {
+      "libelle": "PUE du datacenter",
+      "valeur": {
+        "bas": 1.16,
+        "haut": 1.16
+      },
+      "unite": "",
+      "sources": [
+        {
+          "id": "tableur_fournisseurs",
+          "nom": "Tableur public EcoLogits — datacenters des fournisseurs (onglet Providers)",
+          "page": "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0",
+          "licence": "CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:34.359Z"
+        }
+      ],
+      "precision": "Only available for Sweden (Norway data center excluded)\nhttps://datacenters.microsoft.com/sustainability/efficiency/",
+      "liens": [
+        {
+          "texte": "Tableur EcoLogits, onglet Providers",
+          "url": "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+        },
+        {
+          "texte": "datacenters.microsoft.com",
+          "url": "https://datacenters.microsoft.com/sustainability/efficiency/"
+        }
+      ]
+    },
+    "refroidissement.sec.wue": {
+      "libelle": "Eau consommée sur place (WUE)",
+      "valeur": {
+        "bas": 0.09,
+        "haut": 0.09
+      },
+      "unite": "L/kWh",
+      "sources": [
+        {
+          "id": "tableur_fournisseurs",
+          "nom": "Tableur public EcoLogits — datacenters des fournisseurs (onglet Providers)",
+          "page": "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0",
+          "licence": "CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:34.359Z"
+        }
+      ],
+      "precision": "Only available for Sweden (Norway data center excluded)\nhttps://datacenters.microsoft.com/sustainability/efficiency/",
+      "liens": [
+        {
+          "texte": "Tableur EcoLogits, onglet Providers",
+          "url": "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+        },
+        {
+          "texte": "datacenters.microsoft.com",
+          "url": "https://datacenters.microsoft.com/sustainability/efficiency/"
+        }
+      ]
+    },
+    "usage.write-an-email": {
+      "libelle": "Écrire un mail",
+      "valeur": {
+        "bas": 250,
+        "haut": 250
+      },
+      "unite": "tokens générés",
+      "sources": [],
+      "precision": "Usage type du calculateur EcoLogits. Sa part de la demande (45 %) et le modèle minimum (petit) sont des choix de jeu.",
+      "liens": [
+        {
+          "texte": "calculator.ecologits.ai",
+          "url": "https://calculator.ecologits.ai"
+        }
+      ]
+    },
+    "usage.small-conversation-with-a-chatbot": {
+      "libelle": "Petite conversation avec un chatbot",
+      "valeur": {
+        "bas": 400,
+        "haut": 400
+      },
+      "unite": "tokens générés",
+      "sources": [],
+      "precision": "Usage type du calculateur EcoLogits. Sa part de la demande (37 %) et le modèle minimum (petit) sont des choix de jeu.",
+      "liens": [
+        {
+          "texte": "calculator.ecologits.ai",
+          "url": "https://calculator.ecologits.ai"
+        }
+      ]
+    },
+    "usage.write-a-5-page-report": {
+      "libelle": "Écrire un rapport de 5 pages",
+      "valeur": {
+        "bas": 5000,
+        "haut": 5000
+      },
+      "unite": "tokens générés",
+      "sources": [],
+      "precision": "Usage type du calculateur EcoLogits. Sa part de la demande (17 %) et le modèle minimum (moyen) sont des choix de jeu.",
+      "liens": [
+        {
+          "texte": "calculator.ecologits.ai",
+          "url": "https://calculator.ecologits.ai"
+        }
+      ]
+    },
+    "usage.assist-application-development": {
+      "libelle": "Assister le développement d’une application",
+      "valeur": {
+        "bas": 100000,
+        "haut": 100000
+      },
+      "unite": "tokens générés",
+      "sources": [],
+      "precision": "Usage type du calculateur EcoLogits. Sa part de la demande (1 %) et le modèle minimum (moyen) sont des choix de jeu.",
+      "liens": [
+        {
+          "texte": "calculator.ecologits.ai",
+          "url": "https://calculator.ecologits.ai"
+        }
+      ]
+    },
+    "eq.THERMIC_VEHICLE_GHG_EQ": {
+      "libelle": "Voiture thermique",
+      "valeur": {
+        "bas": 0.1105577600556303,
+        "haut": 0.1105577600556303
+      },
+      "unite": "kgCO2eq / km",
+      "sources": [
+        {
+          "id": "impactco2",
+          "nom": "Impact CO2 (ADEME) — transports et numérique",
+          "page": "https://impactco2.fr/",
+          "licence": "Données ADEME (voir les conditions d’Impact CO2)",
+          "recupereLe": "2026-11-02T12:46:42.524Z"
+        }
+      ],
+      "precision": "Voiture thermique. Calcul : CO₂ ÷ 0,1106 kgCO2eq / km.",
+      "liens": [
+        {
+          "texte": "impactco2.fr",
+          "url": "https://impactco2.fr/outils/transport/voiturethermique"
+        }
+      ]
+    },
+    "eq.AIRPLANE_PARIS_NYC_GWP_EQ": {
+      "libelle": "Avions Paris – New York aller-retour (100 passagers)",
+      "valeur": {
+        "bas": 207330.24,
+        "haut": 207330.24
+      },
+      "unite": "kgCO2eq",
+      "sources": [
+        {
+          "id": "impactco2",
+          "nom": "Impact CO2 (ADEME) — transports et numérique",
+          "page": "https://impactco2.fr/",
+          "licence": "Données ADEME (voir les conditions d’Impact CO2)",
+          "recupereLe": "2026-11-02T12:46:42.524Z"
+        }
+      ],
+      "precision": "Avion trajet long, 5837 km × 2 (aller-retour) × 100 passagers. Calcul : CO₂ ÷ 207 300 kgCO2eq, après « si 1 % de la population mondiale le faisait chaque jour pendant un an ».",
+      "liens": [
+        {
+          "texte": "impactco2.fr",
+          "url": "https://impactco2.fr/outils/transport"
+        }
+      ]
+    },
+    "eq.STREAMING_GWP_EQ": {
+      "libelle": "Streaming vidéo",
+      "valeur": {
+        "bas": 15.620911004434756,
+        "haut": 15.620911004434756
+      },
+      "unite": "h / kgCO2eq",
+      "sources": [
+        {
+          "id": "impactco2",
+          "nom": "Impact CO2 (ADEME) — transports et numérique",
+          "page": "https://impactco2.fr/",
+          "licence": "Données ADEME (voir les conditions d’Impact CO2)",
+          "recupereLe": "2026-11-02T12:46:42.524Z"
+        }
+      ],
+      "precision": "Streaming vidéo : 0.06401675291000002 kgCO2eq par heure. Calcul : CO₂ × 15,62 h / kgCO2eq.",
+      "liens": [
+        {
+          "texte": "impactco2.fr",
+          "url": "https://impactco2.fr/outils/numerique/streamingvideo"
+        }
+      ]
+    },
+    "eq.YEARLY_IRELAND_ELECTRICITY_CONSUMPTION": {
+      "libelle": "Consommation électrique annuelle de l’Irlande",
+      "valeur": {
+        "bas": 37.63999938964844,
+        "haut": 37.63999938964844
+      },
+      "unite": "TWh",
+      "sources": [
+        {
+          "id": "owid_energie",
+          "nom": "Our World in Data — energy-data (électricité par pays et par année)",
+          "page": "https://ourworldindata.org/energy",
+          "licence": "CC BY 4.0",
+          "recupereLe": "2026-11-02T12:46:53.495Z"
+        }
+      ],
+      "precision": "Demande d’électricité de l’Irlande en 2025. Calcul : énergie ÷ 37,64 TWh, après « si 1 % de la population mondiale le faisait chaque jour pendant un an ».",
+      "liens": [
+        {
+          "texte": "ourworldindata.org",
+          "url": "https://ourworldindata.org/grapher/electricity-demand"
+        }
+      ]
+    },
+    "eq.RUNNING_ENERGY_EQ": {
+      "libelle": "Course à pied (70 kg, 10 km/h)",
+      "valeur": {
+        "bas": 294,
+        "haut": 294
+      },
+      "unite": "kJ / km",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Courir 1 km à 10 km/h pour 70 kg. Calcul : énergie ÷ 294 kJ / km.",
+      "liens": [
+        {
+          "texte": "www.runningtools.com",
+          "url": "https://www.runningtools.com/energyusage.htm"
+        }
+      ]
+    },
+    "eq.WALKING_ENERGY_EQ": {
+      "libelle": "Marche (70 kg, 3 km/h)",
+      "valeur": {
+        "bas": 196,
+        "haut": 196
+      },
+      "unite": "kJ / km",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Marcher 1 km à 3 km/h pour 70 kg. Calcul : énergie ÷ 196 kJ / km.",
+      "liens": [
+        {
+          "texte": "www.runningtools.com",
+          "url": "https://www.runningtools.com/energyusage.htm"
+        }
+      ]
+    },
+    "eq.EV_ENERGY_EQ": {
+      "libelle": "Voiture électrique",
+      "valeur": {
+        "bas": 0.17,
+        "haut": 0.17
+      },
+      "unite": "kWh / km",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Consommation moyenne d’une voiture électrique. Calcul : énergie ÷ 0,17 kWh / km.",
+      "liens": [
+        {
+          "texte": "selectra.info",
+          "url": "https://selectra.info/energie/actualites/insolite/consommation-vehicules-electriques-france-2040"
+        }
+      ]
+    },
+    "eq.YEARLY_NUCLEAR_ENERGY_EQ": {
+      "libelle": "Réacteurs nucléaires de 900 MW pendant un an",
+      "valeur": {
+        "bas": 6,
+        "haut": 6
+      },
+      "unite": "TWh",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Un réacteur de 900 MW produit environ 500 000 MWh par mois. Calcul : énergie ÷ 6 TWh, après « si 1 % de la population mondiale le faisait chaque jour pendant un an ».",
+      "liens": [
+        {
+          "texte": "www.edf.fr",
+          "url": "https://www.edf.fr/groupe-edf/espaces-dedies/jeunes-enseignants/pour-les-jeunes/lenergie-de-a-a-z/produire-de-lelectricite/le-nucleaire-en-chiffres"
+        }
+      ]
+    },
+    "eq.YEARLY_WIND_ENERGY_EQ": {
+      "libelle": "Éoliennes de 2 MW pendant un an",
+      "valeur": {
+        "bas": 4.2,
+        "haut": 4.2
+      },
+      "unite": "GWh",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Production annuelle d’une éolienne terrestre de 2 MW. Calcul : énergie ÷ 4,2 GWh, après « si 1 % de la population mondiale le faisait chaque jour pendant un an ».",
+      "liens": [
+        {
+          "texte": "www.ecologie.gouv.fr",
+          "url": "https://www.ecologie.gouv.fr/eolien-terrestre"
+        }
+      ]
+    },
+    "eq.NVIDIA_H100": {
+      "libelle": "Fabrication de GPU H100 (métaux)",
+      "valeur": {
+        "bas": 8.95,
+        "haut": 8.95
+      },
+      "unite": "gSbeq",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "ADPe de la fabrication d’un NVIDIA H100 80 Go. Calcul : métaux ÷ 8,95 gSbeq, après « si 1 % de la population mondiale le faisait chaque jour pendant un an ».",
+      "liens": [
+        {
+          "texte": "librairie.ademe.fr",
+          "url": "https://librairie.ademe.fr/economie-circulaire-et-dechets/9103-analyse-de-cycle-de-vie-de-gpu-cartes-graphiques-pour-l-intelligence-artificielle.html"
+        }
+      ]
+    },
+    "eq.OLYMPIC_POOL": {
+      "libelle": "Piscines olympiques",
+      "valeur": {
+        "bas": 2500000,
+        "haut": 2500000
+      },
+      "unite": "L",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Volume d’une piscine olympique. Calcul : eau ÷ 2 500 000 L, après « si 1 % de la population mondiale le faisait chaque jour pendant un an ».",
+      "liens": [
+        {
+          "texte": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool"
+        }
+      ]
+    },
+    "eq.WATER_DROP": {
+      "libelle": "Gouttes d’eau",
+      "valeur": {
+        "bas": 0.05,
+        "haut": 0.05
+      },
+      "unite": "mL",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Volume d’une goutte. Calcul : eau ÷ 0,05 mL.",
+      "liens": [
+        {
+          "texte": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Drop_(unit)"
+        }
+      ]
+    },
+    "eq.BEER_PINT": {
+      "libelle": "Pintes (50 cL)",
+      "valeur": {
+        "bas": 0.5,
+        "haut": 0.5
+      },
+      "unite": "L",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "Une pinte de 50 cL. Calcul : eau ÷ 0,5 L.",
+      "liens": []
+    },
+    "eq.IPHONE": {
+      "libelle": "Fabrication d’iPhone (métaux)",
+      "valeur": {
+        "bas": 2,
+        "haut": 2
+      },
+      "unite": "gSbeq",
+      "sources": [
+        {
+          "id": "hypotheses",
+          "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
+          "page": "https://ecologits.ai/latest/methodology/llm_inference/",
+          "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
+          "recupereLe": "2026-11-02T12:46:29.727Z"
+        }
+      ],
+      "precision": "ADPe de la fabrication d’un smartphone. Calcul : métaux ÷ 2 gSbeq, après « si 1 % de la population mondiale le faisait chaque jour pendant un an ».",
+      "liens": [
+        {
+          "texte": "www.mdpi.com",
+          "url": "https://www.mdpi.com/2078-1547/8/2/21"
+        }
+      ]
+    }
+  }
+}

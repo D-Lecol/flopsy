@@ -30,7 +30,7 @@ export interface Regression {
   gamma: number;
 }
 
-/** Les hypothèses d'EcoLogits, lues dans la base (table `constantes`). */
+/** Les hypothèses du calcul (méthodologie EcoLogits), lues dans la base (table `constantes`). */
 export interface Constantes {
   /** Bits par poids du modèle (16 = modèle non compressé). */
   bitsParParametre: number;

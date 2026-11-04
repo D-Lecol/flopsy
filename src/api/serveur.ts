@@ -13,7 +13,7 @@ const port = Number(process.env.PORT ?? 3000);
 const hote = process.env.HOST ?? '0.0.0.0';
 
 await app.listen({ port, host: hote });
-console.log(`API EcoLogits : http://localhost:${port}`);
+console.log(`API Flopsy : http://localhost:${port}`);
 
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.on(signal, async () => {

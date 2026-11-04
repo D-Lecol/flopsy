@@ -1,0 +1,398 @@
+/**
+ * La scène 3D du datacenter (Three.js). Elle ne connaît pas les règles du jeu : elle reçoit une « vue »
+ * de l'état (racks, charge, eau restante, énergie, CO₂, métaux) et l'anime.
+ * Chaque élément du décor porte une clé (`userData.info`) : un clic dessus ouvre l'infobulle correspondante.
+ */
+import * as THREE from 'three';
+import type { Palier } from '../../../src/jeu/pack.js';
+
+export interface VueScene {
+  racks: Record<Palier, number>;
+  /** Charge de chaque modèle, de 0 à 1 (fait clignoter ses racks). */
+  charge: Record<Palier, number>;
+  emplacements: number;
+  /** Part de la réserve d'eau qui reste, de 0 à 1. */
+  eauRestante: number;
+  /** Eau consommée par jour, rapportée à la plus grande valeur vue (0 à 1) : la vapeur de la tour. */
+  intensiteEau: number;
+  /** Éoliennes qu'il faudrait pour produire l'électricité d'une année à ce rythme. */
+  eoliennes: number;
+  /** Intensité carbone du pays (kgCO2eq/kWh) : l'épaisseur de la fumée. */
+  gwpParKwh: number;
+  /** Activité de la centrale, de 0 à 1. */
+  activite: number;
+  /** Métaux consommés, en équivalents iPhone : la taille du tas de GPU usagés. */
+  metauxIphone: number;
+  refroidissement: string;
+  restrictionsEau: boolean;
+}
+
+const COULEURS: Record<Palier, number> = { petit: 0x5ad1e0, moyen: 0xb494ff, grand: 0xff9f43 };
+const PALIERS: Palier[] = ['petit', 'moyen', 'grand'];
+
+const mat = (color: number, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
+  new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0.05, flatShading: true, ...extra });
+
+const boite = (l: number, h: number, p: number, m: THREE.Material) => new THREE.Mesh(new THREE.BoxGeometry(l, h, p), m);
+
+/** Des particules qui montent et se dissipent (vapeur, fumée). */
+class Panache {
+  readonly points: THREE.Points;
+  private readonly vitesses: Float32Array;
+  private readonly ages: Float32Array;
+  constructor(private readonly origine: THREE.Vector3, couleur: number, private readonly n = 160, taille = 0.9) {
+    const pos = new Float32Array(n * 3);
+    this.vitesses = new Float32Array(n);
+    this.ages = new Float32Array(n).map(() => Math.random());
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    this.points = new THREE.Points(g, new THREE.PointsMaterial({ color: couleur, size: taille, transparent: true, opacity: 0.5, depthWrite: false }));
+  }
+  /** `intensite` de 0 à 1 : la part des particules visibles. */
+  animer(dt: number, intensite: number, vent = 0.6) {
+    const pos = this.points.geometry.getAttribute('position') as THREE.BufferAttribute;
+    const actives = Math.round(this.n * Math.min(1, intensite));
+    for (let i = 0; i < this.n; i++) {
+      this.ages[i]! += dt * (0.25 + this.vitesses[i]!);
+      if (this.ages[i]! > 1) {
+        this.ages[i] = 0;
+        this.vitesses[i] = Math.random() * 0.3;
+      }
+      const a = this.ages[i]!;
+      const visible = i < actives;
+      pos.setXYZ(
+        i,
+        this.origine.x + a * vent * 4 + Math.sin(i * 12.9) * a * 1.2,
+        visible ? this.origine.y + a * 6 : -50,
+        this.origine.z + Math.cos(i * 7.3) * a * 1.2,
+      );
+    }
+    pos.needsUpdate = true;
+    (this.points.material as THREE.PointsMaterial).opacity = 0.15 + 0.45 * Math.min(1, intensite);
+  }
+}
+
+export class Plateau {
+  private readonly renderer: THREE.WebGLRenderer;
+  private readonly scene = new THREE.Scene();
+  private readonly camera: THREE.OrthographicCamera;
+  private readonly horloge = new THREE.Clock();
+  private readonly rayon = new THREE.Raycaster();
+  private vue: VueScene | null = null;
+
+  private readonly racks: { groupe: THREE.Group; led: THREE.MeshStandardMaterial; palier: Palier | null }[] = [];
+  private readonly eau: THREE.Mesh;
+  private readonly rotors: THREE.Group[] = [];
+  private readonly eoliennes: THREE.Group[] = [];
+  private readonly vapeur: Panache;
+  private readonly fumee: Panache;
+  private readonly dechets: THREE.InstancedMesh;
+  private readonly fenetres: THREE.MeshStandardMaterial;
+  private readonly requetes: THREE.Points;
+  private readonly cliquables: THREE.Object3D[] = [];
+  private zoom = 1;
+
+  constructor(private readonly conteneur: HTMLElement, private readonly emplacements: number) {
+    this.renderer = new THREE.WebGLRenderer({ antialias: true });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.renderer.setClearColor(0x101827);
+    conteneur.appendChild(this.renderer.domElement);
+
+    this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 400);
+    this.camera.position.set(34, 30, 34);
+    this.camera.lookAt(0, 0, 0);
+
+    this.scene.fog = new THREE.Fog(0x101827, 70, 120);
+    this.scene.add(new THREE.HemisphereLight(0xa9c4ff, 0x1b2a22, 1.1));
+    const lune = new THREE.DirectionalLight(0xdfe8ff, 1.4);
+    lune.position.set(-20, 30, 10);
+    this.scene.add(lune);
+
+    this.construireTerrain();
+    this.construireDatacenter();
+    this.eau = this.construireReservoir();
+    this.construireVille();
+    this.fenetres = (this.scene.getObjectByName('ville') as THREE.Group).userData.fenetres as THREE.MeshStandardMaterial;
+    this.vapeur = this.construireTour();
+    this.fumee = this.construireCentrale();
+    this.construireEoliennes();
+    this.dechets = this.construireDechets();
+    this.requetes = this.construireRequetes();
+
+    new ResizeObserver(() => this.redimensionner()).observe(conteneur);
+    this.redimensionner();
+    conteneur.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      this.zoom = Math.min(2.2, Math.max(0.6, this.zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+      this.redimensionner();
+    }, { passive: false });
+    this.renderer.setAnimationLoop(() => this.animer());
+  }
+
+  /** Appelé au clic sur la scène : la clé de l'élément touché (ou null). */
+  elementSous(x: number, y: number): string | null {
+    const r = this.renderer.domElement.getBoundingClientRect();
+    this.rayon.setFromCamera(new THREE.Vector2(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1), this.camera);
+    for (const hit of this.rayon.intersectObjects(this.cliquables, true)) {
+      let o: THREE.Object3D | null = hit.object;
+      while (o && !o.userData.info) o = o.parent;
+      if (o) return o.userData.info as string;
+    }
+    return null;
+  }
+
+  afficher(vue: VueScene): void {
+    this.vue = vue;
+    // Racks : on remplit les emplacements dans l'ordre petit, moyen, grand.
+    const ordre = PALIERS.flatMap((p) => Array.from({ length: vue.racks[p] }, () => p));
+    this.racks.forEach((r, i) => {
+      const palier = ordre[i] ?? null;
+      r.palier = palier;
+      r.groupe.visible = palier !== null;
+      if (palier) r.led.emissive.setHex(COULEURS[palier]);
+    });
+    this.eau.scale.y = Math.max(0.02, vue.eauRestante);
+    this.eau.position.y = 0.1 + (1.5 * Math.max(0.02, vue.eauRestante)) / 2;
+    (this.eau.material as THREE.MeshStandardMaterial).color.setHex(vue.eauRestante < 0.25 ? 0x8a6b3a : 0x2f8fd6);
+    const n = Math.min(this.eoliennes.length, Math.max(0, Math.ceil(vue.eoliennes)));
+    this.eoliennes.forEach((e, i) => { e.visible = i < n; });
+    const tas = Math.min(this.dechets.count, Math.round(Math.log10(1 + vue.metauxIphone) * 40));
+    this.dechets.count = Math.max(0, tas);
+    this.fenetres.emissive.setHex(vue.restrictionsEau ? 0x5a1d18 : 0xffc66b);
+  }
+
+  private redimensionner() {
+    const { clientWidth: l, clientHeight: h } = this.conteneur;
+    if (l === 0 || h === 0) return;
+    this.renderer.setSize(l, h, false);
+    const taille = (l < 700 ? 30 : 22) / this.zoom;
+    const ratio = l / h;
+    Object.assign(this.camera, { left: -taille * ratio, right: taille * ratio, top: taille, bottom: -taille });
+    this.camera.updateProjectionMatrix();
+  }
+
+  private cliquable(o: THREE.Object3D, info: string) {
+    o.userData.info = info;
+    this.cliquables.push(o);
+    this.scene.add(o);
+    return o;
+  }
+
+  // — Construction du décor ——————————————————————————————————————————————
+
+  private construireTerrain() {
+    const ile = boite(40, 1.2, 30, mat(0x22423a));
+    ile.position.y = -0.6;
+    this.scene.add(ile);
+    const socle = boite(41, 3, 31, mat(0x3a2f26));
+    socle.position.y = -2.6;
+    this.scene.add(socle);
+    const riviere = boite(40.2, 0.4, 3.2, mat(0x1f6fb2, { roughness: 0.3, metalness: 0.2 }));
+    riviere.position.set(0, -0.05, 8.5);
+    this.scene.add(riviere);
+    // La fibre qui apporte les requêtes, depuis le bord de l'île.
+    const fibre = boite(12, 0.15, 0.15, mat(0x9fb0cc, { emissive: 0x334466 }));
+    fibre.position.set(-14, 0.1, -1.5);
+    this.scene.add(fibre);
+  }
+
+  private construireDatacenter() {
+    const groupe = new THREE.Group();
+    const dalle = boite(15, 0.4, 10, mat(0x3b4a63));
+    dalle.position.set(1.5, 0.2, -2);
+    groupe.add(dalle);
+    const mur = boite(15, 1.2, 0.3, mat(0x4b5b78));
+    mur.position.set(1.5, 0.8, -7);
+    groupe.add(mur);
+    this.cliquable(groupe, 'scene.datacenter');
+
+    const corps = mat(0x1c2433, { metalness: 0.4, roughness: 0.5 });
+    for (let i = 0; i < this.emplacements; i++) {
+      const col = i % 4, rang = Math.floor(i / 4);
+      const g = new THREE.Group();
+      g.position.set(-3 + col * 3, 0.4, -5.2 + rang * 3.1);
+      const fond = boite(1.6, 3, 1.1, corps);
+      fond.position.y = 1.5;
+      g.add(fond);
+      const led = mat(0x000000, { emissive: 0x5ad1e0, emissiveIntensity: 1 });
+      for (let k = 0; k < 4; k++) {
+        const bande = boite(1.3, 0.12, 0.05, led);
+        bande.position.set(0, 0.6 + k * 0.65, 0.57);
+        g.add(bande);
+      }
+      g.visible = false;
+      this.cliquable(g, 'scene.racks');
+      this.racks.push({ groupe: g, led, palier: null });
+      // L'emplacement vide reste visible au sol.
+      const marque = boite(1.7, 0.05, 1.2, mat(0x2b3b5c));
+      marque.position.set(g.position.x, 0.43, g.position.z);
+      this.scene.add(marque);
+    }
+  }
+
+  private construireReservoir(): THREE.Mesh {
+    const g = new THREE.Group();
+    g.position.set(-12, 0, -7);
+    const bord = mat(0x6d7f93);
+    for (const [x, z, l, p] of [[0, -2.6, 7.4, 0.4], [0, 2.6, 7.4, 0.4], [-3.5, 0, 0.4, 5.2], [3.5, 0, 0.4, 5.2]] as const) {
+      const m = boite(l, 1.8, p, bord);
+      m.position.set(x, 0.9, z);
+      g.add(m);
+    }
+    const eau = boite(6.6, 1.5, 4.8, mat(0x2f8fd6, { roughness: 0.2, metalness: 0.1, transparent: true, opacity: 0.9 }));
+    eau.position.y = 0.85;
+    g.add(eau);
+    this.cliquable(g, 'scene.reservoir');
+    return eau;
+  }
+
+  private construireVille() {
+    const g = new THREE.Group();
+    g.name = 'ville';
+    g.position.set(-12, 0, 2.5);
+    const fenetres = mat(0x000000, { emissive: 0xffc66b, emissiveIntensity: 0.9 });
+    g.userData.fenetres = fenetres;
+    const maisons = [[-3, 0, 1.2], [0, -0.5, 1.6], [3, 0.4, 1.1], [-1.6, 2.6, 1.3], [1.8, 2.8, 1.5]] as const;
+    for (const [x, z, h] of maisons) {
+      const maison = boite(2, h * 1.6, 2, mat(0xc9b79c));
+      maison.position.set(x, h * 0.8, z);
+      g.add(maison);
+      const toit = new THREE.Mesh(new THREE.ConeGeometry(1.6, 1, 4), mat(0x8c4a3c));
+      toit.position.set(x, h * 1.6 + 0.5, z);
+      toit.rotation.y = Math.PI / 4;
+      g.add(toit);
+      const fenetre = boite(0.5, 0.4, 0.05, fenetres);
+      fenetre.position.set(x, h * 0.9, z + 1.01);
+      g.add(fenetre);
+    }
+    this.cliquable(g, 'scene.ville');
+  }
+
+  private construireTour(): Panache {
+    const profil = Array.from({ length: 9 }, (_, i) => {
+      const t = i / 8;
+      return new THREE.Vector2(1.9 - Math.sin(t * Math.PI) * 0.7, t * 5.5);
+    });
+    const tour = new THREE.Mesh(new THREE.LatheGeometry(profil, 18), mat(0xb7c0cc, { side: THREE.DoubleSide }));
+    tour.position.set(12.5, 0, -5);
+    const g = new THREE.Group();
+    g.add(tour);
+    this.cliquable(g, 'scene.tour');
+    const p = new Panache(new THREE.Vector3(12.5, 5.6, -5), 0xe9eef8, 180, 1.1);
+    this.scene.add(p.points);
+    return p;
+  }
+
+  private construireCentrale(): Panache {
+    const g = new THREE.Group();
+    g.position.set(12, 0, 12.5);
+    const batiment = boite(5, 2.4, 3, mat(0x7d6f63));
+    batiment.position.y = 1.2;
+    g.add(batiment);
+    const cheminee = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.6, 7, 10), mat(0x9a8c80));
+    cheminee.position.set(1.4, 3.5, 0);
+    g.add(cheminee);
+    this.cliquable(g, 'scene.centrale');
+    const p = new Panache(new THREE.Vector3(13.4, 7.1, 12.5), 0x6b6660, 160, 1.2);
+    this.scene.add(p.points);
+    return p;
+  }
+
+  private construireEoliennes() {
+    const blanc = mat(0xe9eef8);
+    for (let i = 0; i < 14; i++) {
+      const g = new THREE.Group();
+      g.position.set(-17 + i * 2.6, 0, -13 + (i % 2) * 1.2);
+      const mat_ = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 6, 6), blanc);
+      mat_.position.y = 3;
+      g.add(mat_);
+      const rotor = new THREE.Group();
+      rotor.position.set(0, 6, 0.2);
+      for (let k = 0; k < 3; k++) {
+        const pale = boite(0.18, 2.4, 0.05, blanc);
+        pale.position.y = 1.2;
+        const bras = new THREE.Group();
+        bras.rotation.z = (k * Math.PI * 2) / 3;
+        bras.add(pale);
+        rotor.add(bras);
+      }
+      g.add(rotor);
+      g.visible = false;
+      this.rotors.push(rotor);
+      this.eoliennes.push(g);
+      this.cliquable(g, 'scene.eoliennes');
+    }
+  }
+
+  private construireDechets(): THREE.InstancedMesh {
+    const m = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.12, 0.8), mat(0xe39b62, { metalness: 0.6, roughness: 0.4 }), 220);
+    const o = new THREE.Object3D();
+    for (let i = 0; i < m.count; i++) {
+      // Un tas conique : plus on en ajoute, plus il monte.
+      const a = i * 2.39996, r = 2.4 * Math.sqrt(1 - i / m.count) * (0.4 + 0.6 * Math.random());
+      o.position.set(6 + Math.cos(a) * r, 0.06 + i * 0.012, 4.5 + Math.sin(a) * r);
+      o.rotation.set(Math.random() * 0.4, Math.random() * Math.PI, Math.random() * 0.4);
+      o.updateMatrix();
+      m.setMatrixAt(i, o.matrix);
+    }
+    m.count = 0;
+    this.cliquable(m, 'scene.dechets');
+    return m;
+  }
+
+  private construireRequetes(): THREE.Points {
+    const n = 90;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+    g.userData.phases = Float32Array.from({ length: n }, () => Math.random());
+    const p = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.45, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false }));
+    this.scene.add(p);
+    return p;
+  }
+
+  // — Animation ———————————————————————————————————————————————————————
+
+  private animer() {
+    const dt = Math.min(0.05, this.horloge.getDelta());
+    const t = this.horloge.elapsedTime;
+    const v = this.vue;
+    if (v) {
+      for (const rotor of this.rotors) rotor.rotation.z += dt * 2.2;
+      this.racks.forEach((r, i) => {
+        if (!r.palier) return;
+        const charge = v.charge[r.palier];
+        r.led.emissiveIntensity = 0.25 + charge * (0.6 + 0.4 * Math.sin(t * 9 + i * 1.7));
+      });
+      this.vapeur.animer(dt, v.refroidissement === 'sec' ? v.intensiteEau * 0.15 : v.intensiteEau, 0.5);
+      this.fumee.animer(dt, Math.min(1, v.gwpParKwh * 1.8) * (0.2 + 0.8 * v.activite), 0.8);
+      this.animerRequetes(dt, v);
+    }
+    this.renderer.render(this.scene, this.camera);
+  }
+
+  /** Les requêtes : des points lumineux qui arrivent par la fibre, colorés selon le modèle qui les sert. */
+  private animerRequetes(dt: number, v: VueScene) {
+    const g = this.requetes.geometry;
+    const pos = g.getAttribute('position') as THREE.BufferAttribute;
+    const col = g.getAttribute('color') as THREE.BufferAttribute;
+    const phases = g.userData.phases as Float32Array;
+    const total = PALIERS.reduce((s, p) => s + v.charge[p], 0) || 1;
+    const c = new THREE.Color();
+    for (let i = 0; i < phases.length; i++) {
+      phases[i] = (phases[i]! + dt * 0.35) % 1;
+      const f = phases[i]!;
+      const cible = this.racks[i % Math.max(1, this.racks.filter((r) => r.palier).length)];
+      const fin = cible?.groupe.visible ? cible.groupe.position : new THREE.Vector3(1.5, 0.4, -2);
+      const depart = new THREE.Vector3(-20, 0.4, -1.5);
+      const p = f < 0.5 ? depart.clone().lerp(new THREE.Vector3(-8, 0.4, -1.5), f * 2) : new THREE.Vector3(-8, 0.4, -1.5).lerp(fin, (f - 0.5) * 2);
+      pos.setXYZ(i, p.x, p.y + 0.4 + Math.sin(f * Math.PI) * 1.5, p.z);
+      const tirage = (i * 0.618) % 1;
+      const palier = tirage < v.charge.petit / total ? 'petit' : tirage < (v.charge.petit + v.charge.moyen) / total ? 'moyen' : 'grand';
+      c.setHex(COULEURS[palier]);
+      col.setXYZ(i, c.r, c.g, c.b);
+    }
+    pos.needsUpdate = true;
+    col.needsUpdate = true;
+  }
+}

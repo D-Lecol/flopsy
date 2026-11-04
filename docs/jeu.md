@@ -1,0 +1,63 @@
+# Le jeu
+
+[← Documentation](README.md)
+
+Le joueur dirige un datacenter pendant 3 mois de jeu (environ 2 minutes par mois à vitesse ×1). Il doit garder ses
+clients satisfaits sans vider la réserve d'eau qu'il partage avec la ville voisine.
+
+## Une partie
+
+1. **Choisir le pays** où construire. Il fixe le mix électrique : CO₂, eau, métaux et énergie primaire d'un kWh.
+2. **Piloter** : racks, modèle pour chaque usage, requêtes traitées en même temps, refroidissement. Les décisions
+   s'appliquent dès le jour suivant.
+3. **Chaque jour**, la demande grandit. Chaque usage part vers le modèle choisi, dans la limite de sa capacité.
+4. **Chaque mois**, la facture du monde réel traduit le mois en équivalences et montre le « fantôme sobre » :
+   les mêmes requêtes servies chacune par le plus petit modèle suffisant.
+5. **Fin** : la réserve d'eau est vide, les clients partent (satisfaction sous 70 % pendant 7 jours), ou les
+   3 mois sont tenus.
+
+## Les décisions du joueur
+
+Chaque bouton correspond à un paramètre du moteur de calcul.
+
+| Décision | Effet calculé | Le dilemme |
+|---|---|---|
+| Racks par modèle (12 emplacements) | Copies de chaque modèle = GPU des racks ÷ GPU nécessaires (mémoire ÷ 80 Go) | Un gros modèle occupe un rack entier par copie |
+| Modèle pour chaque usage | Énergie, eau, CO₂ et métaux de chaque requête ; prix de vente | Le grand modèle rapporte plus et consomme beaucoup plus |
+| Requêtes traitées en même temps | Énergie par token (baisse) et durée de réponse (hausse) | Économiser de l'énergie ou répondre vite |
+| Refroidissement | PUE (électricité en plus) et WUE (eau sur place) | Moins d'électricité ou moins d'eau |
+| Pays | Mix électrique | Peu de CO₂ ne veut pas dire peu d'eau |
+
+## Ce qui est donnée, ce qui est choix de jeu
+
+**Donnée sourcée** (moteur de calcul + sources publiques) : la taille des modèles et leur prix, le nombre de GPU
+nécessaires, l'énergie, l'eau, le CO₂, les métaux et l'énergie primaire de chaque requête, le mix des pays,
+les PUE et WUE, les équivalences.
+
+**Choix de jeu** (`data/jeu.json`, signalé dans l'interface) :
+
+| Réglage | Valeur | Pourquoi |
+|---|---|---|
+| Demande au départ, croissance | 30 000 requêtes par jour, +2,5 % par jour | Aucune source ouverte ne donne le trafic d'un datacenter ; ces valeurs font que la capacité devient une contrainte pendant la partie |
+| Part de chaque usage | mail 45 %, conversation 37 %, rapport 17 %, code 1 % | Les usages courts dominent ; le code (100 000 tokens) écraserait tout le reste au-delà |
+| Modèle minimum par usage | petit pour mail et conversation, moyen pour rapport et code | Le cœur de la leçon : le plus gros modèle n'est pas toujours nécessaire |
+| Attente acceptable | 30 s (mail, conversation), 10 min (rapport), 2 h (code) | Rend le choix du batch visible |
+| Serveurs par rack | 4 serveurs de 8 GPU | Ordre de grandeur courant d'un rack de H100 |
+| Réserve d'eau | 0,07 piscine olympique (175 m³) | Tout envoyer au grand modèle la vide avant la fin ; router sobrement tient |
+| Satisfaction minimale | 70 % pendant 7 jours | Laisse le temps de corriger |
+
+## Ce que les tests garantissent
+
+`tests/jeu.test.ts` rejoue des parties entières :
+
+- un petit modèle consomme plus de 20 fois moins d'énergie que le grand pour le même mail ;
+- le refroidissement à air consomme moins d'eau, et un plus gros batch moins d'énergie par token mais plus de temps ;
+- tout envoyer au grand modèle vide la réserve d'eau, alors qu'un routage sobre tient les 3 mois.
+
+## Limites
+
+- Les impacts de fabrication sont comptés par requête servie (part de la vie du matériel utilisée), comme dans la
+  méthodologie : un rack inutilisé ne coûte rien dans le jeu.
+- Un seul GPU est décrit par les données (H100) : le jeu ne propose pas de matériel « plus efficace ».
+- L'eau compte le refroidissement sur place et la production de l'électricité ; elle ne distingue pas l'eau
+  douce de l'eau de mer, ni les saisons.
