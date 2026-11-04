@@ -5,6 +5,9 @@
  * (src/calcul/), avec les décisions du joueur comme paramètres : taille du batch, refroidissement
  * (PUE, WUE), pays (mix électrique), modèle choisi pour chaque usage.
  *
+ * Le joueur ne répartit pas les machines à la main : chaque jour, le datacenter attribue ses GPU aux modèles
+ * selon le travail à faire (voir `repartirGpu`). S'il n'y en a pas assez, des requêtes restent sans réponse.
+ *
  * Ce qui relève du game design (rythme des requêtes, part de chaque usage, modèle minimum, attente
  * acceptable, réserve d'eau) vient de data/jeu.json, et l'interface le présente comme tel.
  */
@@ -16,8 +19,6 @@ import { PALIERS, type Pack, type Palier, type UsageDuJeu } from './pack.js';
 export const LITRES_PAR_PISCINE = 2_500_000;
 
 export interface Decisions {
-  /** Racks attribués à chaque modèle (un rack = `serveursParRack` serveurs de 8 GPU). */
-  racks: Record<Palier, number>;
   /** Modèle qui répond à chaque usage. */
   routage: Record<string, Palier>;
   /** Requêtes traitées en même temps par un modèle. */
@@ -62,6 +63,10 @@ export interface Journee {
   impactsSobres: Impacts;
   /** Requêtes servies par modèle, pour l'animation des racks. */
   chargeParPalier: Record<Palier, number>;
+  /** GPU attribués à chaque modèle ce jour-là. */
+  gpuParPalier: Record<Palier, number>;
+  /** GPU qu'il aurait fallu ÷ GPU du datacenter (au-delà de 1, le datacenter est saturé). */
+  occupation: number;
 }
 
 export type Fin = 'eau' | 'clients' | 'terminee';
@@ -86,7 +91,7 @@ export function nouvellePartie(pack: Pack, zone: string): Partie {
   const routage = Object.fromEntries(pack.usages.map((u) => [u.id, 'grand' as Palier]));
   return {
     zone,
-    decisions: { racks: { petit: 0, moyen: 2, grand: 6 }, routage, batch: 64, refroidissement: pack.refroidissements[0]!.id },
+    decisions: { routage, batch: pack.constantes.tailleBatch, refroidissement: pack.refroidissements[0]!.id },
     jour: 0,
     satisfaction: 1,
     joursInsatisfaits: 0,
@@ -107,9 +112,26 @@ export function gpuParCopie(pack: Pack, palier: Palier): number {
 
 export const modeleDe = (pack: Pack, palier: Palier) => pack.modeles.find((m) => m.palier === palier)!;
 
-/** Copies du modèle que les racks permettent de faire tourner. */
-export const copies = (pack: Pack, d: Decisions, palier: Palier) =>
-  Math.floor((d.racks[palier] * pack.reglages.serveursParRack * pack.constantes.gpuParServeur) / gpuParCopie(pack, palier));
+/** Tous les GPU du datacenter : emplacements × serveurs par rack × GPU par serveur. */
+export const gpuDuDatacenter = (pack: Pack) =>
+  pack.reglages.emplacementsDeRacks * pack.reglages.serveursParRack * pack.constantes.gpuParServeur;
+
+/**
+ * Attribue les GPU du datacenter aux modèles. Chaque modèle reçoit les copies qu'il lui faut pour servir
+ * sa demande ; s'il n'y a pas assez de GPU, chacun reçoit une part proportionnelle à son besoin.
+ * `besoinS` = secondes de calcul demandées à chaque modèle (une copie traite `batch` requêtes à la fois).
+ */
+export function repartirGpu(pack: Pack, batch: number, besoinS: Record<Palier, number>) {
+  const total = gpuDuDatacenter(pack);
+  const necessaires = Object.fromEntries(PALIERS.map((p) => [p, Math.ceil(besoinS[p] / (batch * 86_400)) * gpuParCopie(pack, p)])) as Record<Palier, number>;
+  const somme = PALIERS.reduce((s, p) => s + necessaires[p], 0);
+  const facteur = somme <= total ? 1 : total / somme;
+  const gpu = Object.fromEntries(PALIERS.map((p) => {
+    const parCopie = gpuParCopie(pack, p);
+    return [p, Math.floor((necessaires[p] * facteur) / parCopie) * parCopie];
+  })) as Record<Palier, number>;
+  return { gpu, occupation: somme / total };
+}
 
 /** Le détail du calcul d'une requête, pour un usage, un modèle et les décisions en cours. */
 export function coutRequete(pack: Pack, zone: string, d: Decisions, palier: Palier, usage: UsageDuJeu): DetailCalcul {
@@ -142,17 +164,18 @@ export function simulerJournee(pack: Pack, partie: Partie): Journee {
   const parPalier = PALIERS.map((palier) => {
     const usages = pack.usages.filter((u) => d.routage[u.id] === palier);
     const couts = usages.map((u) => ({ usage: u, detail: coutRequete(pack, zone, d, palier, u), nombre: demande * u.part }));
-    // Capacité : chaque copie traite `batch` requêtes à la fois, 24 h sur 24.
-    const capaciteS = copies(pack, d, palier) * d.batch * 86_400;
-    const besoinS = couts.reduce((s, c) => s + c.nombre * c.detail.latenceS, 0);
-    const servi = besoinS === 0 ? 0 : Math.min(1, capaciteS / besoinS);
-    return { palier, couts, servi };
+    return { palier, couts, besoinS: couts.reduce((s, c) => s + c.nombre * c.detail.latenceS, 0) };
   });
+  const besoinS = Object.fromEntries(parPalier.map((x) => [x.palier, x.besoinS])) as Record<Palier, number>;
+  const { gpu, occupation } = repartirGpu(pack, d.batch, besoinS);
 
   let servies = 0, bienServies = 0, recettes = 0;
   let impacts = AUCUN_IMPACT, impactsSobres = AUCUN_IMPACT;
   const chargeParPalier = { petit: 0, moyen: 0, grand: 0 } as Record<Palier, number>;
-  for (const { palier, couts, servi } of parPalier) {
+  for (const { palier, couts, besoinS: b } of parPalier) {
+    // Chaque copie traite `batch` requêtes à la fois, 24 h sur 24.
+    const capaciteS = (gpu[palier] / gpuParCopie(pack, palier)) * d.batch * 86_400;
+    const servi = b === 0 ? 0 : Math.min(1, capaciteS / b);
     for (const { usage, detail, nombre } of couts) {
       const n = nombre * servi;
       servies += n;
@@ -160,8 +183,7 @@ export function simulerJournee(pack: Pack, partie: Partie): Journee {
       if (rang(palier) >= rang(usage.palierMinimum) && detail.latenceS <= usage.attenteMaxS) bienServies += n;
       recettes += n * usage.tokens * modeleDe(pack, palier).prixParTokenDollar;
       impacts = ajouter(impacts, impactsDe(detail), n);
-      const palierSobre = PALIERS[Math.max(rang(usage.palierMinimum), 0)]!;
-      impactsSobres = ajouter(impactsSobres, impactsDe(coutRequete(pack, zone, d, palierSobre, usage)), n);
+      impactsSobres = ajouter(impactsSobres, impactsDe(coutRequete(pack, zone, d, usage.palierMinimum, usage)), n);
     }
   }
   return {
@@ -174,6 +196,8 @@ export function simulerJournee(pack: Pack, partie: Partie): Journee {
     impacts,
     impactsSobres,
     chargeParPalier,
+    gpuParPalier: gpu,
+    occupation,
   };
 }
 
@@ -217,12 +241,6 @@ export const nouveauMois = (partie: Partie): Partie => ({
   mois: { impacts: AUCUN_IMPACT, impactsSobres: AUCUN_IMPACT, recettesDollar: 0, servies: 0 },
 });
 
-/** Change une décision ; refuse plus de racks que d'emplacements. */
-export function decider(pack: Pack, partie: Partie, changement: Partial<Decisions>): Partie {
-  const decisions = { ...partie.decisions, ...changement };
-  const racks = PALIERS.reduce((s, p) => s + decisions.racks[p], 0);
-  if (racks > pack.reglages.emplacementsDeRacks || PALIERS.some((p) => decisions.racks[p] < 0)) return partie;
-  return { ...partie, decisions };
-}
-
-export const racksUtilises = (d: Decisions) => PALIERS.reduce((s, p) => s + d.racks[p], 0);
+/** Change une décision. */
+export const decider = (_pack: Pack, partie: Partie, changement: Partial<Decisions>): Partie =>
+  ({ ...partie, decisions: { ...partie.decisions, ...changement } });

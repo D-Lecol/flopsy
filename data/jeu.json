@@ -105,9 +105,9 @@
     128,
     256
   ],
-  "emplacementsDeRacks": 12,
+  "emplacementsDeRacks": 5,
   "reserveEauPiscines": 0.07,
-  "satisfactionMinimale": 0.7,
+  "satisfactionMinimale": 0.85,
   "serveursParRack": 4,
   "serveursParRackNote": "Un rack de GPU H100 contient en général 4 serveurs de 8 GPU (32 GPU)."
 }

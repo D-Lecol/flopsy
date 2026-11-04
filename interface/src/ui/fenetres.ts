@@ -21,6 +21,23 @@ export function accueil(pack: Pack, zone: string): string {
   </div>`;
 }
 
+/** Comment jouer : trois étapes et l'objectif, montrés au début de chaque partie. */
+export function commentJouer(pack: Pack): string {
+  const etape = (n: number, icone: NomIcone, titre: string, texte: string) =>
+    `<div class="etape"><span class="numero">${n}</span>${ICONES[icone]}<b>${esc(titre)}</b><span>${esc(texte)}</span></div>`;
+  return `<div class="carte">
+    <h2>Comment jouer</h2>
+    <div class="etapes">
+      ${etape(1, 'bulle', 'Des questions arrivent', 'Des gens écrivent des mails, discutent, demandent des rapports ou du code. Les questions arrivent par le câble internet.')}
+      ${etape(2, 'rack', 'Tu choisis quelle IA répond', 'À droite. Une grande IA sait tout faire et rapporte plus, mais elle consomme beaucoup d’eau et d’électricité. Une petite IA suffit souvent.')}
+      ${etape(3, 'goutte', 'Tu surveilles les jauges', 'En haut : l’argent, les clients satisfaits, la réserve d’eau. Touche une jauge ou un élément du décor pour voir le calcul.')}
+    </div>
+    <p class="objectif">${ICONES.sourire}<span><b>Objectif :</b> tenir ${pack.reglages.moisParPartie} mois avec au moins ${Math.round(pack.reglages.satisfactionMinimale * 100)} % de clients satisfaits, sans vider la réserve d’eau partagée avec la ville.</span></p>
+    <p class="sous">Le jeu est en pause. Lance le temps avec ▶ quand tu es prêt.</p>
+    <div class="actions"><button class="principal" data-action="compris">C’est parti</button></div>
+  </div>`;
+}
+
 /** Les cases de la facture : une grande icône, un grand chiffre, trois mots. Le détail est au survol. */
 function cases(pack: Pack, i: Impacts): string {
   const eq = (cle: string) => equivalence(pack, i, cle).valeur;

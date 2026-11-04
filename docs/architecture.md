@@ -43,8 +43,8 @@ Conséquences :
 
 - **Les règles du jeu se testent sans navigateur** (`tests/jeu.test.ts`) : on rejoue des parties entières en
   quelques millisecondes.
-- **Le décor est remplaçable** : `Plateau` (scene/plateau.ts) ne reçoit qu'un objet `VueScene` (racks, charge,
-  eau restante, éoliennes…). Une autre scène, ou une version 2D, n'a qu'à afficher la même vue.
+- **Le décor est remplaçable** : `Plateau` (scene/plateau.ts) ne reçoit qu'un objet `VueScene` (racks utilisés, charge,
+  eau restante, débits des flux, éoliennes…). Une autre scène, ou une version 2D, n'a qu'à afficher la même vue.
 - **Sans WebGL, le jeu reste jouable** : `main.ts` continue sans la scène si elle ne peut pas démarrer.
 
 ## Le chemin d'un chiffre

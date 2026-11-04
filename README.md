@@ -1,7 +1,7 @@
 # Flopsy
 
 **Un jeu de gestion pour comprendre ce que coûte l'IA.** Le joueur dirige un datacenter en 3D. Il reçoit des
-requêtes (un mail, une conversation, un rapport, du code) et décide quel modèle y répond, combien de GPU installer,
+questions (un mail, une conversation, un rapport, du code) et décide quelle IA y répond (petite, moyenne ou grande),
 comment refroidir et dans quel pays construire. Chaque réponse vendue rapporte de l'argent, et chaque réponse
 consomme de l'électricité, de l'eau et des métaux. Le décor le montre : la réserve d'eau baisse, la centrale fume,
 un tas de matériel usagé grandit. Chaque mois, une « facture du monde réel » traduit ces impacts en piscines, en

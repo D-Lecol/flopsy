@@ -1,7 +1,7 @@
 /**
  * Les infobulles : le calcul d'une valeur, avec les vraies valeurs de la partie.
- * Survol = aperçu ; clic = la bulle reste ouverte. Dans la bulle, un clic sur une valeur met en évidence
- * l'élément du décor concerné et affiche sa source en une ligne.
+ * Elles ne s'ouvrent qu'au clic (jamais au survol), et se ferment avec ✕, Échap ou un clic ailleurs.
+ * Dans la bulle, un clic sur une valeur met en évidence l'élément du décor concerné et affiche sa source.
  */
 import type { ValeurSourcee } from '../../../src/services/provenance.js';
 import { date, esc, lien, nombre } from '../format.js';
@@ -9,8 +9,6 @@ import type { Cible, Explication, Valeur } from './calculs.js';
 import { ICONES } from './icones.js';
 
 const bulle = () => document.getElementById('infobulle')!;
-let minuteur: ReturnType<typeof setTimeout> | undefined;
-let epinglee = false;
 
 /** Une valeur sourcée seule (pays, refroidissement, équivalence…) : la valeur et sa source, sans plus. */
 export function contenuSource(p: ValeurSourcee, titre = p.libelle): string {
@@ -43,13 +41,10 @@ export function contenuExplication(e: Explication): string {
 }
 
 /** Affiche la bulle près du rectangle `r` : dessous, sinon dessus, sinon à côté. Elle ne le recouvre jamais. */
-export function montrer(contenu: string, r: { left: number; right: number; top: number; bottom: number }, epingler = false): void {
-  clearTimeout(minuteur);
-  epinglee = epingler;
+export function montrer(contenu: string, r: { left: number; right: number; top: number; bottom: number }): void {
   const b = bulle();
-  b.innerHTML = contenu;
+  b.innerHTML = `<button class="fermer" data-fermer aria-label="Fermer">✕</button>${contenu}`;
   b.hidden = false;
-  b.classList.toggle('epinglee', epingler);
   const l = b.offsetWidth, h = b.offsetHeight, W = window.innerWidth, H = window.innerHeight;
   let x = Math.min(Math.max(8, r.left), W - l - 8);
   let y: number;
@@ -63,11 +58,10 @@ export function montrer(contenu: string, r: { left: number; right: number; top: 
   b.style.top = `${y}px`;
 }
 
-export const cacher = () => { epinglee = false; bulle().hidden = true; };
-const cacherBientot = () => { if (!epinglee) minuteur = setTimeout(() => { bulle().hidden = true; }, 250); };
+export const cacher = () => { bulle().hidden = true; };
 
 /**
- * Branche les infobulles sur tout élément portant `data-info`.
+ * Branche les infobulles sur tout élément portant `data-info` (un clic l'ouvre, un second la ferme).
  * `contenu(cle)` donne son HTML ; `surligner(cible)` met en évidence un élément du décor ;
  * `source(ref)` donne la provenance d'une valeur.
  */
@@ -76,39 +70,34 @@ export function brancherInfobulles(o: {
   surligner: (cible: Cible) => void;
   source: (ref: string) => ValeurSourcee | undefined;
 }): void {
-  const ouvrir = (cible: Element | null, epingler: boolean) => {
-    const el = cible?.closest<HTMLElement>('[data-info]');
-    const html = el && o.contenu(el.dataset.info!);
-    if (!el || !html) return false;
-    montrer(html, el.getBoundingClientRect(), epingler);
-    return true;
-  };
-  document.addEventListener('mouseover', (e) => { if (!epinglee) ouvrir(e.target as Element, false); });
-  document.addEventListener('mouseout', (e) => { if ((e.target as Element).closest?.('[data-info]')) cacherBientot(); });
-  document.addEventListener('focusin', (e) => { if (!epinglee) ouvrir(e.target as Element, false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cacher(); });
-  // Un clic épingle la bulle ; un clic ailleurs la ferme.
+  let ouverte: string | null = null;
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { cacher(); ouverte = null; } });
   document.addEventListener('click', (e) => {
     const t = e.target as Element;
+    if (t.closest('[data-fermer]')) { cacher(); ouverte = null; return; }
     if (t.closest('#infobulle')) return;
-    if (t.closest('[data-info]') && !t.closest('[data-action]')) { ouvrir(t, true); return; }
-    if (epinglee && !t.closest('#scene')) cacher();
+    const el = t.closest<HTMLElement>('[data-info]');
+    if (el && !t.closest('#scene canvas')) {
+      const cle = el.dataset.info!;
+      if (ouverte === cle && !bulle().hidden) { cacher(); ouverte = null; return; }
+      const html = o.contenu(cle);
+      if (html) { montrer(html, el.getBoundingClientRect()); ouverte = cle; }
+      return;
+    }
+    // Un clic dans la scène est traité par main.ts (il peut ouvrir une autre bulle) ; ailleurs, on ferme.
+    if (!t.closest('#scene')) { cacher(); ouverte = null; }
   });
-  bulle().addEventListener('mouseenter', () => clearTimeout(minuteur));
-  bulle().addEventListener('mouseleave', cacherBientot);
   bulle().addEventListener('click', (e) => {
     const p = (e.target as Element).closest<HTMLElement>('.pastille-valeur');
     if (!p) return;
-    epinglee = true;
-    bulle().classList.add('epinglee');
     bulle().querySelectorAll('.pastille-valeur.choisie').forEach((x) => x.classList.remove('choisie'));
     p.classList.add('choisie');
     if (p.dataset.cible) o.surligner(p.dataset.cible as Cible);
-    const zone = bulle().querySelector('.source-choisie');
     const ref = p.dataset.ref;
     const detail = !ref ? '<div class="src meta">Calculé par le moteur à partir des autres valeurs.</div>'
       : ref.startsWith('jeu.') ? '<div class="src meta">Choix de jeu : pas une donnée sourcée.</div>'
         : ligneSource(o.source(ref));
+    const zone = bulle().querySelector('.source-choisie');
     if (zone) zone.innerHTML = `<b>${esc(p.querySelector('small')?.textContent ?? '')}</b>${detail}`;
   });
 }

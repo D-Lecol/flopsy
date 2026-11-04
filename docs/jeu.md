@@ -9,13 +9,19 @@ Le but : garder ses clients satisfaits sans vider la réserve d'eau partagée av
 ## Une partie
 
 1. **Choisir le pays** où construire. Il fixe le mix électrique : CO₂, eau, métaux et énergie primaire d'un kWh.
-2. **Piloter** : racks, modèle pour chaque usage, requêtes traitées en même temps, refroidissement. Les décisions
-   s'appliquent dès le jour suivant.
+2. **Piloter** : choisir quelle IA (petite, moyenne, grande) répond à chaque type de question, et comment refroidir
+   les machines. Les réglages experts (taille des paquets de questions) sont repliés. Les décisions s'appliquent dès
+   le jour suivant.
 3. **Chaque jour**, la demande grandit. Chaque usage part vers le modèle choisi, dans la limite de sa capacité.
 4. **Chaque mois**, la facture du monde réel traduit le mois en équivalences et montre le « fantôme sobre » :
    les mêmes requêtes servies chacune par le plus petit modèle suffisant.
-5. **Fin** : la réserve d'eau est vide, les clients partent (satisfaction sous 70 % pendant 7 jours), ou les
+5. **Fin** : la réserve d'eau est vide, les clients partent (satisfaction sous 85 % pendant 7 jours), ou les
    3 mois sont tenus.
+
+Le joueur ne répartit pas les machines : chaque jour, le datacenter attribue ses GPU aux IA selon le travail à faire
+(`repartirGpu`). La jauge « Tes machines » montre la place occupée ; au-delà de 100 %, des questions restent sans
+réponse. Des messages préviennent quand les machines sont pleines, quand des clients sont déçus et quand la réserve
+d'eau baisse.
 
 ## Lire les chiffres
 
@@ -34,11 +40,21 @@ Chaque bouton correspond à un paramètre du moteur de calcul.
 
 | Décision | Effet calculé | Le dilemme |
 |---|---|---|
-| Racks par modèle (12 emplacements) | Copies de chaque modèle = GPU des racks ÷ GPU nécessaires (mémoire ÷ 80 Go) | Un gros modèle occupe un rack entier par copie |
-| Modèle pour chaque usage | Énergie, eau, CO₂ et métaux de chaque requête ; prix de vente | Le grand modèle rapporte plus et consomme beaucoup plus |
-| Requêtes traitées en même temps | Énergie par token (baisse) et durée de réponse (hausse) | Économiser de l'énergie ou répondre vite |
-| Refroidissement | PUE (électricité en plus) et WUE (eau sur place) | Moins d'électricité ou moins d'eau |
-| Pays | Mix électrique | Peu de CO₂ ne veut pas dire peu d'eau |
+| Quelle IA répond à chaque type de question | Énergie, eau, CO₂ et métaux de chaque question ; prix de vente ; GPU occupés | La grande IA rapporte plus et consomme beaucoup plus ; trop petite, le client est déçu |
+| Refroidissement (eau, mixte, air) | PUE (électricité en plus) et WUE (eau sur place) | Moins d'électricité ou moins d'eau |
+| Pays (au début) | Mix électrique | Peu de CO₂ ne veut pas dire peu d'eau |
+| Paquets de questions (réglage replié) | Énergie par token (baisse) et durée de réponse (hausse) | Économiser de l'énergie ou répondre vite |
+
+Chaque choix d'IA affiche son coût avant le clic : les gouttes d'eau pour une question et l'argent pour
+1 000 questions, calculés par le moteur avec les réglages en cours.
+
+## La carte
+
+La carte est fixe. Chaque élément porte une étiquette cliquable qui ouvre son calcul : serveurs, câble internet,
+réserve d'eau, tour de refroidissement, centrale électrique, ville voisine, matériel usagé, éoliennes. Des flux
+animés montrent ce qui circule : les questions qui arrivent (bleu) et les réponses qui repartent (vert) par le câble,
+l'électricité qui arrive de la centrale (jaune), l'eau qui va de la réserve aux serveurs puis à la tour (bleu).
+Leur débit suit la partie.
 
 ## Ce qui est donnée, ce qui est choix de jeu
 
@@ -54,9 +70,9 @@ les PUE et WUE, les équivalences.
 | Part de chaque usage | mail 45 %, conversation 37 %, rapport 17 %, code 1 % | Les usages courts dominent ; le code (100 000 tokens) écraserait tout le reste au-delà |
 | Modèle minimum par usage | petit pour mail et conversation, moyen pour rapport et code | Le cœur de la leçon : le plus gros modèle n'est pas toujours nécessaire |
 | Attente acceptable | 30 s (mail, conversation), 10 min (rapport), 2 h (code) | Rend le choix du batch visible |
-| Serveurs par rack | 4 serveurs de 8 GPU | Ordre de grandeur courant d'un rack de H100 |
+| Taille du datacenter | 5 racks de 4 serveurs de 8 GPU (160 GPU) | La grande IA le remplit en fin de partie, la petite presque jamais |
 | Réserve d'eau | 0,07 piscine olympique (175 m³) | Tout envoyer au grand modèle la vide avant la fin ; router sobrement tient |
-| Satisfaction minimale | 70 % pendant 7 jours | Laisse le temps de corriger |
+| Satisfaction minimale | 85 % pendant 7 jours | Tout confier à la petite IA déçoit trop de clients |
 
 ## Ce que les tests garantissent
 
@@ -64,12 +80,14 @@ les PUE et WUE, les équivalences.
 
 - un petit modèle consomme plus de 20 fois moins d'énergie que le grand pour le même mail ;
 - le refroidissement à air consomme moins d'eau, et un plus gros batch moins d'énergie par token mais plus de temps ;
-- tout envoyer au grand modèle vide la réserve d'eau, alors qu'un routage sobre tient les 3 mois.
+- tout envoyer au grand modèle vide la réserve d'eau, alors qu'un routage sobre tient les 3 mois ;
+- tout envoyer au petit modèle fait partir les clients ;
+- le datacenter partage ses GPU quand il est plein.
 
 ## Limites
 
 - Les impacts de fabrication sont comptés par requête servie (part de la vie du matériel utilisée), comme dans la
-  méthodologie : un rack inutilisé ne coûte rien dans le jeu.
+  méthodologie : un rack éteint ne coûte rien dans le jeu.
 - Un seul GPU est décrit par les données (H100) : le jeu ne propose pas de matériel « plus efficace ».
 - L'eau compte le refroidissement sur place et la production de l'électricité ; elle ne distingue pas l'eau
   douce de l'eau de mer, ni les saisons.

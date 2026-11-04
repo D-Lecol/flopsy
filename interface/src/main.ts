@@ -5,11 +5,11 @@
 import './style.css';
 import type { Pack, Palier } from '../../src/jeu/pack.js';
 import {
-  avancer, coutRequete, decider, finDeMois, LITRES_PAR_PISCINE, nouveauMois, nouvellePartie, type Partie,
+  avancer, coutRequete, decider, finDeMois, LITRES_PAR_PISCINE, nouveauMois, nouvellePartie, simulerJournee, type Partie,
 } from '../../src/jeu/index.js';
 import { Plateau } from './scene/plateau.js';
 import { contexte, explication, type Cible } from './ui/calculs.js';
-import { accueil, facture, fin, sources } from './ui/fenetres.js';
+import { accueil, commentJouer, facture, fin, sources } from './ui/fenetres.js';
 import { brancherInfobulles, contenuExplication, contenuSource, montrer } from './ui/infobulle.js';
 import { jauges, pilotage, requete, temps, VITESSES } from './ui/panneaux.js';
 
@@ -31,7 +31,7 @@ async function demarrer() {
     $('scene').innerHTML = '<p class="sans-3d">La vue 3D n’est pas disponible sur cet appareil : le jeu continue avec les panneaux.</p>';
   }
 
-  type Fenetre = 'accueil' | 'facture' | 'fin' | 'sources' | null;
+  type Fenetre = 'accueil' | 'aide' | 'facture' | 'fin' | 'sources' | null;
   let zone = pack.pays[0]!.zone;
   let partie: Partie = nouvellePartie(pack, zone);
   let indexVitesse = VITESSES.indexOf(1);
@@ -39,6 +39,9 @@ async function demarrer() {
   /** Avancée dans la journée en cours, de 0 à 1. */
   let fraction = 0;
   let maxEauParJour = 1;
+  let maxEnergieParJour = 1;
+  /** Les messages déjà montrés pendant la partie (chacun une seule fois). */
+  let dejaDit = new Set<string>();
   let fenetreOuverte: Fenetre = 'accueil';
   let retourSources: Fenetre = null;
 
@@ -62,7 +65,7 @@ async function demarrer() {
     const cle = plateau?.elementSous(e.clientX, e.clientY);
     const html = cle && contenu(cle);
     if (!cle || !html) return;
-    montrer(html, { left: e.clientX, right: e.clientX, top: e.clientY, bottom: e.clientY }, true);
+    montrer(html, { left: e.clientX, right: e.clientX, top: e.clientY, bottom: e.clientY });
     const cible = CIBLE_DE_LA_SCENE[cle] ?? (cle === 'scene.racks' ? (`racks-${partie.decisions.routage[usageCourant().id]}` as Cible) : null);
     if (cible) plateau?.surligner(cible);
   });
@@ -72,7 +75,7 @@ async function demarrer() {
     fenetreOuverte = quoi;
     const f = $('fenetre');
     f.hidden = quoi === null;
-    f.innerHTML = quoi === 'accueil' ? accueil(pack, zone) : quoi === 'facture' ? facture(pack, partie) : quoi === 'fin' ? fin(pack, partie) : quoi === 'sources' ? sources(pack) : '';
+    f.innerHTML = quoi === 'accueil' ? accueil(pack, zone) : quoi === 'aide' ? commentJouer(pack) : quoi === 'facture' ? facture(pack, partie) : quoi === 'fin' ? fin(pack, partie) : quoi === 'sources' ? sources(pack) : '';
     (f.querySelector('.principal') as HTMLElement | null)?.focus();
   };
 
@@ -87,19 +90,27 @@ async function demarrer() {
     $('pilotage').innerHTML = pilotage(pack, partie);
     afficherTemps();
     afficherRequete();
-    const j = partie.derniereJournee;
+    // Avant le premier jour, on montre la journée qui s'annonce avec les choix en cours.
+    const j = partie.derniereJournee ?? simulerJournee(pack, partie);
     const charge = { petit: 0, moyen: 0, grand: 0 } as Record<Palier, number>;
-    if (j) for (const p of ['petit', 'moyen', 'grand'] as Palier[]) charge[p] = j.chargeParPalier[p] / Math.max(1, j.servies);
-    if (j) maxEauParJour = Math.max(maxEauParJour, j.impacts.eauL);
+    const racks = { petit: 0, moyen: 0, grand: 0 } as Record<Palier, number>;
+    const gpuParRack = pack.reglages.serveursParRack * pack.constantes.gpuParServeur;
+    for (const p of ['petit', 'moyen', 'grand'] as Palier[]) {
+      charge[p] = j.chargeParPalier[p] / Math.max(1, j.servies);
+      racks[p] = Math.ceil(j.gpuParPalier[p] / gpuParRack);
+    }
+    maxEauParJour = Math.max(maxEauParJour, j.impacts.eauL);
+    maxEnergieParJour = Math.max(maxEnergieParJour, j.impacts.energieKwh);
     plateau?.afficher({
-      racks: partie.decisions.racks,
+      racks,
       charge,
       emplacements: pack.reglages.emplacementsDeRacks,
       eauRestante: Math.max(0, 1 - partie.total.eauL / (pack.reglages.reserveEauPiscines * LITRES_PAR_PISCINE)),
-      intensiteEau: j ? j.impacts.eauL / maxEauParJour : 0.2,
-      eoliennes: j ? (j.impacts.energieKwh * 365) / 4_200_000 : 0,
+      intensiteEau: j.impacts.eauL / maxEauParJour,
+      intensiteEnergie: j.impacts.energieKwh / maxEnergieParJour,
+      eoliennes: partie.derniereJournee ? (j.impacts.energieKwh * 365) / 4_200_000 : 0,
       gwpParKwh: pack.pays.find((p) => p.zone === partie.zone)!.mix.parKwh.gwp,
-      activite: j ? Math.min(1, j.servies / Math.max(1, j.demande)) : 0,
+      activite: Math.min(1, j.servies / Math.max(1, j.demande)),
       metauxIphone: partie.total.adpeKgSb / 0.002,
       refroidissement: partie.decisions.refroidissement,
       restrictionsEau: partie.total.eauL > 0.85 * pack.reglages.reserveEauPiscines * LITRES_PAR_PISCINE,
@@ -113,17 +124,14 @@ async function demarrer() {
     const a = b.dataset;
     switch (a.action) {
       case 'pays': zone = a.zone!; ouvrir('accueil'); return;
-      case 'commencer': partie = nouvellePartie(pack, zone); fraction = 0; enPause = true; ouvrir(null); break;
+      case 'commencer': partie = nouvellePartie(pack, zone); fraction = 0; enPause = true; dejaDit = new Set(); ouvrir('aide'); break;
+      case 'compris': ouvrir(null); break;
+      case 'aide': ouvrir('aide'); return;
       case 'rejouer': ouvrir('accueil'); enPause = true; break;
       case 'continuer': partie = nouveauMois(partie); enPause = false; ouvrir(null); break;
       case 'sources': retourSources = fenetreOuverte; ouvrir('sources'); return;
       case 'fermer': ouvrir(retourSources); retourSources = null; return;
       case 'lecture': enPause = !enPause; break;
-      case 'rack': {
-        const palier = a.palier as Palier;
-        partie = decider(pack, partie, { racks: { ...partie.decisions.racks, [palier]: partie.decisions.racks[palier] + Number(a.delta) } });
-        break;
-      }
       case 'routage': partie = decider(pack, partie, { routage: { ...partie.decisions.routage, [a.usage!]: a.palier as Palier } }); break;
       case 'batch': partie = decider(pack, partie, { batch: Number(a.batch) }); break;
       case 'froid': partie = decider(pack, partie, { refroidissement: a.froid! }); break;
@@ -147,6 +155,26 @@ async function demarrer() {
     }
   });
 
+  // — Les messages : ce qui ne va pas, dit simplement, une fois par partie ———————————————
+  const dire = (cle: string, texte: string, gravite: 'info' | 'alerte' = 'alerte') => {
+    if (dejaDit.has(cle)) return;
+    dejaDit.add(cle);
+    const m = document.createElement('div');
+    m.className = `message ${gravite}`;
+    m.textContent = texte;
+    $('messages').appendChild(m);
+    setTimeout(() => m.remove(), 7000);
+  };
+  const surveiller = () => {
+    const j = partie.derniereJournee;
+    if (!j) return;
+    const reste = 1 - partie.total.eauL / (pack.reglages.reserveEauPiscines * LITRES_PAR_PISCINE);
+    if (j.occupation > 1) dire('plein', 'Tes machines sont pleines : des questions restent sans réponse. Une petite IA prend beaucoup moins de place.');
+    if (j.qualite < pack.reglages.satisfactionMinimale) dire('qualite', 'Des clients sont déçus : certaines questions sont trop difficiles pour l’IA choisie, ou restent sans réponse.');
+    if (reste < 0.5) dire('eau50', 'La moitié de la réserve d’eau est déjà utilisée.');
+    if (reste < 0.2) dire('eau20', 'Attention : il ne reste que 20 % de la réserve d’eau !');
+  };
+
   // — Le temps : l'horloge avance en continu, la simulation jour par jour —————————————
   let avant = performance.now();
   let derniereTranche = tranche();
@@ -160,6 +188,7 @@ async function demarrer() {
         fraction = 0;
         partie = avancer(pack, partie);
         rafraichir();
+        surveiller();
         if (partie.fin) { enPause = true; ouvrir('fin'); }
         else if (finDeMois(pack, partie)) { enPause = true; ouvrir('facture'); }
       }

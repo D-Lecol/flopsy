@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  avancer, copies, coutRequete, decider, equivalence, finDeMois, gpuParCopie, LITRES_PAR_PISCINE,
-  nouvellePartie, racksUtilises, simulerJournee, type Pack, type Partie,
+  avancer, coutRequete, decider, equivalence, finDeMois, gpuDuDatacenter, gpuParCopie, LITRES_PAR_PISCINE,
+  nouvellePartie, repartirGpu, simulerJournee, type Pack, type Partie,
 } from '../src/jeu/index.js';
 
 // Le pack est produit par `npm run jeu:pack` à partir des données sourcées.
@@ -18,8 +18,15 @@ const jouerJusquaLaFin = (p: Partie) => { while (!p.fin) p = avancer(pack, p); r
 describe('moteur du jeu', () => {
   it('le nombre de GPU par modèle vient du moteur de calcul (mémoire ÷ 80 Go)', () => {
     expect([gpuParCopie(pack, 'petit'), gpuParCopie(pack, 'moyen'), gpuParCopie(pack, 'grand')]).toEqual([1, 8, 32]);
-    const p = nouvellePartie(pack, 'USA');
-    expect(copies(pack, { ...p.decisions, racks: { petit: 1, moyen: 1, grand: 1 } }, 'grand')).toBe(1);
+  });
+
+  it('le datacenter répartit ses GPU selon le besoin, et partage quand il est plein', () => {
+    const jour = 86_400 * 64;
+    const assez = repartirGpu(pack, 64, { petit: jour * 3, moyen: jour, grand: 0 });
+    expect(assez.gpu).toEqual({ petit: 3, moyen: 8, grand: 0 });
+    const tropPlein = repartirGpu(pack, 64, { petit: 0, moyen: 0, grand: jour * 100 });
+    expect(tropPlein.occupation).toBeGreaterThan(1);
+    expect(tropPlein.gpu.grand).toBeLessThanOrEqual(gpuDuDatacenter(pack));
   });
 
   it('un petit modèle coûte bien moins cher que le grand pour le même mail', () => {
@@ -42,23 +49,17 @@ describe('moteur du jeu', () => {
     expect(gros.latenceS).toBeGreaterThan(evaporatif.latenceS);
   });
 
-  it('refuse plus de racks que d’emplacements', () => {
-    const p = nouvellePartie(pack, 'USA');
-    expect(decider(pack, p, { racks: { petit: 10, moyen: 10, grand: 10 } })).toBe(p);
-    expect(racksUtilises(decider(pack, p, { racks: { petit: 4, moyen: 4, grand: 4 } }).decisions)).toBe(12);
-  });
-
-  it('sans rack pour un modèle, ses requêtes sont refusées', () => {
-    const p = decider(pack, nouvellePartie(pack, 'USA'), { racks: { petit: 0, moyen: 0, grand: 0 } });
-    const j = simulerJournee(pack, p);
-    expect(j.servies).toBe(0);
-    expect(j.qualite).toBe(0);
+  it('tout envoyer au petit modèle déçoit les clients (rapports et code mal servis)', () => {
+    const toutPetit = Object.fromEntries(pack.usages.map((u) => [u.id, 'petit' as const]));
+    const j = simulerJournee(pack, decider(pack, nouvellePartie(pack, 'USA'), { routage: toutPetit }));
+    expect(j.qualite).toBeLessThan(pack.reglages.satisfactionMinimale);
+    expect(jouerJusquaLaFin(decider(pack, nouvellePartie(pack, 'USA'), { routage: toutPetit })).fin).toBe('clients');
   });
 
   it('tout envoyer au grand modèle épuise la réserve d’eau ; router sobrement tient la partie', () => {
     const gourmand = jouerJusquaLaFin(nouvellePartie(pack, 'USA'));
     expect(gourmand.fin).toBe('eau');
-    const sobre = jouerJusquaLaFin(decider(pack, nouvellePartie(pack, 'USA'), { racks: { petit: 2, moyen: 6, grand: 4 }, routage: SOBRE }));
+    const sobre = jouerJusquaLaFin(decider(pack, nouvellePartie(pack, 'USA'), { routage: SOBRE }));
     expect(sobre.fin).toBe('terminee');
     expect(sobre.total.eauL).toBeLessThan(pack.reglages.reserveEauPiscines * LITRES_PAR_PISCINE);
     expect(sobre.recettesDollar).toBeLessThan(gourmand.recettesDollar * 2);

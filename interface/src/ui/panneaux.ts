@@ -3,11 +3,10 @@
  * Les actions passent par des attributs `data-action` (voir main.ts), les infobulles par `data-info`.
  */
 import { PALIERS, type Pack, type Palier } from '../../../src/jeu/pack.js';
-import { copies, equivalence, gpuParCopie, LITRES_PAR_PISCINE, modeleDe, racksUtilises, type Partie } from '../../../src/jeu/index.js';
+import { coutRequete, equivalence, gpuParCopie, LITRES_PAR_PISCINE, modeleDe, type Partie } from '../../../src/jeu/index.js';
 import { dollars, entier, esc, nombre, pourcent } from '../format.js';
 import { ICONES, type NomIcone } from './icones.js';
 
-export const NOMS_PALIERS: Record<Palier, string> = { petit: 'Petit', moyen: 'Moyen', grand: 'Grand' };
 
 const jauge = (info: string, icone: NomIcone, nom: string, couleur: string, valeur: string, equiv: string, barre?: number) =>
   `<button class="jauge" style="--c: var(${couleur})" data-info="${info}">
@@ -31,47 +30,59 @@ export function jauges(pack: Pack, p: Partie): string {
     ${jauge('jauge.metaux', 'metal', 'Métaux', '--metaux', `${nombre(p.total.adpeKgSb * 1000)} g`, petite('telephone', `${nombre(eq('IPHONE'))} iPhone`))}`;
 }
 
+export const NOMS_IA: Record<Palier, string> = { petit: 'Petite IA', moyen: 'IA moyenne', grand: 'Grande IA' };
+const DIFFICULTE: Record<Palier, string> = { petit: 'facile', moyen: 'difficile', grand: 'très difficile' };
+const ICONE_USAGE: Record<string, NomIcone> = {
+  'write-an-email': 'courrier', 'small-conversation-with-a-chatbot': 'bulle',
+  'write-a-5-page-report': 'document', 'assist-application-development': 'code',
+};
+
+/** Le panneau de pilotage : une décision principale (quelle IA répond), l'état des machines, le refroidissement. */
 export function pilotage(pack: Pack, p: Partie): string {
   const d = p.decisions;
-  const libres = pack.reglages.emplacementsDeRacks - racksUtilises(d);
-  const racks = PALIERS.map((palier) => {
-    const m = modeleDe(pack, palier);
-    return `<div class="ligne-rack" style="--p: var(--${palier})">
-      <span class="pastille"></span>
-      <div><div class="nom" data-info="modele.${palier}">${esc(m.libelle)}</div>
-        <div class="detail">${gpuParCopie(pack, palier)} GPU par copie · ${copies(pack, d, palier)} copie(s) · ${nombre(m.prixParTokenDollar * 1e6, 2)} $ / M tokens</div></div>
-      <div class="compteur">
-        <button data-action="rack" data-palier="${palier}" data-delta="-1" aria-label="Retirer un rack ${m.libelle}" ${d.racks[palier] === 0 ? 'disabled' : ''}>−</button>
-        <span>${d.racks[palier]}</span>
-        <button data-action="rack" data-palier="${palier}" data-delta="1" aria-label="Ajouter un rack ${m.libelle}" ${libres === 0 ? 'disabled' : ''}>+</button>
-      </div></div>`;
+  const usages = pack.usages.map((u) => {
+    const choix = PALIERS.map((palier) => {
+      const trop = PALIERS.indexOf(palier) < PALIERS.indexOf(u.palierMinimum);
+      const c = coutRequete(pack, p.zone, d, palier, u);
+      const gouttes = c.eauL / 0.00005;
+      const gain = u.tokens * modeleDe(pack, palier).prixParTokenDollar * 1000;
+      return `<button class="choix-ia" style="--p: var(--${palier})" data-action="routage" data-usage="${u.id}" data-palier="${palier}" aria-pressed="${d.routage[u.id] === palier}">
+        <span class="nom-ia">${NOMS_IA[palier]}</span>
+        <span class="cout" style="color: var(--eau)">${ICONES.goutte}${nombre(gouttes, 2)}</span>
+        <span class="cout" style="color: var(--argent)">${ICONES.argent}${nombre(gain, 2)} $</span>
+        ${trop ? '<span class="trop">trop petite : client déçu</span>' : ''}</button>`;
+    }).join('');
+    return `<div class="usage"><div class="titre">${ICONES[ICONE_USAGE[u.id] ?? 'bulle']}<b>${esc(u.libelle)}</b>
+        <em>${pourcent(u.part)} des questions · ${DIFFICULTE[u.palierMinimum]}</em></div><div class="choix">${choix}</div></div>`;
   }).join('');
 
-  const usages = pack.usages.map((u) => {
-    const boutons = PALIERS.map((palier) => {
-      const insuffisant = PALIERS.indexOf(palier) < PALIERS.indexOf(u.palierMinimum);
-      return `<button style="--p: var(--${palier})" data-action="routage" data-usage="${u.id}" data-palier="${palier}" aria-pressed="${d.routage[u.id] === palier}" class="${insuffisant ? 'insuffisant' : ''}" ${insuffisant ? 'title="Trop petit : les clients ne seront pas satisfaits"' : ''}>${NOMS_PALIERS[palier]}</button>`;
-    }).join('');
-    return `<div class="usage"><div class="titre"><span data-info="usage.${u.id}">${esc(u.libelle)}</span><em>${entier(u.tokens)} tokens · ${pourcent(u.part)}</em></div><div class="segments">${boutons}</div></div>`;
-  }).join('');
+  const j = p.derniereJournee;
+  const occ = j?.occupation ?? 0;
+  const etat = occ > 1 ? `<b class="alerte">Plein !</b> ${pourcent(1 - (j!.servies / j!.demande))} des questions restent sans réponse.`
+    : occ > 0.8 ? '<b class="attention">Presque plein.</b> Si la demande grandit encore, des clients attendront.'
+      : 'Assez de place pour répondre à tout le monde.';
+
+  const froids = pack.refroidissements.map((f, i) =>
+    `<button data-action="froid" data-froid="${f.id}" aria-pressed="${d.refroidissement === f.id}">
+       <b>${esc(['Avec de l’eau', 'Mixte', 'Avec de l’air'][i] ?? f.nom)}</b>
+       <span class="chiffres"><span style="color: var(--eau)">${ICONES.goutte}${nombre(f.wueLParKwh)} L / kWh</span> <span style="color: var(--energie)">${ICONES.eclair}+${Math.round((f.pue - 1) * 100)} %</span></span></button>`).join('');
 
   const batchs = pack.reglages.batchs.map((b) =>
     `<button data-action="batch" data-batch="${b}" aria-pressed="${d.batch === b}">${b}</button>`).join('');
 
-  const froids = pack.refroidissements.map((f) =>
-    `<button data-action="froid" data-froid="${f.id}" aria-pressed="${d.refroidissement === f.id}" data-info="refroidissement.${f.id}">
-       <b>${esc(f.nom)}</b><span class="chiffres">PUE ${nombre(f.pue)} · ${nombre(f.wueLParKwh)} L d’eau / kWh</span></button>`).join('');
-
   return `
-    <section><h2>Racks de GPU <span>${racksUtilises(d)} / ${pack.reglages.emplacementsDeRacks} emplacements</span></h2>
-      <p class="aide">Un rack = ${pack.reglages.serveursParRack} serveurs de ${pack.constantes.gpuParServeur} GPU H100. Plus le modèle est gros, plus il faut de GPU pour le charger.</p>${racks}</section>
-    <section><h2>Qui répond à quoi ?</h2>
-      <p class="aide">En rouge : modèle trop petit pour bien répondre. Un gros modèle rapporte plus… et consomme plus.</p>${usages}</section>
-    <section><h2 data-info="tailleBatch">Requêtes traitées en même temps</h2>
-      <p class="aide">Grouper les requêtes économise de l’énergie par token, mais chaque réponse arrive plus lentement.</p>
-      <div class="segments cinq">${batchs}</div></section>
-    <section><h2>Refroidissement</h2><div class="froid">${froids}</div></section>
-    <p class="regle">Les impacts viennent du moteur de calcul et de sources publiques (survolez une valeur). Le rythme des requêtes, la part de chaque usage et le modèle minimum sont des choix de jeu.</p>`;
+    <section><h2>Quelle IA répond ?</h2>
+      <p class="aide">Une grande IA sait tout faire, rapporte plus… et consomme bien plus. Une petite IA suffit pour les questions faciles. Sous chaque choix : l’eau pour une question ${ICONES.goutte} et l’argent pour 1 000 questions ${ICONES.argent}.</p>
+      ${usages}</section>
+    <section><h2>Tes machines <span>${pourcent(Math.min(occ, 1))} occupées</span></h2>
+      <div class="barre-machines ${occ > 1 ? 'pleine' : occ > 0.8 ? 'presque' : ''}"><i style="width:${Math.round(Math.min(occ, 1) * 100)}%"></i></div>
+      <p class="aide">${etat} Une grande IA occupe ${gpuParCopie(pack, 'grand')} puces (GPU) par copie, une petite IA une seule.</p></section>
+    <section><h2>Refroidir les machines</h2>
+      <p class="aide">Les puces chauffent. On les refroidit avec de l’eau (qui s’évapore) ou avec de l’air (qui demande plus d’électricité).</p>
+      <div class="froid">${froids}</div></section>
+    <details class="expert"><summary>Pour aller plus loin : traiter les questions par paquets</summary>
+      <p class="aide">Une IA peut répondre à plusieurs questions en même temps. Plus le paquet est gros, moins elle consomme par question, mais plus chaque réponse est lente.</p>
+      <div class="segments cinq">${batchs}</div></details>`;
 }
 
 /** Une requête servie à l'instant : ce qu'elle a coûté, en choses qu'on connaît. Un clic ouvre son calcul. */
@@ -85,7 +96,7 @@ export function requete(pack: Pack, p: Partie, usageId: string, detail: { energi
   const bouton = (info: string, couleur: string, icone: NomIcone, valeur: string, texte: string) =>
     `<button style="--c: var(${couleur})" data-info="${info}">${ICONES[icone]}<b>${valeur}</b> ${texte}</button>`;
   return `<div class="etiquette">Une requête servie à l’instant</div>
-    <p>« ${esc(u.libelle)} », servie par <span style="color: var(--${palier})">${esc(m.libelle)}</span></p>
+    <p>« ${esc(u.libelle)} », servie par la <span style="color: var(--${palier})">${NOMS_IA[palier].toLowerCase()}</span> <small>(${esc(m.libelle)})</small></p>
     <div class="chiffres">
       ${bouton('requete.eau', '--eau', 'goutte', nombre(gouttes), 'gouttes')}
       ${bouton('requete.energie', '--energie', 'eclair', nombre(detail.energieKwh * 1000), 'Wh')}
@@ -107,6 +118,7 @@ export function temps(pack: Pack, p: Partie, indexVitesse: number, enPause: bool
     <label class="vitesse">Vitesse ×${v.toLocaleString('fr-FR')} · 1 jour = ${nombre(secondes, 2)} s
       <input id="vitesse" type="range" min="0" max="${VITESSES.length - 1}" step="1" value="${indexVitesse}" data-action="vitesse"></label>
     <span class="horloge"><span class="heure" id="heure">${heure}</span><span class="jour">Mois ${mois} · jour ${jour}</span></span>
+    <button class="lien-sources" data-action="aide">Comment jouer</button>
     <button class="lien-sources" data-action="sources">Sources</button>
     ${enPause && p.jour === 0 ? '<span class="conseil">Le jeu est en pause : prends le temps d’explorer, puis lance le temps avec ▶.</span>' : ''}`;
 }

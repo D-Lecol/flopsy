@@ -19,8 +19,10 @@ export interface VueScene {
   eoliennes: number;
   /** Intensité carbone du pays (kgCO2eq/kWh) : l'épaisseur de la fumée. */
   gwpParKwh: number;
-  /** Activité de la centrale, de 0 à 1. */
+  /** Part des questions servies, de 0 à 1 : le débit des câbles de données. */
   activite: number;
+  /** Électricité consommée par jour, rapportée à la plus grande valeur vue (0 à 1) : le débit de la ligne électrique. */
+  intensiteEnergie: number;
   /** Métaux consommés, en équivalents iPhone : la taille du tas de GPU usagés. */
   metauxIphone: number;
   refroidissement: string;
@@ -46,7 +48,8 @@ class Panache {
     this.ages = new Float32Array(n).map(() => Math.random());
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    this.points = new THREE.Points(g, new THREE.PointsMaterial({ color: couleur, size: taille, transparent: true, opacity: 0.5, depthWrite: false }));
+    // Caméra orthographique : la taille des points est en pixels.
+    this.points = new THREE.Points(g, new THREE.PointsMaterial({ color: couleur, size: taille, sizeAttenuation: false, transparent: true, opacity: 0.5, depthWrite: false }));
   }
   /** `intensite` de 0 à 1 : la part des particules visibles. */
   animer(dt: number, intensite: number, vent = 0.6) {
@@ -72,6 +75,48 @@ class Panache {
   }
 }
 
+/** Un flux animé le long d'un tuyau ou d'un câble : des particules qui avancent, plus ou moins nombreuses. */
+class Flux {
+  readonly groupe = new THREE.Group();
+  private readonly courbe: THREE.CatmullRomCurve3;
+  private readonly points: THREE.Points;
+  private readonly phases: Float32Array;
+  constructor(chemin: [number, number, number][], couleurParticule: number, couleurTube: number, rayon: number, private readonly n = 40, taille = 0.45) {
+    this.courbe = new THREE.CatmullRomCurve3(chemin.map(([x, y, z]) => new THREE.Vector3(x, y, z)), false, 'catmullrom', 0.1);
+    this.groupe.add(new THREE.Mesh(new THREE.TubeGeometry(this.courbe, 64, rayon, 8, false), mat(couleurTube)));
+    this.phases = Float32Array.from({ length: n }, (_, i) => i / n);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+    this.points = new THREE.Points(g, new THREE.PointsMaterial({ color: couleurParticule, size: taille, sizeAttenuation: false, transparent: true, opacity: 0.95, depthWrite: false }));
+    this.groupe.add(this.points);
+  }
+  /** `intensite` de 0 à 1 : la part des particules visibles et leur vitesse. */
+  animer(dt: number, intensite: number) {
+    const pos = this.points.geometry.getAttribute('position') as THREE.BufferAttribute;
+    const actives = Math.round(this.n * Math.min(1, Math.max(0, intensite)));
+    const v = new THREE.Vector3();
+    for (let i = 0; i < this.n; i++) {
+      this.phases[i] = (this.phases[i]! + dt * (0.08 + 0.25 * intensite)) % 1;
+      if (i % Math.max(1, Math.floor(this.n / Math.max(1, actives))) !== 0 || actives === 0) { pos.setXYZ(i, 0, -50, 0); continue; }
+      this.courbe.getPointAt(this.phases[i]!, v);
+      pos.setXYZ(i, v.x, v.y, v.z);
+    }
+    pos.needsUpdate = true;
+  }
+}
+
+/** Les étiquettes du décor : un nom posé au-dessus de chaque élément, cliquable. */
+const ETIQUETTES: { cle: string; texte: string; x: number; y: number; z: number }[] = [
+  { cle: 'scene.racks', texte: 'Serveurs : les IA', x: 1.5, y: 4.2, z: -2 },
+  { cle: 'scene.fibre', texte: 'Câble internet', x: -19, y: 0.8, z: -1.5 },
+  { cle: 'scene.reservoir', texte: 'Réserve d’eau', x: -12, y: 2.6, z: -7 },
+  { cle: 'scene.tour', texte: 'Tour de refroidissement', x: 12.5, y: 6.6, z: -5 },
+  { cle: 'scene.centrale', texte: 'Centrale électrique', x: 14.5, y: 4.2, z: 12.5 },
+  { cle: 'scene.ville', texte: 'Ville voisine', x: -12, y: 4.2, z: 4.5 },
+  { cle: 'scene.dechets', texte: 'Matériel usagé', x: -3.5, y: 2, z: 5 },
+  { cle: 'scene.eoliennes', texte: 'Éoliennes équivalentes', x: -10, y: 7.5, z: -13 },
+];
+
 export class Plateau {
   private readonly renderer: THREE.WebGLRenderer;
   private readonly scene = new THREE.Scene();
@@ -88,11 +133,11 @@ export class Plateau {
   private readonly fumee: Panache;
   private readonly dechets: THREE.InstancedMesh;
   private readonly fenetres: THREE.MeshStandardMaterial;
-  private readonly requetes: THREE.Points;
+  private readonly flux: Record<'electricite' | 'eau' | 'questions' | 'reponses', Flux>;
+  private readonly etiquettes: { el: HTMLElement; position: THREE.Vector3; cle: string }[] = [];
   private readonly cliquables: THREE.Object3D[] = [];
   private readonly halos: THREE.Group[] = [];
   private finHalo = 0;
-  private zoom = 1;
 
   constructor(private readonly conteneur: HTMLElement, private readonly emplacements: number) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -119,16 +164,12 @@ export class Plateau {
     this.fumee = this.construireCentrale();
     this.construireEoliennes();
     this.dechets = this.construireDechets();
-    this.requetes = this.construireRequetes();
+    this.flux = this.construireFlux();
     this.construireHalos();
+    this.construireEtiquettes();
 
     new ResizeObserver(() => this.redimensionner()).observe(conteneur);
     this.redimensionner();
-    conteneur.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      this.zoom = Math.min(2.2, Math.max(0.6, this.zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
-      this.redimensionner();
-    }, { passive: false });
     this.renderer.setAnimationLoop(() => this.animer());
   }
 
@@ -155,7 +196,7 @@ export class Plateau {
       tour: [ici(12.5, -5, 2.8)],
       centrale: [ici(13, 12.5, 3.6)],
       reservoir: [ici(-12, -7, 4.6)],
-      dechets: [ici(6, 4.5, 3)],
+      dechets: [ici(-3.5, 5, 3)],
       fibre: [ici(-14, -1.5, 2.2), ici(-9, -1.5, 2.2)],
       ville: [ici(-12, 3.5, 5)],
       eoliennes: this.eoliennes.filter((e) => e.visible).map((e) => ici(e.position.x, e.position.z, 1.1)),
@@ -172,12 +213,13 @@ export class Plateau {
   afficher(vue: VueScene): void {
     this.vue = vue;
     // Racks : on remplit les emplacements dans l'ordre petit, moyen, grand.
+    // Tous les racks sont installés : ceux qui servent prennent la couleur de leur IA, les autres restent éteints.
     const ordre = PALIERS.flatMap((p) => Array.from({ length: vue.racks[p] }, () => p));
     this.racks.forEach((r, i) => {
       const palier = ordre[i] ?? null;
       r.palier = palier;
-      r.groupe.visible = palier !== null;
-      if (palier) r.led.emissive.setHex(COULEURS[palier]);
+      r.led.emissive.setHex(palier ? COULEURS[palier] : 0x3a4250);
+      r.led.emissiveIntensity = palier ? 1 : 0.15;
     });
     this.eau.scale.y = Math.max(0.02, vue.eauRestante);
     this.eau.position.y = 0.1 + (1.5 * Math.max(0.02, vue.eauRestante)) / 2;
@@ -193,7 +235,7 @@ export class Plateau {
     const { clientWidth: l, clientHeight: h } = this.conteneur;
     if (l === 0 || h === 0) return;
     this.renderer.setSize(l, h, false);
-    const taille = (l < 700 ? 30 : 22) / this.zoom;
+    const taille = l < 700 ? 30 : 22;
     const ratio = l / h;
     Object.assign(this.camera, { left: -taille * ratio, right: taille * ratio, top: taille, bottom: -taille });
     this.camera.updateProjectionMatrix();
@@ -229,30 +271,27 @@ export class Plateau {
     const dalle = boite(15, 0.4, 10, mat(0xc3ccd8));
     dalle.position.set(1.5, 0.2, -2);
     groupe.add(dalle);
-    const mur = boite(15, 1.2, 0.3, mat(0xa9b4c3));
-    mur.position.set(1.5, 0.8, -7);
-    groupe.add(mur);
     this.cliquable(groupe, 'scene.datacenter');
 
     const corps = mat(0x2f3a4b, { metalness: 0.3, roughness: 0.55 });
     for (let i = 0; i < this.emplacements; i++) {
-      const col = i % 4, rang = Math.floor(i / 4);
+      // Une rangée de racks au milieu du bâtiment (deux rangées au-delà de 6).
+      const parRang = Math.min(6, this.emplacements), col = i % parRang, rang = Math.floor(i / parRang);
       const g = new THREE.Group();
-      g.position.set(-3 + col * 3, 0.4, -5.2 + rang * 3.1);
-      const fond = boite(1.6, 3, 1.1, corps);
-      fond.position.y = 1.5;
+      g.position.set(1.5 + (col - (parRang - 1) / 2) * 2.6, 0.4, -3.2 + rang * 3.4);
+      const fond = boite(1.9, 3.6, 1.4, corps);
+      fond.position.y = 1.8;
       g.add(fond);
       const led = mat(0x000000, { emissive: 0x5ad1e0, emissiveIntensity: 1 });
       for (let k = 0; k < 4; k++) {
-        const bande = boite(1.3, 0.12, 0.05, led);
-        bande.position.set(0, 0.6 + k * 0.65, 0.57);
+        const bande = boite(1.5, 0.14, 0.05, led);
+        bande.position.set(0, 0.7 + k * 0.8, 0.72);
         g.add(bande);
       }
-      g.visible = false;
       this.cliquable(g, 'scene.racks');
       this.racks.push({ groupe: g, led, palier: null });
       // L'emplacement vide reste visible au sol.
-      const marque = boite(1.7, 0.05, 1.2, mat(0x98a5b6));
+      const marque = boite(2.1, 0.05, 1.6, mat(0x98a5b6));
       marque.position.set(g.position.x, 0.43, g.position.z);
       this.scene.add(marque);
     }
@@ -306,7 +345,7 @@ export class Plateau {
     const g = new THREE.Group();
     g.add(tour);
     this.cliquable(g, 'scene.tour');
-    const p = new Panache(new THREE.Vector3(12.5, 5.6, -5), 0xa9bccf, 180, 1.1);
+    const p = new Panache(new THREE.Vector3(12.5, 5.6, -5), 0xa9bccf, 180, 11);
     this.scene.add(p.points);
     return p;
   }
@@ -321,7 +360,7 @@ export class Plateau {
     cheminee.position.set(1.4, 3.5, 0);
     g.add(cheminee);
     this.cliquable(g, 'scene.centrale');
-    const p = new Panache(new THREE.Vector3(13.4, 7.1, 12.5), 0x4f4b47, 160, 1.2);
+    const p = new Panache(new THREE.Vector3(13.4, 7.1, 12.5), 0x4f4b47, 160, 12);
     this.scene.add(p.points);
     return p;
   }
@@ -358,7 +397,7 @@ export class Plateau {
     for (let i = 0; i < m.count; i++) {
       // Un tas conique : plus on en ajoute, plus il monte.
       const a = i * 2.39996, r = 2.4 * Math.sqrt(1 - i / m.count) * (0.4 + 0.6 * Math.random());
-      o.position.set(6 + Math.cos(a) * r, 0.06 + i * 0.012, 4.5 + Math.sin(a) * r);
+      o.position.set(-3.5 + Math.cos(a) * r, 0.06 + i * 0.012, 5 + Math.sin(a) * r);
       o.rotation.set(Math.random() * 0.4, Math.random() * Math.PI, Math.random() * 0.4);
       o.updateMatrix();
       m.setMatrixAt(i, o.matrix);
@@ -396,15 +435,43 @@ export class Plateau {
     }
   }
 
-  private construireRequetes(): THREE.Points {
-    const n = 90;
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
-    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
-    g.userData.phases = Float32Array.from({ length: n }, () => Math.random());
-    const p = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.45, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false }));
-    this.scene.add(p);
-    return p;
+  /** Les flux : électricité (centrale → serveurs), eau (réserve → serveurs → tour), données (entrée, sortie). */
+  private construireFlux() {
+    // Deux pylônes pour la ligne électrique.
+    for (const [x, z] of [[12, 8.5], [10, 4]] as const) {
+      const pylone = boite(0.25, 3.4, 0.25, mat(0x6b7480));
+      pylone.position.set(x, 1.7, z);
+      this.scene.add(pylone);
+    }
+    const flux = {
+      electricite: new Flux([[12.5, 2.4, 11.2], [12, 3.4, 8.5], [10, 3.4, 4], [8.2, 1.6, 1.2]], 0xffc21a, 0x3c4450, 0.06, 36, 9),
+      eau: new Flux([[-8.5, 0.35, -7], [-4, 0.35, -7.8], [1.5, 0.35, -7.8], [6, 0.35, -7.8], [10.7, 0.45, -6.1]], 0x1e88e5, 0xc7d3df, 0.22, 48, 9),
+      questions: new Flux([[-20, 0.45, -2], [-9, 0.45, -2], [-5, 0.7, -2.4]], 0x3d7bff, 0x55657c, 0.07, 40, 8),
+      reponses: new Flux([[-5, 0.7, -0.9], [-9, 0.45, -1], [-20, 0.45, -1]], 0x1fbf63, 0x55657c, 0.07, 40, 8),
+    };
+    for (const f of Object.values(flux)) this.scene.add(f.groupe);
+    return flux;
+  }
+
+  private construireEtiquettes() {
+    for (const e of ETIQUETTES) {
+      const el = document.createElement('button');
+      el.className = 'etiquette-3d';
+      el.dataset.info = e.cle;
+      el.textContent = e.texte;
+      this.conteneur.appendChild(el);
+      this.etiquettes.push({ el, position: new THREE.Vector3(e.x, e.y, e.z), cle: e.cle });
+    }
+  }
+
+  private placerEtiquettes() {
+    const l = this.conteneur.clientWidth, h = this.conteneur.clientHeight;
+    const v = new THREE.Vector3();
+    for (const e of this.etiquettes) {
+      v.copy(e.position).project(this.camera);
+      e.el.style.transform = `translate(-50%, -100%) translate(${((v.x + 1) / 2) * l}px, ${((1 - v.y) / 2) * h}px)`;
+      if (e.cle === 'scene.eoliennes') e.el.hidden = !this.eoliennes.some((x) => x.visible);
+    }
   }
 
   // — Animation ———————————————————————————————————————————————————————
@@ -417,39 +484,18 @@ export class Plateau {
       for (const rotor of this.rotors) rotor.rotation.z += dt * 2.2;
       this.racks.forEach((r, i) => {
         if (!r.palier) return;
-        const charge = v.charge[r.palier];
+        const charge = Math.max(0.3, v.charge[r.palier]);
         r.led.emissiveIntensity = 0.25 + charge * (0.6 + 0.4 * Math.sin(t * 9 + i * 1.7));
       });
       this.vapeur.animer(dt, v.refroidissement === 'sec' ? v.intensiteEau * 0.15 : v.intensiteEau, 0.5);
       this.fumee.animer(dt, Math.min(1, v.gwpParKwh * 1.8) * (0.2 + 0.8 * v.activite), 0.8);
-      this.animerRequetes(dt, v);
+      this.flux.electricite.animer(dt, 0.15 + 0.85 * v.intensiteEnergie);
+      this.flux.eau.animer(dt, v.refroidissement === 'sec' ? 0.12 : 0.15 + 0.85 * v.intensiteEau);
+      this.flux.questions.animer(dt, 0.2 + 0.8 * Math.min(1, v.activite + 0.2));
+      this.flux.reponses.animer(dt, 0.2 + 0.8 * v.activite);
     }
+    this.placerEtiquettes();
     this.animerHalos(t);
     this.renderer.render(this.scene, this.camera);
-  }
-
-  /** Les requêtes : des points lumineux qui arrivent par la fibre, colorés selon le modèle qui les sert. */
-  private animerRequetes(dt: number, v: VueScene) {
-    const g = this.requetes.geometry;
-    const pos = g.getAttribute('position') as THREE.BufferAttribute;
-    const col = g.getAttribute('color') as THREE.BufferAttribute;
-    const phases = g.userData.phases as Float32Array;
-    const total = PALIERS.reduce((s, p) => s + v.charge[p], 0) || 1;
-    const c = new THREE.Color();
-    for (let i = 0; i < phases.length; i++) {
-      phases[i] = (phases[i]! + dt * 0.35) % 1;
-      const f = phases[i]!;
-      const cible = this.racks[i % Math.max(1, this.racks.filter((r) => r.palier).length)];
-      const fin = cible?.groupe.visible ? cible.groupe.position : new THREE.Vector3(1.5, 0.4, -2);
-      const depart = new THREE.Vector3(-20, 0.4, -1.5);
-      const p = f < 0.5 ? depart.clone().lerp(new THREE.Vector3(-8, 0.4, -1.5), f * 2) : new THREE.Vector3(-8, 0.4, -1.5).lerp(fin, (f - 0.5) * 2);
-      pos.setXYZ(i, p.x, p.y + 0.4 + Math.sin(f * Math.PI) * 1.5, p.z);
-      const tirage = (i * 0.618) % 1;
-      const palier = tirage < v.charge.petit / total ? 'petit' : tirage < (v.charge.petit + v.charge.moyen) / total ? 'moyen' : 'grand';
-      c.setHex(COULEURS[palier]);
-      col.setXYZ(i, c.r, c.g, c.b);
-    }
-    pos.needsUpdate = true;
-    col.needsUpdate = true;
   }
 }

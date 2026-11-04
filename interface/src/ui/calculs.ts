@@ -101,7 +101,7 @@ export function satisfaction(c: Contexte): Explication {
   const j = c.partie.derniereJournee;
   return { titre: 'Clients satisfaits', icone: 'sourire', couleur: '--argent', lignes: j ? [
     { titre: 'Hier', termes: [{ valeur: j.qualite * j.demande, unite: 'requêtes', nom: 'bien servies', cible: 'fibre' }, '÷', { valeur: j.demande, unite: 'requêtes', nom: 'demandées' }, '× 100'], resultat: { valeur: j.qualite * 100, unite: '%' } },
-  ] : [], note: `Bien servie : il y avait assez de racks, un modèle assez grand et une réponse à temps. Sous ${Math.round(c.pack.reglages.satisfactionMinimale * 100)} % pendant 7 jours, les clients partent (choix de jeu).` };
+  ] : [], note: `Bien servie : il y avait assez de machines, une IA assez grande et une réponse à temps. Sous ${Math.round(c.pack.reglages.satisfactionMinimale * 100)} % pendant 7 jours, les clients partent (choix de jeu).` };
 }
 
 /** Combien de GPU un modèle occupe : étape 1 du moteur de calcul. */
@@ -129,7 +129,7 @@ export function explication(c: Contexte, cle: string): Explication | null {
     case 'co2': case 'centrale': return co2(c);
     case 'metaux': case 'dechets': return metaux(c);
     case 'argent': return argent(c);
-    case 'satisfaction': return satisfaction(c);
+    case 'satisfaction': case 'fibre': return satisfaction(c);
     case 'racks': return gpu(c, c.palier);
     default: return null;
   }
