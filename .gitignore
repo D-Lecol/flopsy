@@ -5,3 +5,5 @@ data/brut/*.csv
 data/propre/electricite_owid.json
 .idea
 dist/
+# Rapport de couverture des tests (bun run test:couverture)
+coverage/
