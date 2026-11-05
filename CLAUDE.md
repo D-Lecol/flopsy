@@ -36,7 +36,7 @@ La documentation détaillée est dans `docs/` (architecture, jeu, moteur de calc
 bun install
 docker compose up -d db              # PostgreSQL
 bun run donnees                      # télécharger, transformer, charger (voir package.json)
-bun run test                         # vitest (160 tests, dont 5 qui demandent la base) — pas « bun test »
+bun run test                         # vitest (163 tests, dont 8 qui demandent la base) — pas « bun test »
 bun run test:couverture              # la même chose + ce qui est testé ou non (coverage/index.html)
 bun run jeu:dev                      # le jeu (Vite)
 bun run jeu:build                    # pack.json + build dans dist/jeu
