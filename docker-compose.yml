@@ -1,15 +1,15 @@
 # Lancer la base seule :           docker compose up -d db
 # Lancer la base et l'API :        docker compose up -d
 # Remplir la base depuis Docker :  docker compose run --rm api bun src/scripts/pipeline.ts
-name: ecologits
+name: flopsy
 
 services:
   db:
     image: postgres:17-alpine
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-ecologits}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ecologits}
-      POSTGRES_DB: ${POSTGRES_DB:-ecologits}
+      POSTGRES_USER: ${POSTGRES_USER:-flopsy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-flopsy}
+      POSTGRES_DB: ${POSTGRES_DB:-flopsy}
     ports:
       # Seulement depuis cet ordinateur (127.0.0.1) : la base n’est pas ouverte au réseau local.
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
@@ -24,7 +24,7 @@ services:
   api:
     build: .
     environment:
-      DATABASE_URL: postgres://${POSTGRES_USER:-ecologits}:${POSTGRES_PASSWORD:-ecologits}@db:5432/${POSTGRES_DB:-ecologits}
+      DATABASE_URL: postgres://${POSTGRES_USER:-flopsy}:${POSTGRES_PASSWORD:-flopsy}@db:5432/${POSTGRES_DB:-flopsy}
       PORT: 3000
       # Dans le conteneur, écouter partout ; c’est la ligne « ports » qui limite l’accès.
       HOST: 0.0.0.0
