@@ -3,7 +3,7 @@
  * prêts à l'emploi (types du moteur de calcul quand c'est utile).
  */
 import type { Echelle, Equivalence } from '../calcul/equivalences.js';
-import type { Constantes, Datacenter, MixElectrique, Modele } from '../calcul/types.js';
+import type { Constantes, MixElectrique } from '../calcul/types.js';
 import type {
   LigneConstante,
   LigneElectriciteOwid,
@@ -16,7 +16,7 @@ import type {
   LigneSource,
 } from '../donnees/lignes.js';
 import type { Base } from './client.js';
-import { versConstantes, versDatacenter, versEquivalence, versMix, versModele } from './conversions.js';
+import { versConstantes, versEquivalence, versMix } from './conversions.js';
 
 /** Toutes les lignes d'une requête. */
 const lignes = async <T extends object>(db: Base, sql: string, params: unknown[] = []): Promise<T[]> =>
@@ -56,10 +56,6 @@ export const listerModeles = (db: Base, f: FiltreModeles = {}) =>
 export const lireLigneModele = (db: Base, fournisseur: string, nom: string) =>
   uneLigne<LigneModele>(db, 'SELECT * FROM modeles WHERE fournisseur = $1 AND nom = $2', [fournisseur, nom]);
 
-export async function lireModele(db: Base, fournisseur: string, nom: string): Promise<Modele | null> {
-  const l = await lireLigneModele(db, fournisseur, nom);
-  return l && versModele(l);
-}
 
 // --- Fournisseurs (datacenters) -------------------------------------------------
 
@@ -68,10 +64,6 @@ export const listerFournisseurs = (db: Base) => lignes<LigneFournisseur>(db, 'SE
 export const lireLigneFournisseur = (db: Base, fournisseur: string) =>
   uneLigne<LigneFournisseur>(db, 'SELECT * FROM fournisseurs WHERE id = $1', [fournisseur]);
 
-export async function lireDatacenter(db: Base, fournisseur: string): Promise<Datacenter | null> {
-  const l = await lireLigneFournisseur(db, fournisseur);
-  return l && versDatacenter(l);
-}
 
 // --- Électricité ----------------------------------------------------------------
 

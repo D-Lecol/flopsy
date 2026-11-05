@@ -3,7 +3,7 @@
  * Elles ne s'ouvrent qu'au clic (jamais au survol), et se ferment avec ✕, Échap ou un clic ailleurs.
  * Dans la bulle, un clic sur une valeur met en évidence l'élément du décor concerné et affiche sa source.
  */
-import type { ValeurSourcee } from '../../../src/services/provenance.js';
+import type { ValeurSourcee } from '../../../src/calcul/types.js';
 import { date, esc, lien, nombre } from '../format.js';
 import type { Cible, Explication, Valeur } from './calculs.js';
 import { ICONES } from './icones.js';

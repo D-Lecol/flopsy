@@ -5,7 +5,7 @@
  * Les clés sont celles qu'emploient les calculs détaillés de src/calcul/etapes.ts :
  * « paramsActifsMd », « pue », « mix.gwp », ou la clé d'une constante (« regressionEnergie.alpha »).
  */
-import type { Fourchette } from '../calcul/types.js';
+import type { Fourchette, Lien, SourceCitee, ValeurSourcee } from '../calcul/types.js';
 import type {
   LigneConstante,
   LigneEquivalence,
@@ -16,29 +16,8 @@ import type {
   LigneSource,
 } from '../donnees/lignes.js';
 
-export interface SourceCitee {
-  id: string;
-  nom: string;
-  page: string;
-  licence: string;
-  recupereLe: string | null;
-}
-
-export interface Lien {
-  texte: string;
-  url: string;
-}
-
-export interface ValeurSourcee {
-  libelle: string;
-  /** null = pas de valeur (ex. vitesse non mesurée). */
-  valeur: Fourchette<number | null>;
-  unite: string;
-  sources: SourceCitee[];
-  /** Comment la valeur a été obtenue, en une ou deux phrases. */
-  precision: string;
-  liens: Lien[];
-}
+// Les types de la provenance sont définis dans src/calcul/types.ts (partagés avec le jeu et l'interface).
+export type { Lien, SourceCitee, ValeurSourcee };
 
 const TECHNOLOGIES: Record<string, string> = {
   coal: 'charbon', gas: 'gaz', oil: 'pétrole', nuclear: 'nucléaire', hydro: 'hydraulique',

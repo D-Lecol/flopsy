@@ -5,7 +5,7 @@
  */
 import type { Echelle, Equivalence } from '../calcul/equivalences.js';
 import type { Constantes, MixElectrique, Modele } from '../calcul/types.js';
-import type { ValeurSourcee } from '../services/provenance.js';
+import type { ValeurSourcee } from '../calcul/types.js';
 
 export type Palier = 'petit' | 'moyen' | 'grand';
 export const PALIERS: Palier[] = ['petit', 'moyen', 'grand'];

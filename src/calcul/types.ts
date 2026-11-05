@@ -127,3 +127,31 @@ export interface DetailCalcul {
   total: ParCritere;
   eauL: number;
 }
+
+// --- Provenance -------------------------------------------------------------------
+// D'où vient chaque nombre (infobulles « D'où vient ce chiffre ? »). Ces types sont ici, au plus bas niveau,
+// pour que le jeu (src/jeu) et l'interface les utilisent sans dépendre de l'API (src/services).
+
+export interface SourceCitee {
+  id: string;
+  nom: string;
+  page: string;
+  licence: string;
+  recupereLe: string | null;
+}
+
+export interface Lien {
+  texte: string;
+  url: string;
+}
+
+export interface ValeurSourcee {
+  libelle: string;
+  /** null = pas de valeur (ex. vitesse non mesurée). */
+  valeur: Fourchette<number | null>;
+  unite: string;
+  sources: SourceCitee[];
+  /** Comment la valeur a été obtenue, en une ou deux phrases. */
+  precision: string;
+  liens: Lien[];
+}
