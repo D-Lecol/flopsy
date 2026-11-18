@@ -1,0 +1,66 @@
+# Flopsy en production (sur le VPS). Envoyé et lancé par la CD (.github/workflows/ci-cd.yml) ;
+# les valeurs ${…} viennent du fichier .env écrit par la CD à côté de ce fichier.
+#
+#   Internet ─443─▶ proxy du serveur (caddy-docker-proxy, dépôt lecol-infra) ─▶ web ─▶ api ─▶ db
+#
+# Seul « web » est sur le réseau « web » du proxy ; l'API et la base ne sont joignables que par le réseau « interne ».
+# Aucun port n'est publié : Docker ne contourne donc pas le pare-feu.
+name: flopsy
+
+services:
+  web:
+    image: ${IMAGE_WEB}
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [web, interne]
+    labels:
+      # Lu par le proxy du serveur : il crée la route et obtient le certificat HTTPS.
+      caddy: ${DOMAINE}
+      caddy.reverse_proxy: "{{upstreams 80}}"
+
+  api:
+    image: ${IMAGE_API}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://flopsy:${POSTGRES_PASSWORD}@db:5432/flopsy
+      HOST: 0.0.0.0
+      PORT: 3000
+      # Derrière deux proxys : l'adresse réelle de l'élève sert à limiter le nombre de demandes.
+      TRUST_PROXY: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [interne]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/sante"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: flopsy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: flopsy
+    volumes:
+      - donnees-postgres:/var/lib/postgresql/data
+    networks: [interne]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flopsy -d flopsy"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+networks:
+  # Créé par lecol-infra, partagé avec le proxy et les autres applications.
+  web:
+    external: true
+  interne: {}
+
+volumes:
+  donnees-postgres:

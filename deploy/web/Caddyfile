@@ -1,0 +1,43 @@
+# Le jeu et l'API sous une seule adresse (https://flopsy.lecol.tech) :
+# - un fichier du jeu qui existe (/, /assets/…, /modeles/…, /pack.json) est servi directement ;
+# - tout le reste (/prof, /jeu/…, /calculs/…, /sante…) va à l'API ;
+# - /calculateur montre la page de calcul de l'API (son « / »).
+{
+	# Le HTTPS et les certificats sont gérés par le proxy du serveur, devant ce conteneur.
+	auto_https off
+	admin off
+	servers {
+		# Faire confiance au proxy du serveur (réseau Docker privé) pour l'adresse réelle de l'élève.
+		trusted_proxies static private_ranges
+	}
+}
+
+:80 {
+	encode zstd gzip
+
+	@fichier file {
+		try_files {path} {path}/index.html
+	}
+	handle @fichier {
+		header {
+			X-Content-Type-Options nosniff
+			X-Frame-Options DENY
+			Referrer-Policy no-referrer
+			# Le jeu : rien venant d'un autre site. blob: et data: servent aux textures des modèles 3D.
+			Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; font-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+		}
+		# Les fichiers construits par Vite ont un nom qui change à chaque version : ils se gardent un an.
+		@immuable path /assets/*
+		header @immuable Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	handle /calculateur {
+		rewrite * /
+		reverse_proxy api:3000
+	}
+
+	handle {
+		reverse_proxy api:3000
+	}
+}

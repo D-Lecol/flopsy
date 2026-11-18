@@ -1,0 +1,165 @@
+# Flopsy : vérifier → construire les images → déployer sur le VPS.
+#
+# À chaque push (et pull request) : types, tests (avec une vraie base PostgreSQL), build du jeu.
+# Sur main seulement, si tout passe : images envoyées dans le registre privé de GitHub (GHCR), puis déploiement.
+#
+# Secrets à créer (Settings → Environments → production) :
+#   VPS_HOTE          adresse du VPS (IP ou nom)
+#   VPS_SSH_CLE       clé privée SSH de l'utilisateur « deploy » (créé par lecol-infra)
+#   VPS_KNOWN_HOSTS   empreinte du serveur (ssh-keyscan), pour ne parler qu'au bon serveur
+#   POSTGRES_PASSWORD mot de passe de la base (lettres et chiffres seulement ; utilisé à la création de la base)
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOMAINE: flopsy.lecol.tech
+
+jobs:
+  verifier:
+    name: Vérifier (types, tests, build)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: flopsy
+          POSTGRES_PASSWORD: flopsy
+          POSTGRES_DB: flopsy
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U flopsy -d flopsy"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgres://flopsy:flopsy@localhost:5432/flopsy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Types
+        run: bun run typecheck
+      # Les fichiers téléchargés (non suivis par Git) gardés d'une exécution à l'autre.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data/brut/*.csv
+          key: donnees-brutes-${{ hashFiles('src/donnees/sources.ts') }}
+      - name: Remplir la base de test (télécharge ce qui manque, transforme, charge)
+        run: bun src/scripts/pipeline.ts
+      - name: Tests (dont ceux qui demandent la base)
+        run: bun run test
+      - name: Build du jeu
+        run: bunx vite build interface
+
+  images:
+    name: Construire les images
+    needs: verifier
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      web: ${{ steps.noms.outputs.web }}
+      api: ${{ steps.noms.outputs.api }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Noms des images (le registre veut des minuscules)
+        id: noms
+        run: |
+          base="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/flopsy"
+          echo "web=$base-web:${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+          echo "api=$base-api:${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Image de l'API
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          push: true
+          tags: ${{ steps.noms.outputs.api }}
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+      - name: Image du jeu (web)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/web/Dockerfile
+          push: true
+          tags: ${{ steps.noms.outputs.web }}
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,mode=max,scope=web
+
+  deployer:
+    name: Déployer sur le VPS
+    needs: images
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://${{ env.DOMAINE }}
+    # Un seul déploiement à la fois ; un nouveau push attend la fin du précédent.
+    concurrency:
+      group: deploiement-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      packages: read
+    env:
+      HOTE: ${{ secrets.VPS_HOTE }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clé SSH et empreinte du serveur
+        env:
+          CLE: ${{ secrets.VPS_SSH_CLE }}
+          EMPREINTE: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$CLE" > ~/.ssh/id_deploy
+          printf '%s\n' "$EMPREINTE" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_deploy ~/.ssh/known_hosts
+          printf 'Host vps\n  HostName %s\n  User deploy\n  IdentityFile ~/.ssh/id_deploy\n  StrictHostKeyChecking yes\n' "$HOTE" > ~/.ssh/config
+      - name: Envoyer la configuration
+        env:
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          IMAGE_WEB: ${{ needs.images.outputs.web }}
+          IMAGE_API: ${{ needs.images.outputs.api }}
+        run: |
+          ssh vps 'mkdir -p ~/flopsy'
+          scp deploy/compose.yml vps:flopsy/compose.yml
+          # Le .env passe par l'entrée standard : le mot de passe n'apparaît dans aucune ligne de commande.
+          printf 'IMAGE_WEB=%s\nIMAGE_API=%s\nDOMAINE=%s\nPOSTGRES_PASSWORD=%s\n' \
+            "$IMAGE_WEB" "$IMAGE_API" "$DOMAINE" "$POSTGRES_PASSWORD" \
+            | ssh vps 'umask 077 && cat > ~/flopsy/.env'
+      - name: Mettre à jour les conteneurs et la base
+        env:
+          JETON: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Connexion au registre le temps du téléchargement seulement (jeton valable pendant ce job).
+          printf '%s' "$JETON" | ssh vps "docker login ghcr.io -u '${GITHUB_ACTOR}' --password-stdin"
+          ssh vps 'cd ~/flopsy && docker compose pull; s=$?; docker logout ghcr.io; exit $s'
+          ssh vps 'cd ~/flopsy && docker compose up -d --wait --remove-orphans'
+          # Les données suivent le commit : télécharger ce qui manque, transformer, charger.
+          ssh vps 'cd ~/flopsy && docker compose run --rm --no-deps api bun src/scripts/pipeline.ts'
+          ssh vps 'docker image prune -f'
+      - name: Le site répond-il ?
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS "https://${DOMAINE}/sante" && curl -fsS -o /dev/null "https://${DOMAINE}/"; then
+              echo; echo "En ligne : https://${DOMAINE}"; exit 0
+            fi
+            sleep 5
+          done
+          echo "Le site ne répond pas : voir « docker compose logs » sur le VPS." >&2
+          exit 1

@@ -88,6 +88,19 @@ Pour la base PostgreSQL, l'API et la page « calcul pas à pas », voir [docs/ap
 | `bun run calculer -- …` | Ligne de commande |
 | `bun run test` · `bun run typecheck` | Tests (ceux de l'API demandent une base chargée) · vérification TypeScript |
 
+## Mise en ligne
+
+En ligne sur <https://flopsy.lecol.tech> : le jeu sur `/`, la page du professeur sur `/prof`, le calcul pas à pas sur
+`/calculateur`. Chaque push sur `main` passe par `.github/workflows/ci-cd.yml` :
+
+1. **vérifier** : types, tests avec une vraie base PostgreSQL, build du jeu ;
+2. **construire** deux images dans le registre privé de GitHub : `web` (le jeu, servi par Caddy, qui envoie le
+   reste à l'API ; `deploy/web/`) et `api` (`Dockerfile`) ;
+3. **déployer** sur le VPS par SSH (`deploy/compose.yml` : web, api, PostgreSQL), remplir la base, vérifier que le
+   site répond.
+
+Le serveur lui-même (sécurité, Docker, proxy HTTPS partagé) est décrit dans le dépôt séparé `lecol-infra` (Ansible).
+
 ## Documentation
 
 - [Architecture](docs/architecture.md) : les couches et ce qui a le droit de dépendre de quoi
