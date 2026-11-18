@@ -11,10 +11,6 @@ export const nombre = (v: number, chiffres = 3): string => {
 
 export const entier = (v: number) => Math.round(v).toLocaleString('fr-FR');
 
-export const dollars = (v: number) => `${v.toLocaleString('fr-FR', { maximumFractionDigits: v < 100 ? 2 : 0 })} $`;
-
-export const pourcent = (v: number) => `${Math.round(v * 100)} %`;
-
 export const esc = (t: unknown) =>
   String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 

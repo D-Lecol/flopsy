@@ -1,107 +1,89 @@
 /**
- * Point d'entrée de l'interface : charge le pack de données, relie le moteur du jeu (src/jeu/),
- * la scène 3D (scene/) et les panneaux (ui/). Aucune règle du jeu n'est écrite ici.
+ * Point d'entrée de l'interface : le vrai moteur du jeu (src/jeu/), les vraies explications (ui/calculs.ts)
+ * et les vraies sources (ui/infobulle.ts), avec la nouvelle présentation : paysage, tableau de bord, ticket, documents papier.
+ * Aucune règle du jeu n'est écrite ici.
  */
-// Polices installées avec le jeu (pas de Google Fonts : aucune requête vers un autre site).
 import '@fontsource-variable/bricolage-grotesque/opsz.css';
 import '@fontsource/atkinson-hyperlegible/400.css';
 import '@fontsource/atkinson-hyperlegible/700.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import './style.css';
-import { verifierPack, type Pack, type Palier } from '../../src/jeu/pack.js';
-import {
-  avancer, coutRequete, decider, finDeMois, LITRES_PAR_PISCINE, nouveauMois, nouvellePartie, simulerJournee, totalCout, type Partie,
-} from '../../src/jeu/index.js';
-import { Plateau } from './scene/plateau.js';
-import { contexte, explication, type Cible } from './ui/calculs.js';
-import { accueil, avance, commentJouer, facture, fin, sources } from './ui/fenetres.js';
-import { brancherInfobulles, contenuExplication, contenuSource, montrer } from './ui/infobulle.js';
-import { jauges, pilotage, requete, temps, VITESSES } from './ui/panneaux.js';
+import { PALIERS, verifierPack, type Pack, type Palier } from '../../src/jeu/pack.js';
+import { avancer, decider, finDeMois, LITRES_PAR_PISCINE, modeleDe, nouveauMois, nouvellePartie, simulerJournee, totalCout, type Impacts, type Partie } from '../../src/jeu/index.js';
+import { ACTION_USAGE, contexte, explication, NOM_IA, type Cible } from './ui/calculs.js';
+import { brancherInfobulles, cacher, contenuExplication, contenuSource, montrer } from './ui/infobulle.js';
+import { esc } from './format.js';
+import { ICONES } from './ui/icones.js';
+import { aiguillage, effeuiller, ICONE_USAGE, majCadrans, majEnregistreur, majHorloge, puces, reglages, temps, VITESSES } from './ui/tableau.js';
+import { accueil, avance, commentJouer, facture, fin, graphique, sources } from './ui/fenetres.js';
+import { Paysage } from './scene/paysage.js';
+import { imprimerAlerte, imprimerCoupure, imprimerJournee, majTotaux, viderTicket } from './ui/ticket.js';
 
 const $ = (id: string) => document.getElementById(id)!;
-
-/** Les éléments du décor désignés par un clic dans la scène. */
 const CIBLE_DE_LA_SCENE: Record<string, Cible> = {
-  'scene.reservoir': 'reservoir', 'scene.tour': 'tour', 'scene.centrale': 'centrale', 'scene.eoliennes': 'eoliennes',
-  'scene.dechets': 'dechets', 'scene.ville': 'ville',
+  'scene.reservoir': 'reservoir', 'scene.tour': 'tour', 'scene.centrale': 'centrale', 'scene.dechets': 'dechets', 'scene.clients': 'ville', 'scene.fibre': 'fibre',
 };
 
 async function demarrer() {
-  /** Le pack standard (livré avec le jeu), et le pack joué : le standard ou une partie préparée par un professeur. */
   const packStandard = verifierPack(await (await fetch('./pack.json')).json());
   let pack: Pack = packStandard;
-  let plateau: Plateau | null = null;
-  /** (Re)crée la scène 3D pour le pack joué. Sans WebGL, le jeu reste jouable avec ses panneaux. */
-  const creerScene = () => {
-    plateau?.detruire();
-    plateau = null;
-    try {
-      plateau = new Plateau($('scene'), pack.reglages.emplacementsDeRacks);
-    } catch (e) {
-      console.error('La scène 3D n’a pas pu démarrer :', e);
-      $('scene').innerHTML = '<p class="sans-3d">La vue 3D n’est pas disponible sur cet appareil : le jeu continue avec les panneaux.</p>';
-    }
-  };
-  creerScene();
+  // Sans WebGL (vieux PC), la scène ne démarre pas : le jeu reste jouable avec le tableau de bord et la facture.
+  let paysage: Paysage | null = null;
+  try { paysage = new Paysage($('scene') as HTMLCanvasElement); } catch (e) {
+    console.error('La scène 3D n’a pas pu démarrer :', e);
+    $('vue').insertAdjacentHTML('beforeend', '<p class="sans-3d">La vue 3D n’est pas disponible sur cet appareil : le jeu continue avec le tableau de bord et la facture.</p>');
+  }
 
-  type Fenetre = 'accueil' | 'aide' | 'avance' | 'facture' | 'fin' | 'sources' | null;
+  type Fenetre = 'accueil' | 'aide' | 'avance' | 'facture' | 'fin' | 'sources' | 'graphique' | null;
   let erreurFichier = '';
   let zone = pack.pays[0]!.zone;
   let partie: Partie = nouvellePartie(pack, zone);
-  let indexVitesse = VITESSES.indexOf(1);
+  let indexVitesse = 1;
   let enPause = true;
-  /** Avancée dans la journée en cours, de 0 à 1. */
   let fraction = 0;
-  let maxEauParJour = 1;
-  let maxEnergieParJour = 1;
-  /** Les messages déjà montrés pendant la partie (chacun une seule fois). */
   let dejaDit = new Set<string>();
   let fenetreOuverte: Fenetre = 'accueil';
-  let retourSources: Fenetre = null;
-
-  /** La journée en cours, calculée d'avance : les jauges avancent à son rythme pendant que l'horloge tourne. */
+  let retour: Fenetre = null;
+  /** Les impacts de chaque jour passé, pour les graphiques. */
+  let historique: Impacts[] = [];
   let enCours = simulerJournee(pack, partie);
-  const recalculer = () => { enCours = simulerJournee(pack, partie); };
-  /** L'état affiché : le total des jours passés, plus la part déjà écoulée de la journée en cours. */
+
+  /** L'état montré par les cadrans : les jours passés plus la part écoulée du jour en cours (en temps réel). */
   const affichee = (): Partie => ({
     ...partie,
     recettesDollar: partie.recettesDollar + enCours.recettesDollar * fraction,
-    couts: {
-      electriciteEuro: partie.couts.electriciteEuro + enCours.couts.electriciteEuro * fraction,
-      materielEuro: partie.couts.materielEuro + enCours.couts.materielEuro * fraction,
-    },
+    couts: { electriciteEuro: partie.couts.electriciteEuro + enCours.couts.electriciteEuro * fraction, materielEuro: partie.couts.materielEuro + enCours.couts.materielEuro * fraction },
     total: {
-      energieKwh: partie.total.energieKwh + enCours.impacts.energieKwh * fraction,
-      eauL: partie.total.eauL + enCours.impacts.eauL * fraction,
-      gwpKg: partie.total.gwpKg + enCours.impacts.gwpKg * fraction,
-      adpeKgSb: partie.total.adpeKgSb + enCours.impacts.adpeKgSb * fraction,
-      peMj: partie.total.peMj + enCours.impacts.peMj * fraction,
+      energieKwh: partie.total.energieKwh + enCours.impacts.energieKwh * fraction, eauL: partie.total.eauL + enCours.impacts.eauL * fraction,
+      gwpKg: partie.total.gwpKg + enCours.impacts.gwpKg * fraction, adpeKgSb: partie.total.adpeKgSb + enCours.impacts.adpeKgSb * fraction, peMj: partie.total.peMj + enCours.impacts.peMj * fraction,
     },
   });
-  /** Met à jour les chiffres des jauges sans reconstruire les boutons (un clic en cours n'est pas perdu). */
-  const majJauges = () => {
-    const modele = document.createElement('template');
-    modele.innerHTML = jauges(pack, affichee());
-    for (const nouvelle of modele.content.querySelectorAll<HTMLElement>('.jauge')) {
-      const actuelle = $('jauges').querySelector<HTMLElement>(`.jauge[data-info="${nouvelle.dataset.info}"]`);
-      if (!actuelle) continue;
-      actuelle.style.cssText = nouvelle.style.cssText;
-      for (const sel of ['.valeur', '.equiv']) {
-        const a = actuelle.querySelector(sel), n = nouvelle.querySelector(sel);
-        if (a && n && a.innerHTML !== n.innerHTML) a.innerHTML = n.innerHTML;
-      }
-      const a = actuelle.querySelector<HTMLElement>('.barre i'), n = nouvelle.querySelector<HTMLElement>('.barre i');
-      if (a && n) a.style.width = n.style.width;
-    }
-  };
 
-  // La requête montrée change toutes les 3 heures de jeu, en faisant le tour des usages.
-  const tranche = () => partie.jour * 8 + Math.floor(fraction * 8);
-  const usageCourant = () => pack.usages[tranche() % pack.usages.length]!;
-
-  // — Infobulles : le calcul avec les valeurs de la partie ——————————————————————
+  // — Fiches de calcul : les vraies explications du jeu (titres en clair : ui/calculs.ts) ————————————————
+  const usageMontre = () => pack.usages[Math.floor(fraction * 8 + partie.jour * 8) % pack.usages.length]!;
+  const avecPalier = (usageId: string, palier: Palier): Partie => ({ ...partie, decisions: { ...partie.decisions, routage: { ...partie.decisions.routage, [usageId]: palier } } });
   const contenu = (cle: string): string | undefined => {
-    const e = explication(contexte(pack, partie, usageCourant()), cle);
+    // La ville et la ferme : ce sont les clients du datacenter.
+    if (cle === 'scene.clients') cle = 'jauge.satisfaction';
+    const l = /^ligne\.([\w-]+)\.(petit|moyen|grand)\.(eau|energie|argent|co2)$/.exec(cle);
+    if (l) {
+      const usage = pack.usages.find((u) => u.id === l[1]);
+      const e = usage && explication(contexte(pack, avecPalier(usage.id, l[2] as Palier), usage), `jauge.${l[3]}`);
+      return e ? contenuExplication(e) : undefined;
+    }
+    // Un usage (Mails, Code…) : l'eau, l'électricité et le coût d'une question, sous un seul titre.
+    const u = /^usage\.([\w-]+)\.(petit|moyen|grand)$/.exec(cle);
+    if (u) {
+      const usage = pack.usages.find((x) => x.id === u[1]);
+      if (!usage) return undefined;
+      const palier = u[2] as Palier;
+      const c = contexte(pack, avecPalier(usage.id, palier), usage);
+      const parties = (['eau', 'energie', 'argent'] as const).map((g) => contenuExplication(explication(c, `jauge.${g}`)!));
+      // Une seule zone « source » (la dernière) : les pastilles de toute la fiche y affichent leur provenance.
+      const sansSource = parties.map((h, i) => (i < parties.length - 1 ? h.replace(/<div class="source-choisie">[\s\S]*<\/div>\s*$/, '') : h));
+      return `<div class="titre-usage">${ICONES[ICONE_USAGE[usage.id] ?? 'bulle']}<div><b>${esc(usage.libelle)}</b><small>pour ${esc(ACTION_USAGE[usage.id]?.[0] ?? 'une question')}, avec la ${NOM_IA[palier]} IA (${esc(modeleDe(pack, palier).libelle)})</small></div></div><div class="sections">${sansSource.join('')}</div>`;
+    }
+    const e = explication(contexte(pack, partie, usageMontre()), cle);
     if (e) return contenuExplication(e);
     const ref = (k: string) => pack.references[k];
     const p = /^pays\.(\w+)$/.exec(cle);
@@ -110,197 +92,184 @@ async function demarrer() {
     if (f) return contenuSource(ref(`refroidissement.${f[1]}.pue`)!, 'PUE : électricité en plus pour refroidir') + contenuSource(ref(`refroidissement.${f[1]}.wue`)!, 'Eau évaporée sur place');
     return ref(cle) ? contenuSource(ref(cle)!) : undefined;
   };
-  brancherInfobulles({ contenu, surligner: (c) => plateau?.surligner(c), source: (r) => pack.references[r] });
+  brancherInfobulles({ contenu, surligner: (c) => paysage?.surligner(c), source: (r) => pack.references[r] });
+  // Clic dans le décor : ouvre la fiche de l'objet touché. Dans le vide, ou un second clic sur le même objet : la ferme.
+  let ouverteDansLaScene: string | null = null;
   $('scene').addEventListener('click', (e) => {
-    const cle = plateau?.elementSous(e.clientX, e.clientY);
+    const doigt = paysage?.dernierPointeur === 'touch' || paysage?.dernierPointeur === 'pen';
+    const cle = paysage?.elementSous(e.clientX, e.clientY, doigt ? 24 : 0);
     const html = cle && contenu(cle);
-    if (!cle || !html) return;
+    const dejaOuverte = cle === ouverteDansLaScene && !$('infobulle').hidden;
+    if (!cle || !html || dejaOuverte) { cacher(); ouverteDansLaScene = null; return; }
+    ouverteDansLaScene = cle;
     montrer(html, { left: e.clientX, right: e.clientX, top: e.clientY, bottom: e.clientY });
-    const cible = CIBLE_DE_LA_SCENE[cle] ?? (cle === 'scene.racks' ? (`racks-${partie.decisions.routage[usageCourant().id]}` as Cible) : null);
-    if (cible) plateau?.surligner(cible);
+    const cible = CIBLE_DE_LA_SCENE[cle] ?? (cle === 'scene.racks' ? (`racks-${partie.decisions.routage[usageMontre().id]}` as Cible) : null);
+    if (cible) paysage?.surligner(cible);
   });
 
-  // — Affichage —————————————————————————————————————————————————————————————
+  // — Étiquettes accrochées au décor (des boutons : elles ouvrent aussi la fiche) ——————————————
+  const etiquettes = new Map<string, HTMLElement>();
+  const placerEtiquettes = () => {
+    for (const a of paysage?.ancres ?? []) {
+      let el = etiquettes.get(a.info + a.texte.slice(0, 6));
+      if (!el) {
+        el = document.createElement('button');
+        el.className = 'etiquette';
+        el.dataset.info = a.info;
+        el.innerHTML = '<b></b><i></i>';
+        $('etiquettes').append(el);
+        etiquettes.set(a.info + a.texte.slice(0, 6), el);
+      }
+      const b = el.querySelector('b')!;
+      if (b.textContent !== a.texte) b.textContent = a.texte;
+      const p = paysage?.projeter(a.position);
+      if (!p) continue;
+      el.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -100%)`;
+      el.hidden = !p.visible;
+    }
+    requestAnimationFrame(placerEtiquettes);
+  };
+  placerEtiquettes();
+
+  // — Affichage ——————————————————————————————————————————————————————————————————
   const ouvrir = (quoi: Fenetre) => {
     fenetreOuverte = quoi;
     const f = $('fenetre');
+    // D'un document à l'autre, pas d'animation : seul le premier glisse (sinon l'œil voit une image rémanente).
+    f.classList.toggle('enchaine', !f.hidden && quoi !== null);
     f.hidden = quoi === null;
-    f.innerHTML = quoi === 'accueil' ? accueil(pack, zone) : quoi === 'aide' ? commentJouer(pack) : quoi === 'avance' ? avance(pack, erreurFichier) : quoi === 'facture' ? facture(pack, partie) : quoi === 'fin' ? fin(pack, partie) : quoi === 'sources' ? sources(pack) : '';
+    f.innerHTML = quoi === 'accueil' ? accueil(pack, zone) : quoi === 'aide' ? commentJouer(pack) : quoi === 'avance' ? avance(pack, erreurFichier)
+      : quoi === 'facture' ? facture(pack, partie) : quoi === 'fin' ? fin(pack, partie) : quoi === 'sources' ? sources(pack)
+        : quoi === 'graphique' ? graphique(pack, historique) : '';
     (f.querySelector('.principal') as HTMLElement | null)?.focus();
   };
-
-  const afficherTemps = () => { $('temps').innerHTML = temps(pack, partie, indexVitesse, enPause, fraction); };
-  const afficherRequete = () => {
-    const u = usageCourant();
-    $('requete').innerHTML = requete(pack, partie, u.id, coutRequete(pack, partie.zone, partie.decisions, partie.decisions.routage[u.id]!, u));
-  };
+  const nomPays = () => pack.pays.find((p) => p.zone === partie.zone)?.nom ?? partie.zone;
+  const heure = () => { const m = Math.floor(fraction * 24 * 60); return `${String(Math.floor(m / 60)).padStart(2, '0')} h ${String(Math.floor((m % 60) / 15) * 15).padStart(2, '0')}`; };
+  const ligneEnCours = () => (partie.fin ? '' : `<span class="curseur"></span> Jour ${partie.jour + 1} en cours · ${heure()}`);
 
   const rafraichir = () => {
-    recalculer();
-    $('jauges').innerHTML = jauges(pack, affichee());
-    // Le premier jour, l'état des machines vient de la journée qui s'annonce.
-    $('pilotage').innerHTML = pilotage(pack, { ...partie, derniereJournee: partie.derniereJournee ?? enCours });
-    afficherTemps();
-    afficherRequete();
-    // Avant le premier jour, on montre la journée qui s'annonce avec les choix en cours.
-    const j = partie.derniereJournee ?? simulerJournee(pack, partie);
-    const charge = { petit: 0, moyen: 0, grand: 0 } as Record<Palier, number>;
-    const racks = { petit: 0, moyen: 0, grand: 0 } as Record<Palier, number>;
-    const gpuParRack = pack.reglages.serveursParRack * pack.constantes.gpuParServeur;
-    for (const p of ['petit', 'moyen', 'grand'] as Palier[]) {
-      charge[p] = j.chargeParPalier[p] / Math.max(1, j.servies);
-      racks[p] = Math.ceil(j.gpuParPalier[p] / gpuParRack);
-    }
-    maxEauParJour = Math.max(maxEauParJour, j.impacts.eauL);
-    maxEnergieParJour = Math.max(maxEnergieParJour, j.impacts.energieKwh);
-    plateau?.afficher({
-      racks,
-      charge,
-      emplacements: pack.reglages.emplacementsDeRacks,
-      eauRestante: Math.max(0, 1 - partie.total.eauL / (pack.reglages.reserveEauPiscines * LITRES_PAR_PISCINE)),
-      intensiteEau: j.impacts.eauL / maxEauParJour,
-      intensiteEnergie: j.impacts.energieKwh / maxEnergieParJour,
-      eoliennes: partie.derniereJournee ? (j.impacts.energieKwh * 365) / 4_200_000 : 0,
-      gwpParKwh: pack.pays.find((p) => p.zone === partie.zone)!.mix.parKwh.gwp,
-      activite: Math.min(1, j.servies / Math.max(1, j.demande)),
-      metauxIphone: partie.total.adpeKgSb / 0.002,
-      refroidissement: partie.decisions.refroidissement,
-      restrictionsEau: partie.total.eauL > 0.85 * pack.reglages.reserveEauPiscines * LITRES_PAR_PISCINE,
-    });
+    enCours = simulerJournee(pack, partie);
+    $('aiguillage').innerHTML = aiguillage(pack, partie);
+    $('reglages').innerHTML = reglages(pack, partie);
+    $('puces').innerHTML = puces(pack, partie, partie.derniereJournee ?? enCours);
+    $('temps').innerHTML = temps(pack, partie, indexVitesse, enPause);
+    majHorloge(fraction);
+    $('lieu').textContent = `Datacenter · ${nomPays()}`;
+    $('entete-lieu').textContent = nomPays();
+    $('entete-mois').textContent = `Facture · mois ${Math.min(Math.floor(partie.jour / pack.reglages.joursParMois) + 1, pack.reglages.moisParPartie)}`;
+    majCadrans(pack, affichee());
+    majTotaux(pack, partie, ligneEnCours());
+    majEnregistreur(historique);
+    const j = partie.derniereJournee ?? enCours;
+    const servies = Math.max(1, j.servies);
+    if (paysage) paysage.etat = {
+      charge: Math.min(1, j.servies / Math.max(1, j.demande)) * Math.min(1, 0.35 + j.occupation),
+      eau: Math.max(0, 1 - partie.total.eauL / (pack.reglages.reserveEauPiscines * LITRES_PAR_PISCINE)),
+      co2ParKwh: pack.pays.find((p) => p.zone === partie.zone)!.mix.parKwh.gwp * 1000,
+      parPalier: Object.fromEntries(PALIERS.map((p) => [p, j.chargeParPalier[p] / servies])) as Record<Palier, number>,
+    };
   };
 
-  // — Actions ———————————————————————————————————————————————————————————————
+  // — Actions ——————————————————————————————————————————————————————————————————————
+  const nouvelle = () => { partie = nouvellePartie(pack, zone); fraction = 0; enPause = true; dejaDit = new Set(); historique = []; viderTicket(); };
+  document.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.dataset.action === 'pays') { zone = t.dataset.zone!; partie = nouvellePartie(pack, zone); rafraichir(); }
+  });
   document.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLElement>('[data-action]');
     if (!b || b instanceof HTMLInputElement) return;
     const a = b.dataset;
     switch (a.action) {
-      case 'pays': zone = a.zone!; ouvrir('accueil'); return;
-      case 'commencer': partie = nouvellePartie(pack, zone); fraction = 0; enPause = true; dejaDit = new Set(); ouvrir('aide'); break;
+      case 'commencer': nouvelle(); ouvrir('aide'); break;
       case 'compris': ouvrir(null); break;
       case 'avance': erreurFichier = ''; ouvrir('avance'); return;
       case 'fermer-avance': ouvrir('accueil'); return;
       case 'partie-standard': changerDePack(packStandard); return;
       case 'aide': ouvrir('aide'); return;
       case 'rejouer': ouvrir('accueil'); enPause = true; break;
-      case 'continuer': partie = nouveauMois(partie); enPause = false; ouvrir(null); break;
-      case 'sources': retourSources = fenetreOuverte; ouvrir('sources'); return;
-      case 'fermer': ouvrir(retourSources); retourSources = null; return;
+      case 'continuer':
+        imprimerCoupure(`✂ ─ ─ fin du mois ${partie.jour / pack.reglages.joursParMois} ─ ─`);
+        partie = nouveauMois(partie); enPause = false; ouvrir(null); break;
+      case 'sources': case 'graphique': retour = fenetreOuverte; ouvrir(a.action); return;
+      case 'fermer': ouvrir(retour); retour = null; return;
       case 'lecture': enPause = !enPause; break;
+      case 'vitesse': indexVitesse = Number(a.index); break;
       case 'routage': partie = decider(pack, partie, { routage: { ...partie.decisions.routage, [a.usage!]: a.palier as Palier } }); break;
       case 'batch': partie = decider(pack, partie, { batch: Number(a.batch) }); break;
       case 'froid': partie = decider(pack, partie, { refroidissement: a.froid! }); break;
+      // Petit écran : un onglet du tableau de bord à la fois, et la facture dans un tiroir.
+      case 'onglet': document.querySelector<HTMLElement>('.tableau')!.dataset.onglet = a.onglet!; document.querySelectorAll('.onglets button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); return;
+      case 'tiroir': { const r = document.querySelector('.rouleau')!; const ouvert = r.classList.toggle('ouvert'); b.setAttribute('aria-expanded', String(ouvert)); return; }
     }
     rafraichir();
   });
-  document.addEventListener('input', (e) => {
-    const t = e.target as HTMLInputElement;
-    if (t.id !== 'vitesse') return;
-    indexVitesse = Number(t.value);
-    // Seule l'étiquette change : le curseur garde le focus pendant qu'on le fait glisser.
-    const label = t.closest('label');
-    const v = VITESSES[indexVitesse]!;
-    if (label?.firstChild) label.firstChild.textContent = `Vitesse ×${v.toLocaleString('fr-FR')} · 1 jour = ${(pack.reglages.secondesReellesParJour / v).toLocaleString('fr-FR', { maximumSignificantDigits: 2 })} s `;
-  });
   document.addEventListener('keydown', (e) => {
-    if (e.key === ' ' && fenetreOuverte === null && !(e.target instanceof HTMLButtonElement || e.target instanceof HTMLInputElement)) {
-      e.preventDefault();
-      enPause = !enPause;
-      afficherTemps();
-    }
+    if (e.key === ' ' && fenetreOuverte === null && !(e.target instanceof HTMLButtonElement || e.target instanceof HTMLInputElement)) { e.preventDefault(); enPause = !enPause; rafraichir(); }
   });
 
-  // — Avancé : jouer une partie préparée par un professeur ——————————————————————————
+  // — Partie du professeur ——————————————————————————————————————————————————————————
+  /**
+   * Une partie de professeur : on l'essaie entièrement (chaque pays, et tout ce qui s'affiche) AVANT de toucher à la
+   * partie en cours. Si quelque chose casse, l'erreur remonte et la partie d'avant (avec son ticket) reste intacte.
+   */
   const changerDePack = (nouveau: Pack) => {
-    // On essaie d'abord le nouveau pack dans chaque pays (une partie et une journée).
-    for (const p of nouveau.pays) simulerJournee(nouveau, nouvellePartie(nouveau, p.zone));
-    const avant = { pack, zone, partie, dejaDit, fraction, maxEauParJour, maxEnergieParJour };
-    try {
-      pack = nouveau;
-      zone = pack.pays[0]!.zone;
-      partie = nouvellePartie(pack, zone);
-      dejaDit = new Set();
-      fraction = 0;
-      enPause = true;
-      maxEauParJour = 1;
-      maxEnergieParJour = 1;
-      creerScene();
-      rafraichir();
-      derniereTranche = tranche();
-      ouvrir('accueil');
-    } catch (err) {
-      // Un plantage à l'affichage : on remet la partie d'avant, intacte.
-      ({ pack, zone, partie, dejaDit, fraction, maxEauParJour, maxEnergieParJour } = avant);
-      creerScene();
-      rafraichir();
-      throw err;
+    for (const p of nouveau.pays) {
+      const essai = nouvellePartie(nouveau, p.zone), jour = simulerJournee(nouveau, essai);
+      accueil(nouveau, p.zone); aiguillage(nouveau, essai); reglages(nouveau, essai); puces(nouveau, essai, jour); temps(nouveau, essai, indexVitesse, true);
     }
+    pack = nouveau; zone = pack.pays[0]!.zone; nouvelle(); rafraichir(); ouvrir('accueil');
   };
   document.addEventListener('change', async (e) => {
     const champ = e.target as HTMLInputElement;
     if (champ.id !== 'fichier-partie' || !champ.files?.[0]) return;
-    try {
-      changerDePack(verifierPack(JSON.parse(await champ.files[0].text())));
-    } catch (err) {
+    try { changerDePack(verifierPack(JSON.parse(await champ.files[0].text()))); } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       erreurFichier = err instanceof SyntaxError ? 'Ce fichier n’est pas un fichier JSON.'
-        // Les messages de verifierPack disent ce qui manque ; une autre erreur est technique : on ne la montre pas telle quelle.
         : message.startsWith('ce fichier') ? `${message.charAt(0).toUpperCase()}${message.slice(1)}. Demande à ton professeur de refaire le fichier.`
-        : 'Cette partie ne peut pas être jouée (le fichier est abîmé ou d’une ancienne version). Demande à ton professeur de refaire le fichier.';
+          : 'Cette partie ne peut pas être jouée (fichier abîmé ou ancienne version). Demande à ton professeur de refaire le fichier.';
       ouvrir('avance');
     }
   });
 
-  // — Les messages : ce qui ne va pas, dit simplement, une fois par partie ———————————————
-  const dire = (cle: string, texte: string, gravite: 'info' | 'alerte' = 'alerte') => {
-    if (dejaDit.has(cle)) return;
-    dejaDit.add(cle);
-    const m = document.createElement('div');
-    m.className = `message ${gravite}`;
-    m.textContent = texte;
-    $('messages').appendChild(m);
-    setTimeout(() => m.remove(), 7000);
-  };
+  // — Alertes : imprimées en rouge sur le ticket, une fois par partie ——————————————————————————
+  const dire = (cle: string, texte: string) => { if (!dejaDit.has(cle)) { dejaDit.add(cle); imprimerAlerte(texte); } };
   const surveiller = () => {
     const j = partie.derniereJournee;
     if (!j) return;
     const reste = 1 - partie.total.eauL / (pack.reglages.reserveEauPiscines * LITRES_PAR_PISCINE);
-    if (j.occupation > 1) dire('plein', 'Tes machines sont pleines : des questions restent sans réponse. Une petite IA prend beaucoup moins de place.');
-    if (j.qualite < pack.reglages.satisfactionMinimale) dire('qualite', 'Des clients sont déçus : certaines questions sont trop difficiles pour l’IA choisie, ou restent sans réponse.');
+    if (j.occupation > 1) dire('plein', 'Machines pleines : des questions restent sans réponse. Une petite IA prend bien moins de place.');
+    if (j.qualite < pack.reglages.satisfactionMinimale) dire('qualite', 'Des clients sont déçus : IA trop petite, ou réponse trop lente.');
     const budget = totalCout(partie.couts) / pack.reglages.budgetEuro;
-    if (budget > 0.5) dire('budget50', 'La moitié du budget est déjà dépensée.');
-    if (budget > 0.8) dire('budget80', 'Attention : 80 % du budget est dépensé !');
-    if (reste < 0.5) dire('eau50', 'La moitié de la réserve d’eau est déjà utilisée.');
-    if (reste < 0.2) dire('eau20', 'Attention : il ne reste que 20 % de la réserve d’eau !');
+    if (budget > 0.5) dire('budget50', 'La moitié du budget est dépensée.');
+    if (budget > 0.8) dire('budget80', '80 % du budget est dépensé !');
+    if (reste < 0.5) dire('eau50', 'La moitié de la réserve d’eau est utilisée.');
+    if (reste < 0.2) dire('eau20', 'Il ne reste que 20 % de la réserve d’eau !');
   };
 
-  // — Le temps : l'horloge avance en continu, la simulation jour par jour —————————————
-  let avant = performance.now();
-  let derniereTranche = tranche();
-  let derniereMinute = -1;
-  let derniereMaj = 0;
+  // — Le temps ——————————————————————————————————————————————————————————————————————
+  let avant = performance.now(), derniereMaj = 0;
   const boucle = (maintenant: number) => {
     const dt = Math.min(0.25, (maintenant - avant) / 1000);
     avant = maintenant;
     if (!enPause && fenetreOuverte === null) {
       fraction += (dt * VITESSES[indexVitesse]!) / pack.reglages.secondesReellesParJour;
       if (fraction >= 1) {
-        // On garde le temps en trop (vitesse ×8), sans prendre plus d'une journée de retard.
         fraction = Math.min(fraction - 1, 0.99);
+        const veille = partie;
+        const jourAvant = (partie.jour % pack.reglages.joursParMois) + 1;
         partie = avancer(pack, partie);
-        rafraichir();
+        imprimerJournee(pack, veille, partie.derniereJournee!);
+        historique.push(partie.derniereJournee!.impacts);
         surveiller();
-        if (partie.fin) { enPause = true; ouvrir('fin'); }
-        else if (finDeMois(pack, partie)) { enPause = true; ouvrir('facture'); }
+        if (partie.fin) { enPause = true; rafraichir(); ouvrir('fin'); } else if (finDeMois(pack, partie)) { enPause = true; rafraichir(); ouvrir('facture'); } else rafraichir();
+        effeuiller(jourAvant);
       }
-      if (tranche() !== derniereTranche) { derniereTranche = tranche(); afficherRequete(); }
-      if (maintenant - derniereMaj > 150) { derniereMaj = maintenant; majJauges(); }
-      const minute = Math.floor(fraction * 24 * 4);
-      const heure = document.getElementById('heure');
-      if (heure && minute !== derniereMinute) {
-        derniereMinute = minute;
-        const m = Math.floor(fraction * 24 * 60);
-        heure.textContent = `${String(Math.floor(m / 60)).padStart(2, '0')} h ${String(Math.floor((m % 60) / 15) * 15).padStart(2, '0')}`;
+      if (maintenant - derniereMaj > 120) {
+        derniereMaj = maintenant;
+        majCadrans(pack, affichee());
+        $('en-cours').innerHTML = ligneEnCours();
+        majHorloge(fraction);
       }
     }
     requestAnimationFrame(boucle);
@@ -312,4 +281,5 @@ async function demarrer() {
 
 demarrer().catch((e: unknown) => {
   document.body.insertAdjacentHTML('beforeend', `<p style="padding:16px">Le jeu n’a pas pu démarrer : ${String(e instanceof Error ? e.message : e)}</p>`);
+  console.error(e);
 });

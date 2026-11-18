@@ -1,22 +1,60 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Flopsy Datacenter</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%224%22 y=%222%22 width=%228%22 height=%2212%22 rx=%221%22 fill=%22%23ff9f43%22/%3E%3C/svg%3E">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Flopsy Datacenter</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%224%22 y=%222%22 width=%228%22 height=%2212%22 rx=%221%22 fill=%22%23ff9f43%22/%3E%3C/svg%3E">
 </head>
 <body>
-<div id="app">
-  <div id="scene" aria-label="Le datacenter en 3D : cliquez un élément pour savoir ce qu'il représente"></div>
-  <header id="jauges" aria-label="Jauges"></header>
-  <aside id="pilotage" aria-label="Pilotage du datacenter"></aside>
-  <section id="requete" aria-live="polite"></section>
-  <nav id="temps" aria-label="Temps"></nav>
-  <div id="messages" aria-live="assertive"></div>
-</div>
-<div id="fenetre" role="dialog" aria-modal="true" hidden></div>
-<div id="infobulle" role="tooltip" hidden></div>
-<script type="module" src="./src/main.ts"></script>
+  <div id="jeu">
+    <div id="vue">
+      <canvas id="scene" aria-label="Le datacenter et son paysage, vus en 3D. Touche un élément pour voir son calcul."></canvas>
+      <div id="etiquettes"></div>
+      <header class="enseigne">
+        <span class="logo">Flopsy</span>
+        <span class="lieu" id="lieu">Datacenter</span>
+        <button class="lien" data-action="aide"><span class="long">Mode d’emploi</span><span class="court">Aide</span></button>
+        <button class="lien" data-action="sources"><span class="long">D’où viennent les chiffres ?</span><span class="court">Sources</span></button>
+        <button class="bouton-tiroir" data-action="tiroir" aria-expanded="false">Facture</button>
+      </header>
+    </div>
+
+    <aside class="rouleau" aria-label="La facture, ligne par ligne. Touche un chiffre pour voir son calcul.">
+      <div class="temps" id="temps"></div>
+      <div class="papier" id="papier">
+        <div class="entete">
+          <strong>DATACENTER FLOPSY</strong>
+          <span id="entete-lieu">—</span>
+          <span id="entete-mois">Facture · mois 1</span>
+        </div>
+        <div class="defile"><ol id="lignes"></ol></div>
+        <div class="en-cours" id="en-cours"></div>
+        <div class="totaux" id="totaux"></div>
+      </div>
+    </aside>
+
+    <section class="tableau" data-onglet="surveiller" aria-label="Le tableau de bord : ce que tu pilotes et ce que tu surveilles">
+      <nav class="onglets" aria-label="Parties du tableau de bord">
+        <button data-action="onglet" data-onglet="surveiller" aria-pressed="true">Surveiller</button>
+        <button data-action="onglet" data-onglet="ia" aria-pressed="false">Quelle IA</button>
+        <button data-action="onglet" data-onglet="machines" aria-pressed="false">Machines</button>
+      </nav>
+      <div class="bloc cadrans" id="cadrans" data-partie="surveiller"></div>
+      <div class="bloc enregistreur" data-partie="surveiller">
+        <h3 class="titre-bloc"><span>Jour après jour</span></h3>
+        <button class="trace" data-action="graphique" aria-label="Électricité, CO₂ et métaux de chaque jour : ouvrir le graphique en grand"><svg id="trace" viewBox="0 0 200 52" preserveAspectRatio="none" aria-hidden="true"></svg></button>
+        <span class="echelle" id="trace-echelle"></span>
+        <div id="compteurs" class="compteurs"></div>
+      </div>
+      <div class="bloc touches" id="aiguillage" data-partie="ia"></div>
+      <div class="bloc froid-bloc" id="reglages" data-partie="machines"></div>
+      <div class="bloc puces-bloc" id="puces" data-partie="machines"></div>
+    </section>
+
+    <div id="fenetre" hidden></div>
+    <div id="infobulle" class="fiche" role="dialog" hidden></div>
+  </div>
+  <script type="module" src="./src/main.ts"></script>
 </body>
 </html>

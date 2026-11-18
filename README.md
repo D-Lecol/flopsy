@@ -37,7 +37,7 @@ flowchart LR
 |---|---|---|
 | `src/calcul/` | **Moteur de calcul** : une fonction pure par formule (mémoire, GPU, durée, énergie, eau, fabrication) | rien |
 | `src/jeu/` | **Moteur du jeu** : partie, décisions, journées, fins, équivalences | `src/calcul` |
-| `interface/` | **Interface du jeu** : scène Three.js, panneaux, fenêtres (Vite) | `src/jeu`, `src/calcul` |
+| `interface/` | **Interface du jeu** : paysage Three.js, tableau de bord, ticket, documents (Vite) | `src/jeu`, `src/calcul` |
 | `src/donnees/` | **Pipeline** : récupérer les sources publiques, les transformer, construire le pack du jeu | `src/calcul` |
 | `src/db/`, `src/services/`, `src/api/`, `src/cli/` | Base PostgreSQL, API HTTP, page « calcul pas à pas », ligne de commande | `src/calcul` |
 | `data/` | `hypotheses.json` (valeurs sans source ouverte), `jeu.json` (réglages de jeu), `brut/`, `propre/` | — |
@@ -108,3 +108,7 @@ Pour la base PostgreSQL, l'API et la page « calcul pas à pas », voir [docs/ap
   Macknick et al. (2012). La liste complète, avec licences et dates de récupération, est dans l'écran « Sources »
   du jeu, dans la table `sources` et dans [docs/donnees.md](docs/donnees.md).
 - **Bibliothèques** : Three.js, Vite, Fastify, node-postgres (MIT).
+- **Modèles 3D** (domaine public, CC0) : bâtiments [Kenney](https://kenney.nl) (City Kit Industrial, City Kit
+  Suburban) ; arbres, plantes et rochers [Quaternius](https://quaternius.com) (Stylized Nature MegaKit) ; animaux
+  Quaternius (Farm Animals). Licences dans `interface/public/modeles/`. Le datacenter, le terrain et l'eau sont
+  dessinés par le code (`interface/src/scene/paysage.ts`).

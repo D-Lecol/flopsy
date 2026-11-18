@@ -9,8 +9,19 @@ import type { Pack, Palier, UsageDuJeu } from '../../../src/jeu/pack.js';
 import { coutEuro, coutRequete, LITRES_PAR_PISCINE, modeleDe, totalCout, type Partie } from '../../../src/jeu/index.js';
 import type { NomIcone } from './icones.js';
 
-/** Les éléments du décor qu'une valeur peut désigner (voir scene/plateau.ts). */
-export type Cible = 'racks-petit' | 'racks-moyen' | 'racks-grand' | 'tour' | 'centrale' | 'reservoir' | 'eoliennes' | 'dechets' | 'fibre' | 'ville';
+/** Les éléments du décor qu'une valeur peut désigner (voir scene/paysage.ts). */
+export type Cible = 'racks-petit' | 'racks-moyen' | 'racks-grand' | 'tour' | 'centrale' | 'reservoir' | 'dechets' | 'fibre' | 'ville';
+
+/** La taille de chaque IA, dite simplement. */
+export const NOM_IA: Record<Palier, string> = { petit: 'petite', moyen: 'moyenne', grand: 'grande' };
+
+/** Ce que fait chaque usage, dit simplement : [une fois, au pluriel] (pour les titres des fiches de calcul). */
+export const ACTION_USAGE: Record<string, [string, string]> = {
+  'write-an-email': ['écrire 1 mail', 'mails'],
+  'small-conversation-with-a-chatbot': ['avoir 1 petite conversation', 'conversations'],
+  'write-a-5-page-report': ['écrire 1 rapport de 5 pages', 'rapports'],
+  'assist-application-development': ['aider à coder 1 application', 'aides au code'],
+};
 
 export interface Valeur { valeur: number; unite: string; nom: string; cible?: Cible; ref?: string }
 export type Terme = string | Valeur;
@@ -33,7 +44,10 @@ export function contexte(pack: Pack, partie: Partie, usage: UsageDuJeu): Context
 const racks = (p: Palier): Cible => `racks-${p}`;
 const froid = (c: Contexte) => c.pack.refroidissements.find((r) => r.id === c.partie.decisions.refroidissement)!;
 const mix = (c: Contexte) => c.pack.pays.find((p) => p.zone === c.partie.zone)!.mix;
-const titreRequete = (c: Contexte) => `Un « ${c.usage.libelle.toLowerCase()} » servi par ${modeleDe(c.pack, c.palier).libelle}`;
+/** « avec la grande IA (Kimi K2.5) » */
+const avecIa = (c: Contexte) => `avec la ${NOM_IA[c.palier]} IA (${modeleDe(c.pack, c.palier).libelle})`;
+/** « Pour écrire 1 mail, avec la grande IA (Kimi K2.5) » ; un usage inconnu (partie du professeur) garde son nom. */
+const titreRequete = (c: Contexte) => `Pour ${ACTION_USAGE[c.usage.id]?.[0] ?? `« ${c.usage.libelle.toLowerCase()} »`}, ${avecIa(c)}`;
 
 export function eau(c: Contexte): Explication {
   const f = froid(c), j = c.partie.derniereJournee;
@@ -62,7 +76,7 @@ export function energie(c: Contexte): Explication {
       { valeur: f.pue, unite: '', nom: 'PUE (refroidissement)', cible: 'tour', ref: `refroidissement.${f.id}.pue` },
     ], resultat: { valeur: c.d.energieKwh * 1000, unite: 'Wh' } },
   ];
-  if (j) lignes.push({ titre: 'Au rythme d’hier, sur un an', termes: [{ valeur: j.impacts.energieKwh / 1000, unite: 'MWh', nom: 'par jour' }, '× 365 ÷', { valeur: 4200, unite: 'MWh', nom: 'une éolienne en un an', cible: 'eoliennes', ref: 'eq.YEARLY_WIND_ENERGY_EQ' }], resultat: { valeur: (j.impacts.energieKwh * 365) / 4_200_000, unite: 'éoliennes' } });
+  if (j) lignes.push({ titre: 'Au rythme d’hier, sur un an', termes: [{ valeur: j.impacts.energieKwh / 1000, unite: 'MWh', nom: 'par jour' }, '× 365 ÷', { valeur: 4200, unite: 'MWh', nom: 'une éolienne en un an', ref: 'eq.YEARLY_WIND_ENERGY_EQ' }], resultat: { valeur: (j.impacts.energieKwh * 365) / 4_200_000, unite: 'éoliennes' } });
   return { titre: 'Électricité', icone: 'eclair', couleur: '--energie', lignes };
 }
 
@@ -91,7 +105,7 @@ export function argent(c: Contexte): Explication {
   const pays = c.pack.pays.find((p) => p.zone === c.partie.zone)!, j = c.partie.derniereJournee;
   const cout = coutEuro(c.pack, c.partie.zone, c.d);
   const lignes: Ligne[] = [
-    { titre: `1 000 « ${c.usage.libelle.toLowerCase()} » servis par ${modeleDe(c.pack, c.palier).libelle} : l’électricité`, termes: [
+    { titre: `Pour 1 000 ${ACTION_USAGE[c.usage.id]?.[1] ?? `« ${c.usage.libelle.toLowerCase()} »`}, ${avecIa(c)} : l’électricité`, termes: [
       { valeur: c.d.energieKwh * 1000, unite: 'kWh', nom: 'électricité pour 1 000', cible: racks(c.palier) }, '×',
       { valeur: pays.prixElectriciteEuroParKwh, unite: '€/kWh', nom: `prix (${pays.nom})`, cible: 'centrale', ref: `pays.${pays.zone}.prix` },
     ], resultat: { valeur: cout.electriciteEuro * 1000, unite: '€' } },
@@ -138,7 +152,7 @@ export function explication(c: Contexte, cle: string): Explication | null {
   if (palier) return gpu(c, palier);
   switch (m) {
     case 'eau': case 'reservoir': case 'tour': case 'ville': return eau(c);
-    case 'energie': case 'eoliennes': case 'datacenter': return energie(c);
+    case 'energie': case 'datacenter': return energie(c);
     case 'co2': case 'centrale': return co2(c);
     case 'metaux': case 'dechets': return metaux(c);
     case 'argent': return argent(c);

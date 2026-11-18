@@ -54,9 +54,15 @@ Fait et commité :
   IRL), coût du datacenter (électricité + usure des GPU) avec budget, réserve d'eau, satisfaction des clients,
   facture mensuelle avec équivalences (jours d'eau d'un habitant, d'une classe…), fantôme « sobre » ;
 - mode professeur : page `/prof` → essai de la partie → fichier `.json` à charger dans le jeu (bouton « Avancé ») ;
+- nouvelle interface (ancienne « maquette v6 », intégrée le 18 novembre) : paysage 3D plein écran
+  (`interface/src/scene/paysage.ts`, modèles CC0 Kenney et Quaternius dans `interface/public/modeles/`), ticket qui
+  s'imprime, tableau de bord papier, documents, gestes tactiles (glisser, pincer) ;
 - documentation à jour.
 
-Prochaine étape proposée, **en attente de l'accord de l'utilisateur** : intégrer **Compar:IA** (jeu de données
+**Urgent (demandé le 18 novembre)** : déployer sur le VPS OVH de l'utilisateur pour sa présentation, avec CI/CD
+GitHub (Actions).
+
+Ensuite, **en attente de l'accord de l'utilisateur** : intégrer **Compar:IA** (jeu de données
 data.gouv, licence Etalab) comme nouvelle source.
 - `conversations.parquet` (2,6 Go) contient `categories` (thèmes : santé, droit, administration, économie…),
   `total_conv_a_output_tokens`, `total_conv_a_kwh`, la taille des modèles.
@@ -67,4 +73,4 @@ data.gouv, licence Etalab) comme nouvelle source.
 - Limites à dire dans le jeu : usages grand public (site de comparaison), thèmes attribués par une IA, on ne reprend
   que les tokens (pas leurs kWh).
 
-Autres pistes mentionnées : refaire la capture `docs/images/jeu.png` ; héberger l'API et la base pour les professeurs.
+Autres pistes : sur téléphone, agrandir la carte (tableau de bord en tiroir) ; réglage de qualité pour les vieux PC.

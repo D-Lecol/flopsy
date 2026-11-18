@@ -36,18 +36,27 @@ environ quatre fois moins que ce que coûte le datacenter. La facture du mois le
 
 ## Lire les chiffres
 
-- **Les jauges** (en haut) : une icône, le total, et une équivalence courte (pintes, km, iPhone). Leur largeur est
-  fixe : le nombre garde 3 chiffres et c’est l’unité qui change (507 $ → 1,77 k$, 916 kWh → 1,06 MWh). Elles avancent en
-  continu pendant la journée, au rythme de la journée en cours calculée par le moteur.
-- **Les infobulles** montrent le calcul avec les valeurs de la partie en cours, par exemple
-  « 0,799 Wh × (0,999 L/kWh + 1,09 × 2,13 L/kWh) = 2,65 mL ». Un clic les garde ouvertes.
-- **Chaque valeur du calcul est cliquable** : l'élément du décor concerné est mis en évidence (halo et faisceau
-  roses) et la source de la valeur s'affiche en une ligne, avec le détail repliable « D'où vient ce chiffre ? ».
-- **Un clic sur le décor** (réserve, tour, centrale, éoliennes, tas de matériel, racks) ouvre le calcul qu'il
-  représente.
-- **La facture du monde réel** : le coût du mois (électricité et usure des puces), puis une grande icône, un grand
-  chiffre et trois mots par équivalence. L'eau se compte en jours d'eau d'un habitant en France (145 L par jour) et
-  en jours d'eau pour toute la classe.
+L'interface est en papier, posée sur le paysage :
+
+- **Le ticket** (à droite) s'imprime à la fin de chaque journée : une ligne par usage (nombre de questions, eau,
+  électricité, coût, IA utilisée), puis le total du jour. Les alertes (machines pleines, clients déçus, budget, eau)
+  s'impriment en rouge. En bas : les totaux du mois et une équivalence en tampon.
+- **Le tableau de bord** (en bas) : ce que tu surveilles (réserve d'eau, budget, clients contents) sur des compteurs à
+  rouleaux avec leur équivalence ; l'électricité, le CO₂ et les métaux jour après jour ; le choix de l'IA pour chaque
+  usage ; le refroidissement ; les puces (GPU) et leur usure. Les compteurs avancent en continu pendant la journée,
+  au rythme de la journée en cours calculée par le moteur.
+- **Le temps** (au-dessus du ticket) : un calendrier à effeuiller, une horloge, Lancer/Pause et les vitesses.
+- **Les fiches de calcul** montrent le calcul avec les valeurs de la partie en cours, sous un titre en clair, par
+  exemple « Pour écrire 1 mail, avec la grande IA (Kimi K2.5) : 0,799 Wh × (0,999 L/kWh + 1,09 × 3,65 L/kWh) =
+  3,98 mL ». Tout chiffre du ticket ou du tableau de bord en ouvre une.
+- **Chaque valeur du calcul est cliquable** : l'élément du décor concerné est mis en évidence et la source de la
+  valeur s'affiche en une ligne, avec le détail repliable « D'où vient ce chiffre ? ».
+- **Un clic sur le décor** (serveurs, réserve, tour, centrale, matériel usagé, ville et ferme) ouvre le calcul qu'il
+  représente. Cliquer dans le vide, ou deux fois sur le même élément, referme la fiche.
+- **La facture du mois** : le coût du mois (électricité et usure des puces), les équivalences (l'eau en jours d'eau
+  d'un habitant en France, 145 L par jour, et en jours d'eau pour toute la classe), le coupon « sobre » et un encart
+  « Le savais-tu ? » différent chaque mois.
+- **Sur téléphone**, le tableau de bord passe en onglets et le ticket dans un tiroir (bouton « Facture »).
 
 ## Les décisions du joueur
 
@@ -65,12 +74,18 @@ Chaque choix d'IA affiche son coût avant le clic : les gouttes d'eau pour une q
 
 ## La carte
 
-La carte est fixe, en vue isométrique, et remplit toute la fenêtre : un terrain sans bord (champs, arbres, rivière), avec le datacenter au
-centre, la réserve et la ville à gauche, la tour et la centrale à droite, les éoliennes en haut. Chaque élément porte une étiquette cliquable qui ouvre son calcul : serveurs, câble internet,
-réserve d'eau, tour de refroidissement, centrale électrique, ville voisine, matériel usagé, éoliennes. Des flux
-animés montrent ce qui circule : les questions qui arrivent (bleu) et les réponses qui repartent (vert) par le câble,
-l'électricité qui arrive de la centrale (jaune), l'eau qui va de la réserve aux serveurs puis à la tour (bleu).
-Leur débit suit la partie.
+La carte est en vue isométrique et remplit toute la fenêtre : un paysage sans bord (relief, rivière, champs, arbres,
+animaux de la ferme). Au centre, le campus du datacenter vu en coupe : la salle des serveurs en 3 zones (petite,
+moyenne, grande IA) dont les LED suivent la charge, le poste électrique, le bâtiment technique et ses groupes froids,
+les groupes électrogènes, les réservoirs et la tour de refroidissement. Autour : la ville et son lac de retenue à
+gauche, la ferme en bas, la déchetterie (matériel usagé) à droite, la centrale et la ligne à haute tension au fond.
+
+Ce que montre le décor suit la partie : le niveau du lac baisse avec la réserve d'eau, la fumée de la centrale
+fonce avec le CO₂ du kWh du pays, et la vapeur de la tour, l’eau dans les tuyaux, les ventilateurs et les LED des
+baies suivent l’activité des serveurs.
+
+On se déplace en glissant (souris ou un doigt) et on zoome avec la molette ou en pinçant à deux doigts. Les
+étiquettes (serveurs, réserve d'eau, tour, centrale, ville voisine, matériel usagé) ouvrent aussi leur calcul.
 
 ## Ce qui est donnée, ce qui est choix de jeu
 

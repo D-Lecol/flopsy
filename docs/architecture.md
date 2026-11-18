@@ -8,7 +8,7 @@ Flopsy est découpé en couches qui ne dépendent que de celles du dessous. Chac
 flowchart TB
     subgraph Interface["interface/ — l'interface du jeu (navigateur)"]
         M[main.ts : relie tout] --> SC[scene/ : décor Three.js]
-        M --> UI[ui/ : jauges, pilotage, fenêtres, infobulles]
+        M --> UI[ui/ : tableau de bord, ticket, documents, fiches de calcul]
     end
     subgraph Jeu["src/jeu/ — le moteur du jeu"]
         SIM[simulation.ts : partie, décisions, journées, fins]
@@ -49,8 +49,8 @@ Conséquences :
 
 - **Les règles du jeu se testent sans navigateur** (`tests/jeu.test.ts`) : on rejoue des parties entières en
   quelques millisecondes.
-- **Le décor est remplaçable** : `Plateau` (scene/plateau.ts) ne reçoit qu'un objet `VueScene` (racks utilisés, charge,
-  eau restante, débits des flux, éoliennes…). Une autre scène, ou une version 2D, n'a qu'à afficher la même vue.
+- **Le décor est remplaçable** : `Paysage` (scene/paysage.ts) ne reçoit qu’un petit état (charge des serveurs, part de
+  chaque IA, eau restante, CO₂ du kWh). Une autre scène, ou une version 2D, n’a qu’à afficher le même état.
 - **Sans WebGL, le jeu reste jouable** : `main.ts` continue sans la scène si elle ne peut pas démarrer.
 
 ## Le chemin d'un chiffre
