@@ -82,5 +82,8 @@ dynamique, ombres figées, forêts par carrés, modèles allégés par `bun run 
 `docs/jeu.md` (« Pour que la carte tourne sur un téléphone »). Le décodeur meshopt demande `'wasm-unsafe-eval'` dans la
 CSP (`deploy/web/Caddyfile`).
 
-Autres pistes : sur téléphone, agrandir la carte (tableau de bord en tiroir) ; animaux en FBX (2,3 Mo, les plus
+Sur téléphone (25 novembre, v0.2.1) : carte plein écran, tableau de bord en tiroir qu'on tire au doigt
+(`interface/src/ui/tiroir.ts`).
+
+Autres pistes : animaux en FBX (2,3 Mo, les plus
 lourds à télécharger) à convertir en glTF compressé.

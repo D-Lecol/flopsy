@@ -56,7 +56,9 @@ L'interface est en papier, posée sur le paysage :
 - **La facture du mois** : le coût du mois (électricité et usure des puces), les équivalences (l'eau en jours d'eau
   d'un habitant en France, 145 L par jour, et en jours d'eau pour toute la classe), le coupon « sobre » et un encart
   « Le savais-tu ? » différent chaque mois.
-- **Sur téléphone**, le tableau de bord passe en onglets et le ticket dans un tiroir (bouton « Facture »).
+- **Sur téléphone**, la carte prend tout l'écran. Le tableau de bord est un tiroir en bas, en onglets : on le tire
+  avec le doigt (poignée ou onglets) et il s'arrête replié, à moitié ou presque plein écran ; toucher un onglet
+  l'ouvre. Le ticket est dans un autre tiroir (bouton « Facture »).
 
 ## Les décisions du joueur
 
@@ -94,7 +96,13 @@ La carte compte plus de 30 000 plantes. Ce qui la garde fluide (`interface/src/s
 - **Deux qualités, choisies toutes seules** : « haute » sur un ordinateur à souris d'au moins 6 cœurs ; « basse »
   sur un téléphone, une tablette ou un petit PC (pas de lueur sur les LED, ombres moins fines, 2 brins d'herbe sur 5,
   moins de pixels). `?qualite=basse` ou `?qualite=haute` dans l'adresse force l'une ou l'autre.
-- **La résolution baisse toute seule** si l'appareil passe sous 45 images par seconde, et remonte s'il suit.
+- **La résolution baisse toute seule** si l'appareil passe sous 45 images par seconde, et remonte s'il suit ;
+  jamais sous 1 pixel par point sur un écran fin de téléphone (sinon l'image devient pixelisée). Après chaque
+  baisse, le jeu vérifie qu'elle a servi ; sinon (Safari limité à 30 images par seconde en mode économie d'énergie),
+  il remet la résolution d'avant et ne baisse plus. Les bords sont
+  lissés (anticrénelage) partout.
+- **Pas de flash clair** : quand le canvas change de taille, il est redessiné tout de suite (agrandir un canvas
+  l'efface).
 - **Ombres calculées une fois** : le soleil ne bouge pas, la forêt n'est pas redessinée dans la carte d'ombres à
   chaque image. Les animaux, qui bougent, ont une petite ombre ronde.
 - **Forêts et prairies par carrés** : un carré hors de l'écran n'est pas dessiné.

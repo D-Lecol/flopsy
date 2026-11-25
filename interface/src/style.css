@@ -378,7 +378,7 @@ a { color: var(--eau); }
 .petit-graphique .point { fill: var(--c); }
 
 /* — Petits écrans ——————————————————————————————————————————————————————————————————————— */
-.onglets, .bouton-tiroir, .enseigne .court { display: none; }
+.onglets, .bouton-tiroir, .enseigne .court, .poignee { display: none; }
 @media (max-width: 1180px) {
   #jeu { grid-template-columns: minmax(0, 1fr) 270px; }
   /* Le tableau de bord montre une partie à la fois, choisie par des onglets. */
@@ -396,7 +396,18 @@ a { color: var(--eau); }
 @media (max-width: 760px) {
   #jeu { position: relative; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
   #vue { grid-column: 1; }
-  .tableau { grid-column: 1; max-height: 46vh; overflow-y: auto; }
+  /* La carte prend tout l'écran ; le tableau de bord est un tiroir posé dessus, qu'on tire avec le doigt
+     (poignée ou onglets). main.ts règle sa hauteur (--haut) et l'arrête replié, à moitié ou presque plein écran. */
+  #vue { grid-row: 1 / 3; }
+  .tableau { grid-column: 1; grid-row: 1 / 3; position: absolute; left: 0; right: 0; bottom: 0; height: var(--haut, 40vh); max-height: calc(100% - 110px);
+    align-content: flex-start; overflow-y: auto; overscroll-behavior: contain; padding-top: 0; padding-bottom: env(safe-area-inset-bottom); border-radius: 12px 12px 0 0;
+    transition: height 0.25s ease; }
+  .tableau.tire { transition: none; }
+  .tableau.replie { overflow: hidden; height: calc(22px + 40px + 3px + env(safe-area-inset-bottom)); }
+  .poignee { display: block; position: sticky; top: 0; z-index: 2; width: 100%; height: 22px; background: var(--papier); touch-action: none; cursor: grab; }
+  .poignee::after { content: ''; position: absolute; left: 50%; top: 8px; width: 44px; height: 5px; margin-left: -22px; border-radius: 3px; background: #b9ad92; }
+  .onglets { position: sticky; top: 22px; z-index: 2; height: 40px; background: var(--papier); padding-top: 0; touch-action: none; }
+  .version { margin-left: -4px; }
   .enseigne { left: 8px; right: 8px; top: 8px; gap: 8px; padding: 6px 10px; align-items: center; }
   .enseigne .lieu, .enseigne .long { display: none; }
   .enseigne .court { display: inline; }
@@ -407,7 +418,7 @@ a { color: var(--eau); }
   .bouton-tiroir[aria-expanded='true'] { background: var(--encre); color: var(--papier); }
   /* La facture devient un tiroir ; le temps reste toujours visible, sous l'en-tête. */
   .rouleau { position: absolute; grid-column: 1; grid-row: 1; top: 58px; left: 8px; right: 8px; bottom: auto; width: auto; padding: 0; }
-  .rouleau.ouvert { bottom: 8px; }
+  .rouleau.ouvert { bottom: calc(73px + env(safe-area-inset-bottom)); } /* au-dessus du tableau de bord replié */
   .rouleau .temps { flex-wrap: nowrap; gap: 6px; padding: 5px 8px; }
   .rouleau .horloge, .calendrier .sur { display: none; }
   .calendrier { width: 58px; }

@@ -390,8 +390,12 @@ export class Paysage {
   /** Résolution : de `resolutionMin` à `resolutionMax` (le ratio de pixels de l'écran, plafonné). */
   private resolution: number;
   private readonly resolutionMax: number;
-  private readonly resolutionMin = 0.6;
-  private readonly mesureImages = { n: 0, duree: 0, bonnes: 0, depuis: Infinity };
+  private readonly resolutionMin: number;
+  private readonly mesureImages = { n: 0, duree: 0, bonnes: 0, depuis: Infinity,
+    /** La dernière baisse : la résolution et la vitesse d'avant, pour vérifier qu'elle a servi. */
+    baisse: null as { r: number; ips: number } | null,
+    /** Une baisse n'a rien changé : ce ne sont pas les pixels qui freinent, on ne baisse plus. */
+    inutile: false };
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 600);
   private readonly cible = new THREE.Vector3(5.3, 0, -5.3);
@@ -431,9 +435,13 @@ export class Paysage {
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     const haute = this.qualite === 'haute';
-    // Sur un écran très fin (téléphone, ratio 3), l'anticrénelage coûte cher pour rien : les pixels sont minuscules.
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: window.devicePixelRatio < 2, powerPreference: 'high-performance' });
-    this.resolutionMax = Math.min(window.devicePixelRatio, haute ? 2 : 1.5);
+    // Anticrénelage (bords lisses) partout : sans lui, un téléphone dessiné à 1 ou 1,5 pixel par point montre des
+    // escaliers sur chaque arbre. Les puces de téléphone le font presque gratuitement.
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    // Au plus 2 pixels par point (au-delà, l'œil ne voit plus la différence), au moins 1 sur un écran fin de
+    // téléphone (en dessous, l'image devient floue et pixelisée).
+    this.resolutionMax = Math.min(window.devicePixelRatio, 2);
+    this.resolutionMin = window.devicePixelRatio >= 2 ? 1 : 0.75;
     this.resolution = this.resolutionMax;
     this.renderer.setPixelRatio(this.resolution);
     this.renderer.toneMapping = THREE.NeutralToneMapping;
@@ -493,7 +501,9 @@ export class Paysage {
     if (import.meta.env.DEV) Object.assign(window, { __flopsy: { renderer: this.renderer, scene: this.scene, qualite: this.qualite } });
 
     this.brancherCamera();
-    new ResizeObserver(() => this.redimensionner()).observe(canvas);
+    // Redessiner tout de suite après un changement de taille (barre d'adresse du téléphone qui se replie…) :
+    // agrandir le canvas l'efface, et le navigateur montrerait une image vide (un flash clair) jusqu'à la suivante.
+    new ResizeObserver(() => { this.redimensionner(); this.dessiner(); }).observe(canvas);
     this.redimensionner();
     this.renderer.setAnimationLoop(() => this.animer());
   }
@@ -1266,8 +1276,13 @@ export class Paysage {
     this.animerAnimaux(dt, t);
     const age = t - this.haloDepuis;
     (this.halo.material as THREE.MeshBasicMaterial).opacity = age < 4 ? (0.55 + 0.45 * Math.sin(age * 8)) * (1 - age / 4) : 0;
-    if (this.composer) this.composer.render(); else this.renderer.render(this.scene, this.camera);
+    // La résolution change avant de dessiner, jamais après : sinon le canvas effacé s'afficherait (flash clair).
     this.ajusterResolution(dtReel);
+    this.dessiner();
+  }
+
+  private dessiner() {
+    if (this.composer) this.composer.render(); else this.renderer.render(this.scene, this.camera);
   }
 
   /** Demande un nouveau calcul des ombres (un objet vient d'être posé). */
@@ -1275,7 +1290,11 @@ export class Paysage {
 
   /**
    * Résolution dynamique : toutes les 2 secondes, si l'appareil est sous 45 images par seconde, on dessine moins de
-   * pixels (-15 %) ; s'il tient 58 images par seconde 3 fois de suite, on en redonne un peu (+10 %).
+   * pixels (d'autant moins qu'il est lent, de -10 % à -30 %) ; s'il tient 55 images par seconde 2 fois de suite, on
+   * en redonne (+15 %). Jamais sous `resolutionMin`.
+   * Après une baisse, on vérifie qu'elle a servi (au moins +10 % d'images par seconde). Sinon, ce ne sont pas les
+   * pixels qui freinent (Safari limité à 30 images par seconde en mode économie d'énergie, processeur occupé) :
+   * la résolution d'avant revient et ne baisse plus (avant ce contrôle, l'image se dégradait toute seule sur iPhone).
    * Une image très longue (onglet caché, chargement d'un modèle) ne compte pas.
    */
   private ajusterResolution(dt: number) {
@@ -1286,9 +1305,19 @@ export class Paysage {
     const ips = m.n / m.duree;
     m.n = 0; m.duree = 0;
     let r = this.resolution;
-    if (ips < 45) { r = Math.max(this.resolutionMin, r * 0.85); m.bonnes = 0; }
-    else if (ips > 58 && ++m.bonnes >= 3) { r = Math.min(this.resolutionMax, r * 1.1); m.bonnes = 0; }
-    if (Math.abs(r - this.resolution) < 0.01) return;
+    const baisse = m.baisse;
+    m.baisse = null;
+    if (baisse && ips < baisse.ips * 1.1) { m.inutile = true; this.changerResolution(baisse.r); return; }
+    if (ips < 45 && !m.inutile) {
+      m.baisse = { r, ips };
+      r = Math.max(this.resolutionMin, r * Math.min(0.9, Math.max(0.7, ips / 50)));
+      m.bonnes = 0;
+    } else if (ips > 55 && ++m.bonnes >= 2) { r = Math.min(this.resolutionMax, r * 1.15); m.bonnes = 0; }
+    if (Math.abs(r - this.resolution) < 0.01) { m.baisse = null; return; }
+    this.changerResolution(r);
+  }
+
+  private changerResolution(r: number) {
     this.resolution = r;
     this.renderer.setPixelRatio(r);
     this.redimensionner();

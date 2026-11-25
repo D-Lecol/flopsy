@@ -17,6 +17,7 @@ import { ICONES } from './ui/icones.js';
 import { aiguillage, effeuiller, ICONE_USAGE, majCadrans, majEnregistreur, majHorloge, puces, reglages, temps, VITESSES } from './ui/tableau.js';
 import { accueil, avance, commentJouer, facture, fin, graphique, sources } from './ui/fenetres.js';
 import { Paysage } from './scene/paysage.js';
+import { brancherTiroirBas } from './ui/tiroir.js';
 import { imprimerAlerte, imprimerCoupure, imprimerJournee, majTotaux, viderTicket } from './ui/ticket.js';
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -44,6 +45,8 @@ async function demarrer() {
     console.error('La scène 3D n’a pas pu démarrer :', e);
     $('vue').insertAdjacentHTML('beforeend', '<p class="sans-3d">La vue 3D n’est pas disponible sur cet appareil : le jeu continue avec le tableau de bord et la facture.</p>');
   }
+
+  const tiroirBas = brancherTiroirBas(document.querySelector<HTMLElement>('.tableau')!);
 
   type Fenetre = 'accueil' | 'aide' | 'avance' | 'facture' | 'fin' | 'sources' | 'graphique' | null;
   let erreurFichier = '';
@@ -210,8 +213,9 @@ async function demarrer() {
       case 'batch': partie = decider(pack, partie, { batch: Number(a.batch) }); break;
       case 'froid': partie = decider(pack, partie, { refroidissement: a.froid! }); break;
       // Petit écran : un onglet du tableau de bord à la fois, et la facture dans un tiroir.
-      case 'onglet': document.querySelector<HTMLElement>('.tableau')!.dataset.onglet = a.onglet!; document.querySelectorAll('.onglets button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); return;
-      case 'tiroir': { const r = document.querySelector('.rouleau')!; const ouvert = r.classList.toggle('ouvert'); b.setAttribute('aria-expanded', String(ouvert)); return; }
+      case 'onglet': document.querySelector<HTMLElement>('.tableau')!.dataset.onglet = a.onglet!; document.querySelectorAll('.onglets button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); tiroirBas.ouvrirSiReplie(); return;
+      // La facture s'ouvre sous le tableau de bord : on replie celui-ci pour la voir.
+      case 'tiroir': { const r = document.querySelector('.rouleau')!; const ouvert = r.classList.toggle('ouvert'); b.setAttribute('aria-expanded', String(ouvert)); if (ouvert) tiroirBas.replier(); return; }
     }
     rafraichir();
   });
