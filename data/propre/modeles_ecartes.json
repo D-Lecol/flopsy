@@ -1,7 +1,6 @@
 [
   "particle-ai/particle-1",
   "openai/gpt-6.1-terra-pro",
-  "openai/gpt-6.1-terra",
   "moonshotai/kimi-k3.1-pro",
   "minimax/minimax-m3.1-flash",
   "elorian/glimpse",
@@ -11,7 +10,6 @@
   "unbiased/pareto-26.10",
   "~unbiased/pareto-latest",
   "unbiased/pareto-26.9",
-  "google/gemini-4-argon",
   "scaledown/summarize",
   "scaledown/extract",
   "meta/muse-wonder",

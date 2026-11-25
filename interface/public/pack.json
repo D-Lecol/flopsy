@@ -1,6 +1,6 @@
 {
-  "genereLe": "2026-11-04T21:10:59.027Z",
-  "prixGpuEuro": 26626.431170675423,
+  "genereLe": "2026-11-25T12:08:51.327Z",
+  "prixGpuEuro": 27364.772416309403,
   "constantes": {
     "bitsParParametre": 16,
     "surcoutMemoire": 1.2,
@@ -116,7 +116,7 @@
         },
         "eauLParKwh": 2.1291181261926613
       },
-      "prixElectriciteEuroParKwh": 0.08555959882843703
+      "prixElectriciteEuroParKwh": 0.08793213536440755
     },
     {
       "zone": "SWE",
@@ -393,7 +393,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Méthodologie EcoLogits (MODEL_QUANTIZATION_BITS).",
@@ -417,7 +417,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "EleutherAI, Transformer Math 101 (model_required_memory (1.2)).",
@@ -441,7 +441,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Méthodologie EcoLogits (GPU du ML.ENERGY Leaderboard) (GPU_MEMORY).",
@@ -465,7 +465,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Méthodologie EcoLogits (SERVER_GPUS).",
@@ -489,7 +489,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Méthodologie EcoLogits (BoaviztAPI, p5.48xlarge) (SERVER_POWER).",
@@ -513,7 +513,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Méthodologie EcoLogits (BATCH_SIZE).",
@@ -537,7 +537,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Ostrouchov et al. (2020) (HARDWARE_LIFESPAN).",
@@ -561,7 +561,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md) (GPU_ENERGY_ALPHA).",
@@ -585,7 +585,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md) (GPU_ENERGY_BETA).",
@@ -609,7 +609,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md) (GPU_ENERGY_GAMMA).",
@@ -633,7 +633,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md) (LATENCY_ALPHA).",
@@ -657,7 +657,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md) (LATENCY_BETA).",
@@ -681,7 +681,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Régression d’EcoLogits sur le ML.ENERGY Leaderboard (H100, batch ≤ 512, modèles ≤ 200 Md) (LATENCY_GAMMA).",
@@ -705,7 +705,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "ADEME, Lees-Perasso et al. (2026), ACV de GPU pour l’IA (GPU_EMBODIED_IMPACT_GWP).",
@@ -729,7 +729,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "ADEME, Lees-Perasso et al. (2026), ACV de GPU pour l’IA (GPU_EMBODIED_IMPACT_ADPE).",
@@ -753,7 +753,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "ADEME, Lees-Perasso et al. (2026), ACV de GPU pour l’IA (GPU_EMBODIED_IMPACT_PE).",
@@ -777,7 +777,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Calculateur EcoLogits (DAYS_IN_YEAR).",
@@ -801,7 +801,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "NVIDIA ne publie pas de prix ; les estimations relayées par la presse vont de 25 000 à 40 000 $ selon le format (milieu de fourchette retenu) (prix H100).",
@@ -825,7 +825,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "OFB, Observatoire des services d’eau et d’assainissement (SISPEA), rapport 2025 sur les données 2023 (consommation domestique moyenne).",
@@ -849,7 +849,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Coal, Tower, Generic).",
@@ -873,7 +873,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Natural Gas, Tower, Combined cycle).",
@@ -897,7 +897,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Natural Gas, Tower, Steam (pas de ligne pétrole : même turbine à vapeur)).",
@@ -921,7 +921,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Nuclear, Tower, Generic).",
@@ -945,7 +945,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Hydropower, In-stream and reservoir).",
@@ -969,7 +969,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (PV, Utility scale PV).",
@@ -993,7 +993,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Wind, Wind turbine).",
@@ -1017,7 +1017,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Biopower, Tower, Steam).",
@@ -1041,7 +1041,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Macknick et al. (2012), Environ. Res. Lett. 7 045802, tableaux 1 et 2 (Geothermal, Tower, Flash).",
@@ -1065,7 +1065,7 @@
           "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
           "page": "https://doc.api.boavizta.org/",
           "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
-          "recupereLe": "2026-11-04T21:10:08.306Z"
+          "recupereLe": "2026-11-25T10:50:16.339Z"
         }
       ],
       "precision": "BoaviztAPI 2.5.0 (impacts.gwp.embedded − GPU-1.impacts.gwp.embedded).",
@@ -1089,7 +1089,7 @@
           "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
           "page": "https://doc.api.boavizta.org/",
           "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
-          "recupereLe": "2026-11-04T21:10:08.306Z"
+          "recupereLe": "2026-11-25T10:50:16.339Z"
         }
       ],
       "precision": "BoaviztAPI 2.5.0 (impacts.adp.embedded − GPU-1.impacts.adp.embedded).",
@@ -1113,7 +1113,7 @@
           "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
           "page": "https://doc.api.boavizta.org/",
           "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
-          "recupereLe": "2026-11-04T21:10:08.306Z"
+          "recupereLe": "2026-11-25T10:50:16.339Z"
         }
       ],
       "precision": "BoaviztAPI 2.5.0 (impacts.pe.embedded − GPU-1.impacts.pe.embedded).",
@@ -1149,10 +1149,10 @@
       ]
     },
     "prix.dollarsParEuro": {
-      "libelle": "Taux de référence dollar / euro du 2026-11-04",
+      "libelle": "Taux de référence dollar / euro du 2026-11-24",
       "valeur": {
-        "bas": 1.1267,
-        "haut": 1.1267
+        "bas": 1.0963,
+        "haut": 1.0963
       },
       "unite": "$ / €",
       "sources": [
@@ -1161,7 +1161,7 @@
           "nom": "Banque centrale européenne — taux de référence dollar / euro",
           "page": "https://data.ecb.europa.eu/data/datasets/EXR",
           "licence": "Réutilisation libre avec mention de la source (BCE)",
-          "recupereLe": "2026-11-04T21:10:15.831Z"
+          "recupereLe": "2026-11-25T10:50:17.512Z"
         }
       ],
       "precision": "Banque centrale européenne (EXR.D.USD.EUR.SP00.A).",
@@ -1581,7 +1581,7 @@
           "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
           "page": "https://doc.api.boavizta.org/",
           "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
-          "recupereLe": "2026-11-04T21:10:08.306Z"
+          "recupereLe": "2026-11-25T10:50:16.339Z"
         }
       ],
       "precision": "Facteur adp_factor de BoaviztAPI pour FRA, tiré de l’ADEME Base IMPACTS® (épuisement des ressources minérales).",
@@ -1605,7 +1605,7 @@
           "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
           "page": "https://doc.api.boavizta.org/",
           "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
-          "recupereLe": "2026-11-04T21:10:08.306Z"
+          "recupereLe": "2026-11-25T10:50:16.339Z"
         }
       ],
       "precision": "Facteur adpf_factor de BoaviztAPI pour FRA, tiré de l’ADEME Base IMPACTS® (ressources fossiles, ADPf).",
@@ -1636,7 +1636,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Méthode du WRI : Σ part de la technologie (Our World in Data, 2025) × eau consommée par la technologie (Macknick et al. 2012, L/kWh) = nucléaire 68,79 % × 2,544 + hydraulique 10,42 % × 17 + éolien 8,156 % × 0 + solaire 5,583 % × 0,003785 + gaz 3,026 % × 0,776 + pétrole 1,818 % × 3,127 + bioénergie 1,802 % × 2,093 + charbon 0,3053 % × 2,601 + autres renouvelables 0,1 % × 0,05678.",
@@ -1716,7 +1716,7 @@
           "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
           "page": "https://doc.api.boavizta.org/",
           "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
-          "recupereLe": "2026-11-04T21:10:08.306Z"
+          "recupereLe": "2026-11-25T10:50:16.339Z"
         }
       ],
       "precision": "Facteur adp_factor de BoaviztAPI pour USA, tiré de l’ADEME Base IMPACTS® (épuisement des ressources minérales).",
@@ -1740,7 +1740,7 @@
           "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
           "page": "https://doc.api.boavizta.org/",
           "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
-          "recupereLe": "2026-11-04T21:10:08.306Z"
+          "recupereLe": "2026-11-25T10:50:16.339Z"
         }
       ],
       "precision": "Facteur adpf_factor de BoaviztAPI pour USA, tiré de l’ADEME Base IMPACTS® (ressources fossiles, ADPf).",
@@ -1771,7 +1771,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Méthode du WRI : Σ part de la technologie (Our World in Data, 2025) × eau consommée par la technologie (Macknick et al. 2012, L/kWh) = gaz 39,99 % × 0,776 + nucléaire 17,36 % × 2,544 + charbon 16,31 % × 2,601 + éolien 10,27 % × 0 + solaire 8,603 % × 0,003785 + hydraulique 5,348 % × 17 + bioénergie 1,022 % × 2,093 + pétrole 0,7018 % × 3,127 + autres renouvelables 0,3916 % × 0,05678.",
@@ -1793,8 +1793,8 @@
     "pays.USA.prix": {
       "libelle": "Prix de l’électricité (États-Unis)",
       "valeur": {
-        "bas": 0.08555959882843703,
-        "haut": 0.08555959882843703
+        "bas": 0.08793213536440755,
+        "haut": 0.08793213536440755
       },
       "unite": "€ / kWh",
       "sources": [
@@ -1803,7 +1803,7 @@
           "nom": "EIA — prix moyen de l’électricité aux États-Unis (Electric Power Monthly, tableau 5.6.A)",
           "page": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
           "licence": "Domaine public (gouvernement des États-Unis)",
-          "recupereLe": "2026-11-04T21:10:15.706Z"
+          "recupereLe": "2026-11-25T10:50:17.394Z"
         }
       ],
       "precision": "Prix moyen pour l’industrie, August 2026, converti en euros au taux de la BCE.",
@@ -1851,7 +1851,7 @@
           "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
           "page": "https://doc.api.boavizta.org/",
           "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
-          "recupereLe": "2026-11-04T21:10:08.306Z"
+          "recupereLe": "2026-11-25T10:50:16.339Z"
         }
       ],
       "precision": "Facteur adp_factor de BoaviztAPI pour SWE, tiré de l’ADEME Base IMPACTS® (épuisement des ressources minérales).",
@@ -1875,7 +1875,7 @@
           "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
           "page": "https://doc.api.boavizta.org/",
           "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
-          "recupereLe": "2026-11-04T21:10:08.306Z"
+          "recupereLe": "2026-11-25T10:50:16.339Z"
         }
       ],
       "precision": "Facteur adpf_factor de BoaviztAPI pour SWE, tiré de l’ADEME Base IMPACTS® (ressources fossiles, ADPf).",
@@ -1906,7 +1906,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Méthode du WRI : Σ part de la technologie (Our World in Data, 2025) × eau consommée par la technologie (Macknick et al. 2012, L/kWh) = hydraulique 39,97 % × 17 + nucléaire 27,59 % × 2,544 + éolien 22,79 % × 0 + bioénergie 5,834 % × 2,093 + solaire 2,595 % × 0,003785 + pétrole 1,154 % × 3,127 + gaz 0,06444 % × 0,776.",
@@ -1986,7 +1986,7 @@
           "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
           "page": "https://doc.api.boavizta.org/",
           "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
-          "recupereLe": "2026-11-04T21:10:08.306Z"
+          "recupereLe": "2026-11-25T10:50:16.339Z"
         }
       ],
       "precision": "Facteur adp_factor de BoaviztAPI pour POL, tiré de l’ADEME Base IMPACTS® (épuisement des ressources minérales).",
@@ -2010,7 +2010,7 @@
           "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
           "page": "https://doc.api.boavizta.org/",
           "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
-          "recupereLe": "2026-11-04T21:10:08.306Z"
+          "recupereLe": "2026-11-25T10:50:16.339Z"
         }
       ],
       "precision": "Facteur adpf_factor de BoaviztAPI pour POL, tiré de l’ADEME Base IMPACTS® (ressources fossiles, ADPf).",
@@ -2041,7 +2041,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Méthode du WRI : Σ part de la technologie (Our World in Data, 2025) × eau consommée par la technologie (Macknick et al. 2012, L/kWh) = charbon 50,4 % × 2,601 + gaz 14,33 % × 0,776 + éolien 14,21 % × 0 + solaire 11,28 % × 0,003785 + bioénergie 4,894 % × 2,093 + pétrole 3,769 % × 3,127 + hydraulique 0,9812 % × 17 + autres renouvelables 0,1385 % × 0,05678.",
@@ -2121,7 +2121,7 @@
           "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
           "page": "https://doc.api.boavizta.org/",
           "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
-          "recupereLe": "2026-11-04T21:10:08.306Z"
+          "recupereLe": "2026-11-25T10:50:16.339Z"
         }
       ],
       "precision": "Facteur adp_factor de BoaviztAPI pour IRL, tiré de l’ADEME Base IMPACTS® (épuisement des ressources minérales).",
@@ -2145,7 +2145,7 @@
           "nom": "BoaviztAPI — instance p5.48xlarge et facteurs ADEME Base IMPACTS® par pays",
           "page": "https://doc.api.boavizta.org/",
           "licence": "BoaviztAPI AGPL-3.0 ; facteurs ADEME Base IMPACTS®",
-          "recupereLe": "2026-11-04T21:10:08.306Z"
+          "recupereLe": "2026-11-25T10:50:16.339Z"
         }
       ],
       "precision": "Facteur adpf_factor de BoaviztAPI pour IRL, tiré de l’ADEME Base IMPACTS® (ressources fossiles, ADPf).",
@@ -2176,7 +2176,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Méthode du WRI : Σ part de la technologie (Our World in Data, 2025) × eau consommée par la technologie (Macknick et al. 2012, L/kWh) = gaz 48,37 % × 0,776 + éolien 38 % × 0 + solaire 4,75 % × 0,003785 + bioénergie 3,296 % × 2,093 + pétrole 2,973 % × 3,127 + hydraulique 2,1 % × 17 + charbon 0,517 % × 2,601.",
@@ -2464,7 +2464,7 @@
           "nom": "Impact CO2 (ADEME) — transports et numérique",
           "page": "https://impactco2.fr/",
           "licence": "Données ADEME (voir les conditions d’Impact CO2)",
-          "recupereLe": "2026-11-04T21:10:15.705Z"
+          "recupereLe": "2026-11-25T10:50:17.393Z"
         }
       ],
       "precision": "Voiture thermique. Calcul : CO₂ ÷ 0,1106 kgCO2eq / km.",
@@ -2488,7 +2488,7 @@
           "nom": "Impact CO2 (ADEME) — transports et numérique",
           "page": "https://impactco2.fr/",
           "licence": "Données ADEME (voir les conditions d’Impact CO2)",
-          "recupereLe": "2026-11-04T21:10:15.705Z"
+          "recupereLe": "2026-11-25T10:50:17.393Z"
         }
       ],
       "precision": "Avion trajet long, 5837 km × 2 (aller-retour) × 100 passagers. Calcul : CO₂ ÷ 207 300 kgCO2eq, après « si 1 % de la population mondiale le faisait chaque jour pendant un an ».",
@@ -2512,7 +2512,7 @@
           "nom": "Impact CO2 (ADEME) — transports et numérique",
           "page": "https://impactco2.fr/",
           "licence": "Données ADEME (voir les conditions d’Impact CO2)",
-          "recupereLe": "2026-11-04T21:10:15.705Z"
+          "recupereLe": "2026-11-25T10:50:17.393Z"
         }
       ],
       "precision": "Streaming vidéo : 0.06401675291000002 kgCO2eq par heure. Calcul : CO₂ × 15,62 h / kgCO2eq.",
@@ -2560,7 +2560,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Un habitant consomme en moyenne 145 litres d’eau par jour à la maison (2023). Calcul : eau ÷ 145 L.",
@@ -2584,7 +2584,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Courir 1 km à 10 km/h pour 70 kg. Calcul : énergie ÷ 294 kJ / km.",
@@ -2608,7 +2608,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Marcher 1 km à 3 km/h pour 70 kg. Calcul : énergie ÷ 196 kJ / km.",
@@ -2632,7 +2632,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Consommation moyenne d’une voiture électrique. Calcul : énergie ÷ 0,17 kWh / km.",
@@ -2656,7 +2656,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Un réacteur de 900 MW produit environ 500 000 MWh par mois. Calcul : énergie ÷ 6 TWh, après « si 1 % de la population mondiale le faisait chaque jour pendant un an ».",
@@ -2680,7 +2680,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Production annuelle d’une éolienne terrestre de 2 MW. Calcul : énergie ÷ 4,2 GWh, après « si 1 % de la population mondiale le faisait chaque jour pendant un an ».",
@@ -2704,7 +2704,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "ADPe de la fabrication d’un NVIDIA H100 80 Go. Calcul : métaux ÷ 8,95 gSbeq, après « si 1 % de la population mondiale le faisait chaque jour pendant un an ».",
@@ -2728,7 +2728,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Volume d’une piscine olympique. Calcul : eau ÷ 2 500 000 L, après « si 1 % de la population mondiale le faisait chaque jour pendant un an ».",
@@ -2752,7 +2752,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Volume d’une goutte. Calcul : eau ÷ 0,05 mL.",
@@ -2776,7 +2776,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "Une pinte de 50 cL. Calcul : eau ÷ 0,5 L.",
@@ -2795,7 +2795,7 @@
           "nom": "Hypothèses sans source ouverte (data/hypotheses.json), chacune avec sa référence",
           "page": "https://ecologits.ai/latest/methodology/llm_inference/",
           "licence": "MPL-2.0 (ce projet) ; méthodologie EcoLogits CC BY-SA 4.0",
-          "recupereLe": "2026-11-04T21:10:07.929Z"
+          "recupereLe": "2026-11-25T10:50:16.002Z"
         }
       ],
       "precision": "ADPe de la fabrication d’un smartphone. Calcul : métaux ÷ 2 gSbeq, après « si 1 % de la population mondiale le faisait chaque jour pendant un an ».",

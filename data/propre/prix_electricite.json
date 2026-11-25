@@ -211,7 +211,7 @@
   },
   {
     "zone": "USA",
-    "prix_eur_par_kwh": 0.08555959882843703,
+    "prix_eur_par_kwh": 0.08793213536440755,
     "periode": "August 2026",
     "source_id": "eia_electricite"
   }

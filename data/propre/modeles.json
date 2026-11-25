@@ -1,5 +1,38 @@
 [
   {
+    "fournisseur": "openai",
+    "nom": "gpt-6.1-terra",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 19,
+    "params_actifs_haut": 62,
+    "params_total_bas": 187,
+    "params_total_haut": 187,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/openai/gpt-6.1-terra",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "prix_sortie_dollar_par_token": 0.000005,
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gpt-6.1-terra",
+        "misAJour": "11/19/2026",
+        "notes": "We consider GPT-6.1 Terra as a scaled down version of GPT-5.6 Terra. We use pricing information (at release data) to consider the downscaling factor. GPT 5.6 Terra output: $12/MTok / GPT 6.1 Terra output: $5/MTok"
+      },
+      "vitesse": null
+    }
+  },
+  {
     "fournisseur": "deepseek",
     "nom": "deepseek-v4.1-flash-1017",
     "alias_de": null,
@@ -221,6 +254,39 @@
           "inutilisesMd": 22.6492416
         },
         "configLue": true
+      },
+      "vitesse": null
+    }
+  },
+  {
+    "fournisseur": "google",
+    "nom": "gemini-4-argon",
+    "alias_de": null,
+    "architecture": "moe",
+    "params_actifs_bas": 120,
+    "params_actifs_haut": 400,
+    "params_total_bas": 1200,
+    "params_total_haut": 1200,
+    "tokens_par_seconde": null,
+    "delai_premier_token_s": null,
+    "architecture_publiee": false,
+    "multimodal": true,
+    "liens": [
+      "https://openrouter.ai/google/gemini-4-argon",
+      "https://docs.google.com/spreadsheets/d/1XkPTkrGxpwWpIVIxpVvgRJuInSZsqbndTQbFGcHhdd0"
+    ],
+    "prix_sortie_dollar_par_token": 0.00001,
+    "source_id": "openrouter_modeles",
+    "sources": [
+      "openrouter_modeles",
+      "tableur_modeles"
+    ],
+    "detail": {
+      "taille": {
+        "source": "tableur",
+        "ligne": "gemini-4-argon",
+        "misAJour": "11/19/2026",
+        "notes": "We consider that Gemini 4 Argon has the same architecture as GPT 6.2 Astra"
       },
       "vitesse": null
     }
@@ -746,10 +812,10 @@
     "nom": "claude-fable-5.1",
     "alias_de": null,
     "architecture": "moe",
-    "params_actifs_bas": 134,
-    "params_actifs_haut": 400,
-    "params_total_bas": 1340,
-    "params_total_haut": 1340,
+    "params_actifs_bas": 107,
+    "params_actifs_haut": 320,
+    "params_total_bas": 1072,
+    "params_total_haut": 1072,
     "tokens_par_seconde": null,
     "delai_premier_token_s": null,
     "architecture_publiee": false,
@@ -768,8 +834,8 @@
       "taille": {
         "source": "tableur",
         "ligne": "claude-fable-5.1",
-        "misAJour": "9/21/2026",
-        "notes": "We consider that Claude Fable 5.1 has the same architecture as Claude Fable 5."
+        "misAJour": "11/19/2026",
+        "notes": "We consider Claude Fable 5.2 as a scaled down version of Claude Fable 5.1. We use pricing information (at release date) to consider the downscaling factor. Claude Fable 5.1 output: $50/MTok / Claude Fable 5.2 output: $40/MTok"
       },
       "vitesse": null
     }
@@ -1903,7 +1969,7 @@
         "source": "tableur",
         "ligne": "claude-fable-5",
         "misAJour": "9/21/2026",
-        "notes": "We consider that Claude Fable 5 a scaled up version of Claude Opus 4.8. We use pricing information (at release date) to consider the upscaling factor. Claude Opus 4.8 output: $25/MTok / Claude Fable 5: $50/MTok"
+        "notes": "We consider that Claude Fable 5 a scaled up version of Claude Opus 4.8. We use pricing information (at release date) to consider the upscaling factor. Claude Opus 4.8 output: $25/MTok / Claude Fable 5 output: $50/MTok"
       },
       "vitesse": null
     }
