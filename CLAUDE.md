@@ -46,6 +46,9 @@ docker compose up -d --build api     # l'API en conteneur (image oven/bun)
 ```
 
 Le gestionnaire de paquets est **Bun** (fichier `bun.lock`), pas npm.
+Version : `version` de `package.json` + un tag git `vX.Y.Z` à chaque mise en ligne notable. Elle s'affiche à côté du logo
+(commit et date au survol) et dans `https://flopsy.lecol.tech/version.json` : c'est ainsi qu'on vérifie ce qui tourne en
+prod sans accès à GitHub Actions.
 Vite doit rester en 6.4.1 (la 6.3.5 casse vitest 5).
 
 ## Où on en est (novembre 2026)

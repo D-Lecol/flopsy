@@ -9,6 +9,9 @@ RUN bun install --frozen-lockfile
 COPY tsconfig.json ./
 COPY src ./src
 COPY interface ./interface
+# Le commit affiché dans le jeu (le dossier .git n'est pas copié dans l'image) : passé par le CI.
+ARG FLOPSY_COMMIT=local
+ENV FLOPSY_COMMIT=$FLOPSY_COMMIT
 RUN bunx vite build interface
 
 # 2. Le servir. Caddy écoute en HTTP sur le port 80 : le HTTPS est fait par le proxy du serveur, devant.

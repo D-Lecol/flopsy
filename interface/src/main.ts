@@ -20,6 +20,17 @@ import { Paysage } from './scene/paysage.js';
 import { imprimerAlerte, imprimerCoupure, imprimerJournee, majTotaux, viderTicket } from './ui/ticket.js';
 
 const $ = (id: string) => document.getElementById(id)!;
+
+/** La version du jeu (vite.config.ts) : à côté du logo, le détail au survol. */
+declare const __FLOPSY_VERSION__: { numero: string; commit: string; date: string };
+function afficherVersion() {
+  const { numero, commit, date } = __FLOPSY_VERSION__;
+  const el = $('version');
+  el.textContent = `v${numero}`;
+  el.title = `Flopsy ${numero} · ${commit} · construit le ${new Date(date).toLocaleDateString('fr-FR')}`;
+}
+afficherVersion();
+
 const CIBLE_DE_LA_SCENE: Record<string, Cible> = {
   'scene.reservoir': 'reservoir', 'scene.tour': 'tour', 'scene.centrale': 'centrale', 'scene.dechets': 'dechets', 'scene.clients': 'ville', 'scene.fibre': 'fibre',
 };

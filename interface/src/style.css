@@ -43,6 +43,8 @@ a { color: var(--eau); }
 /* — L'enseigne, peinte sur le paysage ——————————————————————————————————————————— */
 .enseigne { position: absolute; left: 16px; top: 12px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; background: var(--papier); padding: 8px 14px 9px; border-radius: 4px; box-shadow: 0 6px 18px rgba(30, 30, 20, 0.2); }
 .logo { font: 800 28px/1 var(--titre); letter-spacing: -0.02em; color: var(--encre); }
+/* La version du jeu, en petit après le logo (le détail au survol). */
+.version { margin-left: -10px; font: 500 11px/1 var(--chiffre); color: #6b6a60; cursor: help; }
 .lieu { font-weight: 700; color: #2d4238; }
 .enseigne .lien { font-size: 13.5px; font-weight: 700; color: #2d4238; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 
