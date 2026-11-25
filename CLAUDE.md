@@ -40,6 +40,7 @@ bun run test                         # vitest (163 tests, dont 8 qui demandent l
 bun run test:couverture              # la même chose + ce qui est testé ou non (coverage/index.html)
 bun run jeu:dev                      # le jeu (Vite)
 bun run jeu:build                    # pack.json + build dans dist/jeu
+bun run jeu:modeles                  # modèles 3D allégés (modeles-sources/ → public/modeles/), résultat commité
 bun run api                          # l'API (port 3000 ; PORT=3001 pour un autre)
 docker compose up -d --build api     # l'API en conteneur (image oven/bun)
 ```
@@ -73,4 +74,10 @@ data.gouv, licence Etalab) comme nouvelle source.
 - Limites à dire dans le jeu : usages grand public (site de comparaison), thèmes attribués par une IA, on ne reprend
   que les tokens (pas leurs kWh).
 
-Autres pistes : sur téléphone, agrandir la carte (tableau de bord en tiroir) ; réglage de qualité pour les vieux PC.
+Performances de la scène 3D (25 novembre) : qualité haute/basse automatique (`?qualite=basse` pour forcer), résolution
+dynamique, ombres figées, forêts par carrés, modèles allégés par `bun run jeu:modeles`. Détail et mesures dans
+`docs/jeu.md` (« Pour que la carte tourne sur un téléphone »). Le décodeur meshopt demande `'wasm-unsafe-eval'` dans la
+CSP (`deploy/web/Caddyfile`).
+
+Autres pistes : sur téléphone, agrandir la carte (tableau de bord en tiroir) ; animaux en FBX (2,3 Mo, les plus
+lourds à télécharger) à convertir en glTF compressé.

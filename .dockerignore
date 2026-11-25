@@ -11,3 +11,5 @@ docs
 # Fichiers téléchargés (non suivis par Git) : le pipeline les retélécharge dans le conteneur.
 data/brut/*.csv
 data/propre/electricite_owid.json
+# Originaux des modèles 3D : seule leur version allégée (interface/public/modeles) sert au jeu.
+interface/modeles-sources

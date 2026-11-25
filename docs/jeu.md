@@ -87,6 +87,26 @@ baies suivent l’activité des serveurs.
 On se déplace en glissant (souris ou un doigt) et on zoome avec la molette ou en pinçant à deux doigts. Les
 étiquettes (serveurs, réserve d'eau, tour, centrale, ville voisine, matériel usagé) ouvrent aussi leur calcul.
 
+### Pour que la carte tourne sur un téléphone ou un vieux PC
+
+La carte compte plus de 30 000 plantes. Ce qui la garde fluide (`interface/src/scene/paysage.ts`) :
+
+- **Deux qualités, choisies toutes seules** : « haute » sur un ordinateur à souris d'au moins 6 cœurs ; « basse »
+  sur un téléphone, une tablette ou un petit PC (pas de lueur sur les LED, ombres moins fines, 2 brins d'herbe sur 5,
+  moins de pixels). `?qualite=basse` ou `?qualite=haute` dans l'adresse force l'une ou l'autre.
+- **La résolution baisse toute seule** si l'appareil passe sous 45 images par seconde, et remonte s'il suit.
+- **Ombres calculées une fois** : le soleil ne bouge pas, la forêt n'est pas redessinée dans la carte d'ombres à
+  chaque image. Les animaux, qui bougent, ont une petite ombre ronde.
+- **Forêts et prairies par carrés** : un carré hors de l'écran n'est pas dessiné.
+- **Un animal = un seul dessin** : leurs couleurs sont mises sur les sommets (avant : une cinquantaine de morceaux
+  par bête).
+- **Modèles allégés** : `bun run jeu:modeles` prépare `interface/public/modeles/` depuis les originaux
+  (`interface/modeles-sources/`) : troncs simplifiés (1 triangle sur 5), textures WebP, géométrie compressée
+  (meshopt, décodée en WebAssembly : d'où `'wasm-unsafe-eval'` dans la CSP de `deploy/web/Caddyfile`).
+
+Mesuré le 25 novembre 2026 (Chromium, puce Apple M4) : de 27 à 60 images par seconde, de 42 à 7 millions de
+triangles par image, de 13 à 7 secondes pour voir tout le décor sur un téléphone en 4G.
+
 ## Ce qui est donnée, ce qui est choix de jeu
 
 **Donnée sourcée** (moteur de calcul + sources publiques) : la taille des modèles et leur prix, le nombre de GPU

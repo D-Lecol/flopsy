@@ -23,8 +23,9 @@
 			X-Content-Type-Options nosniff
 			X-Frame-Options DENY
 			Referrer-Policy no-referrer
-			# Le jeu : rien venant d'un autre site. blob: et data: servent aux textures des modèles 3D.
-			Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; font-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+			# Le jeu : rien venant d'un autre site. blob: et data: servent aux textures des modèles 3D ;
+			# 'wasm-unsafe-eval' laisse tourner le décodeur WebAssembly des modèles compressés (meshopt), sans autoriser eval().
+			Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; font-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
 		}
 		# Les fichiers construits par Vite ont un nom qui change à chaque version : ils se gardent un an.
 		@immuable path /assets/*

@@ -123,5 +123,6 @@ Le serveur lui-même (sécurité, Docker, proxy HTTPS partagé) est décrit dans
 - **Bibliothèques** : Three.js, Vite, Fastify, node-postgres (MIT).
 - **Modèles 3D** (domaine public, CC0) : bâtiments [Kenney](https://kenney.nl) (City Kit Industrial, City Kit
   Suburban) ; arbres, plantes et rochers [Quaternius](https://quaternius.com) (Stylized Nature MegaKit) ; animaux
-  Quaternius (Farm Animals). Licences dans `interface/public/modeles/`. Le datacenter, le terrain et l'eau sont
+  Quaternius (Farm Animals). Licences dans `interface/public/modeles/` (originaux dans `interface/modeles-sources/`, allégés pour le jeu par
+  `bun run jeu:modeles`). Le datacenter, le terrain et l'eau sont
   dessinés par le code (`interface/src/scene/paysage.ts`).

@@ -9,6 +9,7 @@
  */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { clone as clonerAvecSquelette } from 'three/addons/utils/SkeletonUtils.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -306,9 +307,30 @@ function auVent(m: THREE.Material, temps: { value: number }, force: number, parI
   m.customProgramCacheKey = () => `vent-${force}-${parInstance}`;
 }
 
+/**
+ * La qualité de l'image, choisie au démarrage :
+ * - « haute » : ordinateur correct (souris, au moins 6 cœurs) : lueur (bloom), ombres fines, toute l'herbe ;
+ * - « basse » : téléphone, tablette, petit PC : pas de lueur, ombres plus grossières, moins d'herbe, moins de pixels.
+ * `?qualite=basse` ou `?qualite=haute` dans l'adresse force l'une ou l'autre (pour tester, ou pour une salle de classe).
+ * Dans les deux cas, la résolution baisse toute seule si l'appareil n'arrive pas à suivre (voir `ajusterResolution`).
+ */
+export type Qualite = 'haute' | 'basse';
+export function qualiteAuto(): Qualite {
+  const forcee = new URLSearchParams(location.search).get('qualite');
+  if (forcee === 'haute' || forcee === 'basse') return forcee;
+  const tactile = matchMedia('(pointer: coarse)').matches;
+  const coeurs = navigator.hardwareConcurrency || 4;
+  const memoire = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
+  return tactile || coeurs < 6 || memoire < 6 ? 'basse' : 'haute';
+}
+
+/** Côté d'un carré de forêt ou de prairie : ce qui est hors de l'écran n'est pas dessiné. */
+const CARRE = 24;
+
 const mat = (color: number, extra: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.9, metalness: 0, ...extra });
-let graine = 7;
-const alea = () => { graine = (graine * 16807) % 2147483647; return graine / 2147483647; };
+/** Un tirage au sort qui donne toujours la même suite (la carte est la même à chaque partie). */
+const hasard = (graine: number) => () => { graine = (graine * 16807) % 2147483647; return graine / 2147483647; };
+const alea = hasard(7);
 
 /** Un oiseau : un corps et deux ailes qui battent. */
 function oiseau() {
@@ -325,12 +347,35 @@ function oiseau() {
     pivot.userData.cote = cote;
     g.add(pivot);
   }
-  g.traverse((o) => { o.castShadow = true; });
+  // Pas d'ombre : les ombres sont figées (voir ombresAJour), et les oiseaux volent haut.
   return g;
 }
 
 /** Les couleurs des animaux de la ferme (les fichiers FBX ne les donnent pas bien : on les remet, par nom de matériau). */
 const COULEURS_ANIMAUX: Record<string, number> = { White: 0xf1ede4, Black: 0x2a2522, Pink: 0xe2a39b, 'Material.003': 0x7a4a2b, 'Material.006': 0x1e1a18 };
+const materiauAnimaux = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 });
+
+/**
+ * Un animal FBX est découpé en dizaines de morceaux, un par matériau : autant d'appels de dessin (une cinquantaine
+ * par bête, plus de 600 pour la ferme). On met plutôt la couleur de chaque morceau sur ses sommets, et un seul
+ * matériau pour tout l'animal : un seul appel de dessin. À faire sur le modèle, avant de le copier (les copies
+ * partagent sa géométrie).
+ */
+function unSeulMateriau(mesh: THREE.Mesh) {
+  const g = mesh.geometry, materiaux = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+  const n = g.attributes.position!.count, couleurs = new Float32Array(n * 3), c = new THREE.Color();
+  const groupes = g.groups.length ? g.groups : [{ start: 0, count: g.index?.count ?? n, materialIndex: 0 }];
+  for (const { start, count, materialIndex } of groupes) {
+    c.set(COULEURS_ANIMAUX[materiaux[materialIndex ?? 0]?.name ?? ''] ?? 0xd8d0c0);
+    for (let i = start; i < start + count; i++) {
+      const s = g.index ? g.index.getX(i) : i;
+      couleurs[s * 3] = c.r; couleurs[s * 3 + 1] = c.g; couleurs[s * 3 + 2] = c.b;
+    }
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(couleurs, 3));
+  g.clearGroups();
+  mesh.material = materiauAnimaux;
+}
 
 // — La scène ———————————————————————————————————————————————————————————————————————
 /** Les directions du sol qui vont vers la droite et vers le bas de l'écran (caméra isométrique). */
@@ -339,13 +384,20 @@ const BAS_ECRAN = new THREE.Vector3(1, 0, 1).normalize();
 
 export class Paysage {
   private readonly renderer: THREE.WebGLRenderer;
-  private readonly composer: EffectComposer;
-  private readonly bloom: UnrealBloomPass;
+  private readonly composer: EffectComposer | null;
+  private readonly bloom: UnrealBloomPass | null;
+  readonly qualite: Qualite = qualiteAuto();
+  /** Résolution : de `resolutionMin` à `resolutionMax` (le ratio de pixels de l'écran, plafonné). */
+  private resolution: number;
+  private readonly resolutionMax: number;
+  private readonly resolutionMin = 0.6;
+  private readonly mesureImages = { n: 0, duree: 0, bonnes: 0, depuis: Infinity };
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 600);
   private readonly cible = new THREE.Vector3(5.3, 0, -5.3);
   private zoom = 1;
-  private readonly gltf = new GLTFLoader();
+  /** Les modèles de la nature sont compressés (meshopt) par `bun run jeu:modeles`. */
+  private readonly gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   private readonly fbx = new FBXLoader();
   private readonly cache = new Map<string, Promise<THREE.Group>>();
   private readonly horloge = new THREE.Clock();
@@ -378,29 +430,44 @@ export class Paysage {
   };
 
   constructor(private readonly canvas: HTMLCanvasElement) {
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const haute = this.qualite === 'haute';
+    // Sur un écran très fin (téléphone, ratio 3), l'anticrénelage coûte cher pour rien : les pixels sont minuscules.
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: window.devicePixelRatio < 2, powerPreference: 'high-performance' });
+    this.resolutionMax = Math.min(window.devicePixelRatio, haute ? 2 : 1.5);
+    this.resolution = this.resolutionMax;
+    this.renderer.setPixelRatio(this.resolution);
     this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.toneMappingExposure = 0.96;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = haute ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
+    // Le soleil ne bouge pas : les ombres sont calculées une fois, puis à chaque nouvel objet posé (ombresAJour),
+    // au lieu de redessiner toute la forêt dans la carte d'ombres à chaque image. Les animaux, qui bougent,
+    // ont une petite ombre ronde sous eux.
+    this.renderer.shadowMap.autoUpdate = false;
+    this.renderer.shadowMap.needsUpdate = true;
     this.scene.background = new THREE.Color(0x9fb48a);
 
     this.scene.add(new THREE.HemisphereLight(0xf3efe2, 0x5f7046, 1.4));
     const soleil = new THREE.DirectionalLight(0xffe9cf, 2.0);
     soleil.position.set(-30, 50, 14);
     soleil.castShadow = true;
-    soleil.shadow.mapSize.set(4096, 4096);
+    soleil.shadow.mapSize.setScalar(haute ? 4096 : 2048);
     Object.assign(soleil.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 1, far: 200 });
     soleil.shadow.bias = -0.0004;
     soleil.shadow.normalBias = 0.05;
     this.scene.add(soleil, soleil.target);
 
-    this.composer = new EffectComposer(this.renderer);
-    this.composer.addPass(new RenderPass(this.scene, this.camera));
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.45, 0.4, 1.1);
-    this.composer.addPass(this.bloom);
-    this.composer.addPass(new OutputPass());
+    // La lueur des LED et des flux (bloom) : seulement en qualité haute (elle redessine l'image plusieurs fois).
+    if (haute) {
+      this.composer = new EffectComposer(this.renderer);
+      this.composer.addPass(new RenderPass(this.scene, this.camera));
+      this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.45, 0.4, 1.1);
+      this.composer.addPass(this.bloom);
+      this.composer.addPass(new OutputPass());
+    } else {
+      this.composer = null;
+      this.bloom = null;
+    }
 
     this.halo = new THREE.Mesh(new THREE.RingGeometry(0.85, 1, 64), new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
     this.halo.rotation.x = -Math.PI / 2;
@@ -413,8 +480,17 @@ export class Paysage {
     this.construireFlux();
     this.construireFerme();
     this.construireChamps();
-    void this.construireDecor();
+    const debut = performance.now();
+    // Les bâtiments et la nature se chargent en même temps (avant : la nature attendait la dernière maison).
+    void Promise.all([this.construireBatiments(), this.construireNature()]).then(() => {
+      // La résolution ne s'ajuste qu'une fois tout chargé : les premières images (chargement, compilation des
+      // shaders) sont lentes partout et la feraient baisser pour rien.
+      this.mesureImages.depuis = this.horloge.elapsedTime + 1;
+      if (import.meta.env.DEV) Object.assign(window, { __decorMs: performance.now() - debut });
+    });
     void this.construireAnimaux();
+    // En développement seulement : de quoi mesurer la scène depuis la console ou un script (renderer.info…).
+    if (import.meta.env.DEV) Object.assign(window, { __flopsy: { renderer: this.renderer, scene: this.scene, qualite: this.qualite } });
 
     this.brancherCamera();
     new ResizeObserver(() => this.redimensionner()).observe(canvas);
@@ -565,8 +641,9 @@ export class Paysage {
     const l = this.canvas.clientWidth, h = this.canvas.clientHeight;
     if (!l || !h) return;
     this.renderer.setSize(l, h, false);
-    this.composer.setSize(l, h);
-    this.bloom.resolution.set(l / 2, h / 2);
+    this.composer?.setPixelRatio(this.resolution);
+    this.composer?.setSize(l, h);
+    this.bloom?.resolution.set(l / 2, h / 2);
     const ratio = l / h;
     const demi = Math.max(40, 24 * ratio) / this.zoom;
     Object.assign(this.camera, { left: -demi, right: demi, top: demi / ratio, bottom: -demi / ratio });
@@ -921,12 +998,15 @@ export class Paysage {
     g.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     if (info) this.cliquable(g, info);
     this.scene.add(g);
+    this.ombresAJour();
     return g;
   }
 
   /**
    * Plante beaucoup de copies d'un modèle en instances : une forêt ou une prairie entière en quelques appels de dessin.
    * `places` : [x, z, hauteur, rotation]. `ombre` : les petites plantes ne projettent pas d'ombre (c'est plus léger).
+   * Les copies sont rangées par carrés de CARRE unités : Three.js ne dessine pas un carré qui est hors de l'écran
+   * (avec un seul paquet pour toute la carte, il dessinait toute la forêt même zoomé sur le datacenter).
    */
   private async planter(chemin: string, places: [number, number, number, number][], vent = 0, ombre = true) {
     if (!places.length) return;
@@ -934,24 +1014,37 @@ export class Paysage {
     modele.updateMatrixWorld(true);
     const boite = new THREE.Box3().setFromObject(modele), taille = boite.getSize(new THREE.Vector3()), bas = boite.min.y;
     const instance = new THREE.Matrix4(), q = new THREE.Quaternion(), haut = new THREE.Vector3(0, 1, 0);
+    const carres = new Map<string, [number, number, number, number][]>();
+    for (const p of places) {
+      const cle = `${Math.floor(p[0] / CARRE)},${Math.floor(p[1] / CARRE)}`;
+      if (!carres.has(cle)) carres.set(cle, []);
+      carres.get(cle)!.push(p);
+    }
     modele.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
+      // Un seul matériau par modèle, partagé par tous les carrés (un seul programme de shader à compiler).
       const materiau = (mesh.material as THREE.MeshStandardMaterial).clone();
       if (vent && /leaf|leaves|grass|flower|fern|plant/i.test(`${materiau.name} ${materiau.map?.name ?? ''} ${mesh.name}`)) auVent(materiau, this.temps, vent, true);
-      const im = new THREE.InstancedMesh(mesh.geometry, materiau, places.length);
-      places.forEach(([x, z, h, r], i) => {
-        const k = h / taille.y;
-        instance.compose(new THREE.Vector3(x, Math.max(0, hauteur(x, z)) - bas * k - 0.05, z), q.setFromAxisAngle(haut, r), new THREE.Vector3(k, k, k));
-        im.setMatrixAt(i, instance.clone().multiply(mesh.matrixWorld));
-      });
-      im.castShadow = ombre;
-      im.receiveShadow = true;
-      this.scene.add(im);
+      for (const carre of carres.values()) {
+        const im = new THREE.InstancedMesh(mesh.geometry, materiau, carre.length);
+        carre.forEach(([x, z, h, r], i) => {
+          const k = h / taille.y;
+          instance.compose(new THREE.Vector3(x, Math.max(0, hauteur(x, z)) - bas * k - 0.05, z), q.setFromAxisAngle(haut, r), new THREE.Vector3(k, k, k));
+          im.setMatrixAt(i, instance.multiply(mesh.matrixWorld));
+        });
+        // La sphère englobante sert à savoir si le carré est à l'écran ; un peu de marge pour le vent.
+        im.computeBoundingSphere();
+        im.boundingSphere!.radius += 1;
+        im.castShadow = ombre;
+        im.receiveShadow = true;
+        this.scene.add(im);
+      }
     });
+    this.ombresAJour();
   }
 
-  private async construireDecor() {
+  private async construireBatiments() {
     const K = (n: string) => `${n}.glb`;
     // Centrale électrique.
     await Promise.all([
@@ -1003,8 +1096,14 @@ export class Paysage {
       this.poser(K('suburban/building-type-t'), FERME.x, FERME.z, { rot: -Math.PI / 2, echelle: E * 1.05, info: 'scene.clients' }),
     ]);
     this.ancres.push({ texte: 'Ville voisine', info: 'scene.clients', position: new THREE.Vector3(-30, 5, 21) });
+  }
 
-    // La nature (Quaternius), en instances, sur toute la zone que la caméra peut montrer.
+  /** La nature (Quaternius), en instances, sur toute la zone que la caméra peut montrer. */
+  private async construireNature() {
+    // Laisser d'abord s'afficher la première image : le calcul des emplacements prend un moment sur un téléphone.
+    await new Promise((r) => setTimeout(r, 0));
+    // Son propre tirage : les bâtiments se chargent en même temps et tirent aussi au sort.
+    const alea = hasard(2026);
     const Q = (n: string) => `megakit/${n}.gltf`;
     const plantations = new Map<string, [number, number, number, number][]>();
     const ajouter = (nom: string, place: [number, number, number, number]) => { if (!plantations.has(nom)) plantations.set(nom, []); plantations.get(nom)!.push(place); };
@@ -1047,7 +1146,11 @@ export class Paysage {
       const nom = ['Rock_Medium_1', 'Rock_Medium_2', 'Rock_Medium_3', 'Pebble_Round_1', 'Pebble_Round_3'][Math.floor(alea() * 5)]!;
       ajouter(Q(nom), [x, z, nom.startsWith('Rock') ? 0.6 + alea() * 1.1 : 0.25, alea() * 6.28]);
     }
-    await Promise.all([...plantations].map(([nom, places]) => {
+    // Qualité basse : 2 brins d'herbe sur 5 (le tirage au sort ci-dessus reste le même, la carte ne change pas).
+    if (this.qualite === 'basse') for (const [nom, places] of plantations) if (nom.includes('Grass') || nom.includes('Clover')) plantations.set(nom, places.filter((_, i) => i % 5 < 2));
+    // Les arbres d'abord : ce sont eux qu'on remarque s'ils manquent.
+    const ordre = [...plantations].sort(([a], [b]) => Number(/Tree|Pine/.test(b)) - Number(/Tree|Pine/.test(a)));
+    await Promise.all(ordre.map(([nom, places]) => {
       const arbre = nom.includes('Tree') || nom.includes('Pine') || nom.includes('Bush');
       return this.planter(nom, places, arbre ? 0.006 : 0.06, arbre || nom.includes('Rock'));
     }));
@@ -1057,6 +1160,9 @@ export class Paysage {
    * Les animaux de la ferme, chacun dans son enclos : les moutons broutent et tournent sur place (leur modèle ne sait
    * pas marcher), les vaches et les chevaux marchent de temps en temps vers un autre coin de l'enclos.
    */
+  private static readonly disqueOmbre = new THREE.CircleGeometry(1, 20);
+  private static readonly materiauOmbre = new THREE.MeshBasicMaterial({ color: 0x1d2a14, transparent: true, opacity: 0.28, depthWrite: false });
+
   private async construireAnimaux() {
     const especes: [string, number, number, number][] = [['Sheep', 1.0, 7, 0], ['Cow', 1.5, 3, 1], ['Horse', 1.8, 2, 1]];
     for (const [nom, h, n, numeroEnclos] of especes) {
@@ -1065,19 +1171,20 @@ export class Paysage {
       const clip = (re: RegExp) => modele.animations.find((c) => re.test(c.name));
       const marche = clip(/\|walk$/i) ?? clip(/walkslow/i), repos = clip(/idle/i);
       const enclos = ENCLOS[numeroEnclos]!;
+      modele.traverse((m) => { if ((m as THREE.Mesh).isMesh) unSeulMateriau(m as THREE.Mesh); });
       for (let k = 0; k < n; k++) {
         const o = clonerAvecSquelette(modele);
         o.scale.multiplyScalar(h / t.y);
-        o.traverse((m) => {
-          const mesh = m as THREE.Mesh;
-          if (!mesh.isMesh) return;
-          mesh.castShadow = true;
-          const vers = (x: THREE.Material) => new THREE.MeshStandardMaterial({ name: x.name, color: COULEURS_ANIMAUX[x.name] ?? 0xd8d0c0, roughness: 0.85 });
-          mesh.material = Array.isArray(mesh.material) ? mesh.material.map(vers) : vers(mesh.material);
-        });
+        // Pas d'ombre calculée (les ombres sont figées, elle resterait sur place) : une ombre ronde, plus bas.
+        o.traverse((m) => { m.castShadow = false; });
         const x = enclos.x + (alea() - 0.5) * 2 * (enclos.l - 1), z = enclos.z + (alea() - 0.5) * 2 * (enclos.p - 1);
         o.position.set(x, Math.max(0, hauteur(x, z)), z);
         o.rotation.y = alea() * 6.28;
+        const ombre = new THREE.Mesh(Paysage.disqueOmbre, Paysage.materiauOmbre);
+        ombre.rotation.x = -Math.PI / 2;
+        ombre.scale.set((h * 0.55) / o.scale.x, (h * 0.85) / o.scale.y, 1);
+        ombre.position.y = 0.04 / o.scale.y;
+        o.add(ombre);
         this.cliquable(o, 'scene.clients');
         this.scene.add(o);
         const mixer = new THREE.AnimationMixer(o);
@@ -1134,7 +1241,7 @@ export class Paysage {
   // — Animation ————————————————————————————————————————————————————————————————————————
 
   private animer() {
-    const dt = Math.min(0.1, this.horloge.getDelta());
+    const dtReel = this.horloge.getDelta(), dt = Math.min(0.1, dtReel);
     const t = this.horloge.elapsedTime;
     this.temps.value = t;
     const { charge, eau, co2ParKwh, parPalier } = this.etat;
@@ -1159,6 +1266,31 @@ export class Paysage {
     this.animerAnimaux(dt, t);
     const age = t - this.haloDepuis;
     (this.halo.material as THREE.MeshBasicMaterial).opacity = age < 4 ? (0.55 + 0.45 * Math.sin(age * 8)) * (1 - age / 4) : 0;
-    this.composer.render();
+    if (this.composer) this.composer.render(); else this.renderer.render(this.scene, this.camera);
+    this.ajusterResolution(dtReel);
+  }
+
+  /** Demande un nouveau calcul des ombres (un objet vient d'être posé). */
+  private ombresAJour() { this.renderer.shadowMap.needsUpdate = true; }
+
+  /**
+   * Résolution dynamique : toutes les 2 secondes, si l'appareil est sous 45 images par seconde, on dessine moins de
+   * pixels (-15 %) ; s'il tient 58 images par seconde 3 fois de suite, on en redonne un peu (+10 %).
+   * Une image très longue (onglet caché, chargement d'un modèle) ne compte pas.
+   */
+  private ajusterResolution(dt: number) {
+    const m = this.mesureImages;
+    if (dt > 0.25 || this.horloge.elapsedTime < m.depuis) return;
+    m.n++; m.duree += dt;
+    if (m.duree < 2) return;
+    const ips = m.n / m.duree;
+    m.n = 0; m.duree = 0;
+    let r = this.resolution;
+    if (ips < 45) { r = Math.max(this.resolutionMin, r * 0.85); m.bonnes = 0; }
+    else if (ips > 58 && ++m.bonnes >= 3) { r = Math.min(this.resolutionMax, r * 1.1); m.bonnes = 0; }
+    if (Math.abs(r - this.resolution) < 0.01) return;
+    this.resolution = r;
+    this.renderer.setPixelRatio(r);
+    this.redimensionner();
   }
 }

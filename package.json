@@ -23,6 +23,7 @@
     "test:couverture": "vitest run --coverage --coverage.include='src/**' --coverage.reporter=text-summary --coverage.reporter=html",
     "typecheck": "tsc --noEmit && tsc --noEmit -p interface",
     "jeu:pack": "tsx src/scripts/pack-jeu.ts",
+    "jeu:modeles": "tsx src/scripts/modeles-jeu.ts",
     "jeu:dev": "vite interface",
     "jeu:build": "bun run jeu:pack && vite build interface",
     "jeu:preview": "vite preview interface"
@@ -37,10 +38,15 @@
     "three": "^0.170.0"
   },
   "devDependencies": {
+    "@gltf-transform/core": "^4",
+    "@gltf-transform/extensions": "^4",
+    "@gltf-transform/functions": "^4",
     "@types/node": "^26.6.6",
     "@types/pg": "^8.23.1",
     "@types/three": "^0.170.0",
     "@vitest/coverage-v8": "5.0.5",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.5",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^6.4.1",
