@@ -1,6 +1,6 @@
 {
   "name": "flopsy",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Flopsy : un jeu de gestion de datacenter pour comprendre ce que coûte l'IA, avec un moteur de calcul fondé sur la méthodologie EcoLogits et des données publiques",
   "private": true,
   "type": "module",
@@ -24,6 +24,7 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p interface",
     "jeu:pack": "tsx src/scripts/pack-jeu.ts",
     "jeu:modeles": "tsx src/scripts/modeles-jeu.ts",
+    "jeu:icones": "tsx src/scripts/icones-jeu.ts",
     "jeu:dev": "vite interface",
     "jeu:build": "bun run jeu:pack && vite build interface",
     "jeu:preview": "vite preview interface"

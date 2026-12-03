@@ -42,6 +42,7 @@ le charger.
 | `src/jeu/` | `src/calcul/` | DOM, Three.js, réseau |
 | `interface/src/scene/` | Three.js | les règles du jeu : elle affiche une « vue » qu'on lui donne |
 | `interface/src/ui/` | `src/jeu/` (lecture de l'état) | Three.js |
+| `interface/src/appli/` | `src/jeu/` (sauvegarde), API du navigateur (service worker, stockage) | Three.js, règles du jeu |
 | `interface/src/main.ts` | tout ce qui précède | aucune règle de jeu ni formule |
 | `src/donnees/` | `src/calcul/` (types et conversions) | l'interface |
 

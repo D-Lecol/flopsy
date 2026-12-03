@@ -17,7 +17,8 @@ source.
 
 Public visé : élèves de fin de collège et de lycée, en classe ou seuls. Une partie dure une dizaine de minutes.
 
-**▶ Jouer en ligne : <https://flopsy.lecol.tech>** (ordinateur, tablette ou téléphone, sans compte ni installation).
+**▶ Jouer en ligne : <https://flopsy.lecol.tech>** (ordinateur, tablette ou téléphone, sans compte). Sur téléphone,
+Flopsy s'installe comme une appli depuis le site : plein écran, jouable sans réseau, partie gardée.
 
 ![Le datacenter de Flopsy](docs/images/jeu.png)
 

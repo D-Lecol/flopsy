@@ -23,8 +23,13 @@ export function brancherTiroirBas(tableau: HTMLElement): TiroirBas {
   let hauteur: Hauteur = 'replie';
 
   const hauteurEcran = () => tableau.parentElement!.clientHeight;
+  // Grand ouvert, le tiroir s'arrête sous la barre du temps (plus bas quand le jeu installé passe sous l'heure du téléphone).
+  const hautLibre = () => {
+    const temps = document.querySelector('.rouleau .temps')?.getBoundingClientRect();
+    return temps && temps.height > 0 ? temps.bottom - tableau.parentElement!.getBoundingClientRect().top + 8 : 110;
+  };
   const pixels = (h: Hauteur) => {
-    if (h === 'grand') return hauteurEcran() - 110 - (parseFloat(getComputedStyle(tableau).bottom) || 0);
+    if (h === 'grand') return hauteurEcran() - hautLibre() - (parseFloat(getComputedStyle(tableau).bottom) || 0);
     if (h === 'moitie') return Math.round(hauteurEcran() * 0.4);
     // Replié : la poignée, les onglets et le petit bord du bas de la carte.
     const style = getComputedStyle(tableau);

@@ -59,6 +59,12 @@ Vite doit rester en 6.4.1 (la 6.3.5 casse vitest 5).
 - Le décodeur meshopt demande `'wasm-unsafe-eval'` dans la CSP (`deploy/web/Caddyfile`).
 - Sur téléphone (760 px ou moins) : carte plein écran, tableau de bord en tiroir flottant qu'on tire au doigt
   (`interface/src/ui/tiroir.ts` pour le geste, fin de `interface/src/style.css` pour l'aspect).
+- Appli installable et hors ligne (`interface/src/appli/`, `interface/hors-ligne/modele-sw.js`) : le service worker
+  n'existe que dans le build (`bun run jeu:build`, `bunx vite preview interface` pour l'essayer), pas avec
+  `jeu:dev`. Chaque build (version + commit + date) est une nouvelle version proposée aux joueurs. Détail dans
+  `docs/jeu.md` (« Sur un téléphone : comme une appli »).
+- Les barres du navigateur ne peuvent pas montrer la carte (vérifié dans Safari) : seulement une couleur unie, le
+  papier des menus.
 
 ## Pistes
 

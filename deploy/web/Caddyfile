@@ -30,6 +30,11 @@
 		# Les fichiers construits par Vite ont un nom qui change à chaque version : ils se gardent un an.
 		@immuable path /assets/*
 		header @immuable Cache-Control "public, max-age=31536000, immutable"
+		# Le mode hors ligne (sw.js) et ce qui dit quelle version est en ligne : toujours redemandés au serveur,
+		# pour que les joueurs voient arriver une nouvelle version (le jeu la propose alors avec « Mettre à jour »).
+		@frais path / /index.html /sw.js /version.json /manifest.webmanifest
+		header @frais Cache-Control "no-cache"
+		header /manifest.webmanifest Content-Type "application/manifest+json"
 		file_server
 	}
 

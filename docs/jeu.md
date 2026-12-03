@@ -134,6 +134,29 @@ les PUE et WUE, les équivalences.
 | Budget | 60 000 € pour la partie | Tout envoyer au grand modèle le dépasse vers le 50ᵉ jour ; router sobrement en utilise environ 60 % |
 | Satisfaction minimale | 85 % pendant 7 jours | Tout confier à la petite IA déçoit trop de clients |
 
+## Sur un téléphone : comme une appli
+
+Flopsy s'installe sur l'écran d'accueil, depuis le site (iPhone : `•••` → Partager → « Sur l'écran d'accueil » ;
+Android : Chrome propose « Installer », et le jeu peut ouvrir cette fenêtre lui-même). Le jeu invite à le faire,
+discrètement, sur l'accueil et dans le mode d'emploi, seulement sur un écran tactile et s'il n'est pas déjà installé
+(document « Installer Flopsy », `interface/src/ui/fenetres.ts`).
+
+- **Plein écran** : plus de barre du navigateur ; sur iPhone, la carte passe sous l'heure
+  (`apple-mobile-web-app-status-bar-style`), et l'en-tête descend d'autant (`env(safe-area-inset-top)`).
+  Dans le navigateur, une page ne peut pas dessiner sous les barres : Safari et Chrome les colorent avec le papier
+  des menus (fond de la page et `theme-color`).
+- **Sans réseau** : `sw.js` (service worker, construit par `interface/vite.config.ts` depuis
+  `interface/hors-ligne/modele-sw.js`) garde tout le jeu dans l'appareil, environ 5 Mo : page, code, pack de données,
+  modèles 3D. L'API (`/prof`, calculateur) passe toujours par le réseau.
+- **La partie est gardée** dans l'appareil (`localStorage`, `interface/src/appli/sauvegarde.ts`) après chaque jour et
+  chaque décision ; l'accueil propose « Reprendre ». Une sauvegarde qui ne correspond plus aux données (pays ou
+  refroidissement disparu) est ignorée.
+- **Mises à jour avec l'accord du joueur** (`interface/src/appli/hors-ligne.ts`) : une nouvelle version se
+  télécharge en arrière-plan avec une barre d'avancée, puis le bandeau propose « Mettre à jour » ou « Plus tard ».
+  La partie est enregistrée, le jeu redémarre et la reprend directement. Le serveur ne laisse jamais le navigateur
+  garder `sw.js` ni la page en cache (`deploy/web/Caddyfile`), sinon les mises à jour arriveraient en retard.
+- **Icône** : `bun run jeu:icones` la dessine dans `interface/public/icones/` (commité).
+
 ## Ce que les tests garantissent
 
 `tests/jeu.test.ts` rejoue des parties entières :

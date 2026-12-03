@@ -12,7 +12,23 @@ import { ICONES, type NomIcone } from './icones.js';
 const chiffre = (info: string, texte: string) => `<button class="chiffre" data-info="${esc(info)}">${texte}</button>`;
 const doc = (classe: string, contenu: string) => `<article class="document ${classe}">${contenu}</article>`;
 
-export function accueil(pack: Pack, zone: string): string {
+/** Ce que l'accueil propose en plus : reprendre la partie gardée, installer le jeu sur le téléphone. */
+export interface OptionsAccueil {
+  reprise?: { lieu: string; mois: number; jour: number; quand: string; prof?: string };
+  proposerInstallation?: boolean;
+}
+
+/** Sur téléphone, et seulement si le jeu n'est pas déjà installé : une ligne discrète, qui ouvre « installer ». */
+const invitationInstallation = () => `<p class="installer-appli">${ICONES.telephone}<span><b>Sur ton téléphone :</b> installe Flopsy, en plein écran et même sans réseau.</span><button class="lien" data-action="installer">Comment faire ?</button></p>`;
+
+export function accueil(pack: Pack, zone: string, options: OptionsAccueil = {}): string {
+  const r = options.reprise;
+  const reprise = r ? `
+    <div class="reprise">
+      <b>Ta partie continue</b>
+      <small>${esc(r.lieu)} · mois ${r.mois}, jour ${r.jour}${r.prof ? ` · ${esc(r.prof)}` : ''} · ${esc(r.quand)}</small>
+      <button class="principal" data-action="reprendre">Reprendre</button>
+    </div>` : '';
   const pays = pack.pays.map((p) => `
     <label class="case-pays">
       <input type="radio" name="pays" data-action="pays" data-zone="${esc(p.zone)}" ${p.zone === zone ? 'checked' : ''}>
@@ -25,6 +41,7 @@ export function accueil(pack: Pack, zone: string): string {
   return doc('bon', `
     <header><span class="numero">Bon de commande n° 001</span><h1>Ouverture d’un datacenter</h1>
       ${pack.nom ? `<p class="prof">Partie préparée par ton professeur : <b>${esc(pack.nom)}</b></p>` : ''}</header>
+    ${reprise}
     <p>Des milliers de personnes posent des questions à l’IA. Ton datacenter leur répond. Chaque réponse consomme de l’électricité et de l’eau, use les puces des serveurs et coûte de l’argent.</p>
     <p class="vrai"><b>Ces chiffres sont vrais :</b> le moteur de Flopsy les calcule avec la méthode d’EcoLogits et des données publiques. Touche n’importe quel chiffre pour voir son calcul et sa source.</p>
     <h2>1. Où construis-tu ton datacenter ?</h2>
@@ -37,13 +54,44 @@ export function accueil(pack: Pack, zone: string): string {
       <li>Ne pas vider la réserve d’eau partagée avec la ville.</li>
     </ul>
     <footer>
-      <button class="signer principal" data-action="commencer"><span>Signer et ouvrir le datacenter</span></button>
+      <button class="signer ${r ? 'secondaire' : 'principal'}" data-action="commencer"><span>${r ? 'Signer pour une nouvelle partie' : 'Signer et ouvrir le datacenter'}</span></button>
       <button class="secondaire" data-action="sources">D’où viennent les chiffres ?</button>
       <button class="secondaire" data-action="avance">Partie du professeur</button>
-    </footer>`);
+    </footer>
+    ${options.proposerInstallation ? invitationInstallation() : ''}`);
 }
 
-export function commentJouer(pack: Pack): string {
+/**
+ * Installer Flopsy sur l'écran d'accueil : ce qu'on y gagne, puis comment faire. Sur Android (Chrome, Edge, Samsung),
+ * le jeu ouvre directement la fenêtre d'installation du navigateur ; sur iPhone, Safari ne le permet pas : deux gestes.
+ */
+export function installer(o: { systeme: 'ios' | 'android' | 'autre'; directe: boolean }): string {
+  const touche = (contenu: string) => `<span class="touche">${contenu}</span>`;
+  const etapes = o.directe ? '' : o.systeme === 'ios' ? `
+    <ol class="etapes-installation">
+      <li><span>Dans la barre de Safari, touche ${touche('•••')} puis ${touche(ICONES.partager)} <b>Partager</b>.</span></li>
+      <li><span>Fais défiler et choisis ${touche(ICONES.ajouter)} <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.</span></li>
+      <li><span>Ouvre Flopsy depuis sa nouvelle icône, à côté de tes autres applis.</span></li>
+    </ol>` : `
+    <ol class="etapes-installation">
+      <li><span>Ouvre le menu du navigateur ${touche('⋮')} (en haut ou en bas de l’écran).</span></li>
+      <li><span>Choisis <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>.</span></li>
+      <li><span>Ouvre Flopsy depuis sa nouvelle icône.</span></li>
+    </ol>`;
+  return doc('notice', `
+    <header><span class="numero">Sur ton téléphone</span><h1>Installer Flopsy</h1></header>
+    <p>Flopsy s’installe comme une appli, depuis ce site : pas besoin de magasin d’applications ni de compte.</p>
+    <ul class="avantages">
+      <li><span><b>Plein écran :</b> plus de barre du navigateur, la carte prend tout l’écran.</span></li>
+      <li><span><b>Sans réseau :</b> après la première ouverture, le jeu marche même en mode avion.</span></li>
+      <li><span><b>Ta partie est gardée :</b> tu la retrouves en rouvrant Flopsy.</span></li>
+      <li><span><b>Toujours à jour :</b> quand une nouvelle version sort, Flopsy te propose de l’installer.</span></li>
+    </ul>
+    ${etapes}
+    <footer>${o.directe ? '<button class="principal" data-action="installer-maintenant">Installer Flopsy</button><button class="secondaire" data-action="fermer">Plus tard</button>' : '<button class="principal" data-action="fermer">Compris</button>'}</footer>`);
+}
+
+export function commentJouer(pack: Pack, proposerInstallation = false): string {
   const carte = (n: number, titre: string, texte: string, dessin: string) =>
     `<li class="carte-aide"><span class="numero-aide">${n}</span><div class="dessin">${dessin}</div><b>${esc(titre)}</b><p>${texte}</p></li>`;
   const questions = `<div class="flux-questions">${ICONES.courrier}${ICONES.bulle}${ICONES.document}${ICONES.code}<span class="fleche">→</span>${ICONES.rack}</div>`;
@@ -59,7 +107,8 @@ export function commentJouer(pack: Pack): string {
       ${carte(4, 'Touche un chiffre', 'Tu vois son calcul, d’où vient chaque valeur, et l’endroit de la carte concerné.', fiche)}
     </ol>
     <p class="objectif">${ICONES.sourire}<span>Objectif : tenir <b>${pack.reglages.moisParPartie} mois</b>, avec au moins <b>${Math.round(pack.reglages.satisfactionMinimale * 100)} %</b> de clients contents, sans dépasser <b>${entier(pack.reglages.budgetEuro)} €</b> ni vider la réserve d’eau.</span></p>
-    <footer><button class="principal" data-action="compris">C’est parti</button><span class="sous">Le temps est en pause : lance-le avec le bouton « Lancer », en haut à droite.</span></footer>`);
+    <footer><button class="principal" data-action="compris">C’est parti</button><span class="sous">Le temps est en pause : lance-le avec le bouton « Lancer », en haut à droite.</span></footer>
+    ${proposerInstallation ? invitationInstallation() : ''}`);
 }
 
 /** Les équivalences : ce que le mois (ou la partie) a coûté, en choses qu'on connaît. */

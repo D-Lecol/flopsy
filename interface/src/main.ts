@@ -15,10 +15,12 @@ import { brancherInfobulles, cacher, contenuExplication, contenuSource, montrer 
 import { esc } from './format.js';
 import { ICONES } from './ui/icones.js';
 import { aiguillage, effeuiller, ICONE_USAGE, majCadrans, majEnregistreur, majHorloge, puces, reglages, temps, VITESSES } from './ui/tableau.js';
-import { accueil, avance, commentJouer, facture, fin, graphique, sources } from './ui/fenetres.js';
+import { accueil, avance, commentJouer, facture, fin, graphique, installer, sources, type OptionsAccueil } from './ui/fenetres.js';
 import { Paysage } from './scene/paysage.js';
 import { brancherTiroirBas } from './ui/tiroir.js';
 import { imprimerAlerte, imprimerCoupure, imprimerJournee, majTotaux, viderTicket } from './ui/ticket.js';
+import { CLE_SAUVEGARDE, depuisTexte, factureEnAttente, ouEnEst, versTexte, type Reprise } from './appli/sauvegarde.js';
+import { brancherHorsLigne, estInstalle, installationDirecte, installerMaintenant, systeme, tactile } from './appli/hors-ligne.js';
 
 const $ = (id: string) => document.getElementById(id)!;
 
@@ -31,6 +33,24 @@ function afficherVersion() {
   el.title = `Flopsy ${numero} · ${commit} · construit le ${new Date(date).toLocaleDateString('fr-FR')}`;
 }
 afficherVersion();
+
+/** Posé juste avant une mise à jour : au redémarrage, la partie reprend directement, sans repasser par l'accueil. */
+const REPRENDRE_APRES_MAJ = 'flopsy.reprendre-apres-mise-a-jour';
+/** localStorage peut être refusé (navigation privée, réglages) : le jeu marche alors sans sauvegarde. */
+const stockage = {
+  lire: (cle: string) => { try { return localStorage.getItem(cle); } catch { return null; } },
+  ecrire: (cle: string, valeur: string) => { try { localStorage.setItem(cle, valeur); } catch { /* plein ou refusé */ } },
+  effacer: (cle: string) => { try { localStorage.removeItem(cle); } catch { /* refusé */ } },
+};
+
+/** « il y a 5 min », « hier »… pour la partie gardée. */
+function ilYA(iso: string): string {
+  const min = Math.round((Date.now() - new Date(iso).getTime()) / 60_000);
+  if (!Number.isFinite(min) || min < 1) return 'à l’instant';
+  if (min < 60) return `il y a ${min} min`;
+  if (min < 24 * 60) return `il y a ${Math.round(min / 60)} h`;
+  return min < 48 * 60 ? 'hier' : `le ${new Date(iso).toLocaleDateString('fr-FR')}`;
+}
 
 const CIBLE_DE_LA_SCENE: Record<string, Cible> = {
   'scene.reservoir': 'reservoir', 'scene.tour': 'tour', 'scene.centrale': 'centrale', 'scene.dechets': 'dechets', 'scene.clients': 'ville', 'scene.fibre': 'fibre',
@@ -48,7 +68,7 @@ async function demarrer() {
 
   const tiroirBas = brancherTiroirBas(document.querySelector<HTMLElement>('.tableau')!);
 
-  type Fenetre = 'accueil' | 'aide' | 'avance' | 'facture' | 'fin' | 'sources' | 'graphique' | null;
+  type Fenetre = 'accueil' | 'aide' | 'avance' | 'facture' | 'fin' | 'sources' | 'graphique' | 'installer' | null;
   let erreurFichier = '';
   let zone = pack.pays[0]!.zone;
   let partie: Partie = nouvellePartie(pack, zone);
@@ -61,6 +81,10 @@ async function demarrer() {
   /** Les impacts de chaque jour passé, pour les graphiques. */
   let historique: Impacts[] = [];
   let enCours = simulerJournee(pack, partie);
+  /** Une partie est signée (ou reprise) et pas finie : c'est elle qu'on garde dans l'appareil. */
+  let enJeu = false;
+  /** La partie gardée lors d'une visite précédente, proposée à l'accueil. */
+  let reprise: Reprise | null = depuisTexte(stockage.lire(CLE_SAUVEGARDE), packStandard);
 
   /** L'état montré par les cadrans : les jours passés plus la part écoulée du jour en cours (en temps réel). */
   const affichee = (): Partie => ({
@@ -152,10 +176,18 @@ async function demarrer() {
     // D'un document à l'autre, pas d'animation : seul le premier glisse (sinon l'œil voit une image rémanente).
     f.classList.toggle('enchaine', !f.hidden && quoi !== null);
     f.hidden = quoi === null;
-    f.innerHTML = quoi === 'accueil' ? accueil(pack, zone) : quoi === 'aide' ? commentJouer(pack) : quoi === 'avance' ? avance(pack, erreurFichier)
-      : quoi === 'facture' ? facture(pack, partie) : quoi === 'fin' ? fin(pack, partie) : quoi === 'sources' ? sources(pack)
-        : quoi === 'graphique' ? graphique(pack, historique) : '';
+    f.innerHTML = quoi === 'accueil' ? accueil(pack, zone, optionsAccueil()) : quoi === 'aide' ? commentJouer(pack, proposerInstallation())
+      : quoi === 'avance' ? avance(pack, erreurFichier) : quoi === 'facture' ? facture(pack, partie) : quoi === 'fin' ? fin(pack, partie)
+        : quoi === 'sources' ? sources(pack) : quoi === 'graphique' ? graphique(pack, historique)
+          : quoi === 'installer' ? installer({ systeme: systeme(), directe: installationDirecte() }) : '';
     (f.querySelector('.principal') as HTMLElement | null)?.focus();
+  };
+  const proposerInstallation = () => tactile() && !estInstalle();
+  const optionsAccueil = (): OptionsAccueil => {
+    if (!reprise) return { proposerInstallation: proposerInstallation() };
+    const { mois, jour } = ouEnEst(reprise.pack, reprise.partie);
+    const lieu = reprise.pack.pays.find((p) => p.zone === reprise!.partie.zone)?.nom ?? reprise.partie.zone;
+    return { proposerInstallation: proposerInstallation(), reprise: { lieu, mois, jour, quand: ilYA(reprise.enregistreeLe), prof: reprise.pack.nom } };
   };
   const nomPays = () => pack.pays.find((p) => p.zone === partie.zone)?.nom ?? partie.zone;
   const heure = () => { const m = Math.floor(fraction * 24 * 60); return `${String(Math.floor(m / 60)).padStart(2, '0')} h ${String(Math.floor((m % 60) / 15) * 15).padStart(2, '0')}`; };
@@ -184,6 +216,25 @@ async function demarrer() {
     };
   };
 
+  // — La partie gardée dans l'appareil (appli/sauvegarde.ts) ————————————————————————————————
+  const enregistrer = () => {
+    if (!enJeu || partie.fin) return;
+    stockage.ecrire(CLE_SAUVEGARDE, versTexte({ pack, deProf: pack !== packStandard, partie, historique, fraction, dejaDit: [...dejaDit], indexVitesse }));
+  };
+  const oublier = () => { stockage.effacer(CLE_SAUVEGARDE); reprise = null; };
+  const reprendre = (r: Reprise) => {
+    pack = r.pack; zone = r.partie.zone; partie = r.partie; historique = r.historique; fraction = r.fraction;
+    dejaDit = new Set(r.dejaDit); indexVitesse = Math.min(r.indexVitesse, VITESSES.length - 1); enPause = true; enJeu = true; reprise = null;
+    viderTicket();
+    const { mois, jour } = ouEnEst(pack, partie);
+    imprimerCoupure(`↻ partie reprise · mois ${mois}, jour ${jour}`);
+    rafraichir();
+    ouvrir(factureEnAttente(pack, partie) ? 'facture' : null);
+  };
+  // Quitter le jeu, changer d'appli, fermer l'onglet : on garde aussi l'heure du jour en cours.
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') enregistrer(); });
+  window.addEventListener('pagehide', enregistrer);
+
   // — Actions ——————————————————————————————————————————————————————————————————————
   const nouvelle = () => { partie = nouvellePartie(pack, zone); fraction = 0; enPause = true; dejaDit = new Set(); historique = []; viderTicket(); };
   document.addEventListener('change', (e) => {
@@ -195,13 +246,16 @@ async function demarrer() {
     if (!b || b instanceof HTMLInputElement) return;
     const a = b.dataset;
     switch (a.action) {
-      case 'commencer': nouvelle(); ouvrir('aide'); break;
+      case 'commencer': nouvelle(); oublier(); enJeu = true; ouvrir('aide'); break;
+      case 'reprendre': if (reprise) reprendre(reprise); return;
+      case 'installer': retour = fenetreOuverte; ouvrir('installer'); return;
+      case 'installer-maintenant': void installerMaintenant().then(() => { ouvrir(retour); retour = null; }); return;
       case 'compris': ouvrir(null); break;
       case 'avance': erreurFichier = ''; ouvrir('avance'); return;
       case 'fermer-avance': ouvrir('accueil'); return;
       case 'partie-standard': changerDePack(packStandard); return;
       case 'aide': ouvrir('aide'); return;
-      case 'rejouer': ouvrir('accueil'); enPause = true; break;
+      case 'rejouer': enJeu = false; oublier(); ouvrir('accueil'); enPause = true; break;
       case 'continuer':
         imprimerCoupure(`✂ ─ ─ fin du mois ${partie.jour / pack.reglages.joursParMois} ─ ─`);
         partie = nouveauMois(partie); enPause = false; ouvrir(null); break;
@@ -218,6 +272,7 @@ async function demarrer() {
       case 'tiroir': { const r = document.querySelector('.rouleau')!; const ouvert = r.classList.toggle('ouvert'); b.setAttribute('aria-expanded', String(ouvert)); if (ouvert) tiroirBas.replier(); return; }
     }
     rafraichir();
+    enregistrer();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === ' ' && fenetreOuverte === null && !(e.target instanceof HTMLButtonElement || e.target instanceof HTMLInputElement)) { e.preventDefault(); enPause = !enPause; rafraichir(); }
@@ -233,7 +288,7 @@ async function demarrer() {
       const essai = nouvellePartie(nouveau, p.zone), jour = simulerJournee(nouveau, essai);
       accueil(nouveau, p.zone); aiguillage(nouveau, essai); reglages(nouveau, essai); puces(nouveau, essai, jour); temps(nouveau, essai, indexVitesse, true);
     }
-    pack = nouveau; zone = pack.pays[0]!.zone; nouvelle(); rafraichir(); ouvrir('accueil');
+    pack = nouveau; zone = pack.pays[0]!.zone; enJeu = false; nouvelle(); rafraichir(); ouvrir('accueil');
   };
   document.addEventListener('change', async (e) => {
     const champ = e.target as HTMLInputElement;
@@ -277,7 +332,8 @@ async function demarrer() {
         imprimerJournee(pack, veille, partie.derniereJournee!);
         historique.push(partie.derniereJournee!.impacts);
         surveiller();
-        if (partie.fin) { enPause = true; rafraichir(); ouvrir('fin'); } else if (finDeMois(pack, partie)) { enPause = true; rafraichir(); ouvrir('facture'); } else rafraichir();
+        if (partie.fin) { enPause = true; enJeu = false; oublier(); rafraichir(); ouvrir('fin'); } else if (finDeMois(pack, partie)) { enPause = true; rafraichir(); ouvrir('facture'); } else rafraichir();
+        enregistrer();
         effeuiller(jourAvant);
       }
       if (maintenant - derniereMaj > 120) {
@@ -289,12 +345,27 @@ async function demarrer() {
     }
     requestAnimationFrame(boucle);
   };
+  // — Comme une appli : mise à jour proposée, installation (appli/hors-ligne.ts) ————————————————————
+  brancherHorsLigne({
+    // Juste avant la mise à jour : garder la partie, et la reprendre directement au redémarrage.
+    avantMiseAJour: () => { enregistrer(); if (enJeu) try { sessionStorage.setItem(REPRENDRE_APRES_MAJ, '1'); } catch { /* refusé */ } },
+    // Chrome vient d'autoriser son bouton « Installer » : la fiche ouverte peut maintenant le proposer.
+    installable: () => { if (fenetreOuverte === 'installer' || fenetreOuverte === 'accueil') ouvrir(fenetreOuverte); },
+  });
+
   rafraichir();
-  ouvrir('accueil');
+  let apresMiseAJour = false;
+  try { apresMiseAJour = sessionStorage.getItem(REPRENDRE_APRES_MAJ) === '1'; sessionStorage.removeItem(REPRENDRE_APRES_MAJ); } catch { /* refusé */ }
+  if (apresMiseAJour && reprise) reprendre(reprise); else ouvrir('accueil');
   requestAnimationFrame(boucle);
+  // L'écran d'ouverture s'efface quand le jeu est prêt.
+  const ecranOuverture = $('chargement');
+  ecranOuverture.classList.add('fini');
+  setTimeout(() => ecranOuverture.remove(), 400);
 }
 
 demarrer().catch((e: unknown) => {
+  document.getElementById('chargement')?.remove();
   document.body.insertAdjacentHTML('beforeend', `<p style="padding:16px">Le jeu n’a pas pu démarrer : ${String(e instanceof Error ? e.message : e)}</p>`);
   console.error(e);
 });

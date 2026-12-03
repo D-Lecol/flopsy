@@ -397,7 +397,7 @@ export class Paysage {
     /** Une baisse n'a rien changé : ce ne sont pas les pixels qui freinent, on ne baisse plus. */
     inutile: false };
   private readonly scene = new THREE.Scene();
-  private readonly camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 600);
+  private readonly camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 1000);
   private readonly cible = new THREE.Vector3(5.3, 0, -5.3);
   private zoom = 1;
   /** Les modèles de la nature sont compressés (meshopt) par `bun run jeu:modeles`. */
@@ -555,7 +555,9 @@ export class Paysage {
 
   private cliquable(o: THREE.Object3D, info: string) { o.userData.info = info; this.cliquables.push(o); return o; }
 
-  private placerCamera() { this.camera.position.copy(this.cible).add(new THREE.Vector3(60, 52.5, 60)); this.camera.lookAt(this.cible); }
+  // Vue orthographique : reculer la caméra ne change pas l'image. Elle est loin (300 unités) pour que le bas d'un écran
+  // de téléphone, très haut en mode portrait, ne parte pas sous le sol (il était coupé et laissait une bande vide).
+  private placerCamera() { this.camera.position.copy(this.cible).add(new THREE.Vector3(180, 157.5, 180)); this.camera.lookAt(this.cible); }
 
   /**
    * Le type du dernier pointeur posé sur la carte (« mouse », « touch », « pen »). Safari envoie parfois le clic
