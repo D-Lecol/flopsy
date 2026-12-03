@@ -5,7 +5,7 @@
 #
 # Secrets à créer (Settings → Environments → production) :
 #   VPS_HOTE          adresse du VPS (IP ou nom)
-#   VPS_SSH_CLE       clé privée SSH de l'utilisateur « deploy » (créé par lecol-infra)
+#   VPS_SSH_CLE       clé privée SSH de l'utilisateur « deploy » du serveur
 #   VPS_KNOWN_HOSTS   empreinte du serveur (ssh-keyscan), pour ne parler qu'au bon serveur
 #   POSTGRES_PASSWORD mot de passe de la base (lettres et chiffres seulement ; utilisé à la création de la base)
 name: CI/CD

@@ -2,7 +2,7 @@
   {
     "id": "hypotheses",
     "url": "data/hypotheses.json",
-    "fichier": "/Users/colin/Documents/flopsy-2/data/hypotheses.json",
+    "fichier": "data/hypotheses.json",
     "octets": 14222,
     "sha256": "e7095a978e17da91590c4933088f27949abf5bb18866e5b5ae0c5e2ba5fd467b",
     "telechargeLe": "2026-11-25T10:50:16.002Z"

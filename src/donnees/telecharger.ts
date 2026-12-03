@@ -7,7 +7,8 @@
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { MANIFESTE } from './chemins.js';
+import { isAbsolute, relative } from 'node:path';
+import { MANIFESTE, RACINE } from './chemins.js';
 import { cheminBrut, ecrireJson, ecrireTexte, lireJson, lireSourceBrute } from './fichiers.js';
 import { source, type Source } from './sources.js';
 
@@ -36,7 +37,8 @@ export async function telechargerSource(s: Source, forcer: boolean, precedente?:
   return {
     id: s.id,
     url: s.url,
-    fichier: s.fichier,
+    // Chemin relatif au projet : le manifeste est commité, il ne doit pas dépendre de la machine.
+    fichier: isAbsolute(s.fichier) ? relative(RACINE, s.fichier) : s.fichier,
     octets: contenu.length,
     sha256: empreinte,
     // La date ne change que si le contenu a changé.

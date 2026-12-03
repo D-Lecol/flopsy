@@ -51,39 +51,25 @@ Version : `version` de `package.json` + un tag git `vX.Y.Z` à chaque mise en li
 prod sans accès à GitHub Actions.
 Vite doit rester en 6.4.1 (la 6.3.5 casse vitest 5).
 
-## Où on en est (novembre 2026)
+## Points techniques à connaître
 
-Fait et commité :
-- jeu complet : routage des questions entre 3 IA, taille des paquets, refroidissement, 5 pays (FRA, USA, SWE, POL,
-  IRL), coût du datacenter (électricité + usure des GPU) avec budget, réserve d'eau, satisfaction des clients,
-  facture mensuelle avec équivalences (jours d'eau d'un habitant, d'une classe…), fantôme « sobre » ;
-- mode professeur : page `/prof` → essai de la partie → fichier `.json` à charger dans le jeu (bouton « Avancé ») ;
-- nouvelle interface (ancienne « maquette v6 », intégrée le 18 novembre) : paysage 3D plein écran
-  (`interface/src/scene/paysage.ts`, modèles CC0 Kenney et Quaternius dans `interface/public/modeles/`), ticket qui
-  s'imprime, tableau de bord papier, documents, gestes tactiles (glisser, pincer) ;
-- documentation à jour.
+- Scène 3D : qualité haute/basse automatique (`?qualite=basse` pour forcer), résolution dynamique, ombres figées,
+  forêts par carrés, modèles allégés par `bun run jeu:modeles`. Détail et mesures dans `docs/jeu.md` (« Pour que la
+  carte tourne sur un téléphone »).
+- Le décodeur meshopt demande `'wasm-unsafe-eval'` dans la CSP (`deploy/web/Caddyfile`).
+- Sur téléphone (760 px ou moins) : carte plein écran, tableau de bord en tiroir flottant qu'on tire au doigt
+  (`interface/src/ui/tiroir.ts` pour le geste, fin de `interface/src/style.css` pour l'aspect).
 
-**Urgent (demandé le 18 novembre)** : déployer sur le VPS OVH de l'utilisateur pour sa présentation, avec CI/CD
-GitHub (Actions).
+## Pistes
 
-Ensuite, **en attente de l'accord de l'utilisateur** : intégrer **Compar:IA** (jeu de données
-data.gouv, licence Etalab) comme nouvelle source.
-- `conversations.parquet` (2,6 Go) contient `categories` (thèmes : santé, droit, administration, économie…),
-  `total_conv_a_output_tokens`, `total_conv_a_kwh`, la taille des modèles.
-- Le serveur accepte les lectures partielles : lire à distance avec DuckDB seulement les colonnes utiles et garder
-  dans `data/brut/` des moyennes par thème.
-- Usage : ajouter 2 ou 3 usages professionnels (santé, administration, industrie) avec de vraies longueurs de
-  réponse, et vérifier nos scénarios.
-- Limites à dire dans le jeu : usages grand public (site de comparaison), thèmes attribués par une IA, on ne reprend
-  que les tokens (pas leurs kWh).
-
-Performances de la scène 3D (25 novembre) : qualité haute/basse automatique (`?qualite=basse` pour forcer), résolution
-dynamique, ombres figées, forêts par carrés, modèles allégés par `bun run jeu:modeles`. Détail et mesures dans
-`docs/jeu.md` (« Pour que la carte tourne sur un téléphone »). Le décodeur meshopt demande `'wasm-unsafe-eval'` dans la
-CSP (`deploy/web/Caddyfile`).
-
-Sur téléphone (25 novembre, v0.2.1) : carte plein écran, tableau de bord en tiroir qu'on tire au doigt
-(`interface/src/ui/tiroir.ts`).
-
-Autres pistes : animaux en FBX (2,3 Mo, les plus
-lourds à télécharger) à convertir en glTF compressé.
+- Intégrer **Compar:IA** (jeu de données data.gouv, licence Etalab), **à faire seulement avec l'accord de
+  l'utilisateur** :
+  - `conversations.parquet` (2,6 Go) contient `categories` (thèmes : santé, droit, administration, économie…),
+    `total_conv_a_output_tokens`, `total_conv_a_kwh`, la taille des modèles ;
+  - le serveur accepte les lectures partielles : lire à distance avec DuckDB seulement les colonnes utiles et garder
+    dans `data/brut/` des moyennes par thème ;
+  - usage : ajouter 2 ou 3 usages professionnels (santé, administration, industrie) avec de vraies longueurs de
+    réponse, et vérifier nos scénarios ;
+  - limites à dire dans le jeu : usages grand public (site de comparaison), thèmes attribués par une IA, on ne
+    reprend que les tokens (pas leurs kWh).
+- Animaux en FBX (2,3 Mo, les plus lourds à télécharger) à convertir en glTF compressé.

@@ -24,11 +24,11 @@ export function brancherTiroirBas(tableau: HTMLElement): TiroirBas {
 
   const hauteurEcran = () => tableau.parentElement!.clientHeight;
   const pixels = (h: Hauteur) => {
-    if (h === 'grand') return hauteurEcran() - 110;
+    if (h === 'grand') return hauteurEcran() - 110 - (parseFloat(getComputedStyle(tableau).bottom) || 0);
     if (h === 'moitie') return Math.round(hauteurEcran() * 0.4);
-    // Replié : la poignée, les onglets, la bordure du haut et la marge au-dessus de la barre du téléphone.
-    const bas = parseFloat(getComputedStyle(tableau).paddingBottom) || 0;
-    return poignee.offsetHeight + onglets.offsetHeight + 3 + bas;
+    // Replié : la poignée, les onglets et le petit bord du bas de la carte.
+    const style = getComputedStyle(tableau);
+    return poignee.offsetHeight + onglets.offsetHeight + (parseFloat(style.paddingBottom) || 0) + (parseFloat(style.borderTopWidth) || 0);
   };
   const poser = (h: Hauteur) => {
     hauteur = h;
@@ -36,11 +36,12 @@ export function brancherTiroirBas(tableau: HTMLElement): TiroirBas {
     if (h === 'replie') tableau.style.removeProperty('--haut');
     else tableau.style.setProperty('--haut', `${pixels(h)}px`);
     tableau.classList.toggle('replie', h === 'replie');
+    tableau.dataset.hauteur = h; // le CSS assombrit la carte quand le tiroir est grand ouvert
     if (h === 'replie') tableau.scrollTop = 0;
   };
   const appliquer = () => {
     if (PETIT_ECRAN.matches) poser(hauteur);
-    else { tableau.style.removeProperty('--haut'); tableau.classList.remove('replie'); }
+    else { tableau.style.removeProperty('--haut'); tableau.classList.remove('replie'); delete tableau.dataset.hauteur; }
   };
   PETIT_ECRAN.addEventListener('change', appliquer);
   window.addEventListener('resize', appliquer);

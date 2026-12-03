@@ -7,3 +7,8 @@ data/propre/electricite_owid.json
 dist/
 # Rapport de couverture des tests (bun run test:couverture)
 coverage/
+# Réglages locaux (éditeur, assistant de code, macOS)
+.mcp.json
+.claude/
+.vscode/
+.DS_Store

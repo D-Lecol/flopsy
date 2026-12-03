@@ -1,7 +1,7 @@
 # Flopsy en production (sur le VPS). Envoyé et lancé par la CD (.github/workflows/ci-cd.yml) ;
 # les valeurs ${…} viennent du fichier .env écrit par la CD à côté de ce fichier.
 #
-#   Internet ─443─▶ proxy du serveur (caddy-docker-proxy, dépôt lecol-infra) ─▶ web ─▶ api ─▶ db
+#   Internet ─443─▶ proxy HTTPS du serveur (caddy-docker-proxy) ─▶ web ─▶ api ─▶ db
 #
 # Seul « web » est sur le réseau « web » du proxy ; l'API et la base ne sont joignables que par le réseau « interne ».
 # Aucun port n'est publié : Docker ne contourne donc pas le pare-feu.
@@ -57,7 +57,7 @@ services:
       retries: 10
 
 networks:
-  # Créé par lecol-infra, partagé avec le proxy et les autres applications.
+  # Créé sur le serveur, partagé avec le proxy et les autres applications.
   web:
     external: true
   interne: {}

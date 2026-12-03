@@ -17,6 +17,8 @@ source.
 
 Public visé : élèves de fin de collège et de lycée, en classe ou seuls. Une partie dure une dizaine de minutes.
 
+**▶ Jouer en ligne : <https://flopsy.lecol.tech>** (ordinateur, tablette ou téléphone, sans compte ni installation).
+
 ![Le datacenter de Flopsy](docs/images/jeu.png)
 
 ## Le dépôt en un coup d'œil
@@ -48,7 +50,7 @@ l'interface n'écrit aucune règle.** Voir [docs/architecture.md](docs/architect
 
 ## Jouer
 
-Il faut Node 20.12 ou plus récent.
+Il faut [Bun](https://bun.sh) (gestionnaire de paquets) et Node 20.12 ou plus récent (les scripts passent par `tsx`).
 
 ```bash
 bun install
@@ -99,7 +101,8 @@ En ligne sur <https://flopsy.lecol.tech> : le jeu sur `/`, la page du professeur
 3. **déployer** sur le VPS par SSH (`deploy/compose.yml` : web, api, PostgreSQL), remplir la base, vérifier que le
    site répond.
 
-Le serveur lui-même (sécurité, Docker, proxy HTTPS partagé) est décrit dans le dépôt séparé `lecol-infra` (Ansible).
+Pour héberger Flopsy ailleurs, `dist/jeu/` suffit pour le jeu seul ; `deploy/compose.yml` donne l'ensemble (jeu, API,
+base), derrière un proxy HTTPS.
 
 ## Documentation
 
@@ -108,6 +111,19 @@ Le serveur lui-même (sécurité, Docker, proxy HTTPS partagé) est décrit dans
 - [Le moteur de calcul](docs/moteur-de-calcul.md) : chaque formule, d'où elle vient, comment elle est vérifiée
 - [Les données](docs/donnees.md) : sources publiques, hypothèses, écarts avec EcoLogits, mise à jour
 - [API, page de calcul et ligne de commande](docs/api.md)
+
+## Contribuer
+
+Les retours d'enseignants, d'élèves et de développeurs sont les bienvenus : ouvrez une *issue* pour un chiffre qui
+semble faux, une idée de règle ou un bug.
+
+Pour proposer du code :
+
+1. `bun install`, puis `bun run typecheck` et `bun run test` doivent passer (les tests de l'API demandent PostgreSQL :
+   `docker compose up -d db && bun run donnees`) ;
+2. garder la séparation des couches : le calcul ne dépend de rien, le jeu ne touche ni au DOM ni à Three.js ;
+3. chaque nouveau chiffre vient d'une source publique déclarée dans `src/donnees/sources.ts`, ou, à défaut, de
+   `data/hypotheses.json` avec sa référence. Le joueur doit pouvoir savoir d'où il vient.
 
 ## Crédits et licences
 
