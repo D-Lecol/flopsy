@@ -1,0 +1,404 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 642,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5126,
+      "count": 119,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 684,
+      "normalized": false,
+      "byteOffset": 1284,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC4",
+      "componentType": 5121,
+      "count": 119,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 119,
+      "max": [
+        11797,
+        31027,
+        9997
+      ],
+      "min": [
+        -8525,
+        -32767,
+        -14897
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 119,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 4
+    },
+    {
+      "type": "VEC4",
+      "componentType": 5121,
+      "count": 99,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 5
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 99,
+      "max": [
+        22378,
+        32767,
+        20542
+      ],
+      "min": [
+        -22378,
+        -11097,
+        -20542
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 6
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 99,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 7
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 99,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 8
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 2652,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 636,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 1326
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 2652,
+      "byteLength": 952,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 636,
+          "byteLength": 832,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 119
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 3604,
+      "byteLength": 476,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 1468,
+          "byteLength": 116,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 119
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 4080,
+      "byteLength": 952,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 1584,
+          "byteLength": 690,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 119
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 5032,
+      "byteLength": 952,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 2276,
+          "byteLength": 781,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 119
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 5984,
+      "byteLength": 396,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 3060,
+          "byteLength": 41,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 99
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 6380,
+      "byteLength": 792,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 3104,
+          "byteLength": 663,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 99
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 7172,
+      "byteLength": 792,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 3768,
+          "byteLength": 667,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 99
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 7964,
+      "byteLength": 396,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 4436,
+          "byteLength": 434,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 99
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 0
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 1
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "name": "Bark_NormalTree",
+      "mimeType": "image/webp",
+      "uri": "Bark_NormalTree.webp"
+    },
+    {
+      "name": "Leaf_Pine_C",
+      "mimeType": "image/webp",
+      "uri": "Leaf_Pine_C.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Pine_1-moyen.bin",
+      "byteLength": 4872
+    },
+    {
+      "byteLength": 8360,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "Bark_NormalTree",
+      "alphaMode": "MASK",
+      "alphaCutoff": 0.20000000298023224,
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "metallicFactor": 0,
+        "baseColorTexture": {
+          "index": 0
+        }
+      }
+    },
+    {
+      "name": "Leaves_Pine",
+      "alphaMode": "MASK",
+      "alphaCutoff": 0.20000000298023224,
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "metallicFactor": 0,
+        "baseColorTexture": {
+          "index": 1
+        }
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "tree.028",
+      "primitives": [
+        {
+          "attributes": {
+            "TEXCOORD_0": 1,
+            "COLOR_0": 3,
+            "POSITION": 4,
+            "NORMAL": 5
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        },
+        {
+          "attributes": {
+            "COLOR_0": 6,
+            "POSITION": 7,
+            "NORMAL": 8,
+            "TEXCOORD_0": 9
+          },
+          "mode": 4,
+          "material": 1,
+          "indices": 2
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Pine_1",
+      "translation": [
+        0.023529887199401855,
+        3.384869448840618,
+        -0.20773112773895264
+      ],
+      "scale": [
+        3.6199580505490303,
+        3.6199580505490303,
+        3.6199580505490303
+      ],
+      "mesh": 0
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+  ]
+}

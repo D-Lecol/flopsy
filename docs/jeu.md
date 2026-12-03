@@ -108,12 +108,24 @@ La carte compte plus de 30 000 plantes. Ce qui la garde fluide (`interface/src/s
 - **Forêts et prairies par carrés** : un carré hors de l'écran n'est pas dessiné.
 - **Un animal = un seul dessin** : leurs couleurs sont mises sur les sommets (avant : une cinquantaine de morceaux
   par bête).
+- **Niveaux de détail (LOD) selon le zoom** : chaque plante existe en trois versions (`<nom>.gltf`, `-moyen`, environ
+  3 fois moins de triangles, et `-loin`, environ 8 fois moins). La vue étant orthographique, tous les arbres ont la
+  même taille à l'écran : c'est le zoom (pixels par mètre) qui choisit la version, pour toute la carte d'un coup
+  (`choisirDetail`). Téléphone au zoom normal : « loin » ; téléphone zoomé : « moyen » ; ordinateur : la version
+  complète.
+- **Pièces fixes fondues** : les centaines de petites boîtes du datacenter, de la ferme et des champs sont fondues par
+  aspect (`fusionnerLesPiecesFixes`), sans changer la fiche qu'ouvre chaque objet touché.
+- **Moins d'appels de dessin sur téléphone** : carrés de forêt de 48 m au lieu de 24 (presque toute la carte est à
+  l'écran), terrain à 80 000 triangles au lieu de 320 000.
 - **Modèles allégés** : `bun run jeu:modeles` prépare `interface/public/modeles/` depuis les originaux
   (`interface/modeles-sources/`) : troncs simplifiés (1 triangle sur 5), textures WebP, géométrie compressée
   (meshopt, décodée en WebAssembly : d'où `'wasm-unsafe-eval'` dans la CSP de `deploy/web/Caddyfile`).
 
 Mesuré le 25 novembre 2026 (Chromium, puce Apple M4) : de 27 à 60 images par seconde, de 42 à 7 millions de
 triangles par image, de 13 à 7 secondes pour voir tout le décor sur un téléphone en 4G.
+
+Mesuré le 3 décembre 2026, écran d'iPhone en qualité basse : de 5,8 à 1,1 million de triangles par image et de 1 014
+à 435 appels de dessin au zoom normal ; de 5,2 à 2,1 millions de triangles au zoom maximal.
 
 ## Ce qui est donnée, ce qui est choix de jeu
 

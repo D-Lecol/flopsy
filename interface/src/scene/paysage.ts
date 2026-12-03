@@ -12,6 +12,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { clone as clonerAvecSquelette } from 'three/addons/utils/SkeletonUtils.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -324,8 +325,32 @@ export function qualiteAuto(): Qualite {
   return tactile || coeurs < 6 || memoire < 6 ? 'basse' : 'haute';
 }
 
-/** Côté d'un carré de forêt ou de prairie : ce qui est hors de l'écran n'est pas dessiné. */
-const CARRE = 24;
+/**
+ * Côté d'un carré de forêt ou de prairie : ce qui est hors de l'écran n'est pas dessiné. Sur téléphone, presque toute
+ * la carte est à l'écran : des carrés deux fois plus grands, c'est quatre fois moins d'appels de dessin (chacun coûte
+ * cher au processeur dans Safari) pour presque rien de plus à dessiner.
+ */
+const CARRE = { haute: 24, basse: 48 } as const;
+
+/**
+ * Les plantes qui ont des versions simplifiées (bun run jeu:modeles) : <nom>-moyen.gltf (environ 3 fois moins de
+ * triangles) et <nom>-loin.gltf (environ 8 fois moins).
+ */
+const AVEC_NIVEAUX = /CommonTree|Pine|Grass|Clover|Fern|Flower/;
+type Niveau = 'proche' | 'moyen' | 'loin';
+/**
+ * Le niveau de détail selon les pixels d'écran par mètre de carte (un arbre fait environ 4 m). Téléphone en portrait :
+ * environ 5 au zoom normal (loin), jusqu'à 13 zoomé (moyen) ; ordinateur : environ 18 (proche).
+ * Un mètre de marge entre deux niveaux, pour ne pas basculer sans cesse en zoomant autour d'une limite.
+ */
+const SEUILS = { moyen: 9, proche: 16 };
+const niveauPour = (pixelsParMetre: number, actuel: Niveau): Niveau => {
+  const marge = (seuil: number, plusDetaille: boolean) => (plusDetaille ? seuil - 1 : seuil + 1);
+  const rang = { loin: 0, moyen: 1, proche: 2 }[actuel];
+  if (pixelsParMetre >= marge(SEUILS.proche, rang >= 2)) return 'proche';
+  if (pixelsParMetre >= marge(SEUILS.moyen, rang >= 1)) return 'moyen';
+  return 'loin';
+};
 
 const mat = (color: number, extra: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.9, metalness: 0, ...extra });
 /** Un tirage au sort qui donne toujours la même suite (la carte est la même à chaque partie). */
@@ -404,6 +429,9 @@ export class Paysage {
   private readonly gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   private readonly fbx = new FBXLoader();
   private readonly cache = new Map<string, Promise<THREE.Group>>();
+  /** Les plantes à plusieurs niveaux de détail : voir `choisirDetail`. */
+  private readonly niveaux: { im: THREE.InstancedMesh; versions: Record<Niveau, THREE.BufferGeometry> }[] = [];
+  private niveau: Niveau = 'proche';
   private readonly horloge = new THREE.Clock();
   private readonly temps = { value: 0 };
   private readonly animes: THREE.ShaderMaterial[] = [];
@@ -488,6 +516,7 @@ export class Paysage {
     this.construireFlux();
     this.construireFerme();
     this.construireChamps();
+    this.fusionnerLesPiecesFixes();
     const debut = performance.now();
     // Les bâtiments et la nature se chargent en même temps (avant : la nature attendait la dernière maison).
     void Promise.all([this.construireBatiments(), this.construireNature()]).then(() => {
@@ -662,12 +691,27 @@ export class Paysage {
     this.camera.updateProjectionMatrix();
     const pixelsParUnite = (h * this.renderer.getPixelRatio()) / (this.camera.top - this.camera.bottom);
     for (const p of this.panaches) (p.material as THREE.ShaderMaterial).uniforms.uPixelsParUnite!.value = pixelsParUnite;
+    this.choisirDetail(h / (this.camera.top - this.camera.bottom));
+  }
+
+  /**
+   * Niveau de détail (LOD) des plantes selon le zoom : la vue est orthographique, tous les arbres ont la même taille à
+   * l'écran ; c'est donc le zoom (pixels d'écran par mètre) qui décide, pour toute la carte d'un coup.
+   * Les ombres ne sont pas recalculées : elles sont figées et se voient pareil avec l'une ou l'autre version.
+   */
+  private choisirDetail(pixelsParMetre: number) {
+    const niveau = niveauPour(pixelsParMetre, this.niveau);
+    if (niveau === this.niveau) return;
+    this.niveau = niveau;
+    for (const n of this.niveaux) n.im.geometry = n.versions[niveau];
   }
 
   // — Terrain et routes ———————————————————————————————————————————————————————————————
 
   private construireTerrain() {
-    const taille = 340, n = 400;
+    // Qualité basse : un sommet tous les 1,7 m au lieu de 0,85 m (80 000 triangles au lieu de 320 000), invisible à
+    // l'échelle d'un téléphone.
+    const taille = 340, n = this.qualite === 'haute' ? 400 : 200;
     const g = new THREE.PlaneGeometry(taille, taille, n, n);
     g.rotateX(-Math.PI / 2);
     const pos = g.attributes.position!, couleurs = new Float32Array(pos.count * 3);
@@ -1022,19 +1066,26 @@ export class Paysage {
    */
   private async planter(chemin: string, places: [number, number, number, number][], vent = 0, ombre = true) {
     if (!places.length) return;
-    const modele = await this.charger(chemin);
+    const simplifiees = AVEC_NIVEAUX.test(chemin);
+    const [modele, moyen, loin] = await Promise.all([this.charger(chemin), ...(['-moyen', '-loin'] as const).map((s) => (simplifiees ? this.charger(chemin.replace(/\.gltf$/, `${s}.gltf`)) : null))]);
     modele.updateMatrixWorld(true);
+    // Les versions simplifiées ont les mêmes morceaux, dans le même ordre (seuls les triangles changent).
+    const morceaux = (g: THREE.Group | null | undefined) => { const l: THREE.Mesh[] = []; g?.traverse((o) => { if ((o as THREE.Mesh).isMesh) l.push(o as THREE.Mesh); }); return l; };
+    const morceauxMoyen = morceaux(moyen), morceauxLoin = morceaux(loin);
+    let rang = 0;
     const boite = new THREE.Box3().setFromObject(modele), taille = boite.getSize(new THREE.Vector3()), bas = boite.min.y;
     const instance = new THREE.Matrix4(), q = new THREE.Quaternion(), haut = new THREE.Vector3(0, 1, 0);
     const carres = new Map<string, [number, number, number, number][]>();
     for (const p of places) {
-      const cle = `${Math.floor(p[0] / CARRE)},${Math.floor(p[1] / CARRE)}`;
+      const cle = `${Math.floor(p[0] / CARRE[this.qualite])},${Math.floor(p[1] / CARRE[this.qualite])}`;
       if (!carres.has(cle)) carres.set(cle, []);
       carres.get(cle)!.push(p);
     }
     modele.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
+      const geoMoyen = morceauxMoyen[rang]?.geometry, geoLoin = morceauxLoin[rang]?.geometry;
+      rang++;
       // Un seul matériau par modèle, partagé par tous les carrés (un seul programme de shader à compiler).
       const materiau = (mesh.material as THREE.MeshStandardMaterial).clone();
       if (vent && /leaf|leaves|grass|flower|fern|plant/i.test(`${materiau.name} ${materiau.map?.name ?? ''} ${mesh.name}`)) auVent(materiau, this.temps, vent, true);
@@ -1050,6 +1101,11 @@ export class Paysage {
         im.boundingSphere!.radius += 1;
         im.castShadow = ombre;
         im.receiveShadow = true;
+        if (geoMoyen && geoLoin) {
+          const versions = { proche: mesh.geometry, moyen: geoMoyen, loin: geoLoin };
+          this.niveaux.push({ im, versions });
+          im.geometry = versions[this.niveau];
+        }
         this.scene.add(im);
       }
     });
@@ -1285,6 +1341,59 @@ export class Paysage {
 
   private dessiner() {
     if (this.composer) this.composer.render(); else this.renderer.render(this.scene, this.camera);
+  }
+
+  /**
+   * Le datacenter, la ferme, les champs et les routes sont faits de centaines de petites pièces fixes (boîtes,
+   * cylindres). Chacune coûtait un appel de dessin, et chaque appel coûte cher au processeur d'un téléphone. On fond
+   * ensemble les pièces qui ont le même aspect (même couleur, même matière) : la même image en bien moins d'appels.
+   *
+   * Ce qui reste à part : ce qui bouge (ventilateurs, halo), les copies en instances, et les objets qu'on touche pour
+   * ouvrir une fiche quand leur fiche diffère de celle de leur parent. Une pièce rejoint le plus haut de ses parents qui
+   * ouvre la même fiche qu'elle : toucher l'objet fondu ouvre donc toujours la bonne fiche.
+   */
+  private fusionnerLesPiecesFixes() {
+    this.scene.updateMatrixWorld(true);
+    const bouge = new Set<THREE.Object3D>([this.halo]);
+    for (const v of this.ventilos) v.traverse((o) => bouge.add(o));
+    const fiche = (o: THREE.Object3D) => { let x: THREE.Object3D | null = o; while (x && !x.userData.info) x = x.parent; return x; };
+    /** Le plus haut parent qui ouvre la même fiche que cette pièce (la scène si elle n'en ouvre aucune). */
+    const porteur = (o: THREE.Object3D): THREE.Object3D => {
+      let p = fiche(o);
+      if (!p) return this.scene;
+      for (let haut = fiche(p.parent!); haut && haut.userData.info === p.userData.info; haut = fiche(haut.parent!)) p = haut;
+      return p;
+    };
+    const aspect = (m: THREE.Material) => m instanceof THREE.MeshStandardMaterial && m.type === 'MeshStandardMaterial' && !m.map
+      ? ['std', m.color.getHex(), m.roughness, m.metalness, m.emissive.getHex(), m.transparent, m.opacity, m.side, m.depthWrite, m.vertexColors, m.toneMapped].join()
+      : m.uuid;
+    const groupes = new Map<string, { porteur: THREE.Object3D; pieces: THREE.Mesh[] }>();
+    this.scene.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh || (m as THREE.InstancedMesh).isInstancedMesh || bouge.has(m) || m.children.length || Array.isArray(m.material)) return;
+      const p = porteur(m);
+      // Un objet qui ouvre sa propre fiche reste tel quel (le plan d'eau, un tuyau…).
+      if (p === m) return;
+      const g = m.geometry, attributs = Object.keys(g.attributes).sort().join();
+      const cle = `${p.uuid}|${aspect(m.material)}|${m.castShadow}|${m.receiveShadow}|${attributs}|${g.index ? 'i' : 'n'}`;
+      if (!groupes.has(cle)) groupes.set(cle, { porteur: p, pieces: [] });
+      groupes.get(cle)!.pieces.push(m);
+    });
+    const versPorteur = new THREE.Matrix4();
+    for (const { porteur: p, pieces } of groupes.values()) {
+      if (pieces.length < 2) continue;
+      versPorteur.copy(p.matrixWorld).invert();
+      const fondue = mergeGeometries(pieces.map((m) => m.geometry.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(versPorteur, m.matrixWorld))));
+      if (!fondue) continue;
+      const modele = pieces[0]!;
+      const mesh = new THREE.Mesh(fondue, modele.material);
+      mesh.castShadow = modele.castShadow; mesh.receiveShadow = modele.receiveShadow; mesh.renderOrder = modele.renderOrder;
+      p.add(mesh);
+      for (const m of pieces) { m.removeFromParent(); m.geometry.dispose(); }
+    }
+    // Les pièces fondues ne sont plus dans la scène : on ne les teste plus quand on touche la carte.
+    const restent = this.cliquables.filter((o) => o.parent);
+    this.cliquables.splice(0, this.cliquables.length, ...restent);
   }
 
   /** Demande un nouveau calcul des ombres (un objet vient d'être posé). */
