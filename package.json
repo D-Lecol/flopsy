@@ -1,6 +1,6 @@
 {
   "name": "flopsy",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Flopsy : un jeu de gestion de datacenter pour comprendre ce que coûte l'IA, avec un moteur de calcul fondé sur la méthodologie EcoLogits et des données publiques",
   "private": true,
   "type": "module",

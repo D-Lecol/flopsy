@@ -33,6 +33,16 @@ function afficherVersion() {
   el.title = `Flopsy ${numero} · ${commit} · construit le ${new Date(date).toLocaleDateString('fr-FR')}`;
 }
 afficherVersion();
+// Installé sur l'écran d'accueil : le style s'adapte (tiroir posé sur le bord, hauteur de l'écran sur iPhone).
+document.documentElement.classList.toggle('appli', estInstalle());
+
+/**
+ * Le cadre de focus (orange) montre au clavier quel bouton s'active avec Entrée. On ne le pose tout seul sur le bouton
+ * principal d'une fenêtre que si le joueur utilise le clavier : au doigt ou à la souris, il ne sert à rien.
+ */
+let auClavier = false;
+document.addEventListener('keydown', (e) => { if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') auClavier = true; }, true);
+document.addEventListener('pointerdown', () => { auClavier = false; }, true);
 
 /** Posé juste avant une mise à jour : au redémarrage, la partie reprend directement, sans repasser par l'accueil. */
 const REPRENDRE_APRES_MAJ = 'flopsy.reprendre-apres-mise-a-jour';
@@ -180,7 +190,8 @@ async function demarrer() {
       : quoi === 'avance' ? avance(pack, erreurFichier) : quoi === 'facture' ? facture(pack, partie) : quoi === 'fin' ? fin(pack, partie)
         : quoi === 'sources' ? sources(pack) : quoi === 'graphique' ? graphique(pack, historique)
           : quoi === 'installer' ? installer({ systeme: systeme(), directe: installationDirecte() }) : '';
-    (f.querySelector('.principal') as HTMLElement | null)?.focus();
+    const principal = f.querySelector<HTMLElement>('.principal');
+    if (auClavier) principal?.focus(); else (document.activeElement as HTMLElement | null)?.blur();
   };
   const proposerInstallation = () => tactile() && !estInstalle();
   const optionsAccueil = (): OptionsAccueil => {

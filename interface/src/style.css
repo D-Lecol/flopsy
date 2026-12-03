@@ -32,7 +32,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; }
 /* Le fond est le papier des menus : Safari en colore la zone de l'heure et celle de sa barre d'adresse. */
 body { font: 15px/1.4 var(--corps); color: var(--encre); background: var(--papier); overscroll-behavior: none; }
 button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; }
-button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--surbrillance); outline-offset: 2px; border-radius: 3px; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--surbrillance); outline-offset: 2px; }
+.principal:focus-visible { outline-offset: 5px; }
 a { color: var(--eau); }
 .cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
@@ -232,9 +233,9 @@ a { color: var(--eau); }
 .case-pays .chiffre .icone { width: 1em; height: 1em; margin-right: 2px; color: var(--encre-douce); }
 
 /* — Documents papier (accueil, mode d'emploi, facture du mois, fin, sources) ————————————————— */
-#fenetre { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; overflow-y: auto; padding: calc(30px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
+#fenetre { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: calc(30px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
   background: radial-gradient(ellipse at center, rgba(40, 35, 25, 0.18), rgba(40, 35, 25, 0.5)); }
-.document { position: relative; width: min(660px, 94vw); background: var(--papier); padding: 32px 40px 28px; animation: sortir 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);
+.document { position: relative; width: min(660px, 100%); max-width: 100%; background: var(--papier); padding: 32px 40px 28px; animation: sortir 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);
   box-shadow: 0 1px 0 rgba(0,0,0,0.05), 0 22px 50px rgba(20, 20, 10, 0.35); background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.012) 0 2px, transparent 2px 4px); }
 @keyframes sortir { from { transform: translateY(24px); opacity: 0; } }
 #fenetre.enchaine .document { animation: none; }
@@ -420,6 +421,16 @@ a { color: var(--eau); }
 .avantages li { display: flex; gap: 8px; align-items: baseline; }
 .avantages li::before { content: '✓'; font-weight: 800; color: #3f9a5c; }
 
+/* — Installé sur l'écran d'accueil (html.appli, posé par main.ts) ————————————————————————————————
+   iPhone : quand la page passe sous l'heure, « 100 % » de hauteur oublie la bande de l'heure et laisse un vide en bas
+   de la même taille ; 100vh, lui, couvre tout l'écran. */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  html, body { height: 100vh; }
+  #fenetre, .chargement { bottom: auto; height: 100vh; }
+}
+html.appli, html.appli body { height: 100vh; }
+html.appli #fenetre, html.appli .chargement { bottom: auto; height: 100vh; }
+
 /* — Petits écrans ——————————————————————————————————————————————————————————————————————— */
 .onglets, .bouton-tiroir, .enseigne .court, .poignee { display: none; }
 @media (max-width: 1180px) {
@@ -490,6 +501,12 @@ a { color: var(--eau); }
   .case-pays .chiffre { grid-column: 2; }
   .fiche { left: 8px !important; right: 8px; width: auto; }
   .bandeau-maj { left: 8px; right: 8px; width: auto; top: calc(120px + env(safe-area-inset-top)); }
+  /* Installé : plus de barre de navigateur en bas, le tiroir se pose sur le bord de l'écran (comme une appli de
+     cartes en plein écran) et descend jusque sous la barre d'accueil de l'iPhone. */
+  html.appli #jeu { --marge-tiroir: 0px; --bas-tiroir: 0px; }
+  html.appli .tableau { border-radius: 18px 18px 0 0; padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
+  html.appli .tableau.replie { height: calc(22px + 40px + 4px + env(safe-area-inset-bottom)); }
+  html.appli .rouleau.ouvert { bottom: calc(66px + 8px + env(safe-area-inset-bottom)); }
   .touches .entetes, .touches .rangee { grid-template-columns: 92px repeat(3, minmax(0, 1fr)); gap: 4px; }
   .choix { flex-direction: column; align-items: flex-start; gap: 0; padding: 3px 5px; }
   .nom-ia { font-size: 10px; letter-spacing: 0; }
