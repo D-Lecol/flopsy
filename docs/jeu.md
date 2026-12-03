@@ -94,7 +94,7 @@ On se déplace en glissant (souris ou un doigt) et on zoome avec la molette ou e
 La carte compte plus de 30 000 plantes. Ce qui la garde fluide (`interface/src/scene/paysage.ts`) :
 
 - **Deux qualités, choisies toutes seules** : « haute » sur un ordinateur à souris d'au moins 6 cœurs ; « basse »
-  sur un téléphone, une tablette ou un petit PC (pas de lueur sur les LED, ombres moins fines, 2 brins d'herbe sur 5,
+  sur un téléphone, une tablette ou un petit PC (pas de lueur sur les LED, ombres moins fines, arbres-images,
   moins de pixels). `?qualite=basse` ou `?qualite=haute` dans l'adresse force l'une ou l'autre.
 - **La résolution baisse toute seule** si l'appareil passe sous 45 images par seconde, et remonte s'il suit ;
   jamais sous 1 pixel par point sur un écran fin de téléphone (sinon l'image devient pixelisée). Après chaque
@@ -108,11 +108,27 @@ La carte compte plus de 30 000 plantes. Ce qui la garde fluide (`interface/src/s
 - **Forêts et prairies par carrés** : un carré hors de l'écran n'est pas dessiné.
 - **Un animal = un seul dessin** : leurs couleurs sont mises sur les sommets (avant : une cinquantaine de morceaux
   par bête).
-- **Niveaux de détail (LOD) selon le zoom** : chaque plante existe en trois versions (`<nom>.gltf`, `-moyen`, environ
-  3 fois moins de triangles, et `-loin`, environ 8 fois moins). La vue étant orthographique, tous les arbres ont la
-  même taille à l'écran : c'est le zoom (pixels par mètre) qui choisit la version, pour toute la carte d'un coup
-  (`choisirDetail`). Téléphone au zoom normal : « loin » ; téléphone zoomé : « moyen » ; ordinateur : la version
-  complète.
+- **Arbres-images (« imposteurs », qualité basse)** : de loin, un arbre fait une quinzaine de pixels de haut. Chaque
+  modèle d'arbre est photographié une fois au chargement (`photographierArbre`), sous la lumière de la carte et sous
+  8 angles ; chaque arbre de la carte est tourné d'un de ces angles et dessiné comme sa photo, sur 2 triangles tournés
+  vers la caméra, qui se balancent au vent. La caméra ne tourne jamais et le soleil ne bouge pas : c'est le cas idéal.
+  Un arbre dont le pied est à l'ombre de ses voisins est foncé d'autant (une forêt est sombre sous sa cime). Les ombres
+  restent celles des vrais arbres en 3D. Toute la forêt d'un modèle : un seul appel de dessin.
+- **Niveaux de détail (LOD) selon le zoom** : la vue étant orthographique, tous les arbres ont la même taille à
+  l'écran : c'est le zoom (pixels d'écran par mètre) qui choisit, pour toute la carte d'un coup (`choisirDetail`).
+  Moins de 9 (téléphone, même zoomé au maximum en portrait) : arbres-images ; de 9 à 16 (tablette) : version 3D légère
+  (`<nom>-leger.gltf` : arbres environ 3 fois moins de triangles, herbe et fleurs 2 fois moins par une simplification
+  fine qui garde chaque brin) ; au-delà (ordinateur) : la version complète. Une version encore plus simple (v0.3.3) a
+  été retirée : arbres en boules, herbe disparue.
+- **Ombres du sol peintes une fois (qualité basse)** : juste après chaque calcul de la carte d'ombres, les ombres du
+  sol sont peintes dans une image vue de dessus (2048 px pour 200 m, `peindreOmbresDuSol`). Le sol, qui couvre presque
+  tout l'écran, lit cette image au lieu de calculer ses ombres à chaque pixel de chaque image.
+- **Toute l'herbe, même sur téléphone** : plus de « 2 touffes sur 5 » ni de simplification grossière des herbes et des
+  fleurs (elle effaçait leurs brins).
+- **Matériaux mats en qualité basse** : les matériaux « réalistes » deviennent des `MeshLambertMaterial`, bien moins
+  coûteux par pixel (`enLambert`) ; tout est déjà mat dans Flopsy, l'image change à peine.
+- **30 images par seconde au repos en qualité basse** : 60 pendant un geste et 1,5 s après. Le téléphone chauffe
+  moins : il ne ralentit plus de lui-même au bout de quelques secondes (ce qui faisait aussi baisser la résolution).
 - **Pièces fixes fondues** : les centaines de petites boîtes du datacenter, de la ferme et des champs sont fondues par
   aspect (`fusionnerLesPiecesFixes`), sans changer la fiche qu'ouvre chaque objet touché.
 - **Moins d'appels de dessin sur téléphone** : carrés de forêt de 48 m au lieu de 24 (presque toute la carte est à
@@ -125,7 +141,9 @@ Mesuré le 25 novembre 2026 (Chromium, puce Apple M4) : de 27 à 60 images par s
 triangles par image, de 13 à 7 secondes pour voir tout le décor sur un téléphone en 4G.
 
 Mesuré le 3 décembre 2026, écran d'iPhone en qualité basse : de 5,8 à 1,1 million de triangles par image et de 1 014
-à 435 appels de dessin au zoom normal ; de 5,2 à 2,1 millions de triangles au zoom maximal.
+à 435 appels de dessin au zoom normal ; de 5,2 à 2,1 millions de triangles au zoom maximal. En v0.3.4
+(arbres-images, ombres du sol peintes, toute l'herbe revenue) : 2 millions de triangles (dont l'essentiel pour l'herbe)
+et 285 appels au zoom normal, 1,5 million au zoom maximal, 30 images par seconde au repos.
 
 ## Ce qui est donnée, ce qui est choix de jeu
 

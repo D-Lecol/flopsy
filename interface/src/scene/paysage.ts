@@ -310,8 +310,9 @@ function auVent(m: THREE.Material, temps: { value: number }, force: number, parI
 
 /**
  * La qualité de l'image, choisie au démarrage :
- * - « haute » : ordinateur correct (souris, au moins 6 cœurs) : lueur (bloom), ombres fines, toute l'herbe ;
- * - « basse » : téléphone, tablette, petit PC : pas de lueur, ombres plus grossières, moins d'herbe, moins de pixels.
+ * - « haute » : ordinateur correct (souris, au moins 6 cœurs) : lueur (bloom), ombres fines, arbres en 3D ;
+ * - « basse » : téléphone, tablette, petit PC : pas de lueur, ombres du sol peintes une fois, arbres-images au zoom
+ *   normal, matériaux mats, 30 images par seconde au repos.
  * `?qualite=basse` ou `?qualite=haute` dans l'adresse force l'une ou l'autre (pour tester, ou pour une salle de classe).
  * Dans les deux cas, la résolution baisse toute seule si l'appareil n'arrive pas à suivre (voir `ajusterResolution`).
  */
@@ -333,26 +334,168 @@ export function qualiteAuto(): Qualite {
 const CARRE = { haute: 24, basse: 48 } as const;
 
 /**
- * Les plantes qui ont des versions simplifiées (bun run jeu:modeles) : <nom>-moyen.gltf (environ 3 fois moins de
- * triangles) et <nom>-loin.gltf (environ 8 fois moins).
+ * Niveaux de détail des plantes, selon les pixels d'écran par mètre de carte (un arbre fait environ 4 m). La vue est
+ * orthographique : tous les arbres ont la même taille à l'écran, c'est donc le zoom qui décide, pour toute la carte.
+ * - « image » (moins de 9, qualité basse) : chaque arbre est une image de 2 triangles (voir `photographierArbre`).
+ *   Téléphone au zoom normal : environ 5.
+ * - « leger » (de 9 à 16) : version légère (bun run jeu:modeles), environ 3 fois moins de triangles pour les arbres,
+ *   2 fois moins pour l'herbe et les fleurs (chaque brin garde sa forme). Téléphone zoomé : jusqu'à 13.
+ * - « proche » (16 et plus) : la version complète. Ordinateur : environ 18.
+ * Un pixel de marge autour de chaque limite, pour ne pas basculer sans cesse en zoomant autour.
  */
-const AVEC_NIVEAUX = /CommonTree|Pine|Grass|Clover|Fern|Flower/;
-type Niveau = 'proche' | 'moyen' | 'loin';
-/**
- * Le niveau de détail selon les pixels d'écran par mètre de carte (un arbre fait environ 4 m). Téléphone en portrait :
- * environ 5 au zoom normal (loin), jusqu'à 13 zoomé (moyen) ; ordinateur : environ 18 (proche).
- * Un mètre de marge entre deux niveaux, pour ne pas basculer sans cesse en zoomant autour d'une limite.
- */
-const SEUILS = { moyen: 9, proche: 16 };
-const niveauPour = (pixelsParMetre: number, actuel: Niveau): Niveau => {
-  const marge = (seuil: number, plusDetaille: boolean) => (plusDetaille ? seuil - 1 : seuil + 1);
-  const rang = { loin: 0, moyen: 1, proche: 2 }[actuel];
-  if (pixelsParMetre >= marge(SEUILS.proche, rang >= 2)) return 'proche';
-  if (pixelsParMetre >= marge(SEUILS.moyen, rang >= 1)) return 'moyen';
-  return 'loin';
+const AVEC_VERSION_LEGERE = /CommonTree|Pine|Grass|Clover|Fern|Flower/;
+const ARBRE = /CommonTree|Pine/;
+type Niveau = 'image' | 'leger' | 'proche';
+const LIMITES = { leger: 9, proche: 16 };
+const niveauPour = (pixelsParMetre: number, actuel: Niveau, images: boolean): Niveau => {
+  const rang = { image: 0, leger: 1, proche: 2 }[actuel];
+  if (pixelsParMetre >= LIMITES.proche + (rang >= 2 ? -1 : 1)) return 'proche';
+  if (!images || pixelsParMetre >= LIMITES.leger + (rang >= 1 ? -1 : 1)) return 'leger';
+  return 'image';
 };
 
+/**
+ * Les calques (layers) de Three.js : la caméra ne dessine que les objets de ses calques.
+ * - ARBRES_3D : les arbres en 3D, cachés quand les arbres-images les remplacent. Ils restent dessinés dans la carte
+ *   d'ombres (voir `dessiner`) : les ombres sont toujours celles des vrais arbres.
+ * - ARBRES_IMAGES : les arbres-images.
+ * - SOL_OMBRES : la copie du sol qui sert à peindre ses ombres (voir `peindreOmbresDuSol`).
+ */
+const CALQUE = { ARBRES_3D: 4, ARBRES_IMAGES: 5, SOL_OMBRES: 2 } as const;
+
+/** Arbres-images : un arbre est photographié sous 8 angles ; chaque arbre de la carte est tourné d'un de ces angles. */
+const ANGLES = 8;
+const PAS_ANGLE = (2 * Math.PI) / ANGLES;
+/** La hauteur d'une photo d'arbre, en pixels (un arbre en fait au plus une centaine à l'écran avant la 3D). */
+const PHOTO_PX = 192;
+/** Combien un arbre-image fonce quand son pied est à l'ombre (réglé en comparant des captures avec la forêt en 3D). */
+const OMBRE_ENTRE_ARBRES = 0.4;
+/** La direction dans laquelle regarde la caméra (voir `placerCamera`). */
+const VERS_LA_CARTE = new THREE.Vector3(-180, -157.5, -180).normalize();
+
+/**
+ * Ombres du sol peintes une fois (qualité basse) : la zone de la carte peinte (un carré de 2 × 100 m autour du centre,
+ * là où la carte d'ombres du soleil en donne) et la taille de l'image (2048 px : 10 cm par pixel).
+ */
+const OMBRES_SOL = { demi: 100, px: 2048 };
+/** Le code de shader qui lit l'ombre peinte sous un point du sol (`vSol` : x et z du point). */
+const LIRE_OMBRE_SOL = /* glsl */ `
+  float ombreSol(vec2 sol) {
+    vec2 uv = vec2(sol.x, -sol.y) / ${(2 * OMBRES_SOL.demi).toFixed(1)} + 0.5;
+    if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) return 0.0;
+    return texture2D(uOmbresSol, uv).a;
+  }`;
+
 const mat = (color: number, extra: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.9, metalness: 0, ...extra });
+/**
+ * Qualité basse : les matériaux « réalistes » (MeshStandardMaterial, reflets calculés pour chaque pixel) deviennent
+ * des matériaux mats (MeshLambertMaterial), bien moins coûteux pour la puce graphique d'un téléphone. Tout est déjà
+ * mat dans Flopsy (rugosité 0,9 à 1) : l'image change à peine (les vitres perdent leur petit reflet).
+ * Les autres matériaux (eau, flux, fumée, LED) sont rendus tels quels.
+ */
+function enLambert(m: THREE.Material): THREE.Material {
+  if (!(m instanceof THREE.MeshStandardMaterial)) return m;
+  const l = new THREE.MeshLambertMaterial();
+  THREE.Material.prototype.copy.call(l, m);
+  l.color.copy(m.color); l.map = m.map; l.vertexColors = m.vertexColors; l.flatShading = m.flatShading;
+  l.emissive.copy(m.emissive); l.emissiveMap = m.emissiveMap; l.emissiveIntensity = m.emissiveIntensity;
+  l.alphaMap = m.alphaMap; l.aoMap = m.aoMap; l.aoMapIntensity = m.aoMapIntensity;
+  // Le vent (auVent) modifie le shader : on garde sa modification.
+  l.onBeforeCompile = m.onBeforeCompile; l.customProgramCacheKey = m.customProgramCacheKey;
+  return l;
+}
+
+/** La lumière de la carte : le ciel et le soleil (qui ne bouge pas). Les photos d'arbres sont prises sous la même. */
+function lumieres(): [THREE.HemisphereLight, THREE.DirectionalLight] {
+  const soleil = new THREE.DirectionalLight(0xffe9cf, 2.0);
+  soleil.position.set(-30, 50, 14);
+  return [new THREE.HemisphereLight(0xf3efe2, 0x5f7046, 1.4), soleil];
+}
+
+/**
+ * Photographie un arbre pour en faire un arbre-image (voir `planterImages`) : une bande de 8 photos (une par angle),
+ * prises dans la direction de la caméra de la carte, sous sa lumière, avec les ombres de l'arbre sur lui-même.
+ * Renvoie la texture (dans la carte graphique, rien ne repasse par le processeur) et le rectangle où la poser, dans
+ * les mesures du modèle (le pied de l'arbre en 0, 0, 0).
+ *
+ * Le rectangle est avancé vers la caméra d'un peu plus que le rayon de l'arbre : sinon le sol devant le pied, plus
+ * proche de la caméra que le rectangle, en cacherait le bas.
+ */
+function photographierArbre(renderer: THREE.WebGLRenderer, modele: THREE.Group, materiau: (m: THREE.Material) => THREE.Material) {
+  // Les directions de l'écran : droite et haut de la caméra de la carte.
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 1000);
+  camera.position.copy(VERS_LA_CARTE).multiplyScalar(-100);
+  camera.lookAt(0, 0, 0);
+  camera.updateMatrixWorld();
+  const droite = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), haut = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+  // L'arbre tient dans un cylindre (rayon autour du tronc, du bas au haut) : quel que soit l'angle, il tient dans ce
+  // cadre.
+  modele.updateMatrixWorld(true);
+  let rayon = 0, bas = Infinity, sommet = -Infinity;
+  const v = new THREE.Vector3();
+  modele.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const pos = mesh.geometry.attributes.position!;
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+      rayon = Math.max(rayon, Math.hypot(v.x, v.z)); bas = Math.min(bas, v.y); sommet = Math.max(sommet, v.y);
+    }
+  });
+  const penteHaut = Math.hypot(haut.x, haut.z);
+  const cadre = { gauche: -rayon, droite: rayon, bas: bas * haut.y - rayon * penteHaut, haut: sommet * haut.y + rayon * penteHaut };
+  Object.assign(camera, { left: cadre.gauche, right: cadre.droite, bottom: cadre.bas, top: cadre.haut });
+  camera.updateProjectionMatrix();
+
+  const hauteurPx = PHOTO_PX, largeurPx = Math.ceil((PHOTO_PX * (cadre.droite - cadre.gauche)) / (cadre.haut - cadre.bas));
+  const cible = new THREE.WebGLRenderTarget(largeurPx * ANGLES, hauteurPx, { colorSpace: THREE.SRGBColorSpace, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
+
+  const studio = new THREE.Scene();
+  const [ciel, soleil] = lumieres();
+  soleil.castShadow = true;
+  soleil.shadow.mapSize.setScalar(512);
+  const portee = rayon + sommet;
+  Object.assign(soleil.shadow.camera, { left: -portee, right: portee, top: portee, bottom: -portee, near: 0.1, far: 400 });
+  soleil.position.setLength(200);
+  soleil.shadow.bias = -0.0004;
+  soleil.shadow.normalBias = 0.02;
+  const copie = modele.clone();
+  copie.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    mesh.material = materiau(mesh.material as THREE.Material);
+    mesh.castShadow = true; mesh.receiveShadow = true;
+  });
+  studio.add(ciel, soleil, soleil.target, copie);
+
+  // Le fond transparent a la couleur d'un feuillage à l'ombre : en réduisant la photo (de loin), les bords de l'arbre
+  // se mélangent à elle. Plus claire, elle dessinait un liseré clair autour de chaque arbre.
+  const fond = renderer.getClearColor(new THREE.Color()), fondAlpha = renderer.getClearAlpha();
+  renderer.setClearColor(0x1c2a12, 0);
+  cible.scissorTest = true;
+  for (let a = 0; a < ANGLES; a++) {
+    copie.rotation.y = a * PAS_ANGLE;
+    cible.viewport.set(a * largeurPx, 0, largeurPx, hauteurPx);
+    cible.scissor.copy(cible.viewport);
+    renderer.shadowMap.needsUpdate = true;
+    renderer.setRenderTarget(cible);
+    renderer.render(studio, camera);
+  }
+  renderer.setRenderTarget(null);
+  renderer.setClearColor(fond, fondAlpha);
+  soleil.shadow.dispose();
+
+  // Le rectangle : les coins du cadre, avancés vers la caméra.
+  const avance = VERS_LA_CARTE.clone().multiplyScalar(-(rayon * 1.1));
+  const coin = (x: number, y: number) => droite.clone().multiplyScalar(x).addScaledVector(haut, y).add(avance);
+  const coins = [coin(cadre.gauche, cadre.bas), coin(cadre.droite, cadre.bas), coin(cadre.droite, cadre.haut), coin(cadre.gauche, cadre.haut)];
+  const geometrie = new THREE.BufferGeometry();
+  geometrie.setAttribute('position', new THREE.Float32BufferAttribute(coins.flatMap((c) => c.toArray()), 3));
+  geometrie.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2));
+  geometrie.setIndex([0, 1, 2, 0, 2, 3]);
+  return { texture: cible.texture, geometrie };
+}
+
 /** Un tirage au sort qui donne toujours la même suite (la carte est la même à chaque partie). */
 const hasard = (graine: number) => () => { graine = (graine * 16807) % 2147483647; return graine / 2147483647; };
 const alea = hasard(7);
@@ -422,6 +565,9 @@ export class Paysage {
     /** Une baisse n'a rien changé : ce ne sont pas les pixels qui freinent, on ne baisse plus. */
     inutile: false };
   private readonly scene = new THREE.Scene();
+  private readonly soleil: THREE.DirectionalLight;
+  /** Qualité basse : les ombres du sol peintes dans une image (voir `peindreOmbresDuSol`). */
+  private readonly ombresSol: { cible: THREE.WebGLRenderTarget; camera: THREE.OrthographicCamera; aPeindre: boolean; derniere: number } | null;
   private readonly camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 1000);
   private readonly cible = new THREE.Vector3(5.3, 0, -5.3);
   private zoom = 1;
@@ -429,10 +575,21 @@ export class Paysage {
   private readonly gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   private readonly fbx = new FBXLoader();
   private readonly cache = new Map<string, Promise<THREE.Group>>();
-  /** Les plantes à plusieurs niveaux de détail : voir `choisirDetail`. */
-  private readonly niveaux: { im: THREE.InstancedMesh; versions: Record<Niveau, THREE.BufferGeometry> }[] = [];
+  /** Les plantes et leurs deux versions en 3D : voir `choisirDetail`. */
+  private readonly niveaux: { im: THREE.InstancedMesh; versions: Record<'leger' | 'proche', THREE.BufferGeometry> }[] = [];
   private niveau: Niveau = 'proche';
+  /** Qualité basse : les arbres deviennent des images au zoom normal. */
+  private readonly avecImages: boolean;
   private readonly horloge = new THREE.Clock();
+  /**
+   * Qualité basse, carte au repos : 30 images par seconde au lieu de 60. Le vent, les LED et les animaux restent
+   * fluides, et le téléphone travaille deux fois moins : il chauffe moins, donc il ne se met pas à ralentir de
+   * lui-même au bout de quelques secondes (c'est ce qui rendait le glissement saccadé). Pendant un geste et pendant
+   * 1,5 seconde après, toutes les images sont dessinées.
+   */
+  private derniereImage = 0;
+  private dernierGeste = 0;
+  private auRepos(maintenant: number) { return this.qualite === 'basse' && maintenant - this.dernierGeste > 1500; }
   private readonly temps = { value: 0 };
   private readonly animes: THREE.ShaderMaterial[] = [];
   private readonly panaches: THREE.Points[] = [];
@@ -463,6 +620,19 @@ export class Paysage {
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     const haute = this.qualite === 'haute';
+    this.avecImages = !haute;
+    if (haute) this.ombresSol = null;
+    else {
+      const { demi, px } = OMBRES_SOL;
+      const camera = new THREE.OrthographicCamera(-demi, demi, demi, -demi, 1, 400);
+      // Vue de dessus : la droite de l'image est +x, le haut est -z (voir LIRE_OMBRE_SOL).
+      camera.position.set(0, 200, 0);
+      camera.up.set(0, 0, -1);
+      camera.lookAt(0, 0, 0);
+      camera.layers.set(CALQUE.SOL_OMBRES);
+      this.ombresSol = { cible: new THREE.WebGLRenderTarget(px, px), camera, aPeindre: false, derniere: -Infinity };
+    }
+    this.camera.layers.enable(CALQUE.ARBRES_3D);
     // Anticrénelage (bords lisses) partout : sans lui, un téléphone dessiné à 1 ou 1,5 pixel par point montre des
     // escaliers sur chaque arbre. Les puces de téléphone le font presque gratuitement.
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -483,14 +653,16 @@ export class Paysage {
     this.renderer.shadowMap.needsUpdate = true;
     this.scene.background = new THREE.Color(0x9fb48a);
 
-    this.scene.add(new THREE.HemisphereLight(0xf3efe2, 0x5f7046, 1.4));
-    const soleil = new THREE.DirectionalLight(0xffe9cf, 2.0);
-    soleil.position.set(-30, 50, 14);
+    const [ciel, soleil] = lumieres();
+    this.scene.add(ciel);
+    this.soleil = soleil;
     soleil.castShadow = true;
     soleil.shadow.mapSize.setScalar(haute ? 4096 : 2048);
     Object.assign(soleil.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 1, far: 200 });
     soleil.shadow.bias = -0.0004;
     soleil.shadow.normalBias = 0.05;
+    // Le peintre des ombres du sol a besoin du soleil.
+    soleil.layers.enable(CALQUE.SOL_OMBRES);
     this.scene.add(soleil, soleil.target);
 
     // La lueur des LED et des flux (bloom) : seulement en qualité haute (elle redessine l'image plusieurs fois).
@@ -517,17 +689,19 @@ export class Paysage {
     this.construireFerme();
     this.construireChamps();
     this.fusionnerLesPiecesFixes();
+    this.alleger(this.scene);
     const debut = performance.now();
     // Les bâtiments et la nature se chargent en même temps (avant : la nature attendait la dernière maison).
     void Promise.all([this.construireBatiments(), this.construireNature()]).then(() => {
+      this.alleger(this.scene);
       // La résolution ne s'ajuste qu'une fois tout chargé : les premières images (chargement, compilation des
       // shaders) sont lentes partout et la feraient baisser pour rien.
       this.mesureImages.depuis = this.horloge.elapsedTime + 1;
       if (import.meta.env.DEV) Object.assign(window, { __decorMs: performance.now() - debut });
     });
-    void this.construireAnimaux();
+    void this.construireAnimaux().then(() => this.alleger(this.scene));
     // En développement seulement : de quoi mesurer la scène depuis la console ou un script (renderer.info…).
-    if (import.meta.env.DEV) Object.assign(window, { __flopsy: { renderer: this.renderer, scene: this.scene, qualite: this.qualite } });
+    if (import.meta.env.DEV) Object.assign(window, { __flopsy: { renderer: this.renderer, scene: this.scene, qualite: this.qualite, paysage: this } });
 
     this.brancherCamera();
     // Redessiner tout de suite après un changement de taille (barre d'adresse du téléphone qui se replie…) :
@@ -615,6 +789,7 @@ export class Paysage {
     const doigts = new Map<number, { x: number; y: number }>();
     let parcouru = 0, ecart = 0, annulerClic = false;
     const distance = () => { const [a, b] = [...doigts.values()]; return Math.hypot(a!.x - b!.x, a!.y - b!.y); };
+    for (const type of ['pointerdown', 'pointermove', 'wheel'] as const) this.canvas.addEventListener(type, () => { this.dernierGeste = performance.now(); }, { passive: true });
     this.canvas.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       this.dernierPointeur = e.pointerType;
@@ -700,10 +875,12 @@ export class Paysage {
    * Les ombres ne sont pas recalculées : elles sont figées et se voient pareil avec l'une ou l'autre version.
    */
   private choisirDetail(pixelsParMetre: number) {
-    const niveau = niveauPour(pixelsParMetre, this.niveau);
+    const niveau = niveauPour(pixelsParMetre, this.niveau, this.avecImages);
     if (niveau === this.niveau) return;
     this.niveau = niveau;
-    for (const n of this.niveaux) n.im.geometry = n.versions[niveau];
+    for (const n of this.niveaux) n.im.geometry = n.versions[niveau === 'image' ? 'leger' : niveau];
+    this.camera.layers.set(0);
+    this.camera.layers.enable(niveau === 'image' ? CALQUE.ARBRES_IMAGES : CALQUE.ARBRES_3D);
   }
 
   // — Terrain et routes ———————————————————————————————————————————————————————————————
@@ -736,6 +913,27 @@ export class Paysage {
     peinture.repeat.set(taille / 10, taille / 10);
     const sol = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, map: peinture, roughness: 1 }));
     sol.receiveShadow = true;
+    if (this.ombresSol) {
+      // Qualité basse : le sol lit ses ombres dans l'image peinte (voir `peindreOmbresDuSol`) au lieu de les calculer
+      // à chaque pixel de chaque image dans la carte d'ombres. C'est lui qui couvre presque tout l'écran.
+      const peintes = this.ombresSol.cible.texture;
+      sol.material.onBeforeCompile = (sh) => {
+        sh.uniforms.uOmbresSol = { value: peintes };
+        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vSol;')
+          .replace('#include <project_vertex>', '#include <project_vertex>\nvSol = (modelMatrix * vec4(transformed, 1.0)).xz;');
+        // La lumière du soleil est multipliée par l'ombre peinte, au lieu de l'ombre calculée.
+        const lumieres = THREE.ShaderChunk.lights_fragment_begin.replace(/directLight\.color \*= \( directLight\.visible && receiveShadow \) \? getShadow\( directionalShadowMap\[ i \][^;]*;/, 'directLight.color *= 1.0 - ombreSol(vSol);');
+        if (lumieres === THREE.ShaderChunk.lights_fragment_begin) throw new Error('ombres peintes : code des lumières de Three.js inattendu');
+        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nuniform sampler2D uOmbresSol;\nvarying vec2 vSol;\n${LIRE_OMBRE_SOL}`)
+          .replace('#include <lights_fragment_begin>', lumieres);
+      };
+      sol.material.customProgramCacheKey = () => 'sol-ombres-peintes';
+      // La copie du sol qui reçoit les ombres pour les peindre : seule la caméra du peintre la voit.
+      const copie = new THREE.Mesh(g, new THREE.ShadowMaterial({ opacity: 1 }));
+      copie.receiveShadow = true;
+      copie.layers.set(CALQUE.SOL_OMBRES);
+      this.scene.add(copie);
+    }
     this.scene.add(sol);
 
     this.eau = materiauEau();
@@ -1066,15 +1264,17 @@ export class Paysage {
    */
   private async planter(chemin: string, places: [number, number, number, number][], vent = 0, ombre = true) {
     if (!places.length) return;
-    const simplifiees = AVEC_NIVEAUX.test(chemin);
-    const [modele, moyen, loin] = await Promise.all([this.charger(chemin), ...(['-moyen', '-loin'] as const).map((s) => (simplifiees ? this.charger(chemin.replace(/\.gltf$/, `${s}.gltf`)) : null))]);
+    const [modele, leger] = await Promise.all([this.charger(chemin), AVEC_VERSION_LEGERE.test(chemin) ? this.charger(chemin.replace(/\.gltf$/, '-leger.gltf')) : null]);
     modele.updateMatrixWorld(true);
-    // Les versions simplifiées ont les mêmes morceaux, dans le même ordre (seuls les triangles changent).
-    const morceaux = (g: THREE.Group | null | undefined) => { const l: THREE.Mesh[] = []; g?.traverse((o) => { if ((o as THREE.Mesh).isMesh) l.push(o as THREE.Mesh); }); return l; };
-    const morceauxMoyen = morceaux(moyen), morceauxLoin = morceaux(loin);
+    // La version légère a les mêmes morceaux, dans le même ordre (seuls les triangles changent).
+    const morceauxLegers: THREE.Mesh[] = [];
+    leger?.traverse((o) => { if ((o as THREE.Mesh).isMesh) morceauxLegers.push(o as THREE.Mesh); });
     let rang = 0;
     const boite = new THREE.Box3().setFromObject(modele), taille = boite.getSize(new THREE.Vector3()), bas = boite.min.y;
     const instance = new THREE.Matrix4(), q = new THREE.Quaternion(), haut = new THREE.Vector3(0, 1, 0);
+    const enImages = this.avecImages && ARBRE.test(chemin);
+    // Arbres-images : chaque arbre est tourné d'un des angles photographiés (la 3D et l'image se correspondent).
+    if (enImages) places = places.map(([x, z, h, r]) => [x, z, h, Math.round(r / PAS_ANGLE) * PAS_ANGLE]);
     const carres = new Map<string, [number, number, number, number][]>();
     for (const p of places) {
       const cle = `${Math.floor(p[0] / CARRE[this.qualite])},${Math.floor(p[1] / CARRE[this.qualite])}`;
@@ -1084,11 +1284,12 @@ export class Paysage {
     modele.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
-      const geoMoyen = morceauxMoyen[rang]?.geometry, geoLoin = morceauxLoin[rang]?.geometry;
-      rang++;
-      // Un seul matériau par modèle, partagé par tous les carrés (un seul programme de shader à compiler).
-      const materiau = (mesh.material as THREE.MeshStandardMaterial).clone();
-      if (vent && /leaf|leaves|grass|flower|fern|plant/i.test(`${materiau.name} ${materiau.map?.name ?? ''} ${mesh.name}`)) auVent(materiau, this.temps, vent, true);
+      const geoLegere = morceauxLegers[rang++]?.geometry;
+      // Un seul matériau par modèle, partagé par tous les carrés (un seul programme de shader à compiler). Une copie :
+      // le vent modifie son shader.
+      const original = mesh.material as THREE.MeshStandardMaterial;
+      const materiau = this.qualite === 'basse' ? enLambert(original) : original.clone();
+      if (vent && /leaf|leaves|grass|flower|fern|plant/i.test(`${original.name} ${original.map?.name ?? ''} ${mesh.name}`)) auVent(materiau, this.temps, vent, true);
       for (const carre of carres.values()) {
         const im = new THREE.InstancedMesh(mesh.geometry, materiau, carre.length);
         carre.forEach(([x, z, h, r], i) => {
@@ -1101,15 +1302,60 @@ export class Paysage {
         im.boundingSphere!.radius += 1;
         im.castShadow = ombre;
         im.receiveShadow = true;
-        if (geoMoyen && geoLoin) {
-          const versions = { proche: mesh.geometry, moyen: geoMoyen, loin: geoLoin };
+        if (enImages) im.layers.set(CALQUE.ARBRES_3D);
+        if (geoLegere) {
+          const versions = { proche: mesh.geometry, leger: geoLegere };
           this.niveaux.push({ im, versions });
-          im.geometry = versions[this.niveau];
+          im.geometry = versions[this.niveau === 'image' ? 'leger' : this.niveau];
         }
         this.scene.add(im);
       }
     });
+    if (enImages) this.planterImages(modele, places, bas, taille.y, vent);
     this.ombresAJour();
+  }
+
+  /**
+   * Les arbres-images, comme dans beaucoup de jeux pour téléphone (« imposteurs ») : de loin, un arbre fait une
+   * quinzaine de pixels de haut ; ses centaines de triangles ne se voient pas. On le photographie une fois en 3D, sous
+   * la lumière de la carte et sous 8 angles, puis chaque arbre de la carte est dessiné comme cette photo, sur un
+   * rectangle de 2 triangles tourné vers la caméra. La caméra ne tourne jamais et le soleil ne bouge pas : c'est le cas
+   * idéal, la photo est presque impossible à distinguer de la 3D. Toute la forêt d'un modèle : un seul appel de dessin.
+   */
+  private planterImages(modele: THREE.Group, places: [number, number, number, number][], bas: number, hauteurModele: number, vent: number) {
+    const { texture, geometrie } = photographierArbre(this.renderer, modele, enLambert);
+    this.ombresAJour(); // la photo a utilisé le calcul des ombres
+    // Bord net (alphaTest) : le bord adouci (alphaToCoverage) dessinait des points clairs autour de chaque arbre.
+    const materiau = new THREE.MeshBasicMaterial({ map: texture, alphaTest: 0.5 });
+    auVent(materiau, this.temps, vent, true);
+    const ventSeul = materiau.onBeforeCompile;
+    // Les arbres s'ombrent entre eux (une forêt est sombre sous sa cime) : la photo d'un arbre seul est trop claire. Un
+    // arbre dont le pied est dans l'ombre peinte du sol (à l'ombre de ses voisins) est donc foncé d'autant.
+    const ombresSol = this.ombresSol!.cible.texture;
+    materiau.onBeforeCompile = (sh, r) => {
+      ventSeul(sh, r);
+      sh.uniforms.uOmbresSol = { value: ombresSol };
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', `#include <common>\nattribute float aAngle;\nuniform sampler2D uOmbresSol;\nvarying float vOmbre;\n${LIRE_OMBRE_SOL}`)
+        .replace('#include <uv_vertex>', `#include <uv_vertex>\nvMapUv.x = (vMapUv.x + aAngle) / ${ANGLES}.0;\nvOmbre = ombreSol((modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xz);`);
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying float vOmbre;')
+        .replace('#include <map_fragment>', `#include <map_fragment>\ndiffuseColor.rgb *= 1.0 - ${OMBRE_ENTRE_ARBRES.toFixed(2)} * vOmbre;`);
+    };
+    materiau.customProgramCacheKey = () => `arbre-image-${vent}`;
+    const im = new THREE.InstancedMesh(geometrie, materiau, places.length);
+    const angles = new Float32Array(places.length), m = new THREE.Matrix4(), position = new THREE.Vector3(), echelle = new THREE.Vector3();
+    places.forEach(([x, z, h, r], i) => {
+      const k = h / hauteurModele;
+      m.compose(position.set(x, Math.max(0, hauteur(x, z)) - bas * k - 0.05, z), new THREE.Quaternion(), echelle.setScalar(k));
+      im.setMatrixAt(i, m);
+      angles[i] = ((Math.round(r / PAS_ANGLE) % ANGLES) + ANGLES) % ANGLES;
+    });
+    geometrie.setAttribute('aAngle', new THREE.InstancedBufferAttribute(angles, 1));
+    im.computeBoundingSphere();
+    im.boundingSphere!.radius += 1;
+    im.layers.set(CALQUE.ARBRES_IMAGES);
+    this.scene.add(im);
   }
 
   private async construireBatiments() {
@@ -1214,8 +1460,6 @@ export class Paysage {
       const nom = ['Rock_Medium_1', 'Rock_Medium_2', 'Rock_Medium_3', 'Pebble_Round_1', 'Pebble_Round_3'][Math.floor(alea() * 5)]!;
       ajouter(Q(nom), [x, z, nom.startsWith('Rock') ? 0.6 + alea() * 1.1 : 0.25, alea() * 6.28]);
     }
-    // Qualité basse : 2 brins d'herbe sur 5 (le tirage au sort ci-dessus reste le même, la carte ne change pas).
-    if (this.qualite === 'basse') for (const [nom, places] of plantations) if (nom.includes('Grass') || nom.includes('Clover')) plantations.set(nom, places.filter((_, i) => i % 5 < 2));
     // Les arbres d'abord : ce sont eux qu'on remarque s'ils manquent.
     const ordre = [...plantations].sort(([a], [b]) => Number(/Tree|Pine/.test(b)) - Number(/Tree|Pine/.test(a)));
     await Promise.all(ordre.map(([nom, places]) => {
@@ -1294,6 +1538,7 @@ export class Paysage {
       const depart = new THREE.Vector3(-direction.x * 80 + (alea() - 0.5) * 40, 16 + alea() * 6, -direction.z * 80 + (alea() - 0.5) * 40);
       groupe.position.copy(depart);
       groupe.lookAt(depart.clone().add(direction));
+      this.alleger(groupe);
       this.scene.add(groupe);
       this.vol = { groupe, depart, direction, debut: t };
     }
@@ -1309,6 +1554,10 @@ export class Paysage {
   // — Animation ————————————————————————————————————————————————————————————————————————
 
   private animer() {
+    const maintenant = performance.now(), repos = this.auRepos(maintenant);
+    // Marge de 4 ms : l'écran rafraîchit toutes les 16,7 ms, on garde une image sur deux.
+    if (repos && maintenant - this.derniereImage < 1000 / 30 - 4) return;
+    this.derniereImage = maintenant;
     const dtReel = this.horloge.getDelta(), dt = Math.min(0.1, dtReel);
     const t = this.horloge.elapsedTime;
     this.temps.value = t;
@@ -1335,12 +1584,18 @@ export class Paysage {
     const age = t - this.haloDepuis;
     (this.halo.material as THREE.MeshBasicMaterial).opacity = age < 4 ? (0.55 + 0.45 * Math.sin(age * 8)) * (1 - age / 4) : 0;
     // La résolution change avant de dessiner, jamais après : sinon le canvas effacé s'afficherait (flash clair).
-    this.ajusterResolution(dtReel);
+    this.ajusterResolution(dtReel, repos);
     this.dessiner();
+    this.peindreOmbresDuSol(maintenant);
   }
 
   private dessiner() {
+    // La carte d'ombres est dessinée avec les objets que voit la caméra : quand elle est recalculée, on montre les
+    // arbres en 3D pour cette image-là (ils ressemblent à leurs photos, rien ne saute aux yeux).
+    const images = this.camera.layers.isEnabled(CALQUE.ARBRES_IMAGES) && this.renderer.shadowMap.needsUpdate;
+    if (images) { this.camera.layers.disable(CALQUE.ARBRES_IMAGES); this.camera.layers.enable(CALQUE.ARBRES_3D); }
     if (this.composer) this.composer.render(); else this.renderer.render(this.scene, this.camera);
+    if (images) { this.camera.layers.enable(CALQUE.ARBRES_IMAGES); this.camera.layers.disable(CALQUE.ARBRES_3D); }
   }
 
   /**
@@ -1396,8 +1651,46 @@ export class Paysage {
     this.cliquables.splice(0, this.cliquables.length, ...restent);
   }
 
+  /**
+   * Qualité basse : passe en matériaux mats tout ce qui est sous `racine` (voir `enLambert`). Un matériau partagé par
+   * plusieurs objets reste partagé (même nombre d'appels de dessin).
+   */
+  private readonly mats = new Map<THREE.Material, THREE.Material>();
+  private alleger(racine: THREE.Object3D) {
+    if (this.qualite !== 'basse') return;
+    const mat = (m: THREE.Material) => { if (!this.mats.has(m)) this.mats.set(m, enLambert(m)); return this.mats.get(m)!; };
+    racine.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (mesh.isMesh) mesh.material = Array.isArray(mesh.material) ? mesh.material.map(mat) : mat(mesh.material);
+    });
+  }
+
   /** Demande un nouveau calcul des ombres (un objet vient d'être posé). */
-  private ombresAJour() { this.renderer.shadowMap.needsUpdate = true; }
+  private ombresAJour() {
+    this.renderer.shadowMap.needsUpdate = true;
+    if (this.ombresSol) this.ombresSol.aPeindre = true;
+  }
+
+  /**
+   * Qualité basse : peint les ombres du sol dans une image vue de dessus (10 cm par pixel), juste après un nouveau
+   * calcul de la carte d'ombres. Le sol lit ensuite cette image : une seule lecture par pixel au lieu du calcul
+   * d'ombre (plusieurs lectures de la carte d'ombres et des comparaisons). Le résultat est le même : c'est la même
+   * carte d'ombres, lue une fois pour toutes. Au plus deux fois par seconde pendant le chargement.
+   */
+  private peindreOmbresDuSol(maintenant: number) {
+    const o = this.ombresSol;
+    if (!o?.aPeindre || this.renderer.shadowMap.needsUpdate || maintenant - o.derniere < 500) return;
+    o.aPeindre = false;
+    o.derniere = maintenant;
+    const fond = this.scene.background, couleur = this.renderer.getClearColor(new THREE.Color()), alpha = this.renderer.getClearAlpha();
+    this.scene.background = null;
+    this.renderer.setClearColor(0x000000, 0);
+    this.renderer.setRenderTarget(o.cible);
+    this.renderer.render(this.scene, o.camera);
+    this.renderer.setRenderTarget(null);
+    this.renderer.setClearColor(couleur, alpha);
+    this.scene.background = fond;
+  }
 
   /**
    * Résolution dynamique : toutes les 2 secondes, si l'appareil est sous 45 images par seconde, on dessine moins de
@@ -1408,8 +1701,10 @@ export class Paysage {
    * la résolution d'avant revient et ne baisse plus (avant ce contrôle, l'image se dégradait toute seule sur iPhone).
    * Une image très longue (onglet caché, chargement d'un modèle) ne compte pas.
    */
-  private ajusterResolution(dt: number) {
+  private ajusterResolution(dt: number, repos: boolean) {
     const m = this.mesureImages;
+    // Au repos, 30 images par seconde sont voulues (voir `auRepos`) : on ne mesure que pendant les gestes.
+    if (repos) { m.n = 0; m.duree = 0; return; }
     if (dt > 0.25 || this.horloge.elapsedTime < m.depuis) return;
     m.n++; m.duree += dt;
     if (m.duree < 2) return;

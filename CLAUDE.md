@@ -54,7 +54,8 @@ Vite doit rester en 6.4.1 (la 6.3.5 casse vitest 5).
 ## Points techniques à connaître
 
 - Scène 3D : qualité haute/basse automatique (`?qualite=basse` pour forcer), résolution dynamique, ombres figées,
-  forêts par carrés, modèles allégés par `bun run jeu:modeles`. Détail et mesures dans `docs/jeu.md` (« Pour que la
+  forêts par carrés, modèles allégés par `bun run jeu:modeles`. En qualité basse : arbres-images, ombres du sol
+  peintes une fois, matériaux mats, 30 images par seconde au repos. Détail et mesures dans `docs/jeu.md` (« Pour que la
   carte tourne sur un téléphone »).
 - Le décodeur meshopt demande `'wasm-unsafe-eval'` dans la CSP (`deploy/web/Caddyfile`).
 - Sur téléphone (760 px ou moins) : carte plein écran, tableau de bord en tiroir flottant qu'on tire au doigt

@@ -8,15 +8,19 @@
  * Pour la nature (des milliers de copies sur la carte) :
  * - les troncs et branches (écorce) gardent environ 1 triangle sur 5 : la caméra est loin, ils sont sous le feuillage,
  *   et la carte en compte plus de 4 000 (c'était plus de la moitié des triangles de toute la scène) ;
- * - les herbes hautes et les fleurs en gardent la moitié ;
+ * - les herbes et les fleurs restent entières (simplifiées grossièrement, elles perdaient leurs brins : elles ne le
+ *   sont plus que finement, dans leur version légère) ;
  * - plus de carte de relief (normal map) sur l'écorce : invisible à cette distance, et une texture de moins ;
  * - les textures passent de PNG 512 px à WebP 256 px (vues de loin, la différence ne se voit pas).
  * Pour tous : la géométrie est compressée (meshopt, décodée dans le navigateur par Three.js).
  *
- * Pour chaque plante, deux versions plus simples (niveaux de détail) : <nom>-moyen.gltf (zoom rapproché sur un
- * téléphone) et <nom>-loin.gltf (téléphone à l'échelle normale : un arbre y fait une quinzaine de pixels de haut,
- * 1 400 triangles ne s'y voient pas). La vue étant orthographique (sans perspective), c'est le zoom qui décide laquelle
- * dessiner, pas la distance (paysage.ts).
+ * Pour chaque plante, une version légère (niveau de détail) : <nom>-leger.gltf, dessinée sur un téléphone (un arbre y
+ * fait une quinzaine de pixels de haut). La vue étant orthographique (sans perspective), c'est le zoom qui décide
+ * laquelle dessiner, pas la distance (paysage.ts).
+ * - Arbres : environ 3 fois moins de triangles, par la simplification grossière (voir plus bas). Plus loin encore
+ *   (8 fois moins), ils devenaient des boules.
+ * - Herbes, trèfles, fougères, fleurs : simplification fine, qui garde la forme de chaque brin à 1 % de la taille de
+ *   la plante près (environ 2 fois moins de triangles). La grossière écrasait les brins : l'herbe disparaissait.
  *
  * La simplification « grossière » (sloppy) de meshoptimizer ignore les coutures du modèle : l'écorce est faite de
  * nombreux morceaux séparés, que la simplification classique ne peut presque pas réduire.
@@ -35,16 +39,10 @@ const SORTIE = join(import.meta.dirname, '../../interface/public/modeles');
 
 /** Nature : la part des triangles gardée, selon le matériau (le premier motif qui correspond). */
 const GARDER: [RegExp, number][] = [[/Bark/i, 0.2]];
-/** Nature : modèles allégés en entier (nombreux sur la carte et faits de beaucoup de petites plaques). */
-const MODELES_ALLEGES: [RegExp, number][] = [
-  [/Grass_Wispy_Tall/, 0.5],
-  [/Flower_4_Group/, 0.5],
-];
-/** Versions simplifiées : la part des triangles gardée en plus (après les réglages ci-dessus), [moyen, loin]. */
-const NIVEAUX: [RegExp, { moyen: number; loin: number }][] = [
-  [/CommonTree|Pine/, { moyen: 0.35, loin: 0.15 }],
-  [/Grass|Clover|Fern|Flower/, { moyen: 0.6, loin: 0.3 }],
-];
+/** Version légère des arbres : la part des triangles gardée en plus (après les réglages ci-dessus). */
+const ARBRES: [RegExp, number] = [/CommonTree|Pine/, 0.35];
+/** Version légère des petites plantes : l'écart permis, en part de la taille de la plante. */
+const PETITES_PLANTES: [RegExp, number] = [/Grass|Clover|Fern|Flower/, 0.01];
 const DOSSIERS: { nom: string; nature: boolean }[] = [
   { nom: 'megakit', nature: true },
   { nom: 'suburban', nature: false },
@@ -70,6 +68,15 @@ function simplifier(p: Primitive, garder: number) {
   if (res.length >= 3 && res.length < idx.length) indices.setArray(new Uint32Array(res));
 }
 
+/** Simplification fine : enlève les triangles tant que la forme ne bouge pas de plus de `ecart` (part de la taille). */
+function affiner(p: Primitive, ecart: number) {
+  const indices = p.getIndices(), positions = p.getAttribute('POSITION');
+  if (!indices || !positions) return;
+  const idx = new Uint32Array(indices.getArray()!);
+  const [res] = MeshoptSimplifier.simplify(idx, positions.getArray() as Float32Array, 3, 0, ecart, []);
+  if (res.length >= 3 && res.length < idx.length) indices.setArray(new Uint32Array(res));
+}
+
 await Promise.all([MeshoptSimplifier.ready, MeshoptEncoder.ready]);
 const io = new NodeIO().setLogger(new Logger(Logger.Verbosity.WARN)).registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
 const triangles = (p: Primitive) => (p.getIndices()?.getCount() ?? 0) / 3;
@@ -83,15 +90,15 @@ for (const { nom, nature } of DOSSIERS) {
     // La licence est copiée telle quelle ; les textures sont écrites avec chaque modèle.
     if (fichier.endsWith('.txt')) copyFileSync(join(source, fichier), join(sortie, fichier));
     if (!/\.(gltf|glb)$/.test(fichier)) continue;
-    const niveaux = nature ? NIVEAUX.find(([re]) => re.test(fichier))?.[1] : undefined;
-    const versions: [string, number][] = niveaux ? [['', 1], ['-moyen', niveaux.moyen], ['-loin', niveaux.loin]] : [['', 1]];
+    const arbre = nature && ARBRES[0].test(fichier), petite = nature && PETITES_PLANTES[0].test(fichier);
+    const versions: [string, number][] = arbre ? [['', 1], ['-leger', ARBRES[1]]] : petite ? [['', 1], ['-leger', 1]] : [['', 1]];
     for (const [suffixe, version] of versions) {
       const doc = await io.read(join(source, fichier));
-      const modele = MODELES_ALLEGES.find(([re]) => re.test(fichier))?.[1];
       for (const p of doc.getRoot().listMeshes().flatMap((m) => m.listPrimitives())) {
-        if (version === 1) avant += triangles(p);
-        if (nature) simplifier(p, (modele ?? GARDER.find(([re]) => re.test(p.getMaterial()?.getName() ?? ''))?.[1] ?? 1) * version);
-        if (version === 1) apres += triangles(p);
+        if (!suffixe) avant += triangles(p);
+        if (nature) simplifier(p, (GARDER.find(([re]) => re.test(p.getMaterial()?.getName() ?? ''))?.[1] ?? 1) * version);
+        if (petite && suffixe) affiner(p, PETITES_PLANTES[1]);
+        if (!suffixe) apres += triangles(p);
       }
       const etapes: Transform[] = [dedup(), prune()];
       if (nature) {
