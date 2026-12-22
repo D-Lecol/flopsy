@@ -34,11 +34,13 @@ interface Contexte {
   usage: UsageDuJeu;
   palier: Palier;
   d: DetailCalcul;
+  /** Comment dire la journée de `partie.derniereJournee` : « Hier », ou « Le jour 12 » sur la facture d'un jour passé. */
+  quand: string;
 }
 
-export function contexte(pack: Pack, partie: Partie, usage: UsageDuJeu): Contexte {
+export function contexte(pack: Pack, partie: Partie, usage: UsageDuJeu, quand = 'Hier'): Contexte {
   const palier = partie.decisions.routage[usage.id]!;
-  return { pack, partie, usage, palier, d: coutRequete(pack, partie.zone, partie.decisions, palier, usage) };
+  return { pack, partie, usage, palier, quand, d: coutRequete(pack, partie.zone, partie.decisions, palier, usage) };
 }
 
 const racks = (p: Palier): Cible => `racks-${p}`;
@@ -62,7 +64,7 @@ export function eau(c: Contexte): Explication {
     ],
     resultat: { valeur: c.d.eauL * 1000, unite: 'mL' },
   }];
-  if (j) lignes.push({ titre: 'Hier, pour tout le datacenter', termes: [{ valeur: j.servies, unite: 'requêtes', nom: 'servies', cible: 'fibre' }, '× en moyenne', { valeur: (j.impacts.eauL / Math.max(1, j.servies)) * 1000, unite: 'mL', nom: 'par requête' }], resultat: { valeur: j.impacts.eauL / 1000, unite: 'm³' } });
+  if (j) lignes.push({ titre: `${c.quand}, pour tout le datacenter`, termes: [{ valeur: j.servies, unite: 'requêtes', nom: 'servies', cible: 'fibre' }, '× en moyenne', { valeur: (j.impacts.eauL / Math.max(1, j.servies)) * 1000, unite: 'mL', nom: 'par requête' }], resultat: { valeur: j.impacts.eauL / 1000, unite: 'm³' } });
   lignes.push({ titre: 'La réserve', termes: [{ valeur: c.partie.total.eauL / 1000, unite: 'm³', nom: 'utilisés', cible: 'reservoir' }, '÷', { valeur: reserve / 1000, unite: 'm³', nom: 'réserve (choix de jeu)', cible: 'reservoir', ref: 'jeu.reserve' }, '× 100'], resultat: { valeur: (c.partie.total.eauL / reserve) * 100, unite: '% utilisés' } });
   return { titre: 'Eau', icone: 'goutte', couleur: '--eau', lignes };
 }
@@ -76,7 +78,7 @@ export function energie(c: Contexte): Explication {
       { valeur: f.pue, unite: '', nom: 'PUE (refroidissement)', cible: 'tour', ref: `refroidissement.${f.id}.pue` },
     ], resultat: { valeur: c.d.energieKwh * 1000, unite: 'Wh' } },
   ];
-  if (j) lignes.push({ titre: 'Au rythme d’hier, sur un an', termes: [{ valeur: j.impacts.energieKwh / 1000, unite: 'MWh', nom: 'par jour' }, '× 365 ÷', { valeur: 4200, unite: 'MWh', nom: 'une éolienne en un an', ref: 'eq.YEARLY_WIND_ENERGY_EQ' }], resultat: { valeur: (j.impacts.energieKwh * 365) / 4_200_000, unite: 'éoliennes' } });
+  if (j) lignes.push({ titre: `${c.quand}, ramené à un an`, termes: [{ valeur: j.impacts.energieKwh / 1000, unite: 'MWh', nom: 'par jour' }, '× 365 ÷', { valeur: 4200, unite: 'MWh', nom: 'une éolienne en un an', ref: 'eq.YEARLY_WIND_ENERGY_EQ' }], resultat: { valeur: (j.impacts.energieKwh * 365) / 4_200_000, unite: 'éoliennes' } });
   return { titre: 'Électricité', icone: 'eclair', couleur: '--energie', lignes };
 }
 
@@ -115,7 +117,7 @@ export function argent(c: Contexte): Explication {
       { valeur: c.pack.prixGpuEuro, unite: '€', nom: 'prix d’un GPU', cible: racks(c.palier), ref: 'prix.gpuDollar' },
     ], resultat: { valeur: cout.materielEuro * 1000, unite: '€' } },
   ];
-  if (j) lignes.push({ titre: 'Hier, pour tout le datacenter', termes: [{ valeur: j.couts.electriciteEuro, unite: '€', nom: 'électricité', cible: 'centrale' }, '+', { valeur: j.couts.materielEuro, unite: '€', nom: 'usure des puces', cible: racks(c.palier) }], resultat: { valeur: totalCout(j.couts), unite: '€' } });
+  if (j) lignes.push({ titre: `${c.quand}, pour tout le datacenter`, termes: [{ valeur: j.couts.electriciteEuro, unite: '€', nom: 'électricité', cible: 'centrale' }, '+', { valeur: j.couts.materielEuro, unite: '€', nom: 'usure des puces', cible: racks(c.palier) }], resultat: { valeur: totalCout(j.couts), unite: '€' } });
   // Le taux est exigé par verifierPack ; la phrase compare vraiment recettes et coûts de la partie.
   const recettes = c.partie.recettesDollar / c.pack.references['prix.dollarsParEuro']!.valeur.bas!;
   const coutPartie = totalCout(c.partie.couts);
@@ -127,7 +129,7 @@ export function argent(c: Contexte): Explication {
 export function satisfaction(c: Contexte): Explication {
   const j = c.partie.derniereJournee;
   return { titre: 'Clients satisfaits', icone: 'sourire', couleur: '--argent', lignes: j ? [
-    { titre: 'Hier', termes: [{ valeur: j.qualite * j.demande, unite: 'requêtes', nom: 'bien servies', cible: 'fibre' }, '÷', { valeur: j.demande, unite: 'requêtes', nom: 'demandées' }, '× 100'], resultat: { valeur: j.qualite * 100, unite: '%' } },
+    { titre: c.quand, termes: [{ valeur: j.qualite * j.demande, unite: 'requêtes', nom: 'bien servies', cible: 'fibre' }, '÷', { valeur: j.demande, unite: 'requêtes', nom: 'demandées' }, '× 100'], resultat: { valeur: j.qualite * 100, unite: '%' } },
   ] : [], note: `Bien servie : il y avait assez de machines, une IA assez grande et une réponse à temps. Sous ${Math.round(c.pack.reglages.satisfactionMinimale * 100)} % pendant 7 jours, les clients partent (choix de jeu).` };
 }
 

@@ -33,7 +33,9 @@ for (const famille of FAMILLES) {
     // La salle des serveurs est éclairée d'avance (dans Blender), et ce qui brille l'est toujours : pas de normales.
     if (famille === 'salle' || p.getMaterial()?.getName() !== 'mat') p.setAttribute('NORMAL', null);
   }
-  await doc.transform(dedup(), prune({ keepExtras: true }), meshopt({ encoder: MeshoptEncoder, level: 'high', quantizePosition: 14, quantizeNormal: 8, quantizeColor: 16 }));
+  // `keepAttributes` : sans texture, l'outil croit que les coordonnées UV ne servent à rien et les jette. Or elles portent
+  // le code des morceaux qui bougent (pattes, bras, roues) : sans elles, tout le monde glisse sans bouger les jambes.
+  await doc.transform(dedup(), prune({ keepExtras: true, keepAttributes: true }), meshopt({ encoder: MeshoptEncoder, level: 'high', quantizePosition: 14, quantizeNormal: 8, quantizeColor: 16 }));
   const sortie = join(SORTIE, `${famille}.glb`);
   await io.write(sortie, doc);
   const ko = statSync(sortie).size / 1024;

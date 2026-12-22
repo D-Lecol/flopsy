@@ -1,7 +1,7 @@
 """
 Le campus autour de la salle des serveurs : dalle, poste électrique, bâtiment technique et ses groupes froids, tours de
 refroidissement, groupes électrogènes, réservoirs, clôture. Le centre du modèle est celui du campus (voir plan.ts).
-La salle elle-même (murs, baies, câbles) est dans salle.py : la même sert vue de loin et vue de l'intérieur.
+Le bâtiment fermé qu'on voit de dehors est dans batiment.py ; la salle, qu'on découvre en y entrant, dans salle.py.
 """
 import math
 
@@ -209,6 +209,7 @@ def campus():
 
 
 def tous():
+    from batiment import batiment
     c, p = campus(), pales()
     c.nettoyer().ombrer(portee=1.8, force=0.9, rayons=44)
-    return [c, p]
+    return [c, p, batiment()]

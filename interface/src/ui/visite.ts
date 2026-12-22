@@ -22,50 +22,62 @@ const VOIR = {
   clients: { cle: 'jauge.satisfaction', texte: 'Mes clients sont-ils contents ?' },
 } satisfies Record<string, Lien>;
 
-interface Suivre { nom: string; icone: NomIcone; texte: string; voir: (p: Partie) => Lien }
+/** `court` : le trajet en une phrase, pour la bulle du téléphone ; `texte` : l'explication complète. */
+interface Suivre { nom: string; icone: NomIcone; court: string; texte: string; voir: (p: Partie) => Lien }
 const FLUX: Record<Flux, Suivre> = {
-  elec: { nom: 'Électricité', icone: 'eclair', texte: 'Elle vient de la centrale, passe par les onduleurs, puis descend dans chaque baie. Les puces la transforment en calcul… et surtout en chaleur.', voir: () => VOIR.energie },
-  eau: { nom: 'Eau', icone: 'goutte', texte: 'Froide (bleu), elle prend la chaleur des puces. Chaude (rouge), elle part la perdre dehors, dans les tours, où une partie s’évapore.', voir: () => VOIR.eau },
-  air: { nom: 'Air', icone: 'vent', texte: 'Froid (bleu), il sort du plancher devant les baies. Chaud (orange), il ressort derrière et remonte vers les climatiseurs.', voir: (p) => ({ cle: `refroidissement.${p.decisions.refroidissement}`, texte: 'Que coûte mon refroidissement ?' }) },
-  fibre: { nom: 'Données', icone: 'bulle', texte: 'Les questions arrivent par la fibre optique, vont vers des puces libres, et les réponses repartent par le même chemin.', voir: () => VOIR.clients },
+  elec: { nom: 'Électricité', icone: 'eclair', court: 'De la centrale aux puces, en passant par les onduleurs.', texte: 'Elle vient de la centrale, passe par les onduleurs, puis descend dans chaque baie. Les puces la transforment en calcul… et surtout en chaleur.', voir: () => VOIR.energie },
+  eau: { nom: 'Eau', icone: 'goutte', court: 'Froide (bleu) vers les puces, chaude (rouge) vers les tours.', texte: 'Froide (bleu), elle prend la chaleur des puces. Chaude (rouge), elle part la perdre dehors, dans les tours, où une partie s’évapore.', voir: () => VOIR.eau },
+  air: { nom: 'Air', icone: 'vent', court: 'Froid (bleu) devant les baies, chaud (orange) derrière.', texte: 'Froid (bleu), il sort du plancher devant les baies. Chaud (orange), il ressort derrière et remonte vers les climatiseurs.', voir: (p) => ({ cle: `refroidissement.${p.decisions.refroidissement}`, texte: 'Que coûte mon refroidissement ?' }) },
+  fibre: { nom: 'Données', icone: 'bulle', court: 'Les questions entrent, les réponses repartent.', texte: 'Les questions arrivent par la fibre optique, vont vers des puces libres, et les réponses repartent par le même chemin.', voir: () => VOIR.clients },
 };
 /** Dehors : les mêmes réseaux, vus de la ville. */
 const VILLE: Record<Exclude<Flux, 'air'>, Omit<Suivre, 'nom' | 'icone'>> = {
-  elec: { texte: 'La même centrale alimente les maisons, par des câbles sous les rues, et le datacenter, par la ligne à haute tension.', voir: () => VOIR.energie },
-  eau: { texte: 'Le lac remplit le château d’eau, qui la distribue aux maisons. Le datacenter puise dans le même lac, pour se refroidir : s’il baisse, il baisse pour tout le monde.', voir: () => VOIR.eau },
-  fibre: { texte: 'Une question part d’une maison, suit la fibre optique sous la rue jusqu’aux serveurs, et la réponse revient par le même chemin. La fibre continue vers les autres villes.', voir: () => VOIR.clients },
+  elec: { court: 'De la centrale aux maisons et au datacenter.', texte: 'La même centrale alimente les maisons, par des câbles sous les rues, et le datacenter, par la ligne à haute tension.', voir: () => VOIR.energie },
+  eau: { court: 'Du lac aux maisons et au datacenter.', texte: 'Le lac remplit le château d’eau, qui la distribue aux maisons. Le datacenter puise dans le même lac, pour se refroidir : s’il baisse, il baisse pour tout le monde.', voir: () => VOIR.eau },
+  fibre: { court: 'Des maisons aux serveurs, et retour.', texte: 'Une question part d’une maison, suit la fibre optique sous la rue jusqu’aux serveurs, et la réponse revient par le même chemin. La fibre continue vers les autres villes.', voir: () => VOIR.clients },
 };
 
 /** Ce qu'on peut toucher, dans l'ordre où le clavier le parcourt. La souris qui passe dessus fait apparaître son nom. */
 const LIEUX: Record<'dehors' | 'dedans', readonly [string, string][]> = {
-  dehors: [['scene.centrale', 'Centrale électrique'], ['scene.reservoir', 'Réserve d’eau de la ville'], ['scene.tour', 'Refroidissement par l’eau'], ['scene.fibre', 'Fibre optique'], ['scene.dechets', 'Matériel usagé'], ['scene.clients', 'La ville, tes clients']],
+  dehors: [['visite.batiment', 'Le datacenter'], ['scene.centrale', 'Centrale électrique'], ['scene.reservoir', 'Réserve d’eau de la ville'], ['scene.tour', 'Refroidissement par l’eau'], ['scene.fibre', 'Fibre optique'], ['scene.dechets', 'Matériel usagé'], ['scene.clients', 'La ville, tes clients']],
   dedans: [['visite.clims', 'Climatiseurs'], ['visite.reseau', 'Réseau'], ['visite.eau', 'Échangeur d’eau'], ['visite.onduleurs', 'Onduleurs'], ['visite.batteries', 'Batteries'], ['visite.stockage', 'Stockage'], ['visite.controle', 'Poste de contrôle'],
     ['visite.usage', 'Puces usées'], ['visite.cables', 'Chemins de câbles'], ['visite.plancher', 'Faux plancher'], ['visite.feu', 'Protection contre le feu'], ['visite.puces.libres', 'Puces libres']],
 };
 /** Le nom de ce que la souris survole, pour le panneau. */
 export function nomDuLieu(cle: string): string {
-  if (cle === 'entrer') return 'Le datacenter : clique pour entrer';
   const ia = PALIERS.find((x) => cle === `visite.puces.${x}`);
   return ia ? `Des puces au travail : la ${NOM_IA[ia]} IA` : [...LIEUX.dehors, ...LIEUX.dedans].find(([c]) => c === cle)?.[1] ?? '';
 }
 
-interface Panneau { suivi: Flux | null; vue: 'dehors' | 'dedans'; puces: Record<Palier, number> }
-/** Le panneau de la carte. `suivi` : ce qui est mis en avant, ou `null` pour tout voir. */
-export function panneau(p: Partie, { suivi, vue, puces }: Panneau): string {
+interface Panneau { suivi: Flux | null; vue: 'dehors' | 'dedans'; puces: Record<Palier, number>; deplie: boolean }
+/**
+ * Le panneau de la carte. `suivi` : ce qui est mis en avant, ou `null` pour tout voir. Sur téléphone, les mêmes boutons
+ * deviennent une colonne de petites icônes au bord de l'écran, et l'explication une bulle d'une phrase qu'on déplie
+ * (`deplie`) si on veut lire la suite (style.css).
+ */
+export function panneau(p: Partie, { suivi, vue, puces, deplie }: Panneau): string {
   const dehors = vue === 'dehors', cles = (Object.keys(FLUX) as Flux[]).filter((k) => !dehors || k !== 'air');
   const f = suivi && (dehors && suivi !== 'air' ? VILLE[suivi] : FLUX[suivi]), voir = f && f.voir(p);
-  const flux = `<div class="flux" role="group" aria-label="${dehors ? 'Suivre un réseau dans la ville' : 'Suivre un flux'}">${cles.map((k) => `<button class="${k}" data-action="suivre" data-flux="${k}" aria-pressed="${k === suivi}">${ICONES[FLUX[k].icone]}<span>${FLUX[k].nom}</span></button>`).join('')}</div>`;
-  const bouton = dehors ? `<button class="passer entrer" data-action="entrer">${ICONES.rack}<span>Entrer<i> dans le datacenter</i></span></button>` : `<button class="passer sortir" data-action="sortir">${ICONES.sortie}<span>Sortir</span></button>`;
+  const flux = `<div class="flux" role="group" aria-label="${dehors ? 'Suivre un réseau dans la ville' : 'Suivre un flux'}">${cles.map((k) => `<button class="${k}" data-action="suivre" data-flux="${k}" aria-pressed="${k === suivi}" aria-label="${FLUX[k].nom}">${ICONES[FLUX[k].icone]}<span>${FLUX[k].nom}</span></button>`).join('')}</div>`;
+  const bouton = dehors ? `<button class="passer entrer" data-action="entrer" aria-label="Entrer dans le datacenter">${ICONES.entree}<span>Entrer<i> dans le datacenter</i></span></button>` : `<button class="passer sortir" data-action="sortir" aria-label="Sortir du datacenter">${ICONES.sortie}<span>Sortir</span></button>`;
   const legende = dehors ? '' : `<div class="legende-ia" role="group" aria-label="Quelle IA occupe les puces">${PALIERS.map((k) => `<button class="${k}" data-info="visite.puces.${k}"><i></i>${NOM_IA[k]} IA <b>${puces[k]}</b></button>`).join('')}<span>puces</span></div>`;
   const aide = dehors ? 'Choisis un réseau pour le suivre jusqu’aux maisons, ou touche un bâtiment.' : 'Choisis ce que tu veux suivre, ou touche une machine pour savoir à quoi elle sert.';
+  const explication = f ? `<div class="explication${deplie ? ' deplie' : ''}">
+      <p class="court"><b>${FLUX[suivi!].nom}</b> ${esc(f.court)} <button class="lien" data-action="lire" aria-expanded="${deplie}">Lire la suite</button></p>
+      <p class="long"><b>${FLUX[suivi!].nom}</b> ${esc(f.texte)} <button class="lien" data-info="${esc(voir!.cle)}">${esc(voir!.texte)}</button></p>
+      <button class="fermer-bulle" data-action="suivre" data-flux="${suivi}" aria-label="Ne plus suivre : ${FLUX[suivi!].nom}">×</button></div>` : `<p class="aide"><span id="survol">${esc(aide)}</span></p>`;
   return `<div class="visite-tete"><b>${dehors ? 'Suivre un réseau' : 'Dans le datacenter'}</b>${bouton}</div>${flux}${legende}
-    <p class="${f ? 'explication' : 'aide'}">${f ? `${esc(f.texte)} <button class="lien" data-info="${esc(voir!.cle)}">${esc(voir!.texte)}</button>` : `<span id="survol">${esc(aide)}</span>`}</p>
+    ${explication}
     <div class="lieux" role="group" aria-label="${dehors ? 'Sur la carte' : 'Dans la salle'}">${LIEUX[vue].map(([cle, nom]) => `<button data-info="${esc(cle)}">${esc(nom)}</button>`).join('')}</div>`;
 }
 
-interface Fiche { titre: string; icone: NomIcone; texte: string[]; valeurs?: Valeur[]; voir?: Lien }
+interface Fiche { titre: string; icone: NomIcone; texte: string[]; valeurs?: Valeur[]; voir?: Lien; entrer?: boolean }
 
 const FICHES: Record<string, (pack: Pack, p: Partie) => Fiche> = {
+  batiment: () => ({ titre: 'Le datacenter', icone: 'rack', texte: [
+    'Derrière ces murs sans presque aucune fenêtre, des serveurs répondent aux questions de la ville, le jour comme la nuit.',
+    'Dehors, on ne voit que ce qui les fait vivre : l’électricité qui arrive, les moteurs de secours, l’eau et les ventilateurs qui les refroidissent.',
+  ], entrer: true }),
   clims: (pack, p) => {
     const choix = pack.refroidissements.find((f) => f.id === p.decisions.refroidissement)!;
     return { titre: 'Les climatiseurs', icone: 'vent', texte: [
@@ -125,6 +137,7 @@ export function ficheVisite(pack: Pack, p: Partie, j: Journee, cle: string): str
   if (!f) return undefined;
   return `<div class="visite"><div class="t">${ICONES[f.icone]} ${esc(f.titre)}</div>${f.texte.map((t) => `<p>${esc(t)}</p>`).join('')}
     ${f.valeurs ? `<div class="calc-ligne">${f.valeurs.map(pastille).join('')}</div><div class="source-choisie"><span class="meta">Touche une valeur pour lire sa source.</span></div>` : ''}
+    ${f.entrer ? '<button class="vers-calcul" data-action="entrer">Entrer dans le datacenter</button>' : ''}
     ${f.voir ? `<button class="vers-calcul" data-info="${esc(f.voir.cle)}">${esc(f.voir.texte)}</button>` : ''}</div>`;
 }
 

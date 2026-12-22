@@ -1,6 +1,6 @@
 """
-L'intérieur du datacenter, vu en coupe : la salle des serveurs, telle qu'on la voit de loin sur le campus et de près
-quand on y entre.
+L'intérieur du datacenter, vu en coupe : la salle des serveurs, telle qu'on la voit quand on y entre. De dehors, elle est
+cachée par le bâtiment fermé (batiment.py).
 
 Repère : (0, 0, 0) est le centre de la salle, au niveau du faux plancher. Les murs du fond (-z) et de gauche (-x) sont
 là ; les deux autres sont coupés, on voit la tranche du faux plancher (tuyaux, câbles). De gauche à droite :

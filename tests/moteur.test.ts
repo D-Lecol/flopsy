@@ -9,7 +9,7 @@ import type { DetailCalcul } from '../src/calcul/types.js';
 import { eauConsommeeL, eauProductionElectriciteL, eauSurPlaceL } from '../src/calcul/eau.js';
 import { convertir, equivalence, siToutLeMondeLeFaisait, valeurDeLaGrandeur, type Equivalence } from '../src/calcul/equivalences.js';
 import {
-  avancer, decider, demandeDuJour, finDeMois, LITRES_PAR_PISCINE, nouveauMois, nouvellePartie, simulerJournee,
+  avancer, decider, demandeDuJour, finDeMois, journeePassee, LITRES_PAR_PISCINE, nouveauMois, nouvellePartie, simulerJournee,
   totalCout, type Pack, type Palier, type Partie,
 } from '../src/jeu/index.js';
 
@@ -185,6 +185,16 @@ describe('demande, factures et fantôme « sobre »', () => {
     for (const [detail, total] of [[usages.map((u) => u.questions), mois.servies], [mois.jours.map((j) => j.servies), mois.servies], [usages.map((u) => u.impacts.eauL), mois.impacts.eauL], [mois.jours.map((j) => j.impacts.eauL), mois.impacts.eauL],
       [usages.map((u) => totalCout(u.couts)), totalCout(mois.couts)], [mois.jours.map((j) => totalCout(j.couts)), totalCout(mois.couts)], [usages.map((u) => somme(Object.values(u.parPalier))), mois.servies]] as const) expect(somme([...detail]) / total).toBeCloseTo(1, 9);
     expect(nouveauMois(p).mois).toMatchObject({ parUsage: {}, jours: [], servies: 0 });
+  });
+
+  it('un jour passé se refait à l’identique, avec les réglages de ce jour-là', () => {
+    const pack = avec(), avant = jours(pack, nouvellePartie(pack, ZONE), 2);
+    const apres = nouveauMois(jours(pack, decider(pack, sobre(pack, avant), { refroidissement: 'sec' }), 2));
+    const vus = [0, 1, 2, 3].map((j) => journeePassee(pack, apres, j)!);
+    expect(vus[1]).toEqual(avant.derniereJournee);
+    expect(vus[3]).toEqual(apres.derniereJournee);
+    expect(vus.reduce((s, j) => s + j.impacts.eauL, 0) / apres.total.eauL).toBeCloseTo(1, 9);
+    expect(journeePassee(pack, apres, 4)).toBeNull(); // pas encore joué
   });
 
   it('la facture du mois repart de zéro, le total de la partie continue', () => {

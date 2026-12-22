@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { verifierPack } from '../src/jeu/pack.js';
 import { avancer, decider, nouvellePartie } from '../src/jeu/simulation.js';
-import { detailFacture } from '../interface/src/ui/facture.js';
+import { detailFacture, factureDuJour } from '../interface/src/ui/facture.js';
 import { depuisTexte, factureEnAttente, ouEnEst, versTexte } from '../interface/src/appli/sauvegarde.js';
 
 const pack = verifierPack(JSON.parse(readFileSync(new URL('../interface/public/pack.json', import.meta.url), 'utf-8')));
@@ -47,6 +47,19 @@ describe('sauvegarde de la partie', () => {
     expect(lendemain.mois.jours).toHaveLength(1);
     expect(html).toContain('Avant la mise à jour');
     expect(html).not.toMatch(/NaN|undefined|Infinity/);
+  });
+
+  it('une partie de la version 0.5 garde ses jours passés, sans leur détail par type de question', () => {
+    const vieille = JSON.parse(versTexte({ ...base, partie: jours(3) })) as { partie: Record<string, unknown> };
+    delete vieille.partie.decisionsPassees;
+    const partie = avancer(pack, depuisTexte(JSON.stringify(vieille), pack)!.partie);
+    const ancien = factureDuJour(pack, partie, 1), nouveau = factureDuJour(pack, partie, 3);
+    expect(ancien).toContain('Facture du jour 2');
+    expect(ancien).toContain('non détaillé');
+    expect(ancien).not.toMatch(/NaN|undefined|Infinity/);
+    expect(nouveau).toContain('Mails');
+    // Et une fois gardée puis relue, tout est encore là.
+    expect(factureDuJour(pack, depuisTexte(versTexte({ ...base, partie }), pack)!.partie, 3)).toBe(nouveau);
   });
 
   it('dit où en est la partie, facture de fin de mois comprise', () => {

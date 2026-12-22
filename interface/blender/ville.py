@@ -289,6 +289,21 @@ def pont():
     return m
 
 
+def roue(m, x, z, r, large, jante='acier'):
+    """
+    Une roue. Son code dit au jeu autour de quel point la faire tourner : dix fois le rayon en centimètres, plus la
+    place de l'essieu (x + 5). Deux barres sombres sur la jante : sans elles, on ne la verrait pas tourner.
+    """
+    code, c = round(r * 100) * 10 + x + 5, 1 if z > 0 else -1
+    e, h = large / 2, r * 0.56
+    m.tour([(0, -e), (r, -e), (r, e), (h, e + 0.006), (0, e + 0.006)] if c > 0 else [(0, -e - 0.006), (h, -e - 0.006), (r, -e), (r, e), (0, e)],
+           ['noir', 'noir', 'noir', jante] if c > 0 else [jante, 'noir', 'noir', 'noir'], 12, 40, x=x, y=r, z=z, axe='z', code=code)
+    ou, b = z + c * (e + 0.011), h * 0.17
+    for dx, dy in ((h * 0.94, b), (b, h * 0.94)):
+        s = [(x - dx, r - dy, ou), (x + dx, r - dy, ou), (x + dx, r + dy, ou), (x - dx, r + dy, ou)]
+        m.piece(s, [(0, 1, 2, 3) if c > 0 else (3, 2, 1, 0)], 'noir3', 'plat', code=code)
+
+
 def voiture(k):
     m = Modele(f'voiture-{k}', 260 + k)
     c = ['rouge', 'bleu', 'blanc'][k - 1]
@@ -297,7 +312,7 @@ def voiture(k):
     m.boite(0.7, 0.05, 0.68, c, -0.14, 0.92, 0, 0.02)
     for x in (-0.58, 0.58):
         for z in (-0.38, 0.38):
-            m.tour([(0, -0.07), (0.19, -0.07), (0.19, 0.07), (0.1, 0.075), (0, 0.075)], ['noir', 'noir', 'noir', 'acier'], 10, 40, x=x, y=0.19, z=z, axe='z')
+            roue(m, x, z, 0.19, 0.14)
     for z in (-0.27, 0.27):
         m.boite(0.03, 0.09, 0.14, 'allume', 0.965, 0.4, z, 0, matiere='lueur')
         m.boite(0.03, 0.09, 0.14, 'rouge', -0.965, 0.42, z, 0)
@@ -315,7 +330,7 @@ def camion():
         m.boite(0.4, 0.36, 0.02, 'vitrefonce', 1.05, 0.95, z, 0)
     for x in (-1.1, -0.55, 1.0):
         for z in (-0.44, 0.44):
-            m.tour([(0, -0.09), (0.26, -0.09), (0.26, 0.09), (0.13, 0.1), (0, 0.1)], ['noir', 'noir', 'noir', 'acier'], 10, 40, x=x, y=0.26, z=z, axe='z')
+            roue(m, x, z, 0.26, 0.18)
     for z in (-0.36, 0.36):
         m.boite(0.03, 0.12, 0.18, 'allume', 1.525, 0.5, z, 0, matiere='lueur')
     return m
@@ -348,7 +363,7 @@ def cloture():
 
 
 def ferme():
-    """La maison, la grange rouge, le silo, le tracteur."""
+    """La maison, la grange rouge, le silo."""
     m = Modele('ferme', 280)
     m.copie(maison(5), 2.6, 0, -2.4, 0, 1.0)
     # La grange
@@ -382,22 +397,35 @@ def ferme():
         for y in (0.7, 1.4, 2.1, 2.8, 3.5):
             m.tour([(0.95, 0), (0.985, 0.03), (0.985, 0.07), (0.95, 0.1)], 'acier2', 18, 40, y=y)
         m.boite(0.06, 3.7, 0.22, 'acier3', 0.98, 0, 0, 0)
-    # Le tracteur
-    with m.dans(2.4, 0, 1.6, -35):
-        m.boite(1.05, 0.42, 0.5, 'vertmachine2', 0.35, 0.42, 0, 0.06)
-        m.boite(0.62, 0.35, 0.72, 'vertmachine2', -0.45, 0.45, 0, 0.05)
-        for x, z in ((-0.7, -0.3), (-0.7, 0.3), (-0.1, -0.3), (-0.1, 0.3)):
-            m.boite(0.05, 0.72, 0.05, 'noir', x, 0.8, z, 0)
-        m.boite(0.8, 0.07, 0.8, 'jaune', -0.4, 1.5, 0, 0.02)
-        m.cyl(0.04, 0.5, 'noir', 0.55, 0.82, 0.12, 6)
-        for z in (-0.43, 0.43):
-            m.tour([(0, -0.1), (0.44, -0.1), (0.44, 0.1), (0.24, 0.11), (0, 0.11)], ['noir', 'noir', 'noir', 'jaune'], 14, 40, x=-0.5, y=0.44, z=z, axe='z')
-            m.tour([(0, -0.07), (0.25, -0.07), (0.25, 0.07), (0.13, 0.08), (0, 0.08)], ['noir', 'noir', 'noir', 'jaune'], 12, 40, x=0.65, y=0.25, z=z * 0.8, axe='z')
+    return m
+
+
+def tracteur():
+    """Le tracteur ; il avance vers +x et tire une petite herse."""
+    m = Modele('tracteur', 285)
+    m.boite(1.05, 0.42, 0.5, 'vertmachine2', 0.35, 0.42, 0, 0.06)
+    m.boite(0.03, 0.3, 0.36, 'noir3', 0.875, 0.48, 0, 0)
+    m.boite(0.62, 0.35, 0.72, 'vertmachine2', -0.45, 0.45, 0, 0.05)
+    m.boite(0.3, 0.3, 0.34, 'noir3', -0.42, 0.8, 0, 0.05)
+    for x, z in ((-0.7, -0.3), (-0.7, 0.3), (-0.1, -0.3), (-0.1, 0.3)):
+        m.boite(0.05, 0.72, 0.05, 'noir', x, 0.8, z, 0)
+    m.boite(0.8, 0.07, 0.8, 'jaune', -0.4, 1.5, 0, 0.02)
+    m.cyl(0.04, 0.5, 'noir', 0.55, 0.82, 0.12, 6)
+    for c in (-1, 1):
+        roue(m, -0.5, c * 0.43, 0.44, 0.2, 'jaune')
+        roue(m, 0.65, c * 0.35, 0.25, 0.14, 'jaune')
+        m.boite(0.03, 0.08, 0.1, 'allume', 0.895, 0.7, c * 0.16, 0, matiere='lueur')
+    m.boite(0.5, 0.06, 0.08, 'noir3', -1.1, 0.32, 0, 0)
+    m.boite(0.1, 0.1, 1.5, 'rouge', -1.35, 0.27, 0, 0.02)
+    m.boite(0.1, 0.1, 1.5, 'rouge', -1.62, 0.27, 0, 0.02)
+    for i in range(6):
+        for x in (-1.35, -1.62):
+            m.boite(0.04, 0.27, 0.04, 'acier3', x, 0.02, -0.65 + 0.26 * i + (0.13 if x < -1.5 else 0) - 0.05, 0)
     return m
 
 
 def tous():
-    r = [maison(k) for k in range(1, 8)] + [immeuble(), ecole(), mairie(), chateau_eau(), pont(), voiture(1), voiture(2), voiture(3), camion(), lampadaire(), haie(), cloture(), ferme()]
+    r = [maison(k) for k in range(1, 8)] + [immeuble(), ecole(), mairie(), chateau_eau(), pont(), voiture(1), voiture(2), voiture(3), camion(), lampadaire(), haie(), cloture(), ferme(), tracteur()]
     for m in r:
         m.nettoyer().ombrer(portee=1.3, force=0.85, rayons=40)
     return r

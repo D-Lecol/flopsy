@@ -10,15 +10,15 @@
  *   interieur.ts  la salle des serveurs                             camera.ts    glisser, zoomer, voler
  *   reseaux.ts    par où passent l'électricité, l'eau et les données, jusqu'à chaque maison
  *
- * Un seul monde : la salle qu'on voit de loin est celle où l'on entre. Entrer, c'est s'approcher pendant que le dehors
- * s'éteint. Aucune règle du jeu ici : `etat` donne les nombres à montrer (main.ts).
+ * Un seul monde : la salle est à sa vraie place, sous le toit du bâtiment. De dehors, il est fermé. Entrer, c'est
+ * s'approcher pendant qu'il s'ouvre et que le dehors s'éteint. Aucune règle du jeu ici : `etat` donne les nombres à montrer (main.ts).
  */
 import * as THREE from 'three';
 import { borderLaCarte, Camera, type Marges, type PointDeVue } from './camera.js';
 import { Salle, type EtatPuces, type NomPalier } from './interieur.js';
-import { commun, FLUX, FOND, matiereAnneau, matiereEau, matiereFixe, matiereFlux, matiereReseau } from './matieres.js';
+import { commun, FLUX, FOND, matiereAnneau, matiereCoque, matiereEau, matiereFixe, matiereFlux, matiereReseau } from './matieres.js';
 import { charger, type Famille } from './modeles.js';
-import { construireLeDehors, construireLesReseaux, construireLesReseauxDeLaVille, type Modeles } from './monde.js';
+import { construireLeBatiment, construireLeDehors, construireLesReseaux, construireLesReseauxDeLaVille, type Modeles } from './monde.js';
 import { Nature } from './nature.js';
 import { PeintreDesOmbres } from './ombres.js';
 import { CENTRALE, cuvette, DC, FERME, hauteur, LAC, lit, planterLaCarte, POMPAGE, PYLONES, RECYCLAGE, SALLE, versSol } from './plan.js';
@@ -64,7 +64,7 @@ const boite = (info: string, x: number, z: number, l: number, p: number, h: numb
 const dansLaSalle = (info: string, x: number, z: number, l: number, p: number, h: number, y = 0) => boite(info, SALLE.x + x, SALLE.z + z, l, p, h, SALLE.y + y);
 
 const DEHORS: Touchable[] = [
-  boite('entrer', SALLE.x, SALLE.z, 8.4, 6.4, 5, 0.3),
+  boite('visite.batiment', SALLE.x, SALLE.z, 8.5, 6.5, 5.6, 0.3),
   boite('scene.centrale', CENTRALE.x, CENTRALE.z, CENTRALE.l, CENTRALE.p, 7),
   boite('scene.centrale', DC.x + 9.2, DC.z - 6.7, 4.4, 2.8, 4.5),
   ...PYLONES.map(([x, z]) => boite('scene.centrale', x, z, 1.3, 1.3, 6.5)),
@@ -117,6 +117,9 @@ export class Paysage {
   private readonly anneau = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), matiereAnneau());
   private anneauDepuis = -10;
   private salle: Salle | null = null;
+  /** Le bâtiment fermé, et tout ce qu'il cache : la salle n'est dessinée que lorsqu'on y entre (voir `voiler`). */
+  private readonly coque = new THREE.Mesh(new THREE.BufferGeometry(), matiereCoque());
+  private readonly dansLaSalle = new THREE.Group();
   private nature: Nature | null = null;
   private vie: Vie | null = null;
   private peintre: PeintreDesOmbres | null = null;
@@ -156,7 +159,8 @@ export class Paysage {
     this.reseaux.visible = false;
     this.scene.add(this.dehors, this.reseaux, this.anneau);
     this.camera = new Camera(canvas);
-    this.camera.auBout = (sens, x, y) => { if (sens > 0 && this.vue === 'dehors' && this.elementJusteSous(x, y) === 'entrer') this.entrer(); else if (sens < 0 && this.vue === 'dedans') this.sortir(); };
+    // Reculer à fond fait sortir de la salle. S'approcher à fond ne fait pas entrer : on n'entre que si on le demande.
+    this.camera.auBout = () => { if (this.vue === 'dedans') this.sortir(); };
     this.camera.survol = (x, y) => this.survolerPlusTard(x, y);
     // La souris passe sur un menu : plus rien n'est survolé.
     canvas.addEventListener('pointerleave', () => { if (this.survole) this.surSurvol(this.survole = null); });
@@ -190,7 +194,10 @@ export class Paysage {
 
     this.salle = new Salle(m.salle, this.flux);
     this.salle.maj(this.etat.puces);
-    this.scene.add(this.salle.groupe, new THREE.Mesh(construireLesReseaux(m), this.flux));
+    const tuyaux = construireLesReseaux(m), batiment = construireLeBatiment(m);
+    this.dansLaSalle.add(this.salle.groupe, new THREE.Mesh(tuyaux.dedans, this.flux));
+    this.coque.geometry = batiment;
+    this.scene.add(this.dansLaSalle, this.coque, new THREE.Mesh(tuyaux.dehors, this.flux));
     const ville = construireLesReseauxDeLaVille();
     for (const cache of [true, false]) { const r = new THREE.Mesh(ville, matiereReseau(cache, this.reseau)); r.renderOrder = cache ? 5 : 6; r.frustumCulled = false; this.reseaux.add(r); }
     this.vie = new Vie(this.scene, m);
@@ -198,9 +205,7 @@ export class Paysage {
     this.scene.updateMatrixWorld(true);
     await souffler();
 
-    const murs = this.salle.murs.clone();
-    murs.translate(SALLE.x, SALLE.y, SALLE.z);
-    this.peintre = new PeintreDesOmbres(this.renderer, this.qualite, morceaux, [...morceaux.map((geometrie) => ({ geometrie, fixe: true as const })), { geometrie: murs, fixe: true }, ...this.nature.poseurs]);
+    this.peintre = new PeintreDesOmbres(this.renderer, this.qualite, [...morceaux, batiment], [...morceaux.map((geometrie) => ({ geometrie, fixe: true as const })), { geometrie: batiment, fixe: true }, ...this.nature.poseurs]);
     // La résolution ne s'ajuste qu'une fois tout chargé : les premières images sont lentes partout.
     this.mesureImages.depuis = this.horloge.elapsedTime + 2.5;
     if (import.meta.env.DEV) { while (!this.peintre.fini) await new Promise((r) => setTimeout(r, 30)); Object.assign(window, { __decorMs: performance.now() - debut }); }
@@ -240,8 +245,10 @@ export class Paysage {
   private poserLesLimites() {
     const c = this.camera;
     if (this.vue === 'dehors') {
-      const e = this.vueDehors().echelle;
-      c.limites = { min: Math.max(e * 0.72, c.largeur / 172, c.hauteur / 104), max: Math.max(46, e * 2.4), borner: borderLaCarte(c) };
+      // Quand on suit un réseau, on peut reculer davantage (téléphone tenu droit) : la carte est pâle comme son fond, le
+      // bord du monde ne se voit pas.
+      const e = this.vueDehors().echelle, loin = this.suivi ? { zoom: 0.5, haut: 140 } : { zoom: 0.72, haut: 104 };
+      c.limites = { min: Math.max(e * loin.zoom, c.largeur / 172, c.hauteur / loin.haut), max: Math.max(46, e * 2.4), borner: borderLaCarte(c) };
     } else {
       const { cible, echelle } = this.vueDedans();
       c.limites = { min: echelle * 0.86, max: Math.max(150, echelle * 4.5), borner: (p) => p.set(Math.max(SALLE.x - 7, Math.min(SALLE.x + 7, p.x)), cible.y, Math.max(SALLE.z - 6, Math.min(SALLE.z + 6, p.z))) };
@@ -263,20 +270,20 @@ export class Paysage {
     this.vue = vue;
     this.suivre(null);
     this.anneauDepuis = -10;
-    this.dehors.visible = true;
-    this.salle?.montrerAir(true);
     // L'interface change (le panneau de la visite apparaît) : la place libre aussi, on la mesure avant de partir.
     this.camera.auDepart = false;
     this.surVue(vue);
     const depart = commun.uVoile.value, arrivee = vue === 'dedans' ? 1 : 0;
     this.voile = { depart, arrivee };
     this.camera.auDepart = vue === 'dedans';
-    this.camera.aller(vers(), 1250, () => { this.voile = null; this.voiler(arrivee); this.poserLesLimites(); this.salle?.montrerAir(vue === 'dedans'); });
+    this.camera.aller(vers(), 1250, () => { this.voile = null; this.voiler(arrivee); this.poserLesLimites(); });
   }
   private voile: { depart: number; arrivee: number } | null = null;
   private voiler(v: number) {
     commun.uVoile.value = v;
     commun.uDevant.value = 0.045 * THREE.MathUtils.smoothstep(v, 0.45, 0.95);
+    this.dansLaSalle.visible = v > 0;
+    this.coque.visible = v < 0.8;
     this.peindreLeFond();
   }
 
@@ -303,11 +310,15 @@ export class Paysage {
   private montrerLaVille(avant: boolean, apres: boolean) {
     const c = this.camera;
     if (avant === apres) return;
+    this.poserLesLimites();
     if (!apres) {
       const a = this.avantLeSuivi;
       this.avantLeSuivi = null;
       // Le joueur a bougé la carte entre-temps : on la laisse là où il l'a mise.
-      if (!a || c.enVol || c.cible.distanceTo(a.plan.cible) > 0.5 || Math.abs(c.echelle - a.plan.echelle) > 0.1) return;
+      if (!a || c.enVol || c.cible.distanceTo(a.plan.cible) > 0.5 || Math.abs(c.echelle - a.plan.echelle) > 0.1) {
+        if (!c.enVol && c.echelle < c.limites.min) { const cible = c.cible.clone(); c.limites.borner(cible, c.limites.min); c.aller({ cible, echelle: c.limites.min }, 400); }
+        return;
+      }
       c.aller(a.auDepart ? this.vueDehors() : a.vue, 700);
       c.auDepart = a.auDepart;
       return;
@@ -410,18 +421,19 @@ export class Paysage {
     // Marge de 4 ms : l'écran rafraîchit toutes les 16,7 ms, on garde une image sur deux.
     if (repos && this.peintre?.fini !== false && maintenant - this.derniereImage < 1000 / cadence - 4) return;
     this.derniereImage = maintenant;
-    const dtReel = this.horloge.getDelta(), dt = Math.min(0.1, dtReel), t = this.horloge.elapsedTime, dedans = commun.uVoile.value > 0.98;
+    const dtReel = this.horloge.getDelta(), dt = Math.min(0.1, dtReel), t = this.horloge.elapsedTime;
 
     const { avance } = this.camera.animer(maintenant, dt);
     if (this.voile && avance !== null) this.voiler(this.voile.depart + (this.voile.arrivee - this.voile.depart) * Math.min(1, avance * (this.voile.arrivee ? 1.25 : 1.6)));
     this.montrerLEtat(dt, t);
-    this.vie?.animer(dt, t, dedans);
+    this.vie?.animer(dt, t, commun.uVoile.value);
     const age = t - this.anneauDepuis, u = this.anneau.material.uniforms;
     this.anneau.visible = age < 4;
     u.uOpacite!.value = Math.min(1, age * 5) * Math.min(1, (4 - age) * 1.2); u.uOnde!.value = (age * 0.8) % 1;
 
     // Les ombres du sol se peignent pendant les premières images, après le chargement.
-    if (this.peintre && !this.peintre.fini) this.peintre.avancer();
+    // La salle est dessinée une première fois pendant ce temps, derrière ses murs : le jour où on entre, tout est prêt.
+    if (this.peintre && !this.peintre.fini) { this.peintre.avancer(); if (this.peintre.fini) this.voiler(commun.uVoile.value); }
     // La résolution change avant de dessiner, jamais après : sinon le canvas effacé s'afficherait (flash clair).
     this.ajusterResolution(dtReel, repos || !this.peintre?.fini);
     this.dessiner();

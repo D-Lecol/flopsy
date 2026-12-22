@@ -130,6 +130,8 @@ export interface Partie {
   totalSobre: Impacts;
   mois: Mois;
   derniereJournee: Journee | null;
+  /** Les réglages de chaque jour passé : de quoi refaire sa facture (voir `journeePassee`). Vide si on ne les a pas gardés. */
+  decisionsPassees: (Decisions | null)[];
   fin: Fin | null;
 }
 
@@ -148,6 +150,7 @@ export function nouvellePartie(pack: Pack, zone: string): Partie {
     totalSobre: AUCUN_IMPACT,
     mois: AUCUN_MOIS,
     derniereJournee: null,
+    decisionsPassees: [],
     fin: null,
   };
 }
@@ -259,6 +262,16 @@ export function simulerJournee(pack: Pack, partie: Partie): Journee {
   };
 }
 
+/**
+ * Un jour déjà joué, refait à l'identique : le même jour avec les mêmes réglages donne toujours les mêmes chiffres.
+ * On ne garde donc que les réglages. `null` si on ne les connaît pas (partie commencée avec une ancienne version).
+ */
+export function journeePassee(pack: Pack, partie: Partie, jour: number): Journee | null {
+  const decisions = jour < partie.jour ? partie.decisionsPassees[jour] : null;
+  if (!decisions || !pack.refroidissements.some((r) => r.id === decisions.refroidissement)) return null;
+  return simulerJournee(pack, { ...partie, jour, decisions });
+}
+
 /** Avance d'un jour. Renvoie la nouvelle partie (l'ancienne n'est pas modifiée). */
 export function avancer(pack: Pack, partie: Partie): Partie {
   if (partie.fin) return partie;
@@ -269,6 +282,7 @@ export function avancer(pack: Pack, partie: Partie): Partie {
   const total = ajouter(partie.total, j.impacts);
   const couts = ajouterCouts(partie.couts, j.couts);
   const jour = partie.jour + 1;
+  const decisionsPassees = Array.from({ length: jour }, (_, i) => (i === partie.jour ? partie.decisions : partie.decisionsPassees[i] ?? null));
   const fin: Fin | null =
     total.eauL >= pack.reglages.reserveEauPiscines * LITRES_PAR_PISCINE ? 'eau'
       : totalCout(couts) >= pack.reglages.budgetEuro ? 'budget'
@@ -296,6 +310,7 @@ export function avancer(pack: Pack, partie: Partie): Partie {
       jours: [...partie.mois.jours, { jour: j.jour, servies: j.servies, refusees: j.refusees, impacts: j.impacts, couts: j.couts }],
     },
     derniereJournee: j,
+    decisionsPassees,
     fin,
   };
 }

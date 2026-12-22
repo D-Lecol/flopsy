@@ -185,12 +185,20 @@ export function planterLaCarte(dense: number): Plantations {
       const dx = cote * (1.3 + alea()), dz = -2.7 - alea() * 0.8;
       const px = x + dx * Math.cos(a) + dz * Math.sin(a), pz = z - dx * Math.sin(a) + dz * Math.cos(a);
       if (ecartBati(px, pz) < 0.35 || ecartRoute(px, pz) < 0.6 || eauProche(px, pz, 0.5)) continue;
-      if (alea() < 0.45) ajouter(feuillu(), px, pz, 0.6 + alea() * 0.25); else ajouter(`buisson-${1 + Math.floor(alea() * 2)}`, px, pz, 0.6 + alea() * 0.3);
+      // Dans les jardins, un arbre sur deux est un pommier.
+      if (alea() < 0.45) ajouter(['feuillu-5', 'feuillu-1', 'feuillu-5', 'feuillu-4'][Math.floor(alea() * 4)]!, px, pz, 0.6 + alea() * 0.25); else ajouter(`buisson-${1 + Math.floor(alea() * 2)}`, px, pz, 0.6 + alea() * 0.3);
     }
   }
   // Un rang d'arbres le long de la rue, entre le campus et les champs, et autour des champs.
   for (let x = -6.5; x < 44; x += 5.2) if (Math.abs(x - 11.25) > 1.8 && Math.abs(x - 24.3) > 2 && Math.abs(x - 32.5) > 2) ajouter('feuillu-2', x, 12.3 + (x > 21.6 ? -0.4 : 0.05), 0.55 + alea() * 0.1);
-  for (const [cx, cz] of CHAMPS) for (const [a, b] of [[-1, -1], [1, 1]] as const) if (alea() < 0.75) ajouter(alea() < 0.5 ? feuillu() : 'buisson-1', cx + a * (CHAMP.l + 0.95), cz + b * (CHAMP.p + 0.75), 0.6 + alea() * 0.3);
+  const plantes: [number, number][] = [];
+  for (const [cx, cz] of CHAMPS) for (const [a, b] of [[-1, -1], [1, 1]] as const) if (alea() < 0.75) {
+    // Deux champs voisins ont un coin en commun : un seul arbre. Au bord de la rue, on laisse la place de marcher.
+    const x = cx + a * (CHAMP.l + 0.95), z = cz + b * (CHAMP.p + (ecartRoute(cx, cz + b * CHAMP.p) < 1.5 ? 0.3 : 0.75));
+    const modele = alea() < 0.5 ? feuillu() : 'buisson-1', taille = 0.6 + alea() * 0.3;
+    if (plantes.some(([px, pz]) => Math.hypot(px - x, pz - z) < 2.5)) continue;
+    plantes.push([x, z]); ajouter(modele, x, z, taille);
+  }
   // Les herbes hautes et les fleurs, par taches ; les roseaux et les galets au bord de l'eau ; quelques rochers.
   parCase(1.7, (x, z, u, v) => {
     if (v < -70 || Math.abs(u) > 86 || v > 96 || alea() > dense) return;

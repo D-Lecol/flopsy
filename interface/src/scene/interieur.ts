@@ -1,5 +1,5 @@
 /**
- * La salle des serveurs : la même, qu'on la regarde de loin sur le campus ou qu'on y soit entré.
+ * La salle des serveurs. De dehors, le bâtiment est fermé et rien d'ici n'est dessiné ; elle apparaît quand on entre.
  * Le décor vient de Blender (blender/salle.py), éclairé d'avance. Ici, ce qui vit : les puces et leurs voyants, l'air
  * froid et l'air chaud, les tuyaux et les câbles qui descendent dans chaque baie.
  */
@@ -46,8 +46,6 @@ export class Salle {
   readonly puces = matierePuces();
   readonly lueurs = matiereLueur();
   readonly air = matiereAir();
-  /** Les géométries qui font de l'ombre dehors (les murs). */
-  readonly murs: THREE.BufferGeometry;
   private readonly baies: [THREE.InstancedMesh, THREE.InstancedMesh];
   private maillePuces = new THREE.Mesh(new THREE.BufferGeometry(), this.puces);
   private mailleLueurs = new THREE.Mesh(new THREE.BufferGeometry(), this.lueurs);
@@ -62,7 +60,6 @@ export class Salle {
   constructor(private readonly modeles: Map<string, Modele>, flux: THREE.ShaderMaterial) {
     const dedans = matiereDedans(), salle = modeles.get('salle')!, gpu = modeles.get('baie-gpu')!, stock = modeles.get('baie-stockage')!;
     this.groupe.position.set(SALLE.x, SALLE.y, SALLE.z);
-    this.murs = salle.corps;
     this.groupe.add(new THREE.Mesh(salle.corps, dedans));
     this.emplacements = salle.points.emplacements!;
     this.baies = [new THREE.InstancedMesh(gpu.corps, dedans, 12), new THREE.InstancedMesh(stock.corps, dedans, 12)];
@@ -198,7 +195,4 @@ export class Salle {
     this.air.side = THREE.DoubleSide;
     this.groupe.add(this.mailleAir);
   }
-
-  /** De dehors, ni l'air ni les rayons des lampes ne se voient : inutile de les dessiner. */
-  montrerAir(visible: boolean) { if (this.mailleAir) this.mailleAir.visible = visible; }
 }

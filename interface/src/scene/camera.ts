@@ -35,8 +35,8 @@ export class Camera {
   dernierGeste = 0;
   /** La vue est celle du départ : le joueur ne l'a pas encore bougée. */
   auDepart = true;
-  /** Appelé quand on zoome au-delà des limites : +1 on voudrait encore s'approcher, -1 encore s'éloigner. */
-  auBout: (sens: 1 | -1, x: number, y: number) => void = () => {};
+  /** Appelé quand on veut encore s'éloigner alors qu'on est au bout. */
+  auBout: () => void = () => {};
   survol: (x: number, y: number) => void = () => {};
   private readonly elan = new THREE.Vector2();
   private vol: { de: PointDeVue; vers: PointDeVue; debut: number; duree: number; fini: () => void } | null = null;
@@ -114,7 +114,7 @@ export class Camera {
     this.cible.addScaledVector(DROITE, (x - c.x) * k).addScaledVector(BAS, ((y - c.y) * k) / ECRASEMENT);
     this.echelle = e;
     this.limites.borner(this.cible, e);
-    if (voulue > this.limites.max * 1.02) this.auBout(1, x, y); else if (voulue < this.limites.min * 0.98) this.auBout(-1, x, y);
+    if (voulue < this.limites.min * 0.98) this.auBout();
   }
 
   private readonly doigts = new Map<number, { x: number; y: number }>();

@@ -73,6 +73,13 @@ const GLSL_PALE = /* glsl */ `
   vec3 pale(vec3 c, float k) { if (k <= 0.0) return c; return mix(c, mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))) * vec3(1.03, 1.0, 0.92), vec3(0.98, 0.945, 0.83), 0.56), k * 0.95); }`;
 const TETE_FRAGMENT = /* glsl */ `
   ${GLSL_PALE} varying float vPlan; uniform float uVoile; uniform vec3 uBrume, uNuit; uniform sampler2D uOmbres; uniform vec2 uPart;`;
+/** Les ombres peintes (ombres.ts), sur les faces du genre « sol » seulement : l'herbe, les dalles, le toit plat. */
+const GLSL_OMBRE_DU_SOL = /* glsl */ `
+  vec3 ombreDuSol(vec3 c, float genre, vec2 ou) {
+    if (genre < 0.25 || genre > 0.75) return c;
+    vec2 o = min(texture2D(uOmbres, ou).rg * uPart, 1.0);
+    return c * (${vec3(PART_CIEL)} * (1.0 - 0.55 * o.g) + (1.0 - ${vec3(PART_CIEL)}) * (1.0 - 0.8 * o.r));
+  }`;
 const FIN_FRAGMENT = /* glsl */ `
   #include <tonemapping_fragment>
   #include <colorspace_fragment>`;
@@ -98,19 +105,47 @@ export const matiereFixe = () => matiere({
     }`,
   fragment: /* glsl */ `
     ${TETE_FRAGMENT} varying vec3 vCouleur; varying vec2 vSol; varying float vGenre, vBrume;
+    ${GLSL_OMBRE_DU_SOL}
     void main() {
-      vec3 c = vCouleur;
-      if (vGenre > 0.25 && vGenre < 0.75) {
-        vec2 o = min(texture2D(uOmbres, vSol).rg * uPart, 1.0);
-        c *= ${vec3(PART_CIEL)} * (1.0 - 0.55 * o.g) + (1.0 - ${vec3(PART_CIEL)}) * (1.0 - 0.8 * o.r);
-      }
+      vec3 c = ombreDuSol(vCouleur, vGenre, vSol);
       c = pale(mix(c, uBrume, vBrume), vPlan);
       c = mix(c, vGenre > 0.75 ? c * 0.8 : uNuit + c * 0.045, uVoile);
       gl_FragColor = vec4(c, 1.0);${FIN_FRAGMENT}
     }`,
 });
 
-/** Le dedans du datacenter : éclairé dans Blender par les lampes de la salle. De dehors, il fait jour : plus clair. */
+/**
+ * Le bâtiment du datacenter, fermé quand on est dehors (blender/batiment.py). Quand on entre, il s'ouvre comme une
+ * boîte : les murs descendent, le toit monte et se dissout. `GLSL_OUVRIR` sert aussi aux ventilateurs posés dessus.
+ */
+export const TOIT = { bas: 0.32, haut: 5.4 };
+const GLSL_OUVRIR = /* glsl */ `
+  float leToit(float v) { return smoothstep(0.0, 0.62, v); }
+  float ouvrir(float y, float v) { return y > ${(TOIT.haut - 0.01).toFixed(2)} ? y + 7.0 * leToit(v) : mix(y, ${reel(TOIT.bas)} + (y - ${reel(TOIT.bas)}) * 0.02, smoothstep(0.08, 0.72, v)); }`;
+export const matiereCoque = () => matiere({
+  vertex: /* glsl */ `
+    attribute vec4 teinte; uniform float uVoile; varying vec4 vCouleur; varying vec2 vSol; varying float vDissous;
+    ${GLSL_SOL}${GLSL_OUVRIR}
+    void main() {
+      vCouleur = vec4(teinte.rgb * (teinte.a > 0.75 ? 1.0 : ${reel(ECHELLE_LUMIERE)}), teinte.a);
+      vec4 m = modelMatrix * vec4(position, 1.0);
+      vSol = placeSol(m.xz);
+      vDissous = m.y > ${(TOIT.haut - 0.01).toFixed(2)} ? leToit(uVoile) * 1.05 : 0.0;
+      m.y = ouvrir(m.y, uVoile);
+      gl_Position = projectionMatrix * viewMatrix * m;
+    }`,
+  // Un point sur deux, puis un sur trois… : le toit s'efface sans devenir transparent (rien à trier, rien à mélanger).
+  fragment: /* glsl */ `
+    uniform float uVoile; uniform vec3 uNuit; uniform sampler2D uOmbres; uniform vec2 uPart; varying vec4 vCouleur; varying vec2 vSol; varying float vDissous;
+    ${GLSL_OMBRE_DU_SOL}
+    void main() {
+      if (fract(52.9829 * fract(dot(gl_FragCoord.xy, vec2(0.06711, 0.00584)))) < vDissous) discard;
+      vec3 c = ombreDuSol(vCouleur.rgb, vCouleur.a, vSol);
+      gl_FragColor = vec4(mix(c, uNuit + c * 0.2, uVoile), 1.0);${FIN_FRAGMENT}
+    }`,
+});
+
+/** Le dedans du datacenter : éclairé dans Blender par les lampes de la salle, un peu plus fort pendant qu'on entre. */
 export const matiereDedans = () => matiere({
   vertex: /* glsl */ `
     attribute vec4 teinte; varying vec4 vCouleur;
@@ -173,22 +208,44 @@ export const matierePlante = (vent: number, ombre: number) => matiere({
 // — Les animaux et les personnages ————————————————————————————————————————————————————————————————————————————————————
 /**
  * Un corps dont les morceaux bougent dans la carte graphique, sans squelette. Chaque sommet porte le code de son
- * morceau (blender/animaux.py) ; `aGeste` donne, pour chaque bête : le pas (angle), l'ampleur du pas, la tête, dedans.
+ * morceau (blender/animaux.py) ; `aGeste` donne, pour chaque bête : le pas (angle), l'ampleur du pas, la tête (ou les
+ * bras d'une personne), dedans. Le reste vit tout seul avec l'heure : souffle, queue, oreilles, regard.
  */
-export const matiereVivante = (points: { hanches?: number[]; cou?: number[]; epaule?: number[] }) => {
+export const matiereVivante = (points: { hanches?: number[]; cou?: number[]; epaule?: number[]; queue?: number[] }) => {
   const p = (v?: number[]) => `vec3(${(v ?? [0, 0, 0]).map((n) => n.toFixed(3)).join(', ')})`;
   return matiere({
     vertex: /* glsl */ `
-      attribute vec4 teinte; attribute float code; attribute vec4 aGeste; uniform float uVoile; varying vec3 vCouleur; varying float vDedans;
+      attribute vec4 teinte; attribute float code; attribute vec4 aGeste; uniform float uVoile, uTemps; varying vec3 vCouleur; varying float vDedans;
       ${GLSL_LUMIERE}${GLSL_PLAN}
+      const vec3 HANCHES = ${p(points.hanches)}, COU = ${p(points.cou)}, EPAULE = ${p(points.epaule && [0, points.epaule[1]!, points.epaule[2]!])}, QUEUE = ${p(points.queue)};
+      const bool PERSONNE = ${points.epaule ? 'true' : 'false'};
       vec3 tourneX(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(p.x, p.y * c - p.z * s, p.y * s + p.z * c); }
+      vec3 tourneY(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(p.x * c + p.z * s, p.y, p.z * c - p.x * s); }
       vec3 tourneZ(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(p.x * c - p.y * s, p.x * s + p.y * c, p.z); }
       void main() {
-        vec3 p = position, n = normal; float k = floor(code + 0.5);
-        if (k == 1.0 || k == 2.0) { float a = sin(aGeste.x + (k == 2.0 ? 3.14159 : 0.0)) * aGeste.y * smoothstep(0.0, 0.25, ${p(points.hanches)}.y - p.y + 0.2); p = tourneX(p - ${p(points.hanches)}, a) + ${p(points.hanches)}; n = tourneX(n, a); }
-        else if (k == 3.0) { p = tourneX(p - ${p(points.cou)}, aGeste.z) + ${p(points.cou)}; n = tourneX(n, aGeste.z); }
-        else if (k == 4.0 || k == 5.0) { float a = sin(aGeste.x) * aGeste.y * (k == 4.0 ? -1.0 : 1.0); p = tourneZ(p, a); n = tourneZ(n, a); }
-        else if (k == 6.0) { float a = sin(aGeste.x + (p.x > 0.0 ? 3.14159 : 0.0)) * aGeste.y * 0.8 + aGeste.z; vec3 e = vec3(0.0, ${p(points.epaule)}.y, ${p(points.epaule)}.z); p = tourneX(p - e, a) + e; n = tourneX(n, a); }
+        vec3 p = position, n = normal;
+        float k = floor(code + 0.5), t = uTemps, moi = float(gl_InstanceID) * 2.4, pas = sin(aGeste.x) * aGeste.y;
+        if (k == 1.0 || k == 2.0) { float a = (k == 2.0 ? -pas : pas) * smoothstep(0.0, 0.25, HANCHES.y - p.y + 0.2); p = tourneX(p - HANCHES, a) + HANCHES; n = tourneX(n, a); }
+        else if (k == 4.0 || k == 5.0) { float a = pas * (k == 4.0 ? -1.0 : 1.0); p = tourneZ(p, a); n = tourneZ(n, a); }
+        else {
+          if (k == 8.0) p.y += (abs(p.x) - 0.08) * 1.6 * pow(max(sin(t * 0.8 + moi * 3.0), 0.0), 18.0) * sin(t * 26.0);
+          if (k == 3.0 || k == 8.0) {
+            // Une personne regarde autour d'elle ; une bête baisse et relève la tête.
+            float a = PERSONNE ? (0.6 * sin(t * 0.37 + moi) + 0.25 * sin(t * 0.9 + moi * 1.7)) * (1.0 - 1.3 * min(aGeste.y, 0.6)) : aGeste.z;
+            p = (PERSONNE ? tourneY(p - COU, a) : tourneX(p - COU, a)) + COU; n = PERSONNE ? tourneY(n, a) : tourneX(n, a);
+          } else if (k == 6.0) {
+            // Les bras balancent à l'inverse des jambes. Levés (outil, clavier, tablette), ils ne font que de petits gestes.
+            float cote = p.x > 0.0 ? 1.0 : -1.0, leves = step(aGeste.z, -0.3);
+            float a = pas * cote * mix(0.85, 0.1, leves) + aGeste.z + mix(0.04 * sin(t * 1.3 + moi), 0.09 * sin(t * 6.0 + moi + cote), leves);
+            p = tourneX(p - EPAULE, a) + EPAULE; n = tourneX(n, a);
+          } else if (k == 7.0) {
+            float a = 0.16 * sin(t * 2.1 + moi) + 0.5 * smoothstep(0.5, 0.9, sin(t * 0.33 + moi * 1.3)) * sin(t * 5.0 + moi);
+            p = tourneZ(p - QUEUE, a) + QUEUE; n = tourneZ(n, a);
+          } else { float souffle = 1.0 + 0.016 * sin(t * 1.9 + moi); p.x *= souffle; p.y = HANCHES.y + (p.y - HANCHES.y) * souffle; }
+          p = tourneZ(p - HANCHES, pas * 0.07) + HANCHES;
+        }
+        // Quand les jambes s'écartent, le corps descend : les pieds restent au sol.
+        p.y -= HANCHES.y * (1.0 - cos(pas));
         n = normalize(mat3(instanceMatrix) * n);
         vDedans = aGeste.w; vPlan = plan((modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xz);
         // Dans la salle, la lumière tombe des lampes : plus douce, sans soleil.
@@ -210,14 +267,29 @@ export const matiereTache = () => matiere({
   fragment: /* glsl */ `varying vec2 vUv; void main() { gl_FragColor = vec4(0.07, 0.1, 0.07, 0.36 * (1.0 - smoothstep(0.35, 1.0, length(vUv)))); }`,
 });
 
-/** Les véhicules : des modèles entiers qui se déplacent, éclairés comme le reste du dehors. */
+/**
+ * Les véhicules, éclairés comme le reste du dehors. `aRoule` : le chemin parcouru (les roues tournent avec) et de
+ * combien la caisse penche dans le virage. Le code d'une roue dit où est son essieu (blender/ville.py, `roue`).
+ */
 export const matiereMobile = () => matiere({
   vertex: /* glsl */ `
-    attribute vec4 teinte; varying vec4 vCouleur; varying float vBrume;
+    attribute vec4 teinte; attribute float code; attribute vec2 aRoule; uniform float uTemps; varying vec4 vCouleur; varying float vBrume;
     ${GLSL_LUMIERE}${GLSL_BRUME}${GLSL_PLAN}
     void main() {
-      vec4 m = modelMatrix * instanceMatrix * vec4(position, 1.0);
-      vCouleur = vec4(teinte.a > 0.75 ? teinte.rgb : teinte.rgb * lumiere(normalize(mat3(instanceMatrix) * normal)), teinte.a);
+      vec3 p = position, n = normal;
+      if (code > 1.0) {
+        // Moitié moins vite qu'en vrai : à 30 images par seconde, une roue plus rapide aurait l'air de tourner à l'envers.
+        float r = floor(code / 10.0) / 100.0, a = aRoule.x * 0.5 / r, c = cos(a), s = sin(a);
+        vec2 essieu = vec2(mod(code, 10.0) - 5.0, r), q = p.xy - essieu;
+        p.xy = essieu + vec2(q.x * c + q.y * s, q.y * c - q.x * s); n.xy = vec2(n.x * c + n.y * s, n.y * c - n.x * s);
+      } else {
+        // La caisse tremble un peu sur ses roues et penche dans les virages.
+        float moi = float(gl_InstanceID) * 1.7;
+        p.y += 0.012 * sin(uTemps * 13.0 + moi) + 0.01 * sin(aRoule.x * 2.3 + moi) + p.z * aRoule.y + p.x * 0.012 * sin(aRoule.x * 1.7 + moi);
+        p.z -= (p.y - 0.2) * aRoule.y;
+      }
+      vec4 m = modelMatrix * instanceMatrix * vec4(p, 1.0);
+      vCouleur = vec4(teinte.a > 0.75 ? teinte.rgb : teinte.rgb * lumiere(normalize(mat3(instanceMatrix) * n)), teinte.a);
       vBrume = brume(m.xz); vPlan = plan(m.xz);
       gl_Position = projectionMatrix * viewMatrix * m;
     }`,
@@ -235,11 +307,17 @@ export const matierePales = () => matiere({
   uniforms: { uAngles: { value: new THREE.Vector3() } },
   vertex: /* glsl */ `
     attribute vec4 teinte; attribute float aGroupe; uniform vec3 uAngles; uniform float uVoile; varying vec3 vCouleur;
+    ${GLSL_OUVRIR}
+    // Groupes : 0 les tours, 1 les toits, 2 les climatiseurs de la salle, 3 le toit de la salle (il s'en va avec lui).
     void main() {
-      float a = aGroupe < 0.5 ? uAngles.x : aGroupe < 1.5 ? uAngles.y : uAngles.z, c = cos(a), s = sin(a);
+      bool salle = aGroupe > 1.5 && aGroupe < 2.5, coque = aGroupe > 2.5;
+      float a = aGroupe < 0.5 ? uAngles.x : salle ? uAngles.z : uAngles.y, c = cos(a), s = sin(a);
       vec3 p = vec3(position.x * c + position.z * s, position.y, position.z * c - position.x * s);
-      vCouleur = teinte.rgb * (aGroupe > 1.5 ? 0.75 : mix(1.1, 0.1, uVoile));
-      gl_Position = projectionMatrix * viewMatrix * modelMatrix * instanceMatrix * vec4(p, 1.0); gl_Position.z -= uDevant * step(1.5, aGroupe);
+      if (coque) p *= 1.0 - leToit(uVoile);
+      vCouleur = teinte.rgb * (salle ? 0.75 : mix(1.1, 0.1, uVoile));
+      vec4 m = modelMatrix * instanceMatrix * vec4(p, 1.0);
+      if (coque) m.y = ouvrir(m.y, uVoile);
+      gl_Position = projectionMatrix * viewMatrix * m; gl_Position.z -= salle ? uDevant : 0.0;
     }`,
   fragment: /* glsl */ `varying vec3 vCouleur; void main() { gl_FragColor = vec4(vCouleur, 1.0);${FIN_FRAGMENT} }`,
 });

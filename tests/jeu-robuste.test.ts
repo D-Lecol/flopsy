@@ -5,11 +5,11 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { contexte, explication } from '../interface/src/ui/calculs.js';
-import { detailFacture, facture } from '../interface/src/ui/facture.js';
+import { detailFacture, facture, factureDuJour } from '../interface/src/ui/facture.js';
 import type { DonneesPropres } from '../src/donnees/lignes.js';
 import { appliquerConfiguration, construirePack, type ConfigurationPartie, type ReglagesJson } from '../src/donnees/pack-jeu.js';
 import { verifierPack, type Pack } from '../src/jeu/pack.js';
-import { avancer, nouvellePartie } from '../src/jeu/simulation.js';
+import { avancer, decider, nouvellePartie, totalCout } from '../src/jeu/simulation.js';
 
 const lire = <T>(chemin: string) => JSON.parse(readFileSync(new URL(chemin, import.meta.url), 'utf-8')) as T;
 const packValide = () => lire<Pack>('../interface/public/pack.json');
@@ -115,7 +115,7 @@ describe('facture : la phrase suit les chiffres', () => {
     let p = nouvellePartie(pack, pack.pays[0]!.zone);
     expect(detailFacture(pack, p)).toContain('première journée');
     for (let i = 0; i < 2; i++) p = avancer(pack, p);
-    const html = detailFacture(pack, p), jours = html.match(/<th scope="row">Jour /g);
+    const html = detailFacture(pack, p), jours = html.match(/data-action="jour" data-jour="\d+">Jour /g);
     expect(html).toContain('2 jours sur 30');
     expect(jours).toHaveLength(2);
     expect(html).not.toMatch(/NaN|undefined|Infinity/);
@@ -127,5 +127,16 @@ describe('facture : la phrase suit les chiffres', () => {
       return !!pack.references[cle] || !!explication(contexte(pack, p, u), palier ? `jauge.${grandeur}` : cle);
     };
     expect(cles.filter((c) => !connue(c))).toEqual([]);
+
+    // Le deuxième jour, avec d'autres réglages que le premier : sa facture ne montre que lui.
+    p = avancer(pack, decider(pack, p, { refroidissement: 'sec' }));
+    const jour = factureDuJour(pack, p, 1), dernier = factureDuJour(pack, p, 2);
+    expect(jour).toContain('Facture du jour 2');
+    expect(jour).toContain(`>${Math.round(totalCout(p.mois.jours[1]!.couts)).toLocaleString('fr-FR')}</button>`);
+    expect(jour).toContain('Tours évaporatives ce jour-là');
+    expect(dernier).toContain('Refroidissement à air ce jour-là');
+    expect(jour).toMatch(/data-jour="0">Jour d’avant.*data-jour="2">Jour d’après/s);
+    expect(dernier).toMatch(/disabled>Jour d’après/);
+    for (const c of [...jour.matchAll(/data-info="([^"]+)"/g)].map((m) => m[1]!)) expect(connue(c) || !!pack.references[`${c}.wue`], c).toBe(true);
   });
 });

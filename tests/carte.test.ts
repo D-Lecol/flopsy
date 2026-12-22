@@ -74,13 +74,13 @@ describe('la visite du datacenter', () => {
   });
   it('explique chaque flux, avec un lien vers son calcul', () => {
     const puces = jour.gpuParPalier;
-    for (const suivi of ['elec', 'eau', 'air', 'fibre'] as const) expect(panneau(partie, { suivi, vue: 'dedans', puces })).toMatch(/aria-pressed="true".*data-info="/s);
-    for (const suivi of ['elec', 'eau', 'fibre'] as const) expect(panneau(partie, { suivi, vue: 'dehors', puces })).toMatch(/aria-pressed="true".*data-info="/s);
-    for (const vue of ['dedans', 'dehors'] as const) expect(panneau(partie, { suivi: null, vue, puces })).not.toContain('aria-pressed="true"');
+    for (const suivi of ['elec', 'eau', 'air', 'fibre'] as const) expect(panneau(partie, { suivi, vue: 'dedans', puces, deplie: false })).toMatch(/aria-pressed="true".*data-info="/s);
+    for (const suivi of ['elec', 'eau', 'fibre'] as const) expect(panneau(partie, { suivi, vue: 'dehors', puces, deplie: false })).toMatch(/aria-pressed="true".*data-info="/s);
+    for (const vue of ['dedans', 'dehors'] as const) expect(panneau(partie, { suivi: null, vue, puces, deplie: false })).not.toContain('aria-pressed="true"');
   });
   it('donne au clavier, et par son nom, tout ce que la souris peut toucher', () => {
     const source = lire('interface/src/scene/paysage.ts'), touchables = [...new Set([...source.matchAll(/'((?:visite|scene)\.[a-z.]+)'/g)].map((m) => m[1]!))];
-    const boutons = (['dehors', 'dedans'] as const).map((vue) => panneau(partie, { suivi: null, vue, puces: jour.gpuParPalier })).join('');
+    const boutons = (['dehors', 'dedans'] as const).map((vue) => panneau(partie, { suivi: null, vue, puces: jour.gpuParPalier, deplie: false })).join('');
     expect(touchables.length).toBeGreaterThan(17);
     expect(touchables.filter((c) => !nomDuLieu(c))).toEqual([]);
     expect(touchables.filter((c) => !boutons.includes(`data-info="${c}"`))).toEqual([]);
@@ -99,5 +99,16 @@ describe('les modèles 3D', () => {
     expect(salle.get('baie-gpu')!.puces).toHaveLength(32); // 4 serveurs de 8 puces
     expect(Object.keys(salle.get('salle')!)).toEqual(expect.arrayContaining(['elec', 'fibre', 'eauFroide', 'eauChaude', 'clims', 'lampes', 'ventilosMur']));
     expect(campus.ventilosBord).toHaveLength(campus.ventilos!.length);
+  });
+
+  // Une étape d'allègement les avait effacés sans rien dire : tout le monde glissait sans bouger les jambes.
+  it('gardent le code de leurs morceaux qui bougent : pattes, bras, roues', () => {
+    const avecCode = (famille: string) => {
+      const b = readFileSync(new URL(`../interface/public/modeles/${famille}.glb`, import.meta.url));
+      const { nodes, meshes } = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString()) as { nodes: { name: string; mesh?: number }[]; meshes: { primitives: { attributes: Record<string, number> }[] }[] };
+      return new Set(nodes.filter((n) => n.mesh !== undefined && meshes[n.mesh]!.primitives.some((p) => 'TEXCOORD_0' in p.attributes)).map((n) => n.name));
+    };
+    expect([...avecCode('animaux')]).toEqual(expect.arrayContaining(['mouton', 'vache', 'cheval', 'oiseau', 'poule-1', 'technicien-1', 'passant-1', 'fermier']));
+    expect([...avecCode('ville')]).toEqual(expect.arrayContaining(['voiture-1', 'voiture-2', 'voiture-3', 'camion', 'tracteur']));
   });
 });

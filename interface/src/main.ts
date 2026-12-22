@@ -9,7 +9,7 @@ import '@fontsource/atkinson-hyperlegible/700.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import './style.css';
 import { verifierPack, type Pack, type Palier } from '../../src/jeu/pack.js';
-import { avancer, decider, finDeMois, gpuDuDatacenter, LITRES_PAR_PISCINE, modeleDe, nouveauMois, nouvellePartie, simulerJournee, totalCout, type Impacts, type Partie } from '../../src/jeu/index.js';
+import { avancer, decider, finDeMois, gpuDuDatacenter, journeePassee, LITRES_PAR_PISCINE, modeleDe, nouveauMois, nouvellePartie, simulerJournee, totalCout, type Impacts, type Partie } from '../../src/jeu/index.js';
 import { ACTION_USAGE, contexte, explication, NOM_IA, type Cible } from './ui/calculs.js';
 import { brancherInfobulles, cacher, contenuExplication, contenuSource, montrer } from './ui/infobulle.js';
 import { entier, esc } from './format.js';
@@ -19,8 +19,8 @@ import { accueil, avance, commentJouer, fin, graphique, installer, sources, type
 import { Paysage } from './scene/paysage.js';
 import { brancherTiroirBas, PETIT_ECRAN } from './ui/tiroir.js';
 import { ficheVisite, nomDuLieu, panneau, type Flux } from './ui/visite.js';
-import { detailFacture, facture } from './ui/facture.js';
-import { imprimerAlerte, imprimerCoupure, imprimerJournee, majTotal, reimprimer, viderTicket } from './ui/ticket.js';
+import { detailFacture, facture, factureDuJour, jourDuMois } from './ui/facture.js';
+import { allerEnBas, imprimerAlerte, imprimerFinDuMois, imprimerJournee, majTotal, reimprimer, viderTicket } from './ui/ticket.js';
 import { CLE_SAUVEGARDE, depuisTexte, factureEnAttente, ouEnEst, versTexte, type Reprise } from './appli/sauvegarde.js';
 import { brancherHorsLigne, estInstalle, installationDirecte, installerMaintenant, systeme, tactile } from './appli/hors-ligne.js';
 
@@ -88,7 +88,7 @@ async function demarrer() {
 
   const tiroirBas = brancherTiroirBas(document.querySelector<HTMLElement>('.tableau')!);
 
-  type Fenetre = 'accueil' | 'aide' | 'avance' | 'facture' | 'detail' | 'fin' | 'sources' | 'graphique' | 'installer' | null;
+  type Fenetre = 'accueil' | 'aide' | 'avance' | 'facture' | 'detail' | 'jour' | 'fin' | 'sources' | 'graphique' | 'installer' | null;
   let erreurFichier = '';
   let zone = pack.pays[0]!.zone;
   let partie: Partie = nouvellePartie(pack, zone);
@@ -98,6 +98,8 @@ async function demarrer() {
   let dejaDit = new Set<string>();
   let fenetreOuverte: Fenetre = 'accueil';
   let retour: Fenetre = null;
+  /** Le jour dont la facture est ouverte (compté depuis le début de la partie). */
+  let jourOuvert = 0;
   /** Les impacts de chaque jour passé, pour les graphiques. */
   let historique: Impacts[] = [];
   let enCours = simulerJournee(pack, partie);
@@ -119,14 +121,18 @@ async function demarrer() {
 
   // — Fiches de calcul : les vraies explications du jeu (titres en clair : ui/calculs.ts) ————————————————
   const usageMontre = () => pack.usages[Math.floor(fraction * 8 + partie.jour * 8) % pack.usages.length]!;
-  const avecPalier = (usageId: string, palier: Palier): Partie => ({ ...partie, decisions: { ...partie.decisions, routage: { ...partie.decisions.routage, [usageId]: palier } } });
   const contenu = (cle: string): string | undefined => {
+    // Sur la facture d'un jour passé, les fiches montrent le calcul avec les réglages de ce jour-là.
+    const passe = fenetreOuverte === 'jour' ? journeePassee(pack, partie, jourOuvert) : null;
+    const montree: Partie = passe ? { ...partie, decisions: partie.decisionsPassees[jourOuvert]!, derniereJournee: passe } : partie;
+    const quand = passe ? `Le jour ${jourDuMois(pack, jourOuvert).jour}` : 'Hier';
+    const avecPalier = (usageId: string, palier: Palier): Partie => ({ ...montree, decisions: { ...montree.decisions, routage: { ...montree.decisions.routage, [usageId]: palier } } });
     // La ville et la ferme : ce sont les clients du datacenter.
     if (cle === 'scene.clients') cle = 'jauge.satisfaction';
     const l = /^ligne\.([\w-]+)\.(petit|moyen|grand)\.(eau|energie|argent|co2)$/.exec(cle);
     if (l) {
       const usage = pack.usages.find((u) => u.id === l[1]);
-      const e = usage && explication(contexte(pack, avecPalier(usage.id, l[2] as Palier), usage), `jauge.${l[3]}`);
+      const e = usage && explication(contexte(pack, avecPalier(usage.id, l[2] as Palier), usage, quand), `jauge.${l[3]}`);
       return e ? contenuExplication(e) : undefined;
     }
     // Un usage (Mails, Code…) : l'eau, l'électricité et le coût d'une question, sous un seul titre.
@@ -142,7 +148,7 @@ async function demarrer() {
       return `<div class="titre-usage">${ICONES[ICONE_USAGE[usage.id] ?? 'bulle']}<div><b>${esc(usage.libelle)}</b><small>pour ${esc(ACTION_USAGE[usage.id]?.[0] ?? 'une question')}, avec la ${NOM_IA[palier]} IA (${esc(modeleDe(pack, palier).libelle)})</small></div></div><div class="sections">${sansSource.join('')}</div>`;
     }
     if (cle.startsWith('visite.')) return ficheVisite(pack, partie, partie.derniereJournee ?? enCours, cle);
-    const e = explication(contexte(pack, partie, usageMontre()), cle);
+    const e = explication(contexte(pack, montree, usageMontre(), quand), cle);
     if (e) return contenuExplication(e);
     const ref = (k: string) => pack.references[k];
     const p = /^pays\.(\w+)$/.exec(cle);
@@ -157,7 +163,6 @@ async function demarrer() {
   $('scene').addEventListener('click', (e) => {
     const doigt = paysage?.dernierPointeur === 'touch' || paysage?.dernierPointeur === 'pen';
     const cle = paysage?.elementSous(e.clientX, e.clientY, doigt ? 24 : 0);
-    if (cle === 'entrer') { cacher(); ouverteDansLaScene = null; paysage?.entrer(); return; }
     const html = cle && contenu(cle);
     const dejaOuverte = cle === ouverteDansLaScene && !$('infobulle').hidden;
     if (!cle || !html || dejaOuverte) { cacher(); ouverteDansLaScene = null; return; }
@@ -168,10 +173,10 @@ async function demarrer() {
   });
 
   // — Le panneau de la carte (ce qu'on suit, entrer, sortir), et la place que l'interface laisse à la carte ——————————
-  let suivi: Flux | null = null, panneauMontre = '';
+  let suivi: Flux | null = null, deplie = false, panneauMontre = '';
   const majVisite = () => {
     if (!paysage) return;
-    const html = panneau(partie, { suivi, vue: paysage.vue, puces: (partie.derniereJournee ?? enCours).gpuParPalier });
+    const html = panneau(partie, { suivi, deplie, vue: paysage.vue, puces: (partie.derniereJournee ?? enCours).gpuParPalier });
     // Le même panneau : on n'y touche pas (un bouton visé au clavier garderait mal le focus).
     if (html !== panneauMontre) $('visite').innerHTML = panneauMontre = html;
   };
@@ -187,7 +192,7 @@ async function demarrer() {
     };
     $('visite').hidden = false; majVisite();
     paysage.surVue = (vue) => {
-      suivi = null; majVisite();
+      suivi = null; deplie = false; majVisite();
       document.documentElement.classList.toggle('dedans', vue === 'dedans');
       cadrer();
       $('scene').setAttribute('aria-label', vue === 'dedans' ? 'La salle des serveurs, vue en 3D. Touche une machine pour savoir à quoi elle sert. Échap pour sortir.' : 'Le datacenter et son paysage, vus en 3D. Touche un élément pour voir son calcul.');
@@ -196,10 +201,9 @@ async function demarrer() {
     const cadrer = () => {
       const v = $('vue').getBoundingClientRect(), place = (s: string) => document.querySelector(s)!.getBoundingClientRect();
       const petit = PETIT_ECRAN.matches, haut = place(petit ? '.rouleau .temps' : '.enseigne').bottom - v.top;
-      const tiroir = place('.tableau').top, replie = !document.querySelector('.tableau:not(.replie)'), dedans = paysage.vue === 'dedans' && replie, couche = petit && v.width > v.height;
-      // Téléphone couché : le panneau de la visite est à gauche de la salle, pas en dessous.
-      paysage.cadrer({ gauche: couche && dedans ? place('#visite').right - v.left : 0, droite: petit ? 0 : Math.max(0, v.right - place('.rouleau').left), haut,
-        bas: petit ? Math.min(v.height * 0.42, v.bottom - (replie && !couche ? place('#visite').top : tiroir)) : 0 });
+      const tiroir = place('.tableau').top, couche = petit && v.width > v.height;
+      // Sur téléphone, les icônes sont au bord droit : couché, on s'en écarte ; tenu droit, la salle remonte un peu.
+      paysage.cadrer({ gauche: 0, droite: petit ? (couche ? 60 : 0) : Math.max(0, v.right - place('.rouleau').left), haut, bas: petit ? Math.min(v.height * 0.42, v.bottom - tiroir + (paysage.vue === 'dedans' && !couche ? 90 : 0)) : 0 });
     };
     const guetteur = new ResizeObserver(cadrer);
     for (const s of ['#vue', '.tableau', '.enseigne', '.rouleau']) guetteur.observe(document.querySelector(s)!);
@@ -215,7 +219,7 @@ async function demarrer() {
     f.classList.toggle('enchaine', !f.hidden && quoi !== null);
     f.hidden = quoi === null;
     f.innerHTML = quoi === 'accueil' ? accueil(pack, zone, optionsAccueil()) : quoi === 'aide' ? commentJouer(pack, proposerInstallation())
-      : quoi === 'avance' ? avance(pack, erreurFichier) : quoi === 'facture' ? facture(pack, partie) : quoi === 'detail' ? detailFacture(pack, partie) : quoi === 'fin' ? fin(pack, partie)
+      : quoi === 'avance' ? avance(pack, erreurFichier) : quoi === 'facture' ? facture(pack, partie) : quoi === 'detail' ? detailFacture(pack, partie) : quoi === 'jour' ? factureDuJour(pack, partie, jourOuvert) : quoi === 'fin' ? fin(pack, partie)
         : quoi === 'sources' ? sources(pack) : quoi === 'graphique' ? graphique(pack, historique)
           : quoi === 'installer' ? installer({ systeme: systeme(), directe: installationDirecte() }) : '';
     const principal = f.querySelector<HTMLElement>('.principal');
@@ -286,7 +290,8 @@ async function demarrer() {
     switch (a.action) {
       case 'entrer': cacher(); paysage?.entrer(); return;
       case 'sortir': cacher(); paysage?.sortir(); return;
-      case 'suivre': suivi = suivi === a.flux ? null : (a.flux as Flux); paysage?.suivre(suivi); majVisite(); $('visite').querySelector<HTMLElement>(`[data-flux="${a.flux}"]`)?.focus({ preventScroll: true }); return;
+      case 'suivre': suivi = suivi === a.flux ? null : (a.flux as Flux); deplie = false; paysage?.suivre(suivi); majVisite(); $('visite').querySelector<HTMLElement>(`[data-flux="${a.flux}"]`)?.focus({ preventScroll: true }); return;
+      case 'lire': deplie = true; majVisite(); $('visite').querySelector<HTMLElement>('.long .lien')?.focus({ preventScroll: true }); return;
       case 'zoom-plus': paysage?.approcher(1.4); return;
       case 'zoom-moins': paysage?.approcher(1 / 1.4); return;
       case 'recentrer': paysage?.recentrer(); return;
@@ -301,9 +306,11 @@ async function demarrer() {
       case 'aide': ouvrir('aide'); return;
       case 'rejouer': enJeu = false; oublier(); ouvrir('accueil'); enPause = true; break;
       case 'continuer':
-        imprimerCoupure(`Fin du mois ${partie.jour / pack.reglages.joursParMois} : ${entier(totalCout(partie.mois.couts))} €`);
+        imprimerFinDuMois(partie.jour / pack.reglages.joursParMois, totalCout(partie.mois.couts));
         partie = nouveauMois(partie); enPause = false; ouvrir(null); break;
       case 'sources': case 'graphique': case 'detail': retour = fenetreOuverte; ouvrir(a.action); return;
+      // D'un jour à l'autre, « Fermer » ramène toujours là d'où on est parti : la carte, ou la facture du mois.
+      case 'jour': if (fenetreOuverte !== 'jour') retour = fenetreOuverte; jourOuvert = Number(a.jour); ouvrir('jour'); $('fenetre').scrollTop = 0; return;
       case 'fermer': fermer(); return;
       case 'lecture': enPause = !enPause; break;
       case 'vitesse': indexVitesse = Number(a.index); break;
@@ -313,14 +320,14 @@ async function demarrer() {
       // Petit écran : un onglet du tableau de bord à la fois, et la facture dans un tiroir.
       case 'onglet': document.querySelector<HTMLElement>('.tableau')!.dataset.onglet = a.onglet!; document.querySelectorAll('.onglets button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); tiroirBas.ouvrirSiReplie(); return;
       // La facture s'ouvre sous le tableau de bord : on replie celui-ci pour la voir.
-      case 'tiroir': { const r = document.querySelector('.rouleau')!; const ouvert = r.classList.toggle('ouvert'); b.setAttribute('aria-expanded', String(ouvert)); if (ouvert) tiroirBas.replier(); return; }
+      case 'tiroir': { const r = document.querySelector('.rouleau')!; const ouvert = r.classList.toggle('ouvert'); b.setAttribute('aria-expanded', String(ouvert)); if (ouvert) { tiroirBas.replier(); allerEnBas(); } return; }
     }
     rafraichir();
     enregistrer();
   });
   // Échap ferme une seule chose à la fois : la fiche, puis le document qu'on consultait, puis la visite du datacenter.
   document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || !$('infobulle').hidden || !['detail', 'sources', 'graphique', 'installer'].includes(fenetreOuverte ?? '')) return;
+    if (e.key !== 'Escape' || !$('infobulle').hidden || !['detail', 'jour', 'sources', 'graphique', 'installer'].includes(fenetreOuverte ?? '')) return;
     e.stopImmediatePropagation(); fermer();
   }, true);
   document.addEventListener('keydown', (e) => {

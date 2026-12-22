@@ -38,12 +38,14 @@ environ quatre fois moins que ce que coûte le datacenter. La facture du mois le
 
 L'interface est en papier, posée sur le paysage :
 
-- **Le ticket** (à droite, `ui/ticket.ts`) va à l'essentiel : une ligne par jour avec ce qu'il a coûté, les alertes
-  (machines pleines, clients déçus, budget, eau) en rouge, le total à payer et le bouton « Voir la facture ».
-- **La facture détaillée** (`ui/facture.ts`) s'ouvre quand on la demande, à tout moment du mois. Quatre parties : ce que tu
-  paies (quantité, prix unitaire, montant), qui a consommé par type de question (avec, dessous, le même mois servi par la
-  plus petite IA qui suffit), ce que ça représente, et le détail jour par jour (replié). Toujours les mêmes unités :
-  litres, kWh, kilos, euros. Le détail vient du moteur (`mois.parUsage` et `mois.jours`).
+- **Le ticket** (à droite, `ui/ticket.ts`) va à l'essentiel : une ligne par jour (ce qu'il a coûté, l'eau et
+  l'électricité utilisées), les alertes (machines pleines, clients déçus, budget, eau) en rouge, le total à payer.
+- **La facture d'un jour** (`ui/facture.ts`) s'ouvre en touchant sa ligne : ce qu'il a fallu payer, qui a consommé par
+  type de question, ce que ça représente ; « Jour d'avant » et « Jour d'après » passent de l'un à l'autre. Le jeu ne
+  garde que les réglages de chaque jour (`decisionsPassees`) : le moteur, toujours exact, refait le calcul.
+- **La facture du mois** (même fichier) s'ouvre avec le bouton du ticket, à tout moment : les mêmes tableaux pour tout le
+  mois (avec, dessous, le même mois servi par la plus petite IA qui suffit), puis le détail jour par jour, dont chaque
+  ligne ouvre la facture du jour. Toujours les mêmes unités : litres, kWh, kilos, euros.
 - **Le tableau de bord** (en bas) : ce que tu surveilles (réserve d'eau, budget, clients contents) sur des compteurs à
   rouleaux avec leur équivalence ; l'électricité, le CO₂ et les métaux jour après jour ; le choix de l'IA pour chaque
   usage ; le refroidissement ; les puces (GPU) et leur usure. Les compteurs avancent en continu pendant la journée,
@@ -80,10 +82,13 @@ Chaque choix d'IA affiche son coût avant le clic : les gouttes d'eau pour une q
 ## La carte
 
 La carte est en vue isométrique et remplit toute la fenêtre : un paysage sans bord (relief, rivière, bois, champs,
-animaux de la ferme). Au centre, le campus du datacenter : la salle des serveurs vue en coupe, le poste électrique, les
+animaux de la ferme). Au centre, le campus du datacenter : le grand bâtiment des serveurs, fermé, le poste électrique, les
 bureaux et leurs groupes froids, les groupes électrogènes, les réservoirs et les tours de refroidissement. Autour : la
 ville et sa réserve d'eau à gauche, la ferme et les champs en bas, la déchetterie (matériel usagé) à droite, la centrale
 et la ligne à haute tension au fond.
+
+La carte vit : les voitures ralentissent dans les virages, des passants marchent en ville, le tracteur herse son champ,
+les animaux broutent et se promènent, quelqu'un nourrit les poules entre les deux enclos.
 
 Ce que montre le décor suit la partie : le niveau de la réserve baisse, la fumée de la centrale fonce avec le CO₂ du kWh
 du pays, et la vapeur des tours, l'eau dans les tuyaux, le courant dans les câbles, les ventilateurs et les puces
@@ -96,11 +101,15 @@ suivent l'activité des serveurs.
 | revenir à la vue de départ | bouton ⌖ | bouton ⌖ | `0` |
 | voir un calcul, une fiche | cliquer un objet | toucher | `Tab` puis `Entrée` (liste dans le panneau) |
 | suivre un réseau | boutons du panneau | toucher | `Tab` puis `Entrée` |
-| entrer dans le datacenter | cliquer la salle, ou zoomer dessus à fond | toucher, ou « Entrer » | bouton « Entrer » |
+| entrer dans le datacenter | « Entrer dans le datacenter » (panneau, ou fiche du bâtiment) | « Entrer » | bouton « Entrer » |
 | en sortir | « Sortir », ou dézoomer à fond | « Sortir » | `Échap` |
 
 Rien n'est écrit sur le décor. Le nom de ce que la souris survole s'affiche dans le panneau de la carte, en bas à gauche.
 La carte se centre sur ce que l'interface ne cache pas (le ticket à droite, le tiroir en bas).
+
+Sur téléphone, ce panneau devient une colonne de petites icônes au bord droit (électricité, eau, données, « Entrer »,
+recentrer). Quand on suit un réseau, une bulle d'une phrase s'affiche en bas ; « Lire la suite » donne l'explication
+complète, et la croix ferme.
 
 Aucune route ne s'arrête sous les yeux du joueur : elle sort de la carte dans la brume, rejoint une autre route ou mène à
 un bâtiment (vérifié dans `tests/carte.test.ts`). La rue principale passe la rivière sur un pont.
@@ -119,7 +128,8 @@ En vrai, ces conduites sont enterrées : le jeu les montre comme si le sol étai
 
 ### Entrer dans le datacenter
 
-La salle qu'on voit de loin est celle où l'on entre : la caméra s'approche et le dehors s'éteint. On y trouve :
+Vu de dehors, le bâtiment est fermé : on n'en voit que les murs, le toit et ses centrales d'air. Quand on demande à
+entrer (jamais en zoomant), le toit s'envole, les murs descendent et le dehors s'éteint. On découvre alors :
 
 - **les baies de calcul** : 4 serveurs de 8 puces chacune. Une puce allumée travaille ; sa couleur dit pour quelle IA
   (la même que dans le tableau de bord), et son rythme suit l'activité. Leur nombre vient de la partie (1 à 12) ;
@@ -145,12 +155,15 @@ bun run jeu:modeles         # allège les fichiers pour le jeu → interface/pub
 ```
 
 `interface/modeles-sources/flopsy.blend`, créé au passage, s'ouvre dans Blender pour regarder les modèles ; la page
-`atelier.html` les montre avec `bun run jeu:dev` (`/atelier.html?famille=salle`). Trois choix les gardent légers :
+`atelier.html` les montre avec `bun run jeu:dev` (`/atelier.html?famille=salle`). Quatre choix les gardent légers :
 
 - **pas d'image collée dessus** : la couleur est sur les sommets, avec l'ombre des creux calculée par Blender ;
+- **pas de squelette** pour ce qui bouge : chaque patte, bras, tête, queue ou roue porte un code (rangé dans les
+  coordonnées UV, voir `animaux.py` et `roue` dans `ville.py`), et la carte graphique le fait tourner autour de son
+  articulation ;
 - **des points nommés** partent avec chaque modèle (où est chaque puce, d'où sort la fumée, par où passe un câble) : le
   jeu y accroche ce qui bouge, sans recopier de coordonnées ;
-- **1,3 Mo en tout** (4,3 Mo avant), compressés avec meshopt, décodé en WebAssembly : d'où `'wasm-unsafe-eval'` dans la
+- **1,5 Mo en tout** (4,3 Mo avant), compressés avec meshopt, décodé en WebAssembly : d'où `'wasm-unsafe-eval'` dans la
   CSP de `deploy/web/Caddyfile`.
 
 ### Pour que la carte tourne sur un téléphone ou un vieux PC
@@ -168,7 +181,7 @@ toute la lumière peut être prête avant la première image.
   plus simples suffisent.
 - **Pas de retouche de l'image** : les halos des lampes et des puces sont de simples dégradés ajoutés par-dessus, au lieu
   de redessiner tout l'écran plusieurs fois.
-- **Gestes calculés par la carte graphique** : pattes des moutons, pales, fumée, air et câbles bougent dans les shaders.
+- **Gestes calculés par la carte graphique** : pattes, bras, queues, roues, pales, fumée, air et câbles bougent dans les shaders.
 - **Deux qualités, choisies toutes seules** : « haute » sur un ordinateur à souris d'au moins 6 cœurs ; « basse » sur un
   téléphone, une tablette ou un petit PC (terrain moins fin, moins d'herbe, ombres plus petites). `?qualite=basse` ou
   `?qualite=haute` dans l'adresse force l'une ou l'autre.
@@ -179,8 +192,10 @@ toute la lumière peut être prête avant la première image.
   ouverte (facture, mode d'emploi), dans les deux qualités.
 - **Pas de flash clair** : quand le canvas change de taille, il est redessiné tout de suite (agrandir un canvas l'efface).
 
-Mesuré le 22 décembre 2026 (la v0.5.0 donne les mêmes temps que la v0.4.0), dans Chromium **sans carte graphique** (le processeur dessine tout : c'est le pire cas ; les
-temps ne valent que pour comparer) :
+Mesuré le 22 décembre 2026, dans Chromium **sans carte graphique** (le processeur dessine tout : c'est le pire cas ; les
+temps ne valent que pour comparer). Les v0.5.0 et v0.6.0 donnent les mêmes temps que la v0.4.0, à quelques millisecondes
+près, malgré les arbres plus détaillés et les passants : le bâtiment fermé évite de dessiner la salle.
+
 
 | | v0.3.4 | v0.4.0 |
 |---|---|---|
@@ -190,7 +205,7 @@ temps ne valent que pour comparer) :
 | Téléphone (basse, 390 × 844) : triangles par image | 2 millions | 0,26 million |
 | appels de dessin par image | 290 | 46 |
 | temps d'une image | 294 ms | 57 ms |
-| Modèles 3D à télécharger | 4,3 Mo | 1,3 Mo |
+| Modèles 3D à télécharger | 4,3 Mo | 1,3 Mo (1,5 Mo en v0.6.0) |
 
 ## Ce qui est donnée, ce qui est choix de jeu
 

@@ -84,6 +84,9 @@ a { color: var(--eau); }
 .panneau-visite p { margin: 9px 0 0; font-size: 13.5px; line-height: 1.4; }
 .dedans .panneau-visite p { min-height: 2.8em; }
 .panneau-visite .aide { color: var(--encre-douce); }
+.explication { position: relative; }
+/* La bulle courte, son nom et sa croix : seulement sur téléphone. */
+.explication .court, .explication .long b, .fermer-bulle { display: none; }
 .panneau-visite p .lien { color: var(--eau); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 #survol[data-nom]:not([data-nom='']) { color: var(--encre); font-weight: 700; }
 /* Au clavier, la liste de ce qu'on peut toucher : cachée tant qu'on n'y est pas (la souris et le doigt visent le décor). */
@@ -105,11 +108,20 @@ a { color: var(--eau); }
 .entete { text-align: center; display: grid; gap: 1px; padding-bottom: 10px; border-bottom: 1.5px dashed var(--encre-douce); }
 .entete strong { font-size: 15px; letter-spacing: 0.1em; }
 .entete span { color: var(--encre-douce); }
-.defile { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
-  -webkit-mask: linear-gradient(transparent, #000 22%); mask: linear-gradient(transparent, #000 22%); }
+/* Le papier défile : les jours plus anciens restent à portée. Peu de jours : ils se posent en bas, près du total. */
+.defile { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; display: flex; flex-direction: column; margin: 0 -8px; padding: 0 8px; scrollbar-width: thin; scrollbar-color: #cdbf9f transparent;
+  -webkit-mask: linear-gradient(transparent, #000 18px); mask: linear-gradient(transparent, #000 18px); }
+.pli { margin-top: auto; overflow: hidden; flex: none; padding: 0 6px; margin-inline: -6px; }
 #lignes { list-style: none; margin: 0; padding: 8px 0; display: flex; flex-direction: column; will-change: transform; }
 #lignes li { display: flex; justify-content: space-between; gap: 8px; padding: 2.5px 0; font-size: 13.5px; animation: encre 0.45s ease-out both; }
 @keyframes encre { from { opacity: 0; filter: blur(1.2px); } to { opacity: 1; filter: none; } }
+#lignes li.jour { padding: 0; }
+#lignes .jour button { flex: 1; display: grid; grid-template-columns: 1fr auto; gap: 1px 8px; margin: 0 -6px; padding: 5px 6px; border-radius: 3px; text-align: left; font: inherit; color: inherit; }
+#lignes .jour button > :nth-child(even) { text-align: right; }
+#lignes .jour button > :first-child::after { content: ' ›'; color: #b3a37f; }
+#lignes .jour small { font-size: 11px; color: var(--encre-douce); }
+#lignes .jour button:hover { background: rgba(229, 164, 0, 0.2); }
+#lignes .jour button:focus-visible { outline-offset: -3px; }
 #lignes li.alerte { color: var(--encre-rouge); font-weight: 600; padding: 5px 0; }
 #lignes li.coupure { margin: 4px 0 6px; padding: 5px 0 7px; border-bottom: 1.5px dashed var(--encre-douce); font-weight: 600; }
 .chiffre { font: inherit; color: inherit; border-bottom: 1px dotted rgba(42, 39, 35, 0.45); line-height: 1.25; }
@@ -306,8 +318,10 @@ a { color: var(--eau); }
 .releve tfoot tr:first-child > * { border-top: 2px solid var(--encre); font-weight: 700; }
 .releve .sobre > * { color: #1d5a31; white-space: normal; }
 .releve .chiffre { font-size: 1em; }
-.jour-par-jour { margin-top: 22px; border-top: 1px solid #e0d6bf; padding-top: 10px; }
-.jour-par-jour summary { cursor: pointer; font: 700 17px var(--titre); }
+.vers-jour { font: inherit; color: inherit; padding: 6px 10px; margin: -6px -10px; text-decoration: underline; text-decoration-color: #b9ab8a; text-underline-offset: 3px; }
+.vers-jour:hover { text-decoration-color: currentColor; }
+.d-un-jour-a-l-autre { display: flex; gap: 8px; margin-left: auto; }
+.secondaire:disabled { opacity: 0.35; cursor: default; }
 .gros-tampon { position: absolute; right: 26px; top: 22px; font: 800 22px var(--titre); color: var(--encre-rouge); border: 4px double currentColor; padding: 4px 12px; transform: rotate(8deg); opacity: 0.85; mix-blend-mode: multiply; letter-spacing: 0.04em; }
 .fin-terminee .gros-tampon { color: var(--argent); }
 .annexe .sources-liste { padding-left: 18px; columns: 2; column-gap: 24px; font-size: 14px; }
@@ -546,19 +560,43 @@ html.appli #fenetre, html.appli .chargement { bottom: auto; height: 100vh; }
   /* On pince pour zoomer : un seul bouton, pour revenir au départ. Il suit le haut du tiroir. */
   .commandes-carte { right: 8px; bottom: calc(66px + 10px + var(--bas-tiroir)); }
   .commandes-carte button:not(.recentrer) { display: none; }
-  .commandes-carte button { width: 42px; height: 42px; border: 0 !important; }
+  .commandes-carte button { border: 0 !important; }
   .dedans .commandes-carte { display: none; }
-  .panneau-visite { left: 8px; right: 8px; width: auto; bottom: calc(66px + 8px + var(--bas-tiroir)); padding: 9px 11px 10px; border-radius: 14px; }
-  .panneau-visite p { font-size: 13px; }
-  .flux button { flex-direction: column; gap: 1px; font-size: 12px; padding: 5px 2px; }
-  .dedans .flux { grid-auto-columns: 1fr; }
-  /* Dehors, la carte d'abord : une seule rangée de boutons, à côté de celui qui recentre ; le texte vient quand on suit. */
-  html:not(.dedans) .panneau-visite { right: 58px; padding: 6px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 6px; }
-  html:not(.dedans) .visite-tete { grid-column: 2; grid-row: 1; }
-  html:not(.dedans) .visite-tete b, html:not(.dedans) .passer i, .panneau-visite .aide { display: none; }
-  html:not(.dedans) .passer { height: 100%; flex-direction: column; justify-content: center; gap: 1px; font-size: 12px; padding: 5px 12px; }
-  html:not(.dedans) .flux { margin: 0; }
-  html:not(.dedans) .explication { grid-column: 1 / -1; margin: 7px 5px 3px; }
+  /* La carte d'abord : ce qu'on peut suivre tient en une colonne de petites icônes au bord droit, sous le pouce. Le
+     panneau lui-même n'a plus de fond et laisse passer les doigts vers la carte. */
+  .panneau-visite, .dedans .panneau-visite { --cote: 44px; left: 8px; right: 8px; bottom: calc(66px + 10px + var(--bas-tiroir)); width: auto; padding: 0; background: none; box-shadow: none; pointer-events: none;
+    display: grid; grid-template-columns: minmax(0, 1fr) var(--cote); grid-template-rows: 1fr auto auto; gap: 8px; }
+  .panneau-visite > * { pointer-events: auto; }
+  .panneau-visite p { margin: 0; font-size: 13px; }
+  .visite-tete { grid-column: 2; grid-row: 2; }
+  .visite-tete b, .passer i, .panneau-visite .aide { display: none; }
+  .flux, .dedans .flux { grid-column: 2; grid-row: 1; align-self: end; margin: 0; gap: 0; grid-auto-flow: row; grid-auto-columns: auto; border-radius: 12px; overflow: hidden; background: var(--papier); box-shadow: 0 4px 14px rgba(30, 30, 20, 0.26); }
+  .flux button { width: var(--cote); height: var(--cote); padding: 0; border: 0; border-radius: 0; background: none; }
+  .flux button + button { border-top: 1px solid #e0d5bc; }
+  .flux button span { display: none; }
+  .flux .icone { width: 21px; height: 21px; }
+  .flux button[aria-pressed='true'] { background: var(--c); box-shadow: none; }
+  .flux button[aria-pressed='true'] .icone { color: #fff; }
+  .flux button:focus-visible { outline-offset: -3px; }
+  .passer { width: var(--cote); height: calc(var(--cote) + 4px); flex-direction: column; justify-content: center; gap: 1px; padding: 0; border-radius: 12px; font-size: 11px; box-shadow: 0 4px 14px rgba(30, 30, 20, 0.26); }
+  .passer .icone { width: 20px; height: 20px; }
+  .dedans .passer { background: var(--papier); color: var(--encre); }
+  /* Dehors, la case du bas est prise par le bouton qui recentre. */
+  .commandes-carte { border-radius: 12px; }
+  .commandes-carte button { width: 44px; height: 44px; }
+  html:not(.dedans) .panneau-visite::after { content: ''; grid-column: 2; grid-row: 3; height: var(--cote); }
+  /* En bas à gauche : une phrase sur ce qu'on suit, ou, dans la salle, quelle IA occupe les puces. */
+  .explication, .legende-ia { grid-column: 1; grid-row: 1 / -1; align-self: end; justify-self: start; margin: 0; border-radius: 12px; background: var(--papier); box-shadow: 0 4px 14px rgba(30, 30, 20, 0.26); }
+  .explication { padding: 9px 36px 10px 12px; max-width: 420px; }
+  .explication .court, .explication .long b { display: revert; }
+  .explication .court .lien { white-space: nowrap; }
+  .explication:not(.deplie) .long, .explication.deplie .court, .legende-ia:has(~ .explication) { display: none; }
+  .fermer-bulle { display: grid; place-items: center; position: absolute; top: 0; right: 0; width: 38px; height: 38px; font: 400 22px/1 var(--titre); color: var(--encre-douce); }
+  .legende-ia { gap: 2px 10px; padding: 0 12px; font-size: 12px; }
+  .legende-ia button { min-height: 40px; align-items: center; }
+  .legende-ia button b { font-size: 12.5px; }
+  .legende-ia span { display: none; }
+  .lieux:focus-within { grid-column: 1; grid-row: 1; background: var(--papier); border-radius: 12px; padding: 8px; }
   .bandeau-maj { left: 8px; right: 8px; width: auto; top: calc(120px + env(safe-area-inset-top)); }
   /* Installé : plus de barre de navigateur en bas, le tiroir se pose sur le bord de l'écran (comme une appli de
      cartes en plein écran) et descend jusque sous la barre d'accueil de l'iPhone. */
@@ -576,7 +614,14 @@ html.appli #fenetre, html.appli .chargement { bottom: auto; height: 100vh; }
   .enseigne { right: auto; width: calc(50% - 12px); height: 44px; }
   .rouleau { left: calc(50% + 4px); top: calc(8px + env(safe-area-inset-top)); }
   .rouleau .temps { height: 44px; padding-block: 2px; }
-  .dedans .panneau-visite { right: auto; width: min(380px, 52%); }
-  .dedans .panneau-visite p { display: none; }
-  html:not(.dedans) .panneau-visite { right: auto; width: min(400px, 60%); }
+  .panneau-visite, .dedans .panneau-visite { --cote: 40px; gap: 6px; }
+  .commandes-carte button { width: 40px; height: 40px; }
+}
+/* Trop peu de hauteur pour une colonne (petit téléphone couché) : les icônes se couchent aussi, le long du bas. */
+@media (max-height: 350px) {
+  .panneau-visite, .dedans .panneau-visite { grid-template-columns: minmax(0, 1fr) auto var(--cote); grid-template-rows: auto auto; }
+  .flux, .dedans .flux { grid-column: 2; grid-row: 2; grid-auto-flow: column; }
+  .flux button + button { border-top: 0; border-left: 1px solid #e0d5bc; }
+  .visite-tete { grid-column: 3; grid-row: 1; }
+  html:not(.dedans) .panneau-visite::after { grid-column: 3; grid-row: 2; }
 }
