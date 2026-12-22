@@ -27,8 +27,7 @@
   <div id="jeu">
     <div id="vue">
       <canvas id="scene" aria-label="Le datacenter et son paysage, vus en 3D. Touche un élément pour voir son calcul."></canvas>
-      <div id="etiquettes"></div>
-      <!-- Dans la salle des serveurs : ce qu'on peut suivre, et la sortie (ui/visite.ts). -->
+      <!-- Ce qu'on peut suivre, dans la ville ou dans la salle, et la porte du datacenter (ui/visite.ts). -->
       <div id="visite" class="panneau-visite" hidden></div>
       <div class="commandes-carte" id="commandes-carte" role="group" aria-label="Se déplacer sur la carte">
         <button data-action="zoom-plus" aria-label="S’approcher" title="S’approcher (touche +)">+</button>
@@ -45,17 +44,16 @@
       </header>
     </div>
 
-    <aside class="rouleau" aria-label="La facture, ligne par ligne. Touche un chiffre pour voir son calcul.">
+    <aside class="rouleau" aria-label="La facture du mois, jour par jour">
       <div class="temps" id="temps"></div>
       <div class="papier" id="papier">
         <div class="entete">
-          <strong>DATACENTER FLOPSY</strong>
-          <span id="entete-lieu">—</span>
-          <span id="entete-mois">Facture · mois 1</span>
+          <strong>FLOPSY</strong>
+          <span id="entete-mois">Mois 1</span>
         </div>
         <div class="defile"><ol id="lignes"></ol></div>
-        <div class="en-cours" id="en-cours"></div>
-        <div class="totaux" id="totaux"></div>
+        <div class="total-mois"><span>À payer</span><button class="chiffre" id="total-mois" data-info="jauge.argent">0 €</button></div>
+        <button class="voir-facture" data-action="detail">Voir la facture</button>
       </div>
     </aside>
 

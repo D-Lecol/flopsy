@@ -62,7 +62,8 @@ export function depuisTexte(texte: string | null, packStandard: Pack): Reprise |
     return {
       pack,
       deProf: Boolean(s.packProf),
-      partie: p,
+      // Une partie gardée avant la facture détaillée (0.4 et avant) n'a pas le détail de son mois : il commence maintenant.
+      partie: { ...p, mois: { ...p.mois, parUsage: p.mois.parUsage ?? {}, jours: p.mois.jours ?? [] } },
       historique: Array.isArray(s.historique) ? s.historique : [],
       fraction: Math.min(0.99, Math.max(0, Number(s.fraction) || 0)),
       dejaDit: Array.isArray(s.dejaDit) ? s.dejaDit : [],

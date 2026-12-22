@@ -1,12 +1,12 @@
 /**
- * Les écrans, comme des documents papier :
- * bon de commande (accueil), mode d'emploi, facture du monde réel (chaque mois) avec son coupon « sobre »,
- * fin de partie (un tampon), annexe des sources, partie du professeur.
+ * Les écrans, comme des documents papier : bon de commande (accueil), mode d'emploi, fin de partie (un tampon), annexe
+ * des sources, partie du professeur. La facture du mois est dans facture.ts.
  * Les chiffres viennent du moteur du jeu ; chacun porte `data-info` pour ouvrir sa fiche de calcul.
  */
 import type { Pack } from '../../../src/jeu/pack.js';
-import { equivalence, gpuParCopie, modeleDe, totalCout, type Couts, type Fin, type Impacts, type Partie } from '../../../src/jeu/index.js';
+import { avancer, nouvellePartie, totalCout, type Fin, type Impacts, type Partie } from '../../../src/jeu/index.js';
 import { date, entier, esc, lien, nombre } from '../format.js';
+import { aPayer, comparaisons, conseil } from './facture.js';
 import { ICONES, type NomIcone } from './icones.js';
 
 const chiffre = (info: string, texte: string) => `<button class="chiffre" data-info="${esc(info)}">${texte}</button>`;
@@ -96,97 +96,22 @@ export function commentJouer(pack: Pack, proposerInstallation = false): string {
     `<li class="carte-aide"><span class="numero-aide">${n}</span><div class="dessin">${dessin}</div><b>${esc(titre)}</b><p>${texte}</p></li>`;
   const questions = `<div class="flux-questions">${ICONES.courrier}${ICONES.bulle}${ICONES.document}${ICONES.code}<span class="fleche">→</span>${ICONES.rack}</div>`;
   const choix = `<div class="mini-choix"><span class="petit actif">petite<small>${ICONES.goutte}1,7</small></span><span class="moyen">moyenne<small>${ICONES.goutte}18</small></span><span class="grand">grande<small>${ICONES.goutte}80</small></span></div>`;
-  const ticket = `<div class="mini-ticket"><span>${ICONES.courrier} 14 901 × Mails <i>petite</i></span><span><em>1,3 L</em><em>285 Wh</em><em>0,72 €</em></span></div>`;
+  // Les deux premiers jours d'une partie, tels que le moteur les calcule.
+  const unJour = avancer(pack, nouvellePartie(pack, pack.pays[0]!.zone)), deuxJours = avancer(pack, unJour).mois;
+  const ticket = `<div class="mini-ticket">${deuxJours.jours.map((j, i) => `<span>Jour ${i + 1}<em>${entier(totalCout(j.couts))} €</em></span>`).join('')}<span class="total">À payer<em>${entier(totalCout(deuxJours.couts))} €</em></span></div>`;
   const fiche = `<div class="mini-fiche"><span class="pastille">0,999 L/kWh<small>eau du refroidissement</small></span><span class="doigt" aria-hidden="true">☝</span><small class="source">Source : tableur public EcoLogits</small></div>`;
   return doc('notice aide', `
     <header><span class="numero">Mode d’emploi</span><h1>Comment jouer</h1></header>
     <ol class="cartes-aide">
       ${carte(1, 'Des questions arrivent', 'Des mails, des conversations, des rapports, du code. Elles arrivent par le câble internet.', questions)}
       ${carte(2, 'Tu choisis quelle IA répond', 'En bas. Une <b>grande IA</b> sait tout faire, mais elle use plus d’eau et d’argent. Une <b>petite IA</b> suffit souvent.', choix)}
-      ${carte(3, 'La facture s’imprime', 'À droite, chaque jour : l’eau, l’électricité et l’argent que ton datacenter a dépensés.', ticket)}
+      ${carte(3, 'La facture s’imprime', 'À droite, une ligne par jour. <b>« Voir la facture »</b> montre qui a consommé quoi : eau, électricité, CO₂.', ticket)}
       ${carte(4, 'Touche un chiffre', 'Tu vois son calcul, d’où vient chaque valeur, et l’endroit de la carte concerné.', fiche)}
     </ol>
     <p class="objectif">${ICONES.sourire}<span>Objectif : tenir <b>${pack.reglages.moisParPartie} mois</b>, avec au moins <b>${Math.round(pack.reglages.satisfactionMinimale * 100)} %</b> de clients contents, sans dépasser <b>${entier(pack.reglages.budgetEuro)} €</b> ni vider la réserve d’eau.</span></p>
-    <p class="objectif visite-aide">${ICONES.rack}<span>Curieux ? Touche <b>« Entrer dans le datacenter »</b> sur la carte : tu verras les serveurs, les câbles et le refroidissement, et à quoi sert chaque machine.</span></p>
+    <p class="objectif visite-aide">${ICONES.rack}<span>Curieux ? <b>Entre dans le datacenter</b> : tu verras les serveurs, les câbles et le refroidissement. Ou suis l’électricité, l’eau et les données sous la ville, jusqu’aux maisons.</span></p>
     <footer><button class="principal" data-action="compris">C’est parti</button><span class="sous">Le temps est en pause : lance-le avec le bouton « Lancer », en haut à droite.</span></footer>
     ${proposerInstallation ? invitationInstallation() : ''}`);
-}
-
-/** Les équivalences : ce que le mois (ou la partie) a coûté, en choses qu'on connaît. */
-function equivalences(pack: Pack, i: Impacts): string {
-  const eq = (cle: string) => equivalence(pack, i, cle).valeur;
-  const ligne = (icone: NomIcone, couleur: string, cle: string, valeur: number, texte: string, reel: string) =>
-    `<li style="--c: var(${couleur})"><span class="pictogramme">${ICONES[icone]}</span>${chiffre(`eq.${cle}`, `<b>${nombre(valeur)}</b>`)}<span>${esc(texte)}</span><small>${esc(reel)}</small></li>`;
-  return `<ul class="equivalences">
-    ${ligne('personne', '--eau', 'WATER_PERSON_DAY', eq('WATER_PERSON_DAY'), 'jours d’eau d’un habitant', `${nombre(i.eauL / 1000)} m³ d’eau`)}
-    ${ligne('classe', '--eau', 'WATER_PERSON_DAY', eq('WATER_PERSON_DAY') / 30, 'jours d’eau pour toute ta classe (30)', 'à la maison, en France')}
-    ${ligne('voitureElectrique', '--energie', 'EV_ENERGY_EQ', eq('EV_ENERGY_EQ'), 'km en voiture électrique', `${nombre(i.energieKwh / 1000)} MWh`)}
-    ${ligne('voiture', '--co2', 'THERMIC_VEHICLE_GHG_EQ', eq('THERMIC_VEHICLE_GHG_EQ'), 'km en voiture essence', `${nombre(i.gwpKg / 1000)} t de CO₂`)}
-    ${ligne('streaming', '--co2', 'STREAMING_GWP_EQ', eq('STREAMING_GWP_EQ'), 'heures de vidéo en streaming', 'le même CO₂')}
-    ${ligne('telephone', '--metaux', 'IPHONE', eq('IPHONE'), 'iPhone fabriqués', `${nombre(i.adpeKgSb * 1000)} g Sb éq. de métaux`)}
-  </ul>`;
-}
-
-/** Le coupon « sobre » : ce qu'aurait coûté la même période avec, pour chaque question, la plus petite IA qui suffit. */
-function coupon(sobre: Impacts, reel: Impacts, coutSobre: Couts, coutReel: Couts, quand: string): string {
-  if (reel.eauL <= 0) return '';
-  const ecart = 1 - sobre.eauL / reel.eauL;
-  if (Math.abs(ecart) < 0.01) return `<div class="coupon bravo"><b>Bravo, impossible de faire plus sobre ${quand}.</b> Chaque question a été servie par la plus petite IA qui suffit. Pour aller plus loin : un autre refroidissement, ou un autre pays.</div>`;
-  if (ecart < 0) return `<div class="coupon attention"><b>Moins d’eau ${quand}…</b> mais des questions ont été confiées à une IA trop petite, et des clients ont été déçus.</div>`;
-  return `<div class="coupon"><span class="ciseaux" aria-hidden="true">✂</span>
-    <span class="remise">−${Math.max(1, Math.round(ecart * 100))} %</span>
-    <span>d’eau ${quand} si chaque question avait été servie par <b>la plus petite IA qui suffit</b>.</span>
-    <small>${nombre(sobre.eauL / 1000)} m³ au lieu de ${nombre(reel.eauL / 1000)} · ${nombre(sobre.energieKwh / 1000)} MWh au lieu de ${nombre(reel.energieKwh / 1000)} · ${entier(totalCout(coutSobre))} € au lieu de ${entier(totalCout(coutReel))}</small></div>`;
-}
-
-function argent(pack: Pack, c: Couts, recettesDollar: number): string {
-  const taux = pack.references['prix.dollarsParEuro']!.valeur.bas!;
-  const recettes = recettesDollar / taux, cout = totalCout(c);
-  const comparaison = recettes < cout ? 'moins que' : recettes > cout ? 'plus que' : 'autant que';
-  return `<table class="compte">
-      <tr><td>${ICONES.eclair} Électricité</td><td>${chiffre('jauge.argent', `${entier(c.electriciteEuro)} €`)}</td></tr>
-      <tr><td>${ICONES.rack} Usure des puces (GPU)</td><td>${chiffre('jauge.argent', `${entier(c.materielEuro)} €`)}</td></tr>
-      <tr class="total"><td>${ICONES.argent} Coût du datacenter</td><td>${chiffre('jauge.argent', `${entier(cout)} €`)}</td></tr>
-    </table>
-    <p class="sous">Les clients ont payé ${entier(recettes)} € : ${comparaison} ce que coûte le datacenter.</p>`;
-}
-
-/**
- * « Le savais-tu ? » : une explication différente chaque mois, calculée avec les chiffres de la partie
- * (puces, eau, pays, taille des IA, refroidissement). Elle tourne quand la partie dure plus longtemps.
- */
-function lecon(pack: Pack, p: Partie, mois: number): string {
-  const m = p.mois, pays = pack.pays.find((x) => x.zone === p.zone)!;
-  const froid = pack.refroidissements.find((r) => r.id === p.decisions.refroidissement)!;
-  const vie = Math.round(pack.constantes.dureeDeVieS / (365 * 86400));
-  const grand = modeleDe(pack, 'grand'), petit = modeleDe(pack, 'petit');
-  const gwpExtremes = [...pack.pays].sort((a, b) => a.mix.parKwh.gwp - b.mix.parKwh.gwp);
-  const propre = gwpExtremes[0]!, sale = gwpExtremes.at(-1)!;
-  // L'eau d'un kWh de calcul : évaporée sur place (WUE) + celle des centrales électriques (PUE × eau du courant).
-  const surPlace = froid.wueLParKwh, centrales = froid.pue * pays.mix.eauLParKwh;
-  const lecons: [NomIcone, string, string][] = [
-    ['rack', 'L’usure des puces, c’est quoi ?', `Chaque question occupe des puces (GPU) pendant quelques secondes, et une puce ne dure que ${vie} ans. Ce mois-ci, c’est comme si tu avais jeté <b>${nombre(m.couts.materielEuro / pack.prixGpuEuro, 2)} puce${m.couts.materielEuro / pack.prixGpuEuro >= 2 ? 's' : ''} neuve${m.couts.materielEuro / pack.prixGpuEuro >= 2 ? 's' : ''}</b>, à ${entier(pack.prixGpuEuro)} € l’une.`],
-    ['goutte', 'Où part l’eau ?', `Pour chaque kWh de calcul, <b>${nombre(surPlace)} L</b> s’évaporent dans la tour de refroidissement, et <b>${nombre(centrales)} L</b> sont utilisés par les centrales qui produisent le courant (${esc(pays.nom)}). L’eau n’est pas « détruite », mais elle quitte la rivière et la réserve de la ville.`],
-    ['nuage', 'Le pays change tout pour le CO₂', `Un kWh produit en ${esc(propre.nom)} émet <b>${nombre(propre.mix.parKwh.gwp * 1000)} g</b> de CO₂, contre <b>${nombre(sale.mix.parKwh.gwp * 1000)} g</b> en ${esc(sale.nom)} : ${nombre(sale.mix.parKwh.gwp / propre.mix.parKwh.gwp, 2)} fois plus. Les mêmes questions n’ont pas le même impact selon l’endroit où tourne le datacenter.`],
-    ['rack', 'Pourquoi une grande IA coûte autant ?', `${esc(grand.libelle)} a <b>${nombre(grand.modele.paramsTotalMd.haut)} milliards</b> de paramètres : il lui faut <b>${gpuParCopie(pack, 'grand')} puces</b> rien que pour tenir en mémoire. ${esc(petit.libelle)} tient sur <b>${gpuParCopie(pack, 'petit')}</b>. Pour un simple mail, la petite IA répond aussi bien.`],
-    ['eclair', 'Refroidir, ça consomme aussi', `Avec le refroidissement choisi, pour 100 kWh de calcul, le datacenter en consomme <b>${nombre(froid.pue * 100)}</b> en tout : ${nombre((froid.pue - 1) * 100)} kWh servent à refroidir les machines. Moins d’eau veut souvent dire plus d’électricité.`],
-  ];
-  const [icone, titre, texte] = lecons[(mois - 1) % lecons.length]!;
-  return `<aside class="lecon">${ICONES[icone]}<div><span class="savais">Le savais-tu ?</span><b>${esc(titre)}</b><p>${texte}</p></div></aside>`;
-}
-
-export function facture(pack: Pack, p: Partie): string {
-  const mois = p.jour / pack.reglages.joursParMois;
-  const { impacts, impactsSobres, recettesDollar, couts, coutsSobres, servies } = p.mois;
-  return doc('recu', `
-    <header><span class="numero">Mois ${mois} sur ${pack.reglages.moisParPartie}</span><h1>Facture du mois</h1></header>
-    <p>${ICONES.bulle} <b>${entier(servies)}</b> questions servies ce mois-ci.</p>
-    ${argent(pack, couts, recettesDollar)}
-    ${lecon(pack, p, mois)}
-    <h2>Et pour la planète, ce mois a coûté autant que :</h2>
-    ${equivalences(pack, impacts)}
-    ${coupon(impactsSobres, impacts, coutsSobres, couts, 'ce mois-ci')}
-    <footer><button class="principal" data-action="continuer">Continuer : mois ${mois + 1}</button></footer>`);
 }
 
 const FINS: Record<Fin, { tampon: string; titre: string; texte: string }> = {
@@ -202,10 +127,10 @@ export function fin(pack: Pack, p: Partie): string {
     <span class="gros-tampon">${esc(f.tampon)}</span>
     <header><span class="numero">Après ${p.jour} jours</span><h1>${esc(f.titre)}</h1></header>
     <p>${esc(f.texte)}</p>
-    ${argent(pack, p.couts, p.recettesDollar)}
-    <h2>Et pour la planète, ta partie a coûté autant que :</h2>
-    ${equivalences(pack, p.total)}
-    ${coupon(p.totalSobre, p.total, p.coutsSobres, p.couts, 'sur la partie')}
+    ${aPayer(pack, p.couts, p.recettesDollar)}
+    <h2>Pour la planète, ta partie, c’est autant que</h2>
+    ${comparaisons(pack, p.total, ['eau', 'energie', 'co2', 'metaux'])}
+    ${conseil(p.totalSobre, p.total, 'sur la partie')}
     <footer><button class="principal" data-action="rejouer">Rejouer</button><button class="secondaire" data-action="sources">D’où viennent les chiffres ?</button></footer>`);
 }
 

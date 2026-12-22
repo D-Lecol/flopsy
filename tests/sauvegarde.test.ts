@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { verifierPack } from '../src/jeu/pack.js';
 import { avancer, decider, nouvellePartie } from '../src/jeu/simulation.js';
+import { detailFacture } from '../interface/src/ui/facture.js';
 import { depuisTexte, factureEnAttente, ouEnEst, versTexte } from '../interface/src/appli/sauvegarde.js';
 
 const pack = verifierPack(JSON.parse(readFileSync(new URL('../interface/public/pack.json', import.meta.url), 'utf-8')));
@@ -35,6 +36,17 @@ describe('sauvegarde de la partie', () => {
     expect(depuisTexte(versTexte({ ...base, partie: ailleurs }), pack)).toBeNull();
     const froidDisparu = decider(pack, jours(1), { refroidissement: 'glacier' });
     expect(depuisTexte(versTexte({ ...base, partie: froidDisparu }), pack)).toBeNull();
+  });
+
+  it('reprend une partie gardée avant la facture détaillée, sans rien perdre du total', () => {
+    const vieille = JSON.parse(versTexte({ ...base, partie: jours(3) })) as { partie: { mois: Record<string, unknown> } };
+    delete vieille.partie.mois.parUsage; delete vieille.partie.mois.jours;
+    const { partie } = depuisTexte(JSON.stringify(vieille), pack)!;
+    expect(partie.mois).toMatchObject({ parUsage: {}, jours: [], servies: jours(3).mois.servies });
+    const lendemain = avancer(pack, partie), html = detailFacture(pack, lendemain);
+    expect(lendemain.mois.jours).toHaveLength(1);
+    expect(html).toContain('Avant la mise à jour');
+    expect(html).not.toMatch(/NaN|undefined|Infinity/);
   });
 
   it('dit où en est la partie, facture de fin de mois comprise', () => {

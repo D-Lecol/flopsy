@@ -38,9 +38,12 @@ environ quatre fois moins que ce que coûte le datacenter. La facture du mois le
 
 L'interface est en papier, posée sur le paysage :
 
-- **Le ticket** (à droite) s'imprime à la fin de chaque journée : une ligne par usage (nombre de questions, eau,
-  électricité, coût, IA utilisée), puis le total du jour. Les alertes (machines pleines, clients déçus, budget, eau)
-  s'impriment en rouge. En bas : les totaux du mois et une équivalence en tampon.
+- **Le ticket** (à droite, `ui/ticket.ts`) va à l'essentiel : une ligne par jour avec ce qu'il a coûté, les alertes
+  (machines pleines, clients déçus, budget, eau) en rouge, le total à payer et le bouton « Voir la facture ».
+- **La facture détaillée** (`ui/facture.ts`) s'ouvre quand on la demande, à tout moment du mois. Quatre parties : ce que tu
+  paies (quantité, prix unitaire, montant), qui a consommé par type de question (avec, dessous, le même mois servi par la
+  plus petite IA qui suffit), ce que ça représente, et le détail jour par jour (replié). Toujours les mêmes unités :
+  litres, kWh, kilos, euros. Le détail vient du moteur (`mois.parUsage` et `mois.jours`).
 - **Le tableau de bord** (en bas) : ce que tu surveilles (réserve d'eau, budget, clients contents) sur des compteurs à
   rouleaux avec leur équivalence ; l'électricité, le CO₂ et les métaux jour après jour ; le choix de l'IA pour chaque
   usage ; le refroidissement ; les puces (GPU) et leur usure. Les compteurs avancent en continu pendant la journée,
@@ -48,14 +51,14 @@ L'interface est en papier, posée sur le paysage :
 - **Le temps** (au-dessus du ticket) : un calendrier à effeuiller, une horloge, Lancer/Pause et les vitesses.
 - **Les fiches de calcul** montrent le calcul avec les valeurs de la partie en cours, sous un titre en clair, par
   exemple « Pour écrire 1 mail, avec la grande IA (Kimi K2.5) : 0,799 Wh × (0,999 L/kWh + 1,09 × 3,65 L/kWh) =
-  3,98 mL ». Tout chiffre du ticket ou du tableau de bord en ouvre une.
+  3,98 mL ». Les chiffres de la facture et du tableau de bord en ouvrent une.
 - **Chaque valeur du calcul est cliquable** : l'élément du décor concerné est mis en évidence et la source de la
   valeur s'affiche en une ligne, avec le détail repliable « D'où vient ce chiffre ? ».
 - **Un clic sur le décor** (serveurs, réserve, tour, centrale, matériel usagé, ville et ferme) ouvre le calcul qu'il
   représente. Cliquer dans le vide, ou deux fois sur le même élément, referme la fiche.
-- **La facture du mois** : le coût du mois (électricité et usure des puces), les équivalences (l'eau en jours d'eau
-  d'un habitant en France, 145 L par jour, et en jours d'eau pour toute la classe), le coupon « sobre » et un encart
-  « Le savais-tu ? » différent chaque mois.
+- **La facture de fin de mois** tient en une page : le montant à payer, trois équivalences (l'eau en jours d'eau d'un
+  habitant en France, 145 L par jour ; le CO₂ en km de voiture ; les métaux en iPhone), ce qu'aurait changé la plus petite
+  IA qui suffit, et un « Le savais-tu ? » différent chaque mois. « Voir le détail » ouvre la facture détaillée.
 - **Sur téléphone**, la carte prend tout l'écran. Le tableau de bord est un tiroir en bas, en onglets : on le tire
   avec le doigt (poignée ou onglets) et il s'arrête replié, à moitié ou presque plein écran ; toucher un onglet
   l'ouvre. Le ticket est dans un autre tiroir (bouton « Facture »).
@@ -91,12 +94,28 @@ suivent l'activité des serveurs.
 | se déplacer | glisser | glisser | flèches |
 | zoomer | molette, boutons + et − | pincer | `+` et `−` |
 | revenir à la vue de départ | bouton ⌖ | bouton ⌖ | `0` |
-| voir un calcul, une fiche | cliquer un objet ou son étiquette | toucher | `Tab` puis `Entrée` |
-| entrer dans le datacenter | cliquer la salle, ou zoomer dessus à fond | toucher | étiquette « Entrer » |
+| voir un calcul, une fiche | cliquer un objet | toucher | `Tab` puis `Entrée` (liste dans le panneau) |
+| suivre un réseau | boutons du panneau | toucher | `Tab` puis `Entrée` |
+| entrer dans le datacenter | cliquer la salle, ou zoomer dessus à fond | toucher, ou « Entrer » | bouton « Entrer » |
 | en sortir | « Sortir », ou dézoomer à fond | « Sortir » | `Échap` |
 
-Deux étiquettes ne se recouvrent jamais (`interface/src/ui/etiquettes.ts`) : la plus importante garde sa place, l'autre
-se décale ou s'efface. La carte se centre sur ce que l'interface ne cache pas (le ticket à droite, le tiroir en bas).
+Rien n'est écrit sur le décor. Le nom de ce que la souris survole s'affiche dans le panneau de la carte, en bas à gauche.
+La carte se centre sur ce que l'interface ne cache pas (le ticket à droite, le tiroir en bas).
+
+Aucune route ne s'arrête sous les yeux du joueur : elle sort de la carte dans la brume, rejoint une autre route ou mène à
+un bâtiment (vérifié dans `tests/carte.test.ts`). La rue principale passe la rivière sur un pont.
+
+### Suivre un réseau jusqu'aux maisons
+
+Dehors, le panneau propose l'électricité, l'eau et les données. La carte recule et pâlit comme un plan, et le réseau
+choisi avance depuis sa source, rue par rue, jusqu'à chaque maison :
+
+- **l'électricité** part de la centrale ; le datacenter, lui, est relié par la ligne à haute tension ;
+- **l'eau** va du lac au château d'eau, puis aux maisons ; le datacenter puise dans le même lac ;
+- **les données** suivent la fibre optique, du datacenter aux maisons, puis vers les autres villes.
+
+En vrai, ces conduites sont enterrées : le jeu les montre comme si le sol était transparent. Les tracés sont dans
+`scene/reseaux.ts` ; un test vérifie que chaque maison est reliée aux trois réseaux.
 
 ### Entrer dans le datacenter
 
@@ -110,7 +129,8 @@ La salle qu'on voit de loin est celle où l'on entre : la caméra s'approche et 
   tours ;
 - **l'air** : froid, il sort des dalles percées devant les baies ; chaud, il remonte vers les climatiseurs.
 
-Le panneau « Dans le datacenter » met un de ces flux en avant et efface les autres. Toucher une machine ouvre une fiche :
+Le panneau « Dans le datacenter » met un de ces flux en avant et efface les autres ; il dit aussi combien de puces occupe
+chaque IA. Toucher une machine ouvre une fiche :
 deux ou trois phrases, puis un lien vers le vrai calcul du jeu (`interface/src/ui/visite.ts`). Ces fiches n'inventent
 aucun chiffre : ceux qui s'y trouvent viennent du pack, avec leur source.
 
@@ -159,7 +179,7 @@ toute la lumière peut être prête avant la première image.
   ouverte (facture, mode d'emploi), dans les deux qualités.
 - **Pas de flash clair** : quand le canvas change de taille, il est redessiné tout de suite (agrandir un canvas l'efface).
 
-Mesuré le 22 décembre 2026, dans Chromium **sans carte graphique** (le processeur dessine tout : c'est le pire cas ; les
+Mesuré le 22 décembre 2026 (la v0.5.0 donne les mêmes temps que la v0.4.0), dans Chromium **sans carte graphique** (le processeur dessine tout : c'est le pire cas ; les
 temps ne valent que pour comparer) :
 
 | | v0.3.4 | v0.4.0 |

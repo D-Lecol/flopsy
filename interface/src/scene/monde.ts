@@ -5,7 +5,8 @@
 import * as THREE from 'three';
 import { Tuyauterie } from './flux.js';
 import { Fusion, matrice, type Famille, type Modele } from './modeles.js';
-import { CENTRALE, CHAMP, CHAMPS, CHATEAU_EAU, DC, ENCLOS, FERME, hasard, hauteur, MAISONS, POMPAGE, PYLONES, RECYCLAGE, ROUTES, SALLE } from './plan.js';
+import { CENTRALE, CHAMP, CHAMPS, CHATEAU_EAU, DC, ENCLOS, FERME, hasard, hauteur, MAISONS, POMPAGE, PONT, PYLONES, RECYCLAGE, SALLE } from './plan.js';
+import { ENTREE_FIBRE, tracerLesReseaux, type Reseau, type Trace } from './reseaux.js';
 import { poserRoutes, poserTerrain } from './terrain.js';
 
 export type Modeles = Record<Famille, Map<string, Modele>>;
@@ -23,9 +24,10 @@ export function construireLeDehors(m: Modeles, qualite: 'haute' | 'basse'): THRE
   for (const [x, z, rot, nom] of MAISONS) poser(quartier, ville.get(nom)!, x, z, rot);
   poser(quartier, ville.get('chateau-eau')!, CHATEAU_EAU.x, CHATEAU_EAU.z);
   // Des lampadaires le long des rues, tournés vers la chaussée ; quelques voitures garées.
-  for (let x = -78; x < -12; x += 9) poser(quartier, ville.get('lampadaire')!, x, 21 - 1.75, -90);
-  for (let z = 27.5; z < 62; z += 9.5) poser(quartier, ville.get('lampadaire')!, -24 - 1.6, z, 0);
-  for (let x = -4; x < 44; x += 12) poser(quartier, ville.get('lampadaire')!, x, 14 + 1.75, 90);
+  quartier.poser(ville.get('pont')!, { x: PONT.x, z: PONT.z }, 0);
+  for (let x = -56; x < -12; x += 9) poser(quartier, ville.get('lampadaire')!, x, 21 - 1.75, -90);
+  for (let z = 27.5; z < 72; z += 9.5) poser(quartier, ville.get('lampadaire')!, -24 - 1.6, z, 0);
+  for (let x = -4; x < 70; x += 12) poser(quartier, ville.get('lampadaire')!, x, 14 + 1.75, 90);
   for (const [x, z, rot, k] of [[-32.4, 18.3, 0, 1], [-52.5, 18.5, 0, 2], [-47.4, 23.6, 0, 3], [-26.7, 34.5, 90, 2], [-21.4, 44.4, 90, 1]] as const) poser(quartier, ville.get(`voiture-${k}`)!, x, z, rot);
   // Des haies entre les jardins.
   for (const [x, z, rot] of MAISONS) if (alea() < 0.62) {
@@ -71,9 +73,10 @@ export function construireLesReseaux(m: Modeles): THREE.BufferGeometry {
   const accroches = PYLONES.map(([x, z]) => pylone.points.accroche!.map((p) => new THREE.Vector3(...(p as [number, number, number])).applyMatrix4(matrice({ x, z, y: sol(x, z), rot: ANGLE_LIGNE })).toArray()));
   // Trois fils : deux en bas, un en haut.
   for (const [k, dx] of [[0, -1.8], [1, 1.8], [3, 0]] as const) t.cable('elec', [[DEPART[0] + dx * 0.35, DEPART[1], DEPART[2]], ...accroches.map((a) => a[k]!), [PORTIQUE[0] + dx, PORTIQUE[1], PORTIQUE[2]]], 0.045, 0.55);
-  // La fibre vient de la ville, au ras du sol, et entre dans la salle par le mur de gauche.
+  // La fibre sort de sous la rue, longe le campus et entre dans la salle par le mur de gauche.
   const y = SALLE.y, mur = SALLE.x - SALLE.l / 2;
-  t.tube('fibre', [[-26.2, 0.16, 18.9], [-12.6, 0.16, 18.9], [-12.6, 0.16, SALLE.z - 1], [mur - 0.7, 0.16, SALLE.z - 1], [mur - 0.7, y + 1.9, SALLE.z - 1], [mur + 0.05, y + 1.9, SALLE.z - 1]], 0.07, { coude: 0.5 });
+  const { x: fx, z: fz } = ENTREE_FIBRE;
+  t.tube('fibre', [[fx, -0.15, fz], [fx, 0.16, fz - 0.5], [fx, 0.16, SALLE.z - 1], [mur - 0.7, 0.16, SALLE.z - 1], [mur - 0.7, y + 1.9, SALLE.z - 1], [mur + 0.05, y + 1.9, SALLE.z - 1]], 0.07, { coude: 0.5 });
   // L'eau du lac : de la station de pompage à l'échangeur de la salle.
   t.tube('eauFroide', [[POMPAGE.x + 0.6, 0.52, POMPAGE.z + 0.95], [POMPAGE.x + 2.2, 0.52, POMPAGE.z + 0.95], [POMPAGE.x + 2.2, 0.22, POMPAGE.z + 0.95], [-9.4, 0.22, POMPAGE.z + 0.95], [-9.4, 0.22, SALLE.z + 0.1], [mur - 0.7, 0.32, SALLE.z + 0.1], [mur - 0.7, y + 0.95, SALLE.z + 0.1], [mur + 0.05, y + 0.95, SALLE.z + 0.1]], 0.15, { coude: 0.45, cotes: 9 });
   // Dans la salle : les tracés dessinés dans Blender.
@@ -84,5 +87,16 @@ export function construireLesReseaux(m: Modeles): THREE.BufferGeometry {
   return t.finir();
 }
 
-/** La rue principale, pour les voitures. */
-export const RUE = ROUTES[0]!;
+/** Les réseaux enterrés de la ville, jusqu'à chaque maison : montrés seulement quand on en suit un. */
+export function construireLesReseauxDeLaVille(): THREE.BufferGeometry {
+  const t = new Tuyauterie(), genre = { elec: 'elec', eau: 'eauFroide', fibre: 'fibre' } as const;
+  for (const [nom, { rues, branchements }] of Object.entries(tracerLesReseaux()) as [Reseau, Trace][]) {
+    for (const c of rues) t.tube(genre[nom], c.points, 0.17, { coude: 1, cotes: 6, depart: c.depart });
+    for (const c of branchements) {
+      const longueur = c.points.reduce((s, p, i) => (i ? s + Math.hypot(...p.map((v, k) => v - c.points[i - 1]![k]!)) : 0), 0);
+      t.tube(genre[nom], c.points, 0.1, { coude: 0.3, cotes: 5, depart: c.depart });
+      t.boule(genre[nom], c.points.at(-1)!, 0.34, c.depart + longueur);
+    }
+  }
+  return t.finir();
+}

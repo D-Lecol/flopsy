@@ -1,6 +1,6 @@
 /** Le sol, les routes et l'eau : tout est fabriqué ici, à partir du plan (plan.ts). */
 import * as THREE from 'three';
-import { cuvette, ecartBati, ecartEnclos, fbm, hauteur, LAC, lisse, lit, MONDE, NIVEAU_RIVIERE, riviereV, ROUTES, versSol, type Route } from './plan.js';
+import { chaussee, cuvette, ecartBati, ecartEnclos, fbm, hauteur, LAC, lisse, lit, MONDE, NIVEAU_RIVIERE, riviereV, ROUTES, versSol, type Route } from './plan.js';
 import type { Fusion } from './modeles.js';
 
 const c = (hex: number) => new THREE.Color(hex);
@@ -66,7 +66,7 @@ export function poserRoutes(f: Fusion) {
       const s = new THREE.Vector3().subVectors(pts[Math.min(n, i + 1)]!, pts[Math.max(0, i - 1)]!).normalize();
       for (const cote of [de, a]) {
         const x = q.x - s.z * cote, z = q.z + s.x * cote;
-        p.push(x, Math.max(0, hauteur(x, z)) + y, z); t.push(teinte.r, teinte.g, teinte.b);
+        p.push(x, chaussee(x, z) + y, z); t.push(teinte.r, teinte.g, teinte.b);
       }
       if (i && (!tirets || i % 4 < 2)) index.push(i * 2 - 2, i * 2 - 1, i * 2, i * 2 - 1, i * 2 + 1, i * 2);
     });

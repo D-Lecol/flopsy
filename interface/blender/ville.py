@@ -1,4 +1,6 @@
 """La ville et la ferme : maisons, immeuble, école, mairie, château d'eau, voitures, ferme, clôtures."""
+import math
+
 from outils import Modele, deux_faces, melange
 
 
@@ -236,6 +238,57 @@ def chateau_eau():
     return m
 
 
+def pont():
+    """Le pont de pierre de la rue principale, le long de x. Le jeu connaît sa courbe (PONT et chaussee, dans plan.ts)."""
+    m = Modele('pont', 255)
+    long, bombe, porte, large = 8.5, 1.2, 5.3, 1.72
+    tablier = lambda x: bombe * (1 - min(1, abs(x) / long) ** 2) ** 2
+    voute = lambda x: -1.25 + 2.02 * max(0.0, 1 - (x / porte) ** 2) ** 0.5  # le dessous de l'arche
+    pierre = lambda p: melange('roche', 'creme', 0.35 + 0.3 * m.alea.random() + 0.12 * p.y)
+    n = 30
+    xs = [-long + 2 * long * i / n for i in range(n + 1)]
+    xs = sorted(xs + [-porte, porte])
+
+    def bande(x, bas, haut, z, p, couleur):
+        """Un mur le long du pont, dont le bas et le haut suivent des courbes."""
+        s = []
+        for a in x:
+            s += [(a, bas(a), z + p / 2), (a, haut(a), z + p / 2), (a, haut(a), z - p / 2), (a, bas(a), z - p / 2)]
+        f = []
+        for i in range(len(x) - 1):
+            for k in range(4):
+                q = (k + 1) % 4
+                f.append((4 * i + k, 4 * i + 4 + k, 4 * i + 4 + q, 4 * i + q))
+        e = 4 * (len(x) - 1)
+        m.piece(s, f + [(0, 1, 2, 3), (e + 3, e + 2, e + 1, e)], couleur, 'plat')
+
+    # Un mur de chaque côté, percé par l'arche ; le tablier entre les deux ; un couronnement clair.
+    for c in (-1, 1):
+        bande(xs, lambda x: voute(x) if abs(x) < porte else -1.25, lambda x: tablier(x) + 0.5, c * large, 0.28, pierre)
+        bande(xs, lambda x: tablier(x) + 0.5, lambda x: tablier(x) + 0.6, c * large, 0.4, 'creme')
+        # Les pierres taillées de l'arche.
+        for i in range(17):
+            a = math.pi * (i + 0.5) / 17
+            x, y = porte * math.cos(a), -1.25 + 2.02 * math.sin(a)
+            if y > -0.75:
+                with m.dans(x, y, c * (large + 0.13), math.degrees(math.atan2(2.02 * math.cos(a), porte * math.sin(a))) * -1, axe='Z'):
+                    m.boite(0.84, 0.3, 0.1, 'creme', 0, 0, 0, 0.03)
+        for x in (-long, long):
+            m.boite(0.52, 1.0, 0.52, pierre, x, -0.2, c * large, 0.05)
+            m.boite(0.62, 0.12, 0.62, 'creme', x, 0.8, c * large, 0.04)
+    s = []
+    for x in xs:
+        s += [(x, tablier(x) - 0.02, large), (x, tablier(x) - 0.02, -large)]
+    m.piece(s, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(len(xs) - 1)], 'beton2', 'plat')
+    # Dessous, l'arche est sombre.
+    d = [x for x in xs if abs(x) <= porte]
+    s = []
+    for x in d:
+        s += [(x, voute(x), large), (x, voute(x), -large)]
+    m.piece(s, [(2 * i + 1, 2 * i + 3, 2 * i + 2, 2 * i) for i in range(len(d) - 1)], 'roche2', 'plat')
+    return m
+
+
 def voiture(k):
     m = Modele(f'voiture-{k}', 260 + k)
     c = ['rouge', 'bleu', 'blanc'][k - 1]
@@ -344,7 +397,7 @@ def ferme():
 
 
 def tous():
-    r = [maison(k) for k in range(1, 8)] + [immeuble(), ecole(), mairie(), chateau_eau(), voiture(1), voiture(2), voiture(3), camion(), lampadaire(), haie(), cloture(), ferme()]
+    r = [maison(k) for k in range(1, 8)] + [immeuble(), ecole(), mairie(), chateau_eau(), pont(), voiture(1), voiture(2), voiture(3), camion(), lampadaire(), haie(), cloture(), ferme()]
     for m in r:
         m.nettoyer().ombrer(portee=1.3, force=0.85, rayons=40)
     return r

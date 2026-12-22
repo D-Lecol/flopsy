@@ -36,7 +36,7 @@ La documentation détaillée est dans `docs/` (architecture, jeu, moteur de calc
 bun install
 docker compose up -d db              # PostgreSQL
 bun run donnees                      # télécharger, transformer, charger (voir package.json)
-bun run test                         # vitest (177 tests, dont 8 qui demandent la base) — pas « bun test »
+bun run test                         # vitest (184 tests, dont 8 qui demandent la base) — pas « bun test »
 bun run test:couverture              # la même chose + ce qui est testé ou non (coverage/index.html)
 bun run jeu:dev                      # le jeu (Vite)
 bun run jeu:build                    # pack.json + build dans dist/jeu
@@ -62,7 +62,12 @@ Vite doit rester en 6.4.1 (la 6.3.5 casse vitest 5).
 - Modèles 3D : tous faits par nos scripts Blender (`interface/blender/`), jamais de pack externe. Couleurs sur les
   sommets (pas de texture) ; les endroits utiles (puces, câbles, fumée) sont des points nommés exportés avec le modèle.
 - Dans le datacenter (`paysage.entrer()`) : fiches et panneau dans `interface/src/ui/visite.ts`, sans chiffre écrit à la
-  main ; cliquables déclarés dans `paysage.ts` (`dedansTouchables`).
+  main ; cliquables déclarés dans `paysage.ts` (`DEDANS`).
+- Aucune étiquette sur le décor (choix de l'utilisateur) : les noms vont dans le panneau `#visite`, commun à la ville et à la
+  salle. Dehors, il fait suivre un réseau jusqu'aux maisons (`scene/reseaux.ts`).
+- Facture : le ticket reste court (une ligne par jour) ; tout détail va dans `interface/src/ui/facture.ts`, en tableaux
+  sobres, sans icônes ni tampons.
+- Aucun bout de route visible : tout ajout à `ROUTES` (`plan.ts`) doit finir dans la brume, sur une route ou à un bâtiment.
 - Le décodeur meshopt demande `'wasm-unsafe-eval'` dans la CSP (`deploy/web/Caddyfile`).
 - Sur téléphone (760 px de large ou moins, ou 500 px de haut quand il est couché) : carte plein écran, tableau de bord en tiroir flottant qu'on tire au doigt
   (`interface/src/ui/tiroir.ts` pour le geste, fin de `interface/src/style.css` pour l'aspect).

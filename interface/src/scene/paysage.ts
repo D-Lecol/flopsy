@@ -8,25 +8,27 @@
  *   terrain.ts    le sol, les routes, l'eau                         monde.ts     poser les bâtiments, tirer les câbles
  *   nature.ts     les plantes                                       vie.ts       animaux, voitures, fumée, ventilateurs
  *   interieur.ts  la salle des serveurs                             camera.ts    glisser, zoomer, voler
+ *   reseaux.ts    par où passent l'électricité, l'eau et les données, jusqu'à chaque maison
  *
  * Un seul monde : la salle qu'on voit de loin est celle où l'on entre. Entrer, c'est s'approcher pendant que le dehors
  * s'éteint. Aucune règle du jeu ici : `etat` donne les nombres à montrer (main.ts).
  */
 import * as THREE from 'three';
 import { borderLaCarte, Camera, type Marges, type PointDeVue } from './camera.js';
-import { NOMS_PALIERS, Salle, type EtatPuces, type NomPalier } from './interieur.js';
-import { commun, FLUX, FOND, matiereAnneau, matiereEau, matiereFixe, matiereFlux } from './matieres.js';
+import { Salle, type EtatPuces, type NomPalier } from './interieur.js';
+import { commun, FLUX, FOND, matiereAnneau, matiereEau, matiereFixe, matiereFlux, matiereReseau } from './matieres.js';
 import { charger, type Famille } from './modeles.js';
-import { construireLeDehors, construireLesReseaux, type Modeles } from './monde.js';
+import { construireLeDehors, construireLesReseaux, construireLesReseauxDeLaVille, type Modeles } from './monde.js';
 import { Nature } from './nature.js';
 import { PeintreDesOmbres } from './ombres.js';
-import { CENTRALE, cuvette, DC, FERME, hauteur, LAC, lit, planterLaCarte, POMPAGE, PYLONES, RECYCLAGE, SALLE } from './plan.js';
+import { CENTRALE, cuvette, DC, FERME, hauteur, LAC, lit, planterLaCarte, POMPAGE, PYLONES, RECYCLAGE, SALLE, versSol } from './plan.js';
+import { ENTREE_FIBRE } from './reseaux.js';
 import { geometrieEau } from './terrain.js';
 import { Vie } from './vie.js';
 import type { Cible } from '../ui/calculs.js';
 
 export type Vue = 'dehors' | 'dedans';
-/** Ce qu'on peut suivre dans la salle ; le reste s'efface. */
+/** Ce qu'on peut suivre, dans la salle ou (sauf l'air) dans la ville ; le reste s'efface. */
 export type Suivi = 'elec' | 'eau' | 'air' | 'fibre';
 export interface EtatScene {
   /** Le travail du datacenter, de 0 à 1 (vitesse des câbles, des ventilateurs, des voyants). */
@@ -40,9 +42,6 @@ export interface EtatScene {
   /** La part de l'eau et celle des ventilateurs dans le refroidissement choisi, de 0 à 1. */
   froid: { eau: number; air: number };
 }
-/** Une étiquette accrochée au décor. `priorite` : la plus grande reste quand deux étiquettes se gênent. */
-export interface Ancre { cle: string; texte: string; info?: string; action?: string; position: THREE.Vector3; priorite: number; palier?: NomPalier }
-
 export type Qualite = 'haute' | 'basse';
 /**
  * La qualité de l'image, choisie au démarrage : « haute » sur un ordinateur correct, « basse » sur un téléphone, une
@@ -73,15 +72,32 @@ const DEHORS: Touchable[] = [
   boite('scene.tour', DC.x + 9, DC.z + 6.1, 4.1, 2.8, 4.8),
   boite('scene.dechets', RECYCLAGE.x, RECYCLAGE.z, RECYCLAGE.l, RECYCLAGE.p, 2.4),
   boite('scene.tour', POMPAGE.x, POMPAGE.z, 1.8, 1.5, 1.7),
-  boite('scene.fibre', -12.6, 8, 0.4, 11, 0.4),
+  boite('scene.fibre', ENTREE_FIBRE.x, 8, 0.4, 11, 0.4),
   boite('scene.tour', -9.4, 1.2, 0.4, 2.8, 0.5),
-  boite('scene.clients', -29, 21, 24, 7, 3.4), boite('scene.clients', -65, 21, 14, 7, 3.4), boite('scene.clients', -24, 45, 7, 16, 3.4),
+  boite('scene.clients', -37.5, 21, 25.5, 7, 3.4), boite('scene.clients', -24, 49, 7, 21, 3.4), boite('scene.clients', 58.5, 14, 10.5, 7, 3.4),
   boite('scene.clients', FERME.x, FERME.z, FERME.l, FERME.p, 4),
 ];
 
+const DEDANS: Touchable[] = [
+  dansLaSalle('visite.clims', -0.75, -5.4, 4.6, 0.55, 3.1),
+  dansLaSalle('visite.reseau', -7.4, -2.9, 0.6, 1.2, 2.5),
+  dansLaSalle('visite.eau', -6.9, 1.7, 0.8, 1.9, 1.8),
+  dansLaSalle('visite.onduleurs', 6.35, -5.35, 1.8, 0.5, 2.2),
+  dansLaSalle('visite.batteries', 6.4, -2.5, 1.7, 0.5, 2),
+  dansLaSalle('visite.onduleurs', 6.4, 0.9, 1.3, 0.35, 2),
+  dansLaSalle('visite.controle', -6.2, 4.95, 1.2, 0.7, 1.5),
+  dansLaSalle('visite.usage', 6.4, 4.9, 1.4, 1, 1.2),
+  dansLaSalle('visite.feu', -7.35, -5.6, 0.6, 0.3, 1.8),
+  dansLaSalle('visite.cables', -0.6, 2.2, 4.8, 0.3, 0.25, 2.95), dansLaSalle('visite.cables', -0.6, -1.6, 4.8, 0.3, 0.25, 2.95),
+  dansLaSalle('visite.plancher', 0, 0, 8.1, 6, 0.8, -0.8),
+];
+
+/** La source de chaque réseau (x, z, rayon) : elle garde ses couleurs quand la carte pâlit. */
+const FOYERS: Record<Exclude<Suivi, 'air'>, THREE.Vector3> = { elec: v3(CENTRALE.x, CENTRALE.z, 10), eau: v3(LAC.x, LAC.z, 9.5), fibre: v3(DC.x, DC.z, 17) };
+
 const REPERES: Record<Cible, [THREE.Vector3, number]> = {
   'racks-petit': [v3(SALLE.x, SALLE.y, SALLE.z), 9], 'racks-moyen': [v3(SALLE.x, SALLE.y, SALLE.z), 9], 'racks-grand': [v3(SALLE.x, SALLE.y, SALLE.z), 9],
-  tour: [v3(DC.x + 9, 0.3, DC.z - 0.9), 4.2], centrale: [v3(CENTRALE.x, 0.1, CENTRALE.z), 11], reservoir: [v3(LAC.x, 0, LAC.z), 10.5], dechets: [v3(RECYCLAGE.x, 0.1, RECYCLAGE.z), 6.6], fibre: [v3(-12.6, 0.1, 8), 5], ville: [v3(-28, 0.1, 21), 14],
+  tour: [v3(DC.x + 9, 0.3, DC.z - 0.9), 4.2], centrale: [v3(CENTRALE.x, 0.1, CENTRALE.z), 11], reservoir: [v3(LAC.x, 0, LAC.z), 10.5], dechets: [v3(RECYCLAGE.x, 0.1, RECYCLAGE.z), 6.6], fibre: [v3(ENTREE_FIBRE.x, 0.1, 8), 5], ville: [v3(-28, 0.1, 21), 14],
 };
 /** Dans la salle, la même valeur se montre ailleurs : le refroidissement aux climatiseurs, l'électricité aux onduleurs… */
 const REPERES_DEDANS: Partial<Record<Cible, [THREE.Vector3, number]>> = {
@@ -111,8 +127,13 @@ export class Paysage {
   /** Appelé quand on entre dans le datacenter ou qu'on en sort (dès le départ du vol). */
   surVue: (v: Vue) => void = () => {};
   private suivi: Suivi | null = null;
+  /** Les réseaux enterrés de la ville, et ce qui les anime : lequel on suit, jusqu'où il s'est dessiné (en mètres). */
+  private readonly reseaux = new THREE.Group();
+  private readonly reseau = { uSuivi: { value: 0 }, uFront: { value: 0 }, uPhase: this.flux.uniforms.uPhase!, uCouleurs: this.flux.uniforms.uCouleurs! };
+  /** Appelé quand la souris passe d'un objet à un autre (sa clé, ou `null`). */
+  surSurvol: (cle: string | null) => void = () => {};
+  private survole: string | null = null;
   private retour: PointDeVue | null = null;
-  private dedansFixes: Ancre[] = [];
   /** Une fenêtre couvre la carte : quelques images par seconde suffisent derrière. */
   economie = false;
   etat: EtatScene = { charge: 0.3, eau: 1, co2ParKwh: 41, sature: false, puces: { total: 160, baies: 5, parPalier: { petit: 0, moyen: 0, grand: 32 } }, froid: { eau: 1, air: 0.4 } };
@@ -132,10 +153,13 @@ export class Paysage {
     this.scene.matrixWorldAutoUpdate = false;
 
     this.anneau.rotation.x = -Math.PI / 2; this.anneau.renderOrder = 9; this.anneau.visible = false;
-    this.scene.add(this.dehors, this.anneau);
+    this.reseaux.visible = false;
+    this.scene.add(this.dehors, this.reseaux, this.anneau);
     this.camera = new Camera(canvas);
     this.camera.auBout = (sens, x, y) => { if (sens > 0 && this.vue === 'dehors' && this.elementJusteSous(x, y) === 'entrer') this.entrer(); else if (sens < 0 && this.vue === 'dedans') this.sortir(); };
     this.camera.survol = (x, y) => this.survolerPlusTard(x, y);
+    // La souris passe sur un menu : plus rien n'est survolé.
+    canvas.addEventListener('pointerleave', () => { if (this.survole) this.surSurvol(this.survole = null); });
 
     // Un modèle introuvable (réseau coupé au mauvais moment) ne doit pas arrêter le jeu : le tableau de bord marche sans.
     this.construire().catch((e: unknown) => console.error('Le décor n’a pas pu être chargé :', e));
@@ -167,9 +191,10 @@ export class Paysage {
     this.salle = new Salle(m.salle, this.flux);
     this.salle.maj(this.etat.puces);
     this.scene.add(this.salle.groupe, new THREE.Mesh(construireLesReseaux(m), this.flux));
+    const ville = construireLesReseauxDeLaVille();
+    for (const cache of [true, false]) { const r = new THREE.Mesh(ville, matiereReseau(cache, this.reseau)); r.renderOrder = cache ? 5 : 6; r.frustumCulled = false; this.reseaux.add(r); }
     this.vie = new Vie(this.scene, m);
     this.nature = new Nature(this.dehors, m.nature, planterLaCarte(haute ? 1 : 0.55));
-    this.preparerLesEtiquettes(m);
     this.scene.updateMatrixWorld(true);
     await souffler();
 
@@ -231,12 +256,12 @@ export class Paysage {
 
   sortir() {
     if (this.vue === 'dehors') return;
-    this.suivre(null);
     this.changerDeVue('dehors', () => this.retour ?? this.vueDehors());
   }
 
   private changerDeVue(vue: Vue, vers: () => PointDeVue) {
     this.vue = vue;
+    this.suivre(null);
     this.anneauDepuis = -10;
     this.dehors.visible = true;
     this.salle?.montrerAir(true);
@@ -252,11 +277,48 @@ export class Paysage {
   private voiler(v: number) {
     commun.uVoile.value = v;
     commun.uDevant.value = 0.045 * THREE.MathUtils.smoothstep(v, 0.45, 0.95);
-    (this.scene.background as THREE.Color).copy(FOND.dehors).lerp(FOND.dedans, v);
+    this.peindreLeFond();
   }
 
-  /** Dans la salle : met en avant un des flux (électricité, eau, air, données) et efface le reste. `null` : tout. */
-  suivre(s: Suivi | null) { this.suivi = s; }
+  /** Le fond derrière la carte : la brume, plus pâle quand on suit un réseau, puis la nuit quand on entre. */
+  private peindreLeFond() { (this.scene.background as THREE.Color).copy(FOND.dehors).lerp(FOND.plan, commun.uPlan.value).lerp(FOND.dedans, commun.uVoile.value); }
+
+  /**
+   * Met en avant un des flux (électricité, eau, air, données) et efface le reste. `null` : tout. Dans la salle, ce sont
+   * les câbles et les tuyaux qu'on voit ; dehors, le réseau enterré se dessine de sa source jusqu'aux maisons.
+   */
+  suivre(s: Suivi | null) {
+    const avant = this.suivi;
+    this.suivi = s;
+    if (this.vue === 'dedans' || s === 'air') return;
+    this.montrerLaVille(!!avant, !!s);
+    if (!s) return;
+    this.reseau.uSuivi.value = FLUX.indexOf(s === 'eau' ? 'eauFroide' : s);
+    this.reseau.uFront.value = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1e4 : 0;
+    commun.uFoyer.value.copy(FOYERS[s]);
+  }
+
+  /** On suit un réseau : la caméra recule pour montrer la ville avec le datacenter ; à la fin, elle revient où elle était. */
+  private avantLeSuivi: { vue: PointDeVue; auDepart: boolean; plan: PointDeVue } | null = null;
+  private montrerLaVille(avant: boolean, apres: boolean) {
+    const c = this.camera;
+    if (avant === apres) return;
+    if (!apres) {
+      const a = this.avantLeSuivi;
+      this.avantLeSuivi = null;
+      // Le joueur a bougé la carte entre-temps : on la laisse là où il l'a mise.
+      if (!a || c.enVol || c.cible.distanceTo(a.plan.cible) > 0.5 || Math.abs(c.echelle - a.plan.echelle) > 0.1) return;
+      c.aller(a.auDepart ? this.vueDehors() : a.vue, 700);
+      c.auDepart = a.auDepart;
+      return;
+    }
+    const echelle = Math.max(c.limites.min, c.libre.l / 92), demi = c.libre.l / 2 / echelle, [x, z] = versSol(Math.max(-64 + demi, -25, 13 - demi) + (this.suivi === 'elec' ? 7 : 0), 11);
+    const plan = { cible: v3(x, 0, z), echelle };
+    if (c.echelle <= echelle * 1.15 && c.cible.distanceTo(plan.cible) < 25) return; // on voit déjà la ville
+    this.avantLeSuivi = { vue: { cible: c.cible.clone(), echelle: c.echelle }, auDepart: c.auDepart, plan };
+    c.auDepart = false;
+    c.aller(plan, 900);
+  }
 
   /** Les bords que l'interface cache : la carte se centre sur ce qui reste visible. */
   cadrer(m: Marges) {
@@ -266,65 +328,6 @@ export class Paysage {
     this.poserLesLimites();
     // Tant que le joueur n'a pas bougé la carte, elle suit la place libre (le tiroir du téléphone qu'on tire…).
     if (!this.camera.enVol && this.camera.auDepart) this.recentrer(false);
-  }
-
-  // — Les étiquettes ——————————————————————————————————————————————————————————————————————————————————————————————————
-  private readonly dehorsFixes: Ancre[] = [
-    { cle: 'entrer', texte: 'Entrer dans le datacenter', action: 'entrer', position: v3(SALLE.x - 2, SALLE.y + 4.6, SALLE.z - 6), priorite: 10 },
-    { cle: 'centrale', texte: 'Centrale électrique', info: 'scene.centrale', position: v3(CENTRALE.x, 7.2, CENTRALE.z), priorite: 8 },
-    { cle: 'tour', texte: 'Tours de refroidissement', info: 'scene.tour', position: v3(DC.x + 8.8, 5.6, DC.z - 0.9), priorite: 7 },
-    { cle: 'reservoir', texte: 'Réserve d’eau de la ville', info: 'scene.reservoir', position: v3(LAC.x, 0.6, LAC.z), priorite: 9 },
-    { cle: 'dechets', texte: 'Matériel usagé', info: 'scene.dechets', position: v3(RECYCLAGE.x, 3, RECYCLAGE.z), priorite: 6 },
-    { cle: 'ville', texte: 'Ville voisine', info: 'scene.clients', position: v3(-33, 5, 19), priorite: 5 },
-  ];
-
-  private preparerLesEtiquettes(m: Modeles) {
-    const p = (x: number, y: number, z: number) => v3(SALLE.x + x, SALLE.y + y, SALLE.z + z), clims = m.salle.get('salle')!.points.clims!;
-    this.dedansFixes = [
-      { cle: 'd-clims', texte: 'Climatiseurs', info: 'visite.clims', position: p((clims[1]![0]! + clims[2]![0]!) / 2, 3.3, -5.4), priorite: 7 },
-      { cle: 'd-reseau', texte: 'Réseau', info: 'visite.reseau', position: p(-7.4, 2.75, -2.9), priorite: 6 },
-      { cle: 'd-eau', texte: 'Échangeur d’eau', info: 'visite.eau', position: p(-7, 2.0, 0.9), priorite: 6 },
-      { cle: 'd-onduleurs', texte: 'Onduleurs', info: 'visite.onduleurs', position: p(6.4, 2.4, -5.3), priorite: 6 },
-      { cle: 'd-batteries', texte: 'Batteries', info: 'visite.batteries', position: p(6.5, 2.1, -2.5), priorite: 4 },
-      { cle: 'd-stockage', texte: 'Stockage', info: 'visite.stockage', position: p(1.4, 2.7, -1.4), priorite: 5 },
-      { cle: 'd-controle', texte: 'Poste de contrôle', info: 'visite.controle', position: p(-6.3, 1.5, 4.85), priorite: 3 },
-      { cle: 'd-usage', texte: 'Puces usées', info: 'visite.usage', position: p(6.9, 1.3, 5.45), priorite: 4 },
-      { cle: 'd-plancher', texte: 'Faux plancher', info: 'visite.plancher', position: p(0.4, -0.25, 6), priorite: 2 },
-    ];
-    this.dedansTouchables = [
-      dansLaSalle('visite.clims', -0.75, -5.4, 4.6, 0.55, 3.1),
-      dansLaSalle('visite.reseau', -7.4, -2.9, 0.6, 1.2, 2.5),
-      dansLaSalle('visite.eau', -6.9, 1.7, 0.8, 1.9, 1.8),
-      dansLaSalle('visite.onduleurs', 6.35, -5.35, 1.8, 0.5, 2.2),
-      dansLaSalle('visite.batteries', 6.4, -2.5, 1.7, 0.5, 2),
-      dansLaSalle('visite.onduleurs', 6.4, 0.9, 1.3, 0.35, 2),
-      dansLaSalle('visite.controle', -6.2, 4.95, 1.2, 0.7, 1.5),
-      dansLaSalle('visite.usage', 6.4, 4.9, 1.4, 1, 1.2),
-      dansLaSalle('visite.feu', -7.35, -5.6, 0.6, 0.3, 1.8),
-      dansLaSalle('visite.cables', -0.6, 2.2, 4.8, 0.3, 0.25, 2.95), dansLaSalle('visite.cables', -0.6, -1.6, 4.8, 0.3, 0.25, 2.95),
-      dansLaSalle('visite.plancher', 0, 0, 8.1, 6, 0.8, -0.8),
-    ];
-  }
-  private dedansTouchables: Touchable[] = [];
-
-  /** Les étiquettes de la vue en cours. Dans la salle, chaque IA qui travaille a la sienne, au-dessus de ses puces. */
-  get ancres(): Ancre[] {
-    if (!this.salle) return []; // le décor charge encore
-    if (this.vue === 'dehors') return this.dehorsFixes;
-    const e = this.etat.puces, r: Ancre[] = [];
-    for (const palier of NOMS_PALIERS) {
-      const position = this.salle?.milieu(palier);
-      if (position) r.push({ cle: `d-${palier}`, texte: `${{ petit: 'Petite', moyen: 'Moyenne', grand: 'Grande' }[palier]} IA : ${e.parPalier[palier]} puces`, info: `visite.puces.${palier}`, position, priorite: 9, palier });
-    }
-    // Plus de six baies de calcul : il n'y a plus de baies de stockage. Sur un petit écran, les étiquettes secondaires
-    // attendent qu'on zoome : sinon, elles cacheraient la salle.
-    const loin = this.camera.echelle < 21;
-    return [...r, ...this.dedansFixes.filter((a) => (a.cle !== 'd-stockage' || e.baies <= 6) && (!loin || a.priorite > 4))];
-  }
-
-  projeter(p: THREE.Vector3) {
-    const v = p.clone().project(this.camera.objet), { largeur, hauteur: h } = this.camera;
-    return { x: (v.x * 0.5 + 0.5) * largeur, y: (-v.y * 0.5 + 0.5) * h };
   }
 
   // — Ce qu'on touche —————————————————————————————————————————————————————————————————————————————————————————————————
@@ -353,7 +356,7 @@ export class Paysage {
     let mieux: string | null = null, distance = Infinity;
     const essayer = (t: Touchable) => { if (rayon.intersectBox(t.boite, p)) { const d = p.distanceToSquared(rayon.origin); if (d < distance) { distance = d; mieux = t.info; } } };
     if (this.vue === 'dedans') {
-      this.dedansTouchables.forEach(essayer);
+      DEDANS.forEach(essayer);
       const { total, baies, parPalier } = this.etat.puces;
       this.salle?.emplacements.forEach((e, i) => {
         if (i >= baies && !(baies <= 6 && i >= 6)) return;
@@ -385,7 +388,9 @@ export class Paysage {
     if (!this.survolEnAttente) requestAnimationFrame(() => {
       const s = this.survolEnAttente!;
       this.survolEnAttente = null;
-      this.canvas.style.cursor = this.elementSous(s.x, s.y) ? 'pointer' : 'grab';
+      const cle = this.elementSous(s.x, s.y);
+      this.canvas.style.cursor = cle ? 'pointer' : 'grab';
+      if (cle !== this.survole) this.surSurvol(this.survole = cle);
     });
     this.survolEnAttente = { x, y };
   }
@@ -443,6 +448,11 @@ export class Paysage {
     }
     if (!this.salle) return;
     this.salle.maj(puces);
+    const plan = commun.uPlan, voulu = this.suivi && this.vue === 'dehors' ? 1 : 0;
+    if (plan.value !== voulu) { plan.value += (voulu - plan.value) * Math.min(1, dt * 5); if (Math.abs(voulu - plan.value) < 0.004) plan.value = voulu; this.peindreLeFond(); }
+    this.reseaux.visible = plan.value > 0;
+    // Il avance d'abord vite, puis de plus en plus : on voit d'où il part, sans attendre pour les maisons du bout.
+    if (voulu) this.reseau.uFront.value += dt * (55 + this.reseau.uFront.value * 0.9);
     const v = commun.uVoile.value, s = this.suivi, vers = (u: THREE.IUniform, but: number) => { u.value += (but - u.value) * Math.min(1, dt * 6); };
     const mis = this.flux.uniforms.uMis!.value as THREE.Vector4;
     FLUX.forEach((f, i) => { const but = !s || (s === 'eau' ? f.startsWith('eau') : s === f) ? 1 : 0; mis.setComponent(i, mis.getComponent(i) + (but - mis.getComponent(i)) * Math.min(1, dt * 6)); });

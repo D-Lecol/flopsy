@@ -6,11 +6,11 @@ import * as THREE from 'three';
 import { matiereMobile, matierePales, matierePanache, matiereTache, matiereVivante } from './matieres.js';
 import type { Modele } from './modeles.js';
 import type { Modeles } from './monde.js';
-import { CENTRALE, DC, ENCLOS, hasard, hauteur, ROUTES, SALLE } from './plan.js';
+import { CENTRALE, chaussee, DC, ENCLOS, hasard, hauteur, ROUTES, SALLE } from './plan.js';
 import { tracer } from './terrain.js';
 
 const alea = hasard(99);
-const HAUT = new THREE.Vector3(0, 1, 0);
+const HAUT = new THREE.Vector3(0, 1, 0), COTE = new THREE.Vector3(0, 0, 1);
 /** Des copies d'un modèle vivant, avec un geste par copie (voir matiereVivante). */
 class Troupe {
   readonly im: THREE.InstancedMesh;
@@ -40,7 +40,7 @@ export class Vie {
   private readonly oiseaux: Troupe;
   private vol: { x: number; z: number; dx: number; dz: number; y: number; debut: number } | null = null;
   private prochainVol = 6;
-  private readonly m = new THREE.Matrix4(); private readonly q = new THREE.Quaternion(); private readonly p = new THREE.Vector3(); private readonly e = new THREE.Vector3();
+  private readonly m = new THREE.Matrix4(); private readonly q = new THREE.Quaternion(); private readonly penche = new THREE.Quaternion(); private readonly p = new THREE.Vector3(); private readonly e = new THREE.Vector3();
 
   constructor(scene: THREE.Object3D, m: Modeles) {
     const nbTaches = 40;
@@ -79,7 +79,7 @@ export class Vie {
     // Les voitures : elles traversent la carte par la rue principale, chacune à droite de la chaussée.
     this.rue = tracer(ROUTES[0]!.points).getSpacedPoints(Math.round(tracer(ROUTES[0]!.points).getLength() / this.pasRue));
     const longueur = (this.rue.length - 1) * this.pasRue;
-    const roule: [string, 1 | -1, number][] = [['voiture-1', 1, 0.33], ['voiture-2', 1, 0.72], ['voiture-3', -1, 0.42], ['voiture-1', -1, 0.8], ['camion', -1, 0.12]];
+    const roule: [string, 1 | -1, number][] = [['voiture-1', 1, 0.33], ['voiture-2', 1, 0.72], ['voiture-3', -1, 0.42], ['voiture-1', -1, 0.8], ['camion', -1, 0.12], ['voiture-2', -1, 0.62], ['voiture-3', 1, 0.52]];
     const mobile = matiereMobile(), mailles = new Map<string, THREE.InstancedMesh>();
     for (const [nom, sens, depart] of roule) {
       if (!mailles.has(nom)) { const im = new THREE.InstancedMesh(m.ville.get(nom)!.corps, mobile, roule.filter((r) => r[0] === nom).length); im.count = 0; im.frustumCulled = false; mailles.set(nom, im); scene.add(im); }
@@ -198,8 +198,10 @@ export class Vie {
       // Le cap se lit un peu plus loin devant : la voiture tourne en douceur dans les virages.
       const loin = this.rue[Math.max(0, Math.min(this.rue.length - 1, i + v.sens * 2))]!, pres = this.rue[Math.max(0, Math.min(this.rue.length - 1, i - v.sens * 2))]!;
       const dx = loin.x - pres.x, dz = loin.z - pres.z, n = Math.hypot(dx, dz) || 1, cx = (-dz / n) * 0.62, cz = (dx / n) * 0.62;
-      const x = a.x + (b.x - a.x) * f + cx, z = a.z + (b.z - a.z) * f + cz, y = Math.max(0, hauteur(x, z)) + 0.08, cap = Math.atan2(dx, dz) - Math.PI / 2;
-      this.placer(v.im, v.rang, x, y, z, cap);
+      const x = a.x + (b.x - a.x) * f + cx, z = a.z + (b.z - a.z) * f + cz, y = chaussee(x, z) + 0.08, cap = Math.atan2(dx, dz) - Math.PI / 2;
+      // Sur le pont et dans les collines, la voiture penche avec la route.
+      const pente = Math.atan2(chaussee(loin.x + cx, loin.z + cz) - chaussee(pres.x + cx, pres.z + cz), n);
+      v.im.setMatrixAt(v.rang, this.m.compose(this.p.set(x, y, z), this.q.setFromAxisAngle(HAUT, cap).multiply(this.penche.setFromAxisAngle(COTE, pente)), this.e.setScalar(1)));
       this.tache(v.tache, x, y, z, cap, 1.35, 0.72);
       v.im.instanceMatrix.needsUpdate = true;
     }

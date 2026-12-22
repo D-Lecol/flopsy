@@ -50,13 +50,13 @@ export class PeintreDesOmbres {
     }
 
     this.recoit = new THREE.ShaderMaterial({
-      side: THREE.DoubleSide, transparent: true, depthWrite: true, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+      side: THREE.DoubleSide, transparent: true, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
       uniforms: { uCarte: { value: this.carte.depthTexture }, uOeil: { value: new THREE.Matrix4() }, uAjout: { value: new THREE.Vector2() }, uBiais: { value: 0.0006 } },
       vertexShader: `attribute vec4 teinte; varying vec3 vPlace; uniform mat4 uOeil; ${GLSL_SOL}
         void main() {
           if (teinte.a < 0.25 || teinte.a > 0.75) { ${HORS_CHAMP} return; }
           vec4 o = uOeil * vec4(position, 1.0); vPlace = o.xyz * 0.5 + 0.5;
-          // Vu de dessus : le plus haut des sols (une dalle posée sur l'herbe) cache celui d'en dessous.
+          // Vu de dessus : le plus haut des sols (une dalle posée sur l'herbe, un pont sur la rivière) cache celui d'en dessous.
           gl_Position = vec4(placeSol(position.xz) * 2.0 - 1.0, 0.5 - position.y * 0.02, 1.0);
         }`,
       fragmentShader: `uniform sampler2D uCarte; uniform vec2 uAjout; uniform float uBiais; varying vec3 vPlace;
@@ -77,6 +77,13 @@ export class PeintreDesOmbres {
     renderer.setRenderTarget(this.image);
     renderer.setClearColor(0x000000, 0);
     renderer.clear();
+    // D'abord, seulement la hauteur des sols : ensuite, chaque coup d'œil n'ajoute son ombre qu'au plus haut.
+    const fond = renderer.autoClear;
+    renderer.autoClear = false;
+    this.recoit.colorWrite = false; this.recoit.depthWrite = true;
+    renderer.render(this.sols, this.rien);
+    this.recoit.colorWrite = true; this.recoit.depthWrite = false;
+    renderer.autoClear = fond;
     renderer.setRenderTarget(null);
     commun.uOmbres.value = this.image.texture;
   }
@@ -115,7 +122,6 @@ export class PeintreDesOmbres {
     (u.uAjout!.value as THREE.Vector2).set(soleil ? crans / 255 : 0, soleil ? 0 : crans / 255);
     renderer.autoClear = false;
     renderer.setRenderTarget(this.image);
-    renderer.clearDepth();
     renderer.render(this.sols, this.rien);
     renderer.setRenderTarget(null);
     renderer.autoClear = ancienne.fond;

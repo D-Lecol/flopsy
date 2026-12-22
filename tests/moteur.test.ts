@@ -10,7 +10,7 @@ import { eauConsommeeL, eauProductionElectriciteL, eauSurPlaceL } from '../src/c
 import { convertir, equivalence, siToutLeMondeLeFaisait, valeurDeLaGrandeur, type Equivalence } from '../src/calcul/equivalences.js';
 import {
   avancer, decider, demandeDuJour, finDeMois, LITRES_PAR_PISCINE, nouveauMois, nouvellePartie, simulerJournee,
-  type Pack, type Palier, type Partie,
+  totalCout, type Pack, type Palier, type Partie,
 } from '../src/jeu/index.js';
 
 const packStandard = JSON.parse(readFileSync(new URL('../interface/public/pack.json', import.meta.url), 'utf-8')) as Pack;
@@ -176,6 +176,15 @@ describe('demande, factures et fantôme « sobre »', () => {
   it('la demande grandit chaque jour du pourcentage prévu', () => {
     const pack = avec({ requetesParJourAuDepart: 1000, croissanceParJour: 0.1 });
     expect([0, 1, 2].map((j) => demandeDuJour(pack, j))).toEqual([1000, 1100, 1210]);
+  });
+
+  it('le détail du mois (par type de question et par jour) retombe sur le total', () => {
+    const pack = avec(), p = jours(pack, nouvellePartie(pack, ZONE), 4);
+    const { mois } = p, usages = Object.values(mois.parUsage), somme = (v: number[]) => v.reduce((a, b) => a + b, 0);
+    expect(mois.jours.map((j) => j.jour)).toEqual([0, 1, 2, 3]);
+    for (const [detail, total] of [[usages.map((u) => u.questions), mois.servies], [mois.jours.map((j) => j.servies), mois.servies], [usages.map((u) => u.impacts.eauL), mois.impacts.eauL], [mois.jours.map((j) => j.impacts.eauL), mois.impacts.eauL],
+      [usages.map((u) => totalCout(u.couts)), totalCout(mois.couts)], [mois.jours.map((j) => totalCout(j.couts)), totalCout(mois.couts)], [usages.map((u) => somme(Object.values(u.parPalier))), mois.servies]] as const) expect(somme([...detail]) / total).toBeCloseTo(1, 9);
+    expect(nouveauMois(p).mois).toMatchObject({ parUsage: {}, jours: [], servies: 0 });
   });
 
   it('la facture du mois repart de zéro, le total de la partie continue', () => {

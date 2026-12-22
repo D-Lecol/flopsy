@@ -31,18 +31,25 @@ export const CHAMPS: readonly [number, number, Culture][] = [
   [11.5, 43.6, 'vert'], [24.5, 43.6, 'labour'],
 ];
 
-/** Les routes : des lignes brisées aux angles arrondis. Les chemins sont en terre. */
+/**
+ * Les routes : des lignes brisées aux angles arrondis. Les chemins sont en terre.
+ * Une route ne s'arrête jamais sous les yeux du joueur : elle mène quelque part, ou elle va se perdre dans la brume,
+ * plus loin que ce que la caméra peut montrer (vérifié dans tests/carte.test.ts).
+ */
 export interface Route { points: [number, number][]; largeur: number; chemin?: boolean }
 export const ROUTES: readonly Route[] = [
-  // La rue principale : elle traverse la ville, longe le campus et sort de la carte à droite.
-  { points: [[-86, 21], [-10.5, 21], [-10.5, 14], [92, 14]], largeur: 2.6 },
-  { points: [[-24, 21], [-24, 80]], largeur: 2.4 },
+  // La rue principale : elle passe la rivière, traverse la ville, longe le campus et sort de la carte à droite.
+  { points: [[-130, 21], [-10.5, 21], [-10.5, 14], [152, 14]], largeur: 2.6 },
+  { points: [[-24, 21], [-24, 128]], largeur: 2.4 },
   // L'entrée du campus, celle de la déchetterie et la route de la centrale.
   { points: [[11.25, 14], [11.25, 11.3]], largeur: 1.9 },
   { points: [[32.5, 14], [32.5, 5.5]], largeur: 2.2 },
   { points: [[24.3, 14], [24.3, -22.5], [16.2, -22.5]], largeur: 2.2 },
   { points: [[-10.5, 21], [-10.5, 25], [-7, 25], [-7, 39.6], [-9, 39.6]], largeur: 1.5, chemin: true },
 ];
+
+/** Le pont de la rue principale, sur la rivière : son milieu, sa demi-longueur, et de combien il se bombe (blender/ville.py). */
+export const PONT = { x: -68, z: 21, l: 8.5, bombe: 1.2 };
 
 /** La ligne à haute tension : les pylônes, entre la centrale et le portique du campus. */
 export const PYLONES: readonly [number, number][] = [[11.2, -16.6], [14.6, -11.9]];
@@ -52,9 +59,12 @@ export const MAISONS: readonly [number, number, number, string][] = (() => {
   const r: [number, number, number, string][] = [];
   const modele = (i: number) => `maison-${((i * 5) % 7) + 1}`;
   let i = 0;
-  for (const x of [-75, -70, -65, -60, -55, -50, -45, -40, -35, -14.5]) r.push([x, 16.4, 0, modele(i++)]);
-  for (const x of [-75, -70, -65, -60, -55, -50, -45, -14.6]) r.push([x, 25.6, 180, modele(i++)]);
-  for (const z of [32, 37, 42, 47, 52, 57]) { r.push([-28.6, z, 90, modele(i++)]); r.push([-19.4, z, -90, modele(i++)]); }
+  for (const x of [-50, -45, -40, -35, -14.5]) r.push([x, 16.4, 0, modele(i++)]);
+  for (const x of [-60, -55, -50, -45, -14.6]) r.push([x, 25.6, 180, modele(i++)]);
+  for (const z of [32, 37, 42, 47, 52, 57, 62, 67]) { r.push([-28.6, z, 90, modele(i++)]); r.push([-19.4, z, -90, modele(i++)]); }
+  // Un hameau à la sortie de la carte, après les champs.
+  for (const x of [51, 56, 61, 66]) r.push([x, 9.4, 0, modele(i++)]);
+  for (const x of [53.5, 58.5, 63.5]) r.push([x, 18.6, 180, modele(i++)]);
   r.push([-29.6, 16.4, 0, 'immeuble'], [-29.4, 25.8, 180, 'immeuble'], [-37.2, 26.4, 180, 'ecole'], [-19.2, 26, 180, 'clocher'], [-19.6, 16.4, 0, 'maison-3']);
   return r;
 })();
@@ -125,6 +135,12 @@ export function hauteur(x: number, z: number): number {
   const libre = lisse(0.8, 5, Math.min(ecartBati(x, z), ecartRoute(x, z), ecartEnclos(x, z)));
   const bosses = libre * (fbm(x * 0.09, z * 0.09) - 0.45) * 1.1;
   return Math.min(collines + bosses, lit(x, z), cuvette(x, z) + Math.max(0, bosses));
+}
+
+/** La hauteur de la chaussée : elle suit le sol, et se bombe sur le pont. */
+export function chaussee(x: number, z: number): number {
+  const s = Math.min(1, Math.abs(x - PONT.x) / PONT.l), pont = Math.abs(z - PONT.z) < 3 ? PONT.bombe * (1 - s * s) ** 2 : 0;
+  return Math.max(0, hauteur(x, z)) + pont;
 }
 
 // — Les plantes ——————————————————————————————————————————————————————————————————————————————————————————————————————

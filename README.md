@@ -22,6 +22,10 @@ Flopsy s'installe comme une appli depuis le site : plein écran, jouable sans r�
 
 ![Le datacenter de Flopsy et son paysage](docs/images/jeu.png)
 
+On peut suivre l'électricité, l'eau et les données sous les rues, jusqu'aux maisons :
+
+![Les données, du datacenter aux maisons](docs/images/reseau.png)
+
 On peut aussi entrer dans la salle des serveurs, suivre l'électricité, l'eau, l'air et les données, et toucher chaque
 machine pour savoir à quoi elle sert :
 

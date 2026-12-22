@@ -4,11 +4,12 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { facture } from '../interface/src/ui/fenetres.js';
+import { contexte, explication } from '../interface/src/ui/calculs.js';
+import { detailFacture, facture } from '../interface/src/ui/facture.js';
 import type { DonneesPropres } from '../src/donnees/lignes.js';
 import { appliquerConfiguration, construirePack, type ConfigurationPartie, type ReglagesJson } from '../src/donnees/pack-jeu.js';
 import { verifierPack, type Pack } from '../src/jeu/pack.js';
-import { nouvellePartie } from '../src/jeu/simulation.js';
+import { avancer, nouvellePartie } from '../src/jeu/simulation.js';
 
 const lire = <T>(chemin: string) => JSON.parse(readFileSync(new URL(chemin, import.meta.url), 'utf-8')) as T;
 const packValide = () => lire<Pack>('../interface/public/pack.json');
@@ -107,5 +108,24 @@ describe('facture : la phrase suit les chiffres', () => {
     const html = avec(1_000_000, 10);
     expect(html).not.toContain('moins que ce que coûte');
     expect(html).toContain('plus que ce que coûte le datacenter');
+  });
+
+  it('la facture détaillée se lit du premier jour à la fin du mois, et chaque chiffre a sa fiche', () => {
+    const pack = packValide();
+    let p = nouvellePartie(pack, pack.pays[0]!.zone);
+    expect(detailFacture(pack, p)).toContain('première journée');
+    for (let i = 0; i < 2; i++) p = avancer(pack, p);
+    const html = detailFacture(pack, p), jours = html.match(/<th scope="row">Jour /g);
+    expect(html).toContain('2 jours sur 30');
+    expect(jours).toHaveLength(2);
+    expect(html).not.toMatch(/NaN|undefined|Infinity/);
+    const cles = [...new Set([...html.matchAll(/data-info="([^"]+)"/g)].map((m) => m[1]!))];
+    expect(cles.length).toBeGreaterThan(15);
+    const connue = (cle: string) => {
+      const [, usage, palier, grandeur] = /^ligne\.([\w-]+)\.(petit|moyen|grand)\.(eau|energie|argent|co2)$/.exec(cle) ?? [];
+      const u = pack.usages.find((x) => x.id === usage) ?? pack.usages[0]!;
+      return !!pack.references[cle] || !!explication(contexte(pack, p, u), palier ? `jauge.${grandeur}` : cle);
+    };
+    expect(cles.filter((c) => !connue(c))).toEqual([]);
   });
 });

@@ -8,7 +8,7 @@
  * - Aucune passe de plus sur l'image : les lueurs (voyants, lampes) sont de petits dégradés posés sur la scène.
  */
 import * as THREE from 'three';
-import { MONDE } from './plan.js';
+import { DC, MONDE } from './plan.js';
 
 // — La lumière ———————————————————————————————————————————————————————————————————————————————————————————————————————
 export const SOLEIL = new THREE.Vector3(-26, 50, 30).normalize();
@@ -34,13 +34,17 @@ const GLSL_LUMIERE = /* glsl */ `
 
 // — Ce que toutes les matières partagent —————————————————————————————————————————————————————————————————————————————
 /** Le fond de la carte : une brume claire dehors, la nuit quand on est entré dans le datacenter. */
-export const FOND = { dehors: new THREE.Color(0xc7d6a4), dedans: new THREE.Color(0x161c25) };
+export const FOND = { dehors: new THREE.Color(0xc7d6a4), plan: new THREE.Color(0xe6e2d3), dedans: new THREE.Color(0x161c25) };
 export const commun = {
   uTemps: { value: 0 },
   /** 0 : dehors ; 1 : dans le datacenter (l'extérieur s'éteint). */
   uVoile: { value: 0 },
   /** Quand on entre, la salle passe devant ce qui la cachait (tours, bureaux) : on l'avance de quelques mètres vers l'œil. */
   uDevant: { value: 0 },
+  /** 1 : le joueur suit un réseau de la ville ; la carte pâlit comme un plan sur papier, le réseau garde ses couleurs. */
+  uPlan: { value: 0 },
+  /** Ce qui garde ses couleurs malgré tout, avec le datacenter : la source du réseau suivi (x, z, rayon). */
+  uFoyer: { value: new THREE.Vector3() },
   uBrume: { value: FOND.dehors.clone() }, uNuit: { value: FOND.dedans.clone() },
   /** L'image des ombres du sol (ombres.ts) : rouge, l'ombre du soleil ; vert, l'ombre douce au pied des choses. */
   uOmbres: { value: null as THREE.Texture | null },
@@ -60,8 +64,15 @@ const GLSL_BRUME = /* glsl */ `
     vec2 e = vec2(xz.x - xz.y, xz.x + xz.y) * 0.70710678;
     return max(max(0.42 * smoothstep(-34.0, -74.0, e.y) + 0.58 * smoothstep(-72.0, ${reel(MONDE.v0 + 4)}, e.y), smoothstep(${reel(MONDE.v1 - 24)}, ${reel(MONDE.v1 - 2)}, e.y)), smoothstep(${reel(MONDE.u - 20)}, ${reel(MONDE.u - 2)}, abs(e.x)));
   }`;
+/** De combien un point de la carte pâlit quand on suit un réseau : pas du tout au datacenter ni à la source du réseau. */
+const GLSL_PLAN = /* glsl */ `
+  uniform float uPlan; uniform vec3 uFoyer; varying float vPlan;
+  float plan(vec2 xz) { if (uPlan <= 0.0) return 0.0; return uPlan * smoothstep(0.0, 7.0, distance(xz, uFoyer.xy) - uFoyer.z) * smoothstep(0.0, 7.0, distance(xz, vec2(${DC.x.toFixed(2)}, ${DC.z.toFixed(2)})) - 17.0); }`;
+/** Comme un plan sur papier : presque plus de couleur, un peu plus clair. */
+const GLSL_PALE = /* glsl */ `
+  vec3 pale(vec3 c, float k) { if (k <= 0.0) return c; return mix(c, mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))) * vec3(1.03, 1.0, 0.92), vec3(0.98, 0.945, 0.83), 0.56), k * 0.95); }`;
 const TETE_FRAGMENT = /* glsl */ `
-  uniform float uVoile; uniform vec3 uBrume, uNuit; uniform sampler2D uOmbres; uniform vec2 uPart;`;
+  ${GLSL_PALE} varying float vPlan; uniform float uVoile; uniform vec3 uBrume, uNuit; uniform sampler2D uOmbres; uniform vec2 uPart;`;
 const FIN_FRAGMENT = /* glsl */ `
   #include <tonemapping_fragment>
   #include <colorspace_fragment>`;
@@ -79,10 +90,10 @@ function matiere(o: { uniforms?: Record<string, THREE.IUniform>; vertex: string;
 export const matiereFixe = () => matiere({
   vertex: /* glsl */ `
     attribute vec4 teinte; varying vec3 vCouleur; varying vec2 vSol; varying float vGenre, vBrume;
-    ${GLSL_SOL}${GLSL_BRUME}
+    ${GLSL_SOL}${GLSL_BRUME}${GLSL_PLAN}
     void main() {
       vec4 m = modelMatrix * vec4(position, 1.0);
-      vGenre = teinte.a; vCouleur = teinte.rgb * (teinte.a > 0.75 ? 1.0 : ${reel(ECHELLE_LUMIERE)}); vSol = placeSol(m.xz); vBrume = brume(m.xz);
+      vGenre = teinte.a; vCouleur = teinte.rgb * (teinte.a > 0.75 ? 1.0 : ${reel(ECHELLE_LUMIERE)}); vSol = placeSol(m.xz); vBrume = brume(m.xz); vPlan = plan(m.xz);
       gl_Position = projectionMatrix * viewMatrix * m;
     }`,
   fragment: /* glsl */ `
@@ -93,7 +104,7 @@ export const matiereFixe = () => matiere({
         vec2 o = min(texture2D(uOmbres, vSol).rg * uPart, 1.0);
         c *= ${vec3(PART_CIEL)} * (1.0 - 0.55 * o.g) + (1.0 - ${vec3(PART_CIEL)}) * (1.0 - 0.8 * o.r);
       }
-      c = mix(c, uBrume, vBrume);
+      c = pale(mix(c, uBrume, vBrume), vPlan);
       c = mix(c, vGenre > 0.75 ? c * 0.8 : uNuit + c * 0.045, uVoile);
       gl_FragColor = vec4(c, 1.0);${FIN_FRAGMENT}
     }`,
@@ -138,7 +149,7 @@ export const matiereVerre = () => matiere({
 export const matierePlante = (vent: number, ombre: number) => matiere({
   vertex: /* glsl */ `
     attribute vec4 teinte; uniform float uTemps; uniform sampler2D uOmbres; uniform vec2 uPart; varying vec3 vCouleur; varying float vBrume;
-    ${GLSL_LUMIERE}${GLSL_SOL}${GLSL_BRUME}
+    ${GLSL_LUMIERE}${GLSL_SOL}${GLSL_BRUME}${GLSL_PLAN}
     void main() {
       vec4 pied = modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
       vec4 m = modelMatrix * instanceMatrix * vec4(position, 1.0);
@@ -148,13 +159,13 @@ export const matierePlante = (vent: number, ombre: number) => matiere({
       vec2 o = min(texture2D(uOmbres, placeSol(pied.xz)).rg * uPart, 1.0);
       float bas = 1.0 - smoothstep(0.0, 3.2, h);
       vCouleur = teinte.rgb * instanceColor * lumiere(normalize(mat3(instanceMatrix) * normal)) * (1.0 - ${ombre.toFixed(3)} * o.r * (0.35 + 0.65 * bas));
-      vBrume = brume(pied.xz);
+      vBrume = brume(pied.xz); vPlan = plan(pied.xz);
       gl_Position = projectionMatrix * viewMatrix * m;
     }`,
   fragment: /* glsl */ `
     ${TETE_FRAGMENT} varying vec3 vCouleur; varying float vBrume;
     void main() {
-      vec3 c = mix(vCouleur, uBrume, vBrume * 0.92);
+      vec3 c = pale(mix(vCouleur, uBrume, vBrume * 0.92), vPlan);
       gl_FragColor = vec4(mix(c, uNuit + c * 0.045, uVoile), 1.0);${FIN_FRAGMENT}
     }`,
 });
@@ -169,7 +180,7 @@ export const matiereVivante = (points: { hanches?: number[]; cou?: number[]; epa
   return matiere({
     vertex: /* glsl */ `
       attribute vec4 teinte; attribute float code; attribute vec4 aGeste; uniform float uVoile; varying vec3 vCouleur; varying float vDedans;
-      ${GLSL_LUMIERE}
+      ${GLSL_LUMIERE}${GLSL_PLAN}
       vec3 tourneX(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(p.x, p.y * c - p.z * s, p.y * s + p.z * c); }
       vec3 tourneZ(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(p.x * c - p.y * s, p.x * s + p.y * c, p.z); }
       void main() {
@@ -179,7 +190,7 @@ export const matiereVivante = (points: { hanches?: number[]; cou?: number[]; epa
         else if (k == 4.0 || k == 5.0) { float a = sin(aGeste.x) * aGeste.y * (k == 4.0 ? -1.0 : 1.0); p = tourneZ(p, a); n = tourneZ(n, a); }
         else if (k == 6.0) { float a = sin(aGeste.x + (p.x > 0.0 ? 3.14159 : 0.0)) * aGeste.y * 0.8 + aGeste.z; vec3 e = vec3(0.0, ${p(points.epaule)}.y, ${p(points.epaule)}.z); p = tourneX(p - e, a) + e; n = tourneX(n, a); }
         n = normalize(mat3(instanceMatrix) * n);
-        vDedans = aGeste.w;
+        vDedans = aGeste.w; vPlan = plan((modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xz);
         // Dans la salle, la lumière tombe des lampes : plus douce, sans soleil.
         vCouleur = teinte.rgb * mix(lumiere(n), vec3(0.62, 0.65, 0.7) * (0.62 + 0.38 * n.y + 0.2 * n.z) * mix(1.45, 1.1, uVoile), aGeste.w);
         gl_Position = projectionMatrix * viewMatrix * modelMatrix * instanceMatrix * vec4(p, 1.0); gl_Position.z -= uDevant * aGeste.w;
@@ -187,7 +198,7 @@ export const matiereVivante = (points: { hanches?: number[]; cou?: number[]; epa
     fragment: /* glsl */ `
       ${TETE_FRAGMENT} varying vec3 vCouleur; varying float vDedans;
       void main() {
-        gl_FragColor = vec4(mix(vCouleur, uNuit + vCouleur * 0.045, uVoile * (1.0 - vDedans)), 1.0);${FIN_FRAGMENT}
+        gl_FragColor = vec4(mix(pale(vCouleur, vPlan), uNuit + vCouleur * 0.045, uVoile * (1.0 - vDedans)), 1.0);${FIN_FRAGMENT}
       }`,
   });
 };
@@ -203,17 +214,17 @@ export const matiereTache = () => matiere({
 export const matiereMobile = () => matiere({
   vertex: /* glsl */ `
     attribute vec4 teinte; varying vec4 vCouleur; varying float vBrume;
-    ${GLSL_LUMIERE}${GLSL_BRUME}
+    ${GLSL_LUMIERE}${GLSL_BRUME}${GLSL_PLAN}
     void main() {
       vec4 m = modelMatrix * instanceMatrix * vec4(position, 1.0);
       vCouleur = vec4(teinte.a > 0.75 ? teinte.rgb : teinte.rgb * lumiere(normalize(mat3(instanceMatrix) * normal)), teinte.a);
-      vBrume = brume(m.xz);
+      vBrume = brume(m.xz); vPlan = plan(m.xz);
       gl_Position = projectionMatrix * viewMatrix * m;
     }`,
   fragment: /* glsl */ `
     ${TETE_FRAGMENT} varying vec4 vCouleur; varying float vBrume;
     void main() {
-      vec3 c = mix(vCouleur.rgb, uBrume, vBrume);
+      vec3 c = pale(mix(vCouleur.rgb, uBrume, vBrume), vPlan);
       gl_FragColor = vec4(mix(c, vCouleur.a > 0.75 ? c : uNuit + c * 0.045, uVoile), 1.0);${FIN_FRAGMENT}
     }`,
 });
@@ -240,11 +251,11 @@ export const matiereEau = () => matiere({
   uniforms: { uNiveauLac: { value: -0.2 } },
   vertex: /* glsl */ `
     attribute float aFond, aLac; uniform float uNiveauLac; varying float vProfondeur, vLac, vBrume; varying vec2 vP;
-    ${GLSL_BRUME}
+    ${GLSL_BRUME}${GLSL_PLAN}
     void main() {
       vec4 m = modelMatrix * vec4(position, 1.0);
       m.y = aLac > 0.5 ? uNiveauLac : m.y;
-      vProfondeur = m.y - aFond; vLac = aLac; vP = m.xz; vBrume = brume(m.xz);
+      vProfondeur = m.y - aFond; vLac = aLac; vP = m.xz; vBrume = brume(m.xz); vPlan = plan(m.xz);
       gl_Position = projectionMatrix * viewMatrix * m;
     }`,
   fragment: /* glsl */ `
@@ -257,7 +268,7 @@ export const matiereEau = () => matiere({
       c += smoothstep(0.7, 0.86, vague) * 0.07;
       float ourlet = 0.035 * sin(vP.x * 2.2 + vP.y * 1.6 + uTemps * 1.6);
       c = mix(c, vec3(0.88, 0.94, 0.9), (1.0 - smoothstep(0.05, 0.13 + ourlet, vProfondeur)) * 0.8 + smoothstep(0.25, 0.28, vProfondeur + ourlet) * (1.0 - smoothstep(0.31, 0.34, vProfondeur + ourlet)) * 0.3);
-      c = mix(mix(c, uBrume, vBrume), uNuit + c * 0.045, uVoile);
+      c = mix(pale(mix(c, uBrume, vBrume), vPlan), uNuit + c * 0.045, uVoile);
       gl_FragColor = vec4(c, 0.93);
       #include <colorspace_fragment>
     }`,
@@ -282,6 +293,7 @@ export const matiereFlux = () => matiere({
     void main() { vFlux = aFlux; vTour = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z -= uDevant; }`,
   fragment: /* glsl */ `
     uniform vec4 uPhase, uMis, uForce; uniform vec3 uCouleurs[4]; uniform float uVoile; varying vec3 vFlux; varying vec2 vTour;
+    ${GLSL_PALE}
     void main() {
       int g = int(vFlux.y + 0.5);
       vec3 c = uCouleurs[g]; float s = vFlux.x - uPhase[g], mis = uMis[g], onde;
@@ -291,7 +303,38 @@ export const matiereFlux = () => matiere({
       vec3 tube = c * vFlux.z * mix(0.85, 0.62, uVoile);
       vec3 vif = mix(c * 1.25, vec3(1.0, 0.98, 0.92), g < 2 ? 0.55 : 0.4);
       c = mix(tube, vif, onde * uForce[g] * mix(0.8, 1.0, uVoile));
-      gl_FragColor = vec4(mix(vec3(0.045, 0.055, 0.07) + tube * 0.1, c, max(mis, 1.0 - uVoile)), 1.0);
+      gl_FragColor = vec4(mix(mix(pale(tube, 1.0), vec3(0.045, 0.055, 0.07) + tube * 0.1, uVoile), c, mis), 1.0);
+      #include <colorspace_fragment>
+    }`,
+});
+
+/**
+ * Les réseaux de la ville (reseaux.ts), enterrés sous les rues : invisibles tant qu'on n'en suit pas un. Celui qu'on
+ * suit se dessine depuis sa source (`uFront` : jusqu'où il est arrivé, en mètres). Deux passages : net là où rien ne le
+ * cache, plus léger derrière les maisons (`cache`), comme si le sol et les murs étaient transparents.
+ */
+export const matiereReseau = (cache: boolean, partage: Record<string, THREE.IUniform>) => matiere({
+  transparent: true, depthWrite: false, depthFunc: cache ? THREE.GreaterDepth : THREE.LessEqualDepth,
+  uniforms: partage,
+  vertex: /* glsl */ `
+    attribute vec3 aFlux; uniform float uSuivi; varying vec3 vFlux; varying float vBrume;
+    ${GLSL_BRUME}
+    void main() {
+      vFlux = aFlux; vBrume = brume(position.xz);
+      gl_Position = abs(aFlux.y - uSuivi) > 0.5 ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * viewMatrix * vec4(position, 1.0);
+    }`,
+  fragment: /* glsl */ `
+    uniform vec4 uPhase; uniform vec3 uCouleurs[4]; uniform float uFront, uPlan; varying vec3 vFlux; varying float vBrume;
+    void main() {
+      int g = int(vFlux.y + 0.5); float s = vFlux.x, t = s - uPhase[g] * 1.6, onde;
+      if (s > uFront) discard;
+      if (g == 0) { float f = fract(t / 5.0); onde = smoothstep(0.55, 0.95, f) * (1.0 - smoothstep(0.95, 1.0, f)); }
+      // Les données vont dans les deux sens : les questions vers le datacenter, les réponses vers les maisons.
+      else if (g == 1) { float a = fract(t / 4.6), b = fract((s + uPhase[g] * 1.6) / 4.6 + 0.4); onde = max(step(0.78, a), step(0.86, b)); }
+      else onde = 0.75 * smoothstep(0.3, 1.0, sin(t * 1.5));
+      vec3 c = uCouleurs[g];
+      c = mix(c * vFlux.z * 0.78, mix(c * 1.2, vec3(1.0, 0.98, 0.93), 0.62), max(onde, smoothstep(9.0, 0.0, uFront - s)));
+      gl_FragColor = vec4(c, uPlan * (1.0 - vBrume) * ${cache ? '0.42' : '1.0'});
       #include <colorspace_fragment>
     }`,
 });

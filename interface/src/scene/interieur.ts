@@ -104,7 +104,7 @@ export class Salle {
     l.needsUpdate = true;
   }
 
-  /** Le milieu des puces d'une IA (pour y accrocher son étiquette), ou null si elle n'en occupe aucune. */
+  /** Le milieu des puces d'une IA, ou null si elle n'en occupe aucune. */
   milieu(palier: NomPalier): THREE.Vector3 | null {
     const { total, parPalier } = this.signature, places = this.nombre * 32;
     if (!parPalier[palier] || !total) return null;

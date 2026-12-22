@@ -121,7 +121,7 @@ export class Camera {
   private brancher() {
     const c = this.canvas, doigts = this.doigts, place = (e: { clientX: number; clientY: number }) => { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     // Molette : un cran (deltaY ≈ 100) ≈ ±12 % ; les petits pas du pavé tactile zooment en douceur.
-    // On écoute tout le cadre de la carte : la molette marche aussi au-dessus d'une étiquette.
+    // On écoute tout le cadre de la carte : la molette marche aussi au-dessus d'un bouton.
     let derniereMolette = 0, retenue = false;
     (c.parentElement ?? c).addEventListener('wheel', (e) => {
       e.preventDefault();

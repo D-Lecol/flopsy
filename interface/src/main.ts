@@ -8,19 +8,19 @@ import '@fontsource/atkinson-hyperlegible/400.css';
 import '@fontsource/atkinson-hyperlegible/700.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import './style.css';
-import { PALIERS, verifierPack, type Pack, type Palier } from '../../src/jeu/pack.js';
+import { verifierPack, type Pack, type Palier } from '../../src/jeu/pack.js';
 import { avancer, decider, finDeMois, gpuDuDatacenter, LITRES_PAR_PISCINE, modeleDe, nouveauMois, nouvellePartie, simulerJournee, totalCout, type Impacts, type Partie } from '../../src/jeu/index.js';
 import { ACTION_USAGE, contexte, explication, NOM_IA, type Cible } from './ui/calculs.js';
 import { brancherInfobulles, cacher, contenuExplication, contenuSource, montrer } from './ui/infobulle.js';
-import { esc } from './format.js';
+import { entier, esc } from './format.js';
 import { ICONES } from './ui/icones.js';
 import { aiguillage, effeuiller, ICONE_USAGE, majCadrans, majEnregistreur, majHorloge, puces, reglages, temps, VITESSES } from './ui/tableau.js';
-import { accueil, avance, commentJouer, facture, fin, graphique, installer, sources, type OptionsAccueil } from './ui/fenetres.js';
+import { accueil, avance, commentJouer, fin, graphique, installer, sources, type OptionsAccueil } from './ui/fenetres.js';
 import { Paysage } from './scene/paysage.js';
 import { brancherTiroirBas, PETIT_ECRAN } from './ui/tiroir.js';
-import { brancherEtiquettes } from './ui/etiquettes.js';
-import { ficheVisite, panneau, type Flux } from './ui/visite.js';
-import { imprimerAlerte, imprimerCoupure, imprimerJournee, majTotaux, viderTicket } from './ui/ticket.js';
+import { ficheVisite, nomDuLieu, panneau, type Flux } from './ui/visite.js';
+import { detailFacture, facture } from './ui/facture.js';
+import { imprimerAlerte, imprimerCoupure, imprimerJournee, majTotal, reimprimer, viderTicket } from './ui/ticket.js';
 import { CLE_SAUVEGARDE, depuisTexte, factureEnAttente, ouEnEst, versTexte, type Reprise } from './appli/sauvegarde.js';
 import { brancherHorsLigne, estInstalle, installationDirecte, installerMaintenant, systeme, tactile } from './appli/hors-ligne.js';
 
@@ -88,7 +88,7 @@ async function demarrer() {
 
   const tiroirBas = brancherTiroirBas(document.querySelector<HTMLElement>('.tableau')!);
 
-  type Fenetre = 'accueil' | 'aide' | 'avance' | 'facture' | 'fin' | 'sources' | 'graphique' | 'installer' | null;
+  type Fenetre = 'accueil' | 'aide' | 'avance' | 'facture' | 'detail' | 'fin' | 'sources' | 'graphique' | 'installer' | null;
   let erreurFichier = '';
   let zone = pack.pays[0]!.zone;
   let partie: Partie = nouvellePartie(pack, zone);
@@ -167,28 +167,39 @@ async function demarrer() {
     if (cible) paysage?.surligner(cible);
   });
 
-  // — Étiquettes accrochées au décor (des boutons : elles ouvrent aussi la fiche) ——————————————
-  if (paysage) brancherEtiquettes($('etiquettes'), paysage, () => [...document.querySelectorAll<HTMLElement>('.enseigne, .rouleau .temps, .rouleau .papier, #visite, #commandes-carte')]);
-
-  // — Dans le datacenter : le panneau de la visite, et la place que l'interface laisse à la carte ——————————————
-  let suivi: Flux | null = null;
-  const majVisite = () => { $('visite').innerHTML = panneau(partie, suivi); };
+  // — Le panneau de la carte (ce qu'on suit, entrer, sortir), et la place que l'interface laisse à la carte ——————————
+  let suivi: Flux | null = null, panneauMontre = '';
+  const majVisite = () => {
+    if (!paysage) return;
+    const html = panneau(partie, { suivi, vue: paysage.vue, puces: (partie.derniereJournee ?? enCours).gpuParPalier });
+    // Le même panneau : on n'y touche pas (un bouton visé au clavier garderait mal le focus).
+    if (html !== panneauMontre) $('visite').innerHTML = panneauMontre = html;
+  };
   if (paysage) {
+    // Rien n'est écrit sur le décor : le nom de ce que la souris survole s'affiche dans le panneau.
+    let aide = '';
+    paysage.surSurvol = (cle) => {
+      const ici = document.getElementById('survol');
+      if (!ici) return;
+      if (!ici.dataset.nom) aide = ici.textContent!;
+      const nom = cle ? nomDuLieu(cle) : '';
+      ici.dataset.nom = nom; ici.textContent = nom || aide;
+    };
+    $('visite').hidden = false; majVisite();
     paysage.surVue = (vue) => {
       suivi = null; majVisite();
-      $('visite').hidden = vue === 'dehors';
       document.documentElement.classList.toggle('dedans', vue === 'dedans');
       cadrer();
       $('scene').setAttribute('aria-label', vue === 'dedans' ? 'La salle des serveurs, vue en 3D. Touche une machine pour savoir à quoi elle sert. Échap pour sortir.' : 'Le datacenter et son paysage, vus en 3D. Touche un élément pour voir son calcul.');
     };
     // La carte se centre sur ce que l'interface ne cache pas : le ticket à droite, le tiroir en bas sur téléphone.
     const cadrer = () => {
-      const v = $('vue').getBoundingClientRect(), bas = (s: string) => document.querySelector(s)!.getBoundingClientRect();
-      const petit = PETIT_ECRAN.matches, haut = bas(petit ? '.rouleau .temps' : '.enseigne').bottom - v.top;
-      const tiroir = bas('.tableau').top, ouvert = !!document.querySelector('.tableau:not(.replie)'), dedans = paysage.vue === 'dedans' && !ouvert, couche = petit && v.width > v.height;
+      const v = $('vue').getBoundingClientRect(), place = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+      const petit = PETIT_ECRAN.matches, haut = place(petit ? '.rouleau .temps' : '.enseigne').bottom - v.top;
+      const tiroir = place('.tableau').top, replie = !document.querySelector('.tableau:not(.replie)'), dedans = paysage.vue === 'dedans' && replie, couche = petit && v.width > v.height;
       // Téléphone couché : le panneau de la visite est à gauche de la salle, pas en dessous.
-      paysage.cadrer({ gauche: couche && dedans ? bas('#visite').right - v.left : 0, droite: petit ? 0 : Math.max(0, v.right - bas('.rouleau').left), haut,
-        bas: petit ? Math.min(v.height * 0.42, v.bottom - (dedans && !couche ? bas('#visite').top : tiroir)) : 0 });
+      paysage.cadrer({ gauche: couche && dedans ? place('#visite').right - v.left : 0, droite: petit ? 0 : Math.max(0, v.right - place('.rouleau').left), haut,
+        bas: petit ? Math.min(v.height * 0.42, v.bottom - (replie && !couche ? place('#visite').top : tiroir)) : 0 });
     };
     const guetteur = new ResizeObserver(cadrer);
     for (const s of ['#vue', '.tableau', '.enseigne', '.rouleau']) guetteur.observe(document.querySelector(s)!);
@@ -204,12 +215,14 @@ async function demarrer() {
     f.classList.toggle('enchaine', !f.hidden && quoi !== null);
     f.hidden = quoi === null;
     f.innerHTML = quoi === 'accueil' ? accueil(pack, zone, optionsAccueil()) : quoi === 'aide' ? commentJouer(pack, proposerInstallation())
-      : quoi === 'avance' ? avance(pack, erreurFichier) : quoi === 'facture' ? facture(pack, partie) : quoi === 'fin' ? fin(pack, partie)
+      : quoi === 'avance' ? avance(pack, erreurFichier) : quoi === 'facture' ? facture(pack, partie) : quoi === 'detail' ? detailFacture(pack, partie) : quoi === 'fin' ? fin(pack, partie)
         : quoi === 'sources' ? sources(pack) : quoi === 'graphique' ? graphique(pack, historique)
           : quoi === 'installer' ? installer({ systeme: systeme(), directe: installationDirecte() }) : '';
     const principal = f.querySelector<HTMLElement>('.principal');
     if (auClavier) principal?.focus(); else (document.activeElement as HTMLElement | null)?.blur();
   };
+  /** Ferme un document qu'on consultait, et revient à celui d'avant (la facture du mois attend toujours d'être réglée). */
+  const fermer = () => { const avant = retour; retour = null; ouvrir(avant ?? (enJeu && factureEnAttente(pack, partie) ? 'facture' : null)); };
   const proposerInstallation = () => tactile() && !estInstalle();
   const optionsAccueil = (): OptionsAccueil => {
     if (!reprise) return { proposerInstallation: proposerInstallation() };
@@ -218,8 +231,6 @@ async function demarrer() {
     return { proposerInstallation: proposerInstallation(), reprise: { lieu, mois, jour, quand: ilYA(reprise.enregistreeLe), prof: reprise.pack.nom } };
   };
   const nomPays = () => pack.pays.find((p) => p.zone === partie.zone)?.nom ?? partie.zone;
-  const heure = () => { const m = Math.floor(fraction * 24 * 60); return `${String(Math.floor(m / 60)).padStart(2, '0')} h ${String(Math.floor((m % 60) / 15) * 15).padStart(2, '0')}`; };
-  const ligneEnCours = () => (partie.fin ? '' : `<span class="curseur"></span> Jour ${partie.jour + 1} en cours · ${heure()}`);
 
   const rafraichir = () => {
     enCours = simulerJournee(pack, partie);
@@ -229,12 +240,11 @@ async function demarrer() {
     $('temps').innerHTML = temps(pack, partie, indexVitesse, enPause);
     majHorloge(fraction);
     $('lieu').textContent = `Datacenter · ${nomPays()}`;
-    $('entete-lieu').textContent = nomPays();
-    $('entete-mois').textContent = `Facture · mois ${Math.min(Math.floor(partie.jour / pack.reglages.joursParMois) + 1, pack.reglages.moisParPartie)}`;
+    $('entete-mois').textContent = `Mois ${Math.min(Math.floor(partie.jour / pack.reglages.joursParMois) + 1, pack.reglages.moisParPartie)}`;
     majCadrans(pack, affichee());
-    majTotaux(pack, partie, ligneEnCours());
+    majTotal(partie);
     majEnregistreur(historique);
-    if (paysage?.vue === 'dedans') majVisite();
+    majVisite();
     const j = partie.derniereJournee ?? enCours;
     if (paysage) paysage.etat = {
       charge: Math.min(1, j.servies / Math.max(1, j.demande)) * Math.min(1, 0.35 + j.occupation),
@@ -255,9 +265,7 @@ async function demarrer() {
   const reprendre = (r: Reprise) => {
     pack = r.pack; zone = r.partie.zone; partie = r.partie; historique = r.historique; fraction = r.fraction;
     dejaDit = new Set(r.dejaDit); indexVitesse = Math.min(r.indexVitesse, VITESSES.length - 1); enPause = true; enJeu = true; reprise = null;
-    viderTicket();
-    const { mois, jour } = ouEnEst(pack, partie);
-    imprimerCoupure(`↻ partie reprise · mois ${mois}, jour ${jour}`);
+    reimprimer(pack, partie);
     rafraichir();
     ouvrir(factureEnAttente(pack, partie) ? 'facture' : null);
   };
@@ -293,10 +301,10 @@ async function demarrer() {
       case 'aide': ouvrir('aide'); return;
       case 'rejouer': enJeu = false; oublier(); ouvrir('accueil'); enPause = true; break;
       case 'continuer':
-        imprimerCoupure(`✂ ─ ─ fin du mois ${partie.jour / pack.reglages.joursParMois} ─ ─`);
+        imprimerCoupure(`Fin du mois ${partie.jour / pack.reglages.joursParMois} : ${entier(totalCout(partie.mois.couts))} €`);
         partie = nouveauMois(partie); enPause = false; ouvrir(null); break;
-      case 'sources': case 'graphique': retour = fenetreOuverte; ouvrir(a.action); return;
-      case 'fermer': ouvrir(retour); retour = null; return;
+      case 'sources': case 'graphique': case 'detail': retour = fenetreOuverte; ouvrir(a.action); return;
+      case 'fermer': fermer(); return;
       case 'lecture': enPause = !enPause; break;
       case 'vitesse': indexVitesse = Number(a.index); break;
       case 'routage': partie = decider(pack, partie, { routage: { ...partie.decisions.routage, [a.usage!]: a.palier as Palier } }); break;
@@ -310,6 +318,11 @@ async function demarrer() {
     rafraichir();
     enregistrer();
   });
+  // Échap ferme une seule chose à la fois : la fiche, puis le document qu'on consultait, puis la visite du datacenter.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !$('infobulle').hidden || !['detail', 'sources', 'graphique', 'installer'].includes(fenetreOuverte ?? '')) return;
+    e.stopImmediatePropagation(); fermer();
+  }, true);
   document.addEventListener('keydown', (e) => {
     if (e.key === ' ' && fenetreOuverte === null && !(e.target instanceof HTMLButtonElement || e.target instanceof HTMLInputElement)) { e.preventDefault(); enPause = !enPause; rafraichir(); }
   });
@@ -372,10 +385,9 @@ async function demarrer() {
       fraction += (dt * VITESSES[indexVitesse]!) / pack.reglages.secondesReellesParJour;
       if (fraction >= 1) {
         fraction = Math.min(fraction - 1, 0.99);
-        const veille = partie;
         const jourAvant = (partie.jour % pack.reglages.joursParMois) + 1;
         partie = avancer(pack, partie);
-        imprimerJournee(pack, veille, partie.derniereJournee!);
+        imprimerJournee(pack, partie);
         historique.push(partie.derniereJournee!.impacts);
         surveiller();
         if (partie.fin) { enPause = true; enJeu = false; oublier(); rafraichir(); ouvrir('fin'); } else if (finDeMois(pack, partie)) { enPause = true; rafraichir(); ouvrir('facture'); } else rafraichir();
@@ -385,7 +397,6 @@ async function demarrer() {
       if (maintenant - derniereMaj > 120) {
         derniereMaj = maintenant;
         majCadrans(pack, affichee());
-        $('en-cours').innerHTML = ligneEnCours();
         majHorloge(fraction);
       }
     }

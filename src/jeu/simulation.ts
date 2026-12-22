@@ -69,6 +69,27 @@ export function coutEuro(pack: Pack, zone: string, d: DetailCalcul): Couts {
   return { electriciteEuro: d.energieKwh * prix, materielEuro: d.partDeVieUtilisee * d.nbGpu * pack.prixGpuEuro };
 }
 
+/** Ce qu'un type de question (mails, code…) a consommé, et combien de questions sont allées à chaque IA. */
+export interface PartUsage { questions: number; parPalier: Record<Palier, number>; impacts: Impacts; couts: Couts }
+/** Une journée passée, telle qu'elle figure sur la facture. */
+export interface LigneDuJour { jour: number; servies: number; refusees: number; impacts: Impacts; couts: Couts }
+/** Le mois en cours, remis à zéro à chaque facture : les totaux, puis le détail par type de question et par jour. */
+export interface Mois {
+  impacts: Impacts; impactsSobres: Impacts; recettesDollar: number; couts: Couts; coutsSobres: Couts; servies: number;
+  parUsage: Record<string, PartUsage>;
+  jours: LigneDuJour[];
+}
+const AUCUN_MOIS: Mois = { impacts: AUCUN_IMPACT, impactsSobres: AUCUN_IMPACT, recettesDollar: 0, couts: AUCUN_COUT, coutsSobres: AUCUN_COUT, servies: 0, parUsage: {}, jours: [] };
+const AUCUN_USAGE: PartUsage = { questions: 0, parPalier: { petit: 0, moyen: 0, grand: 0 }, impacts: AUCUN_IMPACT, couts: AUCUN_COUT };
+const ajouterUsages = (a: Record<string, PartUsage>, b: Record<string, PartUsage>): Record<string, PartUsage> => ({
+  ...a,
+  ...Object.fromEntries(Object.entries(b).map(([id, u]) => {
+    const v = a[id] ?? AUCUN_USAGE;
+    return [id, { questions: v.questions + u.questions, impacts: ajouter(v.impacts, u.impacts), couts: ajouterCouts(v.couts, u.couts),
+      parPalier: { petit: v.parPalier.petit + u.parPalier.petit, moyen: v.parPalier.moyen + u.parPalier.moyen, grand: v.parPalier.grand + u.parPalier.grand } }];
+  })),
+});
+
 /** Ce qui s'est passé pendant un jour. */
 export interface Journee {
   jour: number;
@@ -83,6 +104,8 @@ export interface Journee {
   /** Les mêmes requêtes servies chacune par le plus petit modèle qui suffit. */
   impactsSobres: Impacts;
   coutsSobres: Couts;
+  /** Le détail par type de question. */
+  parUsage: Record<string, PartUsage>;
   /** Requêtes servies par modèle, pour l'animation des racks. */
   chargeParPalier: Record<Palier, number>;
   /** GPU attribués à chaque modèle ce jour-là. */
@@ -105,8 +128,7 @@ export interface Partie {
   coutsSobres: Couts;
   total: Impacts;
   totalSobre: Impacts;
-  /** Le mois en cours (remis à zéro à chaque facture). */
-  mois: { impacts: Impacts; impactsSobres: Impacts; recettesDollar: number; couts: Couts; coutsSobres: Couts; servies: number };
+  mois: Mois;
   derniereJournee: Journee | null;
   fin: Fin | null;
 }
@@ -124,7 +146,7 @@ export function nouvellePartie(pack: Pack, zone: string): Partie {
     coutsSobres: AUCUN_COUT,
     total: AUCUN_IMPACT,
     totalSobre: AUCUN_IMPACT,
-    mois: { impacts: AUCUN_IMPACT, impactsSobres: AUCUN_IMPACT, recettesDollar: 0, couts: AUCUN_COUT, coutsSobres: AUCUN_COUT, servies: 0 },
+    mois: AUCUN_MOIS,
     derniereJournee: null,
     fin: null,
   };
@@ -198,6 +220,7 @@ export function simulerJournee(pack: Pack, partie: Partie): Journee {
   let servies = 0, bienServies = 0, recettes = 0;
   let impacts = AUCUN_IMPACT, impactsSobres = AUCUN_IMPACT;
   let couts = AUCUN_COUT, coutsSobres = AUCUN_COUT;
+  const parUsage: Record<string, PartUsage> = {};
   const chargeParPalier = { petit: 0, moyen: 0, grand: 0 } as Record<Palier, number>;
   for (const { palier, requetes, besoinS: b } of parPalier) {
     // Chaque copie traite `batch` requêtes à la fois, 24 h sur 24.
@@ -209,8 +232,10 @@ export function simulerJournee(pack: Pack, partie: Partie): Journee {
       chargeParPalier[palier] += n;
       if (rang(palier) >= rang(usage.palierMinimum) && detail.latenceS <= usage.attenteMaxS) bienServies += n;
       recettes += n * usage.tokens * modeleDe(pack, palier).prixParTokenDollar;
-      impacts = ajouter(impacts, impactsDe(detail), n);
-      couts = ajouterCouts(couts, coutEuro(pack, zone, detail), n);
+      const u: PartUsage = { questions: n, parPalier: { ...AUCUN_USAGE.parPalier, [palier]: n }, impacts: ajouter(AUCUN_IMPACT, impactsDe(detail), n), couts: ajouterCouts(AUCUN_COUT, coutEuro(pack, zone, detail), n) };
+      parUsage[usage.id] = u;
+      impacts = ajouter(impacts, u.impacts);
+      couts = ajouterCouts(couts, u.couts);
       const sobre = coutRequete(pack, zone, d, usage.palierMinimum, usage);
       impactsSobres = ajouter(impactsSobres, impactsDe(sobre), n);
       coutsSobres = ajouterCouts(coutsSobres, coutEuro(pack, zone, sobre), n);
@@ -227,6 +252,7 @@ export function simulerJournee(pack: Pack, partie: Partie): Journee {
     impacts,
     impactsSobres,
     coutsSobres,
+    parUsage,
     chargeParPalier,
     gpuParPalier: gpu,
     occupation,
@@ -266,6 +292,8 @@ export function avancer(pack: Pack, partie: Partie): Partie {
       couts: ajouterCouts(partie.mois.couts, j.couts),
       coutsSobres: ajouterCouts(partie.mois.coutsSobres, j.coutsSobres),
       servies: partie.mois.servies + j.servies,
+      parUsage: ajouterUsages(partie.mois.parUsage, j.parUsage),
+      jours: [...partie.mois.jours, { jour: j.jour, servies: j.servies, refusees: j.refusees, impacts: j.impacts, couts: j.couts }],
     },
     derniereJournee: j,
     fin,
@@ -276,7 +304,7 @@ export const finDeMois = (pack: Pack, partie: Partie) => partie.jour > 0 && part
 
 export const nouveauMois = (partie: Partie): Partie => ({
   ...partie,
-  mois: { impacts: AUCUN_IMPACT, impactsSobres: AUCUN_IMPACT, recettesDollar: 0, couts: AUCUN_COUT, coutsSobres: AUCUN_COUT, servies: 0 },
+  mois: AUCUN_MOIS,
 });
 
 /** Change une décision. */

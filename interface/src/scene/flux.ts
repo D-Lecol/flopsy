@@ -58,6 +58,16 @@ export class Tuyauterie {
     }
   }
 
+  /** Une boule au bout d'un tube : une prise, un compteur. `depart` : la distance déjà parcourue. */
+  boule(genre: Flux, [x, y, z]: readonly [number, number, number], rayon: number, depart: number) {
+    const g = new THREE.IcosahedronGeometry(rayon, 1), p = g.attributes.position!, f = FLUX.indexOf(genre), debut = this.position.length / 3;
+    for (let i = 0; i < p.count; i++) {
+      this.position.push(x + p.getX(i), y + p.getY(i), z + p.getZ(i));
+      this.flux.push(depart, f, 0.7 + (0.35 * p.getY(i)) / rayon + (0.15 * p.getZ(i)) / rayon); this.tour.push(0, 0);
+      this.index.push(debut + i);
+    }
+  }
+
   finir(): THREE.BufferGeometry {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.position, 3));

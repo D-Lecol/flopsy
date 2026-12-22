@@ -50,27 +50,6 @@ a { color: var(--eau); }
 .lieu { font-weight: 700; color: #2d4238; }
 .enseigne .lien { font-size: 13.5px; font-weight: 700; color: #2d4238; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 
-/* — Étiquettes kraft accrochées au décor ———————————————————————————————————————— */
-#etiquettes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.etiquette { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; pointer-events: auto; will-change: transform; }
-.etiquette b { background: var(--kraft); color: #3b2c16; font: 700 12px var(--corps); padding: 3px 9px 3px 15px; border-radius: 2px 7px 7px 2px; position: relative;
-  box-shadow: 0 2px 0 rgba(60, 40, 10, 0.28); white-space: nowrap; transition: transform 0.15s; }
-.etiquette b::before { content: ''; position: absolute; left: 5px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #f5ead6; box-shadow: inset 0 0 0 1px #8a6a3c; }
-.etiquette i { width: 1px; height: 20px; background: rgba(40, 30, 20, 0.6); }
-.etiquette:hover b, .etiquette:focus-visible b { transform: translateY(-2px) rotate(-2deg); }
-/* Pas la place, ou la caméra vole : l'étiquette s'efface. */
-.etiquette { transition: opacity 0.18s; }
-.etiquette.effacee, #etiquettes.en-vol .etiquette { opacity: 0; pointer-events: none; }
-/* « Entrer dans le datacenter » : une invitation, pas une simple étiquette. */
-.etiquette.vers b { display: flex; align-items: center; gap: 6px; padding: 6px 13px 6px 10px; border-radius: 6px; background: var(--encre); color: var(--papier); font-size: 13px; box-shadow: 0 3px 0 #000, 0 8px 18px rgba(30, 30, 20, 0.3); }
-.etiquette.vers b::before { content: none; }
-.etiquette.vers:hover b, .etiquette.vers:focus-visible b { transform: translateY(-2px); }
-/* Dans la salle, chaque IA porte sa couleur. */
-.etiquette.ia b { background: var(--ia); color: #fff; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
-.etiquette.ia b::before { background: #fff; box-shadow: none; }
-.etiquette.petit { --ia: #0f7773; } .etiquette.moyen { --ia: var(--moyen); } .etiquette.grand { --ia: #b85a06; }
-.dedans .etiquette i { background: rgba(255, 246, 225, 0.7); }
-
 /* — Les boutons de la carte ———————————————————————————————————————————————————————— */
 .commandes-carte { position: absolute; right: 334px; bottom: 14px; display: grid; border-radius: 6px; overflow: hidden; background: var(--papier); box-shadow: 0 6px 18px rgba(30, 30, 20, 0.22); }
 .commandes-carte button { width: 36px; height: 34px; display: grid; place-items: center; font: 700 19px/1 var(--titre); }
@@ -79,22 +58,38 @@ a { color: var(--eau); }
 .commandes-carte .icone { width: 19px; height: 19px; }
 .commandes-carte button:focus-visible { outline-offset: -3px; }
 
-/* — La visite du datacenter ———————————————————————————————————————————————————————— */
-.panneau-visite { position: absolute; left: 16px; bottom: 14px; width: min(400px, calc(100% - 32px)); padding: 11px 14px 12px; border-radius: 6px; background: var(--papier); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4); animation: arrive-panneau 0.35s 0.5s ease-out backwards; }
-@keyframes arrive-panneau { from { opacity: 0; transform: translateY(10px); } }
+/* — Le panneau de la carte : ce qu'on suit, entrer, sortir —————————————————————————————————— */
+.panneau-visite { position: absolute; left: 16px; bottom: 14px; width: min(400px, calc(100% - 32px)); padding: 11px 14px 12px; border-radius: 6px; background: var(--papier); box-shadow: 0 6px 18px rgba(30, 30, 20, 0.22); }
+.dedans .panneau-visite { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4); }
 .visite-tete { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .visite-tete b { font: 700 16px var(--titre); }
-.sortir { display: flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 4px; background: var(--encre); color: var(--papier); font-weight: 700; font-size: 13.5px; }
-.sortir:hover { background: #000; }
-.flux { display: grid; grid-template-columns: repeat(4, auto); gap: 5px; margin-top: 9px; }
+.passer { display: flex; align-items: center; gap: 6px; padding: 6px 12px 6px 10px; border-radius: 4px; background: var(--encre); color: var(--papier); font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+.passer i { font-style: normal; }
+.passer:hover { background: #000; }
+.flux { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; margin-top: 9px; }
+.dedans .flux { grid-auto-columns: auto; }
 .flux button { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 6px 6px; border: 1.5px solid #d5c9ad; border-radius: 4px; background: #fffdf8; font-weight: 700; font-size: 13px; white-space: nowrap; }
 .flux .elec { --c: #b97a00; } .flux .eau { --c: var(--eau); } .flux .air { --c: #4b7f9a; } .flux .fibre { --c: var(--moyen); }
 .flux .icone { color: var(--c); }
 .flux button:hover { border-color: var(--encre); }
 .flux button[aria-pressed='true'] { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, #fffdf8); box-shadow: inset 0 -3px 0 var(--c); }
-.panneau-visite p { margin: 9px 0 0; font-size: 13.5px; line-height: 1.4; min-height: 2.8em; }
+/* Quelle IA occupe les puces : la couleur, le nom, le nombre. */
+.legende-ia { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-top: 10px; font-size: 13px; }
+.legende-ia button { display: inline-flex; align-items: baseline; gap: 5px; }
+.legende-ia button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.legende-ia i { width: 10px; height: 10px; border-radius: 2px; background: var(--ia); align-self: center; }
+.legende-ia .petit { --ia: #1fb8ac; } .legende-ia .moyen { --ia: #8f78e8; } .legende-ia .grand { --ia: #f08a2a; }
+.legende-ia b { font: 600 13px var(--chiffre); }
+.legende-ia span { margin-left: -9px; color: var(--encre-douce); }
+.panneau-visite p { margin: 9px 0 0; font-size: 13.5px; line-height: 1.4; }
+.dedans .panneau-visite p { min-height: 2.8em; }
+.panneau-visite .aide { color: var(--encre-douce); }
 .panneau-visite p .lien { color: var(--eau); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .panneau-visite { animation: none; } }
+#survol[data-nom]:not([data-nom='']) { color: var(--encre); font-weight: 700; }
+/* Au clavier, la liste de ce qu'on peut toucher : cachée tant qu'on n'y est pas (la souris et le doigt visent le décor). */
+.lieux { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.lieux:focus-within { position: static; width: auto; height: auto; clip-path: none; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; padding: 3px; }
+.lieux button { padding: 4px 8px; border: 1.5px solid #d5c9ad; border-radius: 4px; background: #fffdf8; font-weight: 700; font-size: 12.5px; }
 
 /* — Le ticket : il se déroule à droite, les lignes montent doucement ——————————————————— */
 .rouleau { grid-column: 2; grid-row: 1; position: relative; z-index: 2; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 0; pointer-events: none; min-height: 0; }
@@ -112,31 +107,16 @@ a { color: var(--eau); }
 .entete span { color: var(--encre-douce); }
 .defile { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
   -webkit-mask: linear-gradient(transparent, #000 22%); mask: linear-gradient(transparent, #000 22%); }
-#lignes { list-style: none; margin: 0; padding: 8px 0 4px; display: flex; flex-direction: column; gap: 6px; will-change: transform; }
-#lignes li { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; animation: encre 0.45s ease-out both; }
+#lignes { list-style: none; margin: 0; padding: 8px 0; display: flex; flex-direction: column; will-change: transform; }
+#lignes li { display: flex; justify-content: space-between; gap: 8px; padding: 2.5px 0; font-size: 13.5px; animation: encre 0.45s ease-out both; }
 @keyframes encre { from { opacity: 0; filter: blur(1.2px); } to { opacity: 1; filter: none; } }
-#lignes .quoi { font-weight: 600; }
-#lignes .ia { justify-self: end; align-self: center; font-size: 10.5px; padding: 0 5px; border: 1px solid currentColor; border-radius: 2px; }
-#lignes .ia.petit { color: var(--petit); } #lignes .ia.moyen { color: var(--moyen); } #lignes .ia.grand { color: var(--grand); }
-#lignes .detail { grid-column: 1 / -1; display: flex; justify-content: space-between; }
-#lignes .remarque { grid-column: 1 / -1; color: var(--encre-rouge); font-size: 11px; }
-#lignes li.jour { grid-template-columns: auto 1fr; align-items: baseline; border-top: 1px dotted var(--encre-douce); border-bottom: 1px dotted var(--encre-douce); padding: 4px 0; margin-bottom: 4px; }
-#lignes li.jour > span { font-weight: 600; }
-#lignes li.jour .chiffre { justify-self: end; font-weight: 600; }
-#lignes li.jour small { grid-column: 1 / -1; color: var(--encre-douce); font-size: 11px; text-align: right; }
-#lignes li.alerte { display: block; color: var(--encre-rouge); font-weight: 600; border: 1.5px solid currentColor; border-radius: 3px; padding: 4px 6px; }
-#lignes li.coupure { display: block; text-align: center; color: var(--encre-douce); letter-spacing: 0.05em; padding: 6px 0; }
+#lignes li.alerte { color: var(--encre-rouge); font-weight: 600; padding: 5px 0; }
+#lignes li.coupure { margin: 4px 0 6px; padding: 5px 0 7px; border-bottom: 1.5px dashed var(--encre-douce); font-weight: 600; }
 .chiffre { font: inherit; color: inherit; border-bottom: 1px dotted rgba(42, 39, 35, 0.45); line-height: 1.25; }
 .chiffre:hover { background: rgba(229, 164, 0, 0.22); border-bottom-style: solid; }
-.en-cours { color: var(--encre-douce); font-size: 11.5px; padding: 4px 0 6px; min-height: 1.6em; }
-.curseur { display: inline-block; width: 7px; height: 11px; background: var(--encre-douce); vertical-align: -1px; animation: clignote 1s steps(2) infinite; }
-@keyframes clignote { 50% { opacity: 0; } }
-.totaux { border-top: 1.5px dashed var(--encre-douce); padding-top: 8px; display: grid; gap: 1px; }
-.totaux div { display: flex; justify-content: space-between; }
-.totaux .grand { font-size: 16.5px; font-weight: 600; margin-top: 4px; padding-top: 5px; border-top: 3px double var(--encre); }
-.tampon { margin: 10px auto 2px; display: block; text-align: center; font: 700 13px/1.3 var(--corps); color: var(--encre-rouge); border: 2.5px solid currentColor; border-radius: 4px;
-  padding: 5px 10px; transform: rotate(-3deg); opacity: 0.88; mix-blend-mode: multiply; }
-.tampon:hover { opacity: 1; transform: rotate(-3deg) scale(1.03); }
+.total-mois { display: flex; justify-content: space-between; align-items: baseline; padding-top: 9px; border-top: 2px solid var(--encre); font-size: 18px; font-weight: 600; }
+.voir-facture { margin: 10px 0 4px; padding: 9px 12px; border: 2px solid var(--encre); border-radius: 4px; font: 700 14px var(--corps); text-align: center; }
+.voir-facture:hover { background: var(--encre); color: var(--papier); }
 
 /* — Le tableau de bord (bas de l'écran) : même papier, même encre que le ticket ————————————— */
 .icone { width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.2em; }
@@ -258,16 +238,6 @@ a { color: var(--eau); }
 .vitesses { display: flex; gap: 2px; }
 .vitesses button { flex: 1; min-width: 0; padding: 0; }
 
-#lignes .quoi { display: flex; align-items: center; gap: 4px; }
-#lignes .quoi .icone { width: 1em; height: 1em; color: var(--encre-douce); }
-.totaux span { display: inline-flex; align-items: center; gap: 5px; }
-.totaux .icone { width: 1em; height: 1em; color: var(--encre-douce); }
-.tampon .icone { width: 1.1em; height: 1.1em; }
-.equivalences li { grid-template-columns: 34px auto 1fr !important; }
-.equivalences .pictogramme { grid-row: 1 / 3; color: var(--c); }
-.equivalences .pictogramme .icone { width: 30px; height: 30px; }
-.equivalences li small { grid-column: 2 / 4 !important; }
-.compte .icone { color: var(--encre-douce); }
 .case-pays .chiffre .icone { width: 1em; height: 1em; margin-right: 2px; color: var(--encre-douce); }
 
 /* — Documents papier (accueil, mode d'emploi, facture du mois, fin, sources) ————————————————— */
@@ -311,20 +281,33 @@ a { color: var(--eau); }
 
 .recu { -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 16px 10px repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 10px repeat-x, linear-gradient(#000 0 0) center / 100% calc(100% - 20px) no-repeat;
   mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 16px 10px repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 10px repeat-x, linear-gradient(#000 0 0) center / 100% calc(100% - 20px) no-repeat; }
-.compte { width: 100%; border-collapse: collapse; font-family: var(--chiffre); font-size: 14px; }
-.compte td { padding: 3px 0; border-bottom: 1px dotted #c9bda3; }
-.compte td:last-child { text-align: right; }
-.compte .total td { font-weight: 600; font-size: 16px; border-top: 2px solid var(--encre); border-bottom: 3px double var(--encre); }
-.equivalences { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
-.equivalences li { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: baseline; }
-.equivalences li .chiffre { font-size: 20px; }
-.equivalences li small { grid-column: 2; color: var(--encre-douce); font-size: 12px; }
-.coupon { position: relative; margin-top: 18px; border: 2px dashed var(--encre); padding: 12px 14px 12px 18px; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; background: #f3fbef; }
-.coupon .ciseaux { position: absolute; top: -13px; left: 18px; background: var(--papier); padding: 0 4px; font-size: 18px; }
-.coupon .remise { grid-row: 1 / 3; font: 800 34px var(--titre); color: var(--argent); }
-.coupon small { grid-column: 2; color: var(--encre-douce); font-size: 12px; font-family: var(--chiffre); }
-.coupon.bravo, .coupon.attention { display: block; }
-.coupon.attention { background: #fff4ec; }
+/* La facture : une grille de document comptable. Chiffres alignés à droite, un filet entre les lignes, rien d'autre. */
+.document .entete-facture { display: flex; justify-content: space-between; align-items: end; gap: 16px; }
+.entete-facture h1 { font-size: 27px; margin: 0; }
+.entete-facture p { margin: 4px 0 0; color: var(--encre-douce); font-size: 14px; line-height: 1.35; }
+.entete-facture > p { text-align: right; }
+.document .a-payer { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 6px; font: 700 20px var(--titre); }
+.document .a-payer .chiffre { font: 600 34px/1 var(--chiffre); }
+.comparaisons, .releve { width: 100%; border-collapse: collapse; }
+.comparaisons th, .comparaisons td { padding: 6px 0; border-top: 1px solid #e0d6bf; text-align: left; font-size: 15px; font-weight: 400; }
+.comparaisons tr:last-child > * { border-bottom: 1px solid #e0d6bf; }
+.comparaisons th { width: 24%; font-weight: 700; }
+.comparaisons td:nth-child(2) { width: 27%; }
+.document .conseil { margin: 16px 0; }
+.conseil b { color: #1d5a31; }
+.document.facture-detail { width: min(760px, 100%); }
+.facture-detail h2 { margin-top: 24px; }
+.defilant { overflow-x: auto; }
+.releve th, .releve td { padding: 6px 0 6px 14px; border-top: 1px solid #e0d6bf; text-align: right; vertical-align: baseline; white-space: nowrap; font-weight: 400; }
+.releve td { font: 500 13.5px var(--chiffre); }
+.releve th:first-child { padding-left: 0; text-align: left; font-weight: 700; }
+.releve th small { display: block; color: var(--encre-douce); font-weight: 400; font-size: 12px; }
+.releve thead th { border-top: 0; font-size: 13px; }
+.releve tfoot tr:first-child > * { border-top: 2px solid var(--encre); font-weight: 700; }
+.releve .sobre > * { color: #1d5a31; white-space: normal; }
+.releve .chiffre { font-size: 1em; }
+.jour-par-jour { margin-top: 22px; border-top: 1px solid #e0d6bf; padding-top: 10px; }
+.jour-par-jour summary { cursor: pointer; font: 700 17px var(--titre); }
 .gros-tampon { position: absolute; right: 26px; top: 22px; font: 800 22px var(--titre); color: var(--encre-rouge); border: 4px double currentColor; padding: 4px 12px; transform: rotate(8deg); opacity: 0.85; mix-blend-mode: multiply; letter-spacing: 0.04em; }
 .fin-terminee .gros-tampon { color: var(--argent); }
 .annexe .sources-liste { padding-left: 18px; columns: 2; column-gap: 24px; font-size: 14px; }
@@ -384,8 +367,8 @@ a { color: var(--eau); }
 .mini-choix .actif { border-color: var(--petit); background: color-mix(in srgb, var(--petit) 14%, #fffdf8); box-shadow: inset 4px 0 0 var(--petit); }
 .mini-ticket { width: 86%; background: var(--papier); font: 500 11.5px var(--chiffre); padding: 6px 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); display: grid; gap: 2px; }
 .mini-ticket span { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
-.mini-ticket i { font-style: normal; font-size: 10px; color: var(--petit); border: 1px solid currentColor; padding: 0 4px; border-radius: 2px; }
-.mini-ticket em { font-style: normal; border-bottom: 1px dotted var(--encre-douce); }
+.mini-ticket em { font-style: normal; }
+.mini-ticket .total { margin-top: 2px; padding-top: 3px; border-top: 1.5px solid var(--encre); font-weight: 600; }
 .mini-fiche { position: relative; display: grid; justify-items: center; gap: 3px; }
 .mini-fiche .pastille { display: grid; text-align: center; border: 1.5px solid var(--surbrillance); background: #fff1c2; border-radius: 3px; padding: 2px 8px; font: 600 12px var(--chiffre); }
 .mini-fiche .pastille small { font: 400 10px var(--corps); color: var(--encre-douce); }
@@ -396,12 +379,8 @@ a { color: var(--eau); }
 
 .document .visite-aide { margin-top: 10px; border: 1.5px dashed #cdbf9f; color: var(--encre); font-weight: 400; }
 /* — « Le savais-tu ? » sur la facture du mois ——————————————————————————————————————————— */
-.lecon { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; margin: 14px 0 4px; background: #f7efe1; border-left: 4px solid var(--metaux); padding: 10px 12px; }
-.lecon > .icone { width: 30px; height: 30px; color: var(--metaux); }
-.lecon .savais { display: block; font: 600 10.5px var(--chiffre); letter-spacing: 0.14em; text-transform: uppercase; color: var(--encre-douce); }
-.lecon b { font: 700 16px var(--titre); }
-.lecon p { margin: 3px 0 0; font-size: 14px; }
-.lecon p b { font: inherit; font-weight: 700; }
+.lecon { margin-top: 18px; padding-top: 2px; border-top: 1px solid #e0d6bf; }
+.lecon h2 { margin: 12px 0 4px; }
 
 /* — Fiche d'un usage : un titre, puis l'eau, l'électricité et le coût ——————————————————————————— */
 .titre-usage { display: flex; gap: 10px; align-items: center; margin-bottom: 4px; }
@@ -554,9 +533,13 @@ html.appli #fenetre, html.appli .chargement { bottom: auto; height: 100vh; }
   .rouleau.ouvert .papier { display: flex; }
   .ligne-jauges { width: 100%; }
   .tableau .bloc.cadrans { flex: 1 1 100%; }
-  .cartes-aide, .grille-graphiques, .equivalences { grid-template-columns: 1fr !important; }
+  .cartes-aide, .grille-graphiques { grid-template-columns: 1fr !important; }
   .document { padding: 22px 18px 18px; }
   .document h1 { font-size: 26px; }
+  .entete-facture h1 { font-size: 23px; }
+  .releve th, .releve td { padding-left: 8px; }
+  .releve td { font-size: 12.5px; }
+  .releve th { font-size: 13px; } .releve thead th { font-size: 12px; } .releve th small { font-size: 11px; }
   .case-pays { grid-template-columns: 22px 1fr; row-gap: 2px; }
   .case-pays .chiffre { grid-column: 2; }
   .fiche, .fiche:has(> .visite) { left: 8px !important; right: 8px; width: auto; }
@@ -568,7 +551,14 @@ html.appli #fenetre, html.appli .chargement { bottom: auto; height: 100vh; }
   .panneau-visite { left: 8px; right: 8px; width: auto; bottom: calc(66px + 8px + var(--bas-tiroir)); padding: 9px 11px 10px; border-radius: 14px; }
   .panneau-visite p { font-size: 13px; }
   .flux button { flex-direction: column; gap: 1px; font-size: 12px; padding: 5px 2px; }
-  .flux { grid-template-columns: repeat(4, 1fr); }
+  .dedans .flux { grid-auto-columns: 1fr; }
+  /* Dehors, la carte d'abord : une seule rangée de boutons, à côté de celui qui recentre ; le texte vient quand on suit. */
+  html:not(.dedans) .panneau-visite { right: 58px; padding: 6px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 6px; }
+  html:not(.dedans) .visite-tete { grid-column: 2; grid-row: 1; }
+  html:not(.dedans) .visite-tete b, html:not(.dedans) .passer i, .panneau-visite .aide { display: none; }
+  html:not(.dedans) .passer { height: 100%; flex-direction: column; justify-content: center; gap: 1px; font-size: 12px; padding: 5px 12px; }
+  html:not(.dedans) .flux { margin: 0; }
+  html:not(.dedans) .explication { grid-column: 1 / -1; margin: 7px 5px 3px; }
   .bandeau-maj { left: 8px; right: 8px; width: auto; top: calc(120px + env(safe-area-inset-top)); }
   /* Installé : plus de barre de navigateur en bas, le tiroir se pose sur le bord de l'écran (comme une appli de
      cartes en plein écran) et descend jusque sous la barre d'accueil de l'iPhone. */
@@ -586,6 +576,7 @@ html.appli #fenetre, html.appli .chargement { bottom: auto; height: 100vh; }
   .enseigne { right: auto; width: calc(50% - 12px); height: 44px; }
   .rouleau { left: calc(50% + 4px); top: calc(8px + env(safe-area-inset-top)); }
   .rouleau .temps { height: 44px; padding-block: 2px; }
-  .panneau-visite { right: auto; width: min(380px, 52%); }
-  .panneau-visite p { display: none; }
+  .dedans .panneau-visite { right: auto; width: min(380px, 52%); }
+  .dedans .panneau-visite p { display: none; }
+  html:not(.dedans) .panneau-visite { right: auto; width: min(400px, 60%); }
 }
