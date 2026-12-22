@@ -36,11 +36,12 @@ La documentation détaillée est dans `docs/` (architecture, jeu, moteur de calc
 bun install
 docker compose up -d db              # PostgreSQL
 bun run donnees                      # télécharger, transformer, charger (voir package.json)
-bun run test                         # vitest (163 tests, dont 8 qui demandent la base) — pas « bun test »
+bun run test                         # vitest (177 tests, dont 8 qui demandent la base) — pas « bun test »
 bun run test:couverture              # la même chose + ce qui est testé ou non (coverage/index.html)
 bun run jeu:dev                      # le jeu (Vite)
 bun run jeu:build                    # pack.json + build dans dist/jeu
-bun run jeu:modeles                  # modèles 3D allégés (modeles-sources/ → public/modeles/), résultat commité
+bun run jeu:blender                  # modèles 3D construits dans Blender (interface/blender/*.py → modeles-sources/), demande uv
+bun run jeu:modeles                  # puis allégés pour le jeu (modeles-sources/ → public/modeles/), résultat commité
 bun run api                          # l'API (port 3000 ; PORT=3001 pour un autre)
 docker compose up -d --build api     # l'API en conteneur (image oven/bun)
 ```
@@ -53,12 +54,17 @@ Vite doit rester en 6.4.1 (la 6.3.5 casse vitest 5).
 
 ## Points techniques à connaître
 
-- Scène 3D : qualité haute/basse automatique (`?qualite=basse` pour forcer), résolution dynamique, ombres figées,
-  forêts par carrés, modèles allégés par `bun run jeu:modeles`. En qualité basse : arbres-images, ombres du sol
-  peintes une fois, matériaux mats, 30 images par seconde au repos. Détail et mesures dans `docs/jeu.md` (« Pour que la
-  carte tourne sur un téléphone »).
+- Scène 3D (`interface/src/scene/`, plan des fichiers en tête de `paysage.ts`) : tout ce qui est fixe est calculé
+  d'avance (lumière sur les sommets, ombres du sol peintes une fois, morceaux fondus). Garder cette règle : pas de
+  lumière Three.js, pas de passe de post-traitement, un objet répété = un `InstancedMesh`. Qualité haute/basse
+  automatique (`?qualite=basse` pour forcer), résolution dynamique, 30 images par seconde au repos en basse. Mesures dans
+  `docs/jeu.md`.
+- Modèles 3D : tous faits par nos scripts Blender (`interface/blender/`), jamais de pack externe. Couleurs sur les
+  sommets (pas de texture) ; les endroits utiles (puces, câbles, fumée) sont des points nommés exportés avec le modèle.
+- Dans le datacenter (`paysage.entrer()`) : fiches et panneau dans `interface/src/ui/visite.ts`, sans chiffre écrit à la
+  main ; cliquables déclarés dans `paysage.ts` (`dedansTouchables`).
 - Le décodeur meshopt demande `'wasm-unsafe-eval'` dans la CSP (`deploy/web/Caddyfile`).
-- Sur téléphone (760 px ou moins) : carte plein écran, tableau de bord en tiroir flottant qu'on tire au doigt
+- Sur téléphone (760 px de large ou moins, ou 500 px de haut quand il est couché) : carte plein écran, tableau de bord en tiroir flottant qu'on tire au doigt
   (`interface/src/ui/tiroir.ts` pour le geste, fin de `interface/src/style.css` pour l'aspect).
 - Appli installable et hors ligne (`interface/src/appli/`, `interface/hors-ligne/modele-sw.js`) : le service worker
   n'existe que dans le build (`bun run jeu:build`, `bunx vite preview interface` pour l'essayer), pas avec
@@ -79,4 +85,3 @@ Vite doit rester en 6.4.1 (la 6.3.5 casse vitest 5).
     réponse, et vérifier nos scénarios ;
   - limites à dire dans le jeu : usages grand public (site de comparaison), thèmes attribués par une IA, on ne
     reprend que les tokens (pas leurs kWh).
-- Animaux en FBX (2,3 Mo, les plus lourds à télécharger) à convertir en glTF compressé.

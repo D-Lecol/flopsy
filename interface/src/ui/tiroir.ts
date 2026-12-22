@@ -1,5 +1,5 @@
 /**
- * Sur téléphone (760 px de large ou moins), le tableau de bord est un tiroir posé sur la carte, en bas de l'écran.
+ * Sur téléphone (760 px de large ou moins, ou couché : 500 px de haut ou moins), le tableau de bord est un tiroir posé sur la carte, en bas de l'écran.
  * On le tire avec le doigt par sa poignée ou par ses onglets ; il s'arrête à l'une de trois hauteurs :
  * - replié : seuls les onglets dépassent, la carte prend tout l'écran ;
  * - à moitié : 40 % de l'écran ;
@@ -15,7 +15,8 @@ export interface TiroirBas {
   replier(): void;
 }
 
-const PETIT_ECRAN = matchMedia('(max-width: 760px)');
+/** Un écran étroit, ou très bas (un téléphone tenu à l'horizontale). La même règle est à la fin de style.css. */
+export const PETIT_ECRAN = matchMedia('(max-width: 760px), (max-height: 500px)');
 
 export function brancherTiroirBas(tableau: HTMLElement): TiroirBas {
   const poignee = tableau.querySelector<HTMLElement>('.poignee')!;

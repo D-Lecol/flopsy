@@ -50,8 +50,8 @@ Conséquences :
 
 - **Les règles du jeu se testent sans navigateur** (`tests/jeu.test.ts`) : on rejoue des parties entières en
   quelques millisecondes.
-- **Le décor est remplaçable** : `Paysage` (scene/paysage.ts) ne reçoit qu’un petit état (charge des serveurs, part de
-  chaque IA, eau restante, CO₂ du kWh). Une autre scène, ou une version 2D, n’a qu’à afficher le même état.
+- **Le décor est remplaçable** : `Paysage` (scene/paysage.ts) ne reçoit qu’un petit état (charge des serveurs, puces
+  de chaque IA, refroidissement, eau restante, CO₂ du kWh). Une autre scène, ou une version 2D, n’a qu’à afficher le même état.
 - **Sans WebGL, le jeu reste jouable** : `main.ts` continue sans la scène si elle ne peut pas démarrer.
 
 ## Le chemin d'un chiffre
@@ -72,4 +72,5 @@ Conséquences :
 | `tests/extraire.test.ts` | La lecture de chaque source (CSV, tableur, tailles des MoE, mix, équivalences) |
 | `tests/etapes.test.ts` | Les calculs détaillés de la page web ne citent que des valeurs qui existent |
 | `tests/jeu.test.ts` | Les règles du jeu : GPU par modèle, capacité, refroidissement, batch, fins de partie |
+| `tests/carte.test.ts` | La carte : rien ne pousse sur une route, dans l'eau ou dans un bâtiment ; chaque machine a sa fiche |
 | `tests/api.test.ts` | L'API de bout en bout (base chargée) |

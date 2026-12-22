@@ -58,6 +58,43 @@ a { color: var(--eau); }
 .etiquette b::before { content: ''; position: absolute; left: 5px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #f5ead6; box-shadow: inset 0 0 0 1px #8a6a3c; }
 .etiquette i { width: 1px; height: 20px; background: rgba(40, 30, 20, 0.6); }
 .etiquette:hover b, .etiquette:focus-visible b { transform: translateY(-2px) rotate(-2deg); }
+/* Pas la place, ou la caméra vole : l'étiquette s'efface. */
+.etiquette { transition: opacity 0.18s; }
+.etiquette.effacee, #etiquettes.en-vol .etiquette { opacity: 0; pointer-events: none; }
+/* « Entrer dans le datacenter » : une invitation, pas une simple étiquette. */
+.etiquette.vers b { display: flex; align-items: center; gap: 6px; padding: 6px 13px 6px 10px; border-radius: 6px; background: var(--encre); color: var(--papier); font-size: 13px; box-shadow: 0 3px 0 #000, 0 8px 18px rgba(30, 30, 20, 0.3); }
+.etiquette.vers b::before { content: none; }
+.etiquette.vers:hover b, .etiquette.vers:focus-visible b { transform: translateY(-2px); }
+/* Dans la salle, chaque IA porte sa couleur. */
+.etiquette.ia b { background: var(--ia); color: #fff; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
+.etiquette.ia b::before { background: #fff; box-shadow: none; }
+.etiquette.petit { --ia: #0f7773; } .etiquette.moyen { --ia: var(--moyen); } .etiquette.grand { --ia: #b85a06; }
+.dedans .etiquette i { background: rgba(255, 246, 225, 0.7); }
+
+/* — Les boutons de la carte ———————————————————————————————————————————————————————— */
+.commandes-carte { position: absolute; right: 334px; bottom: 14px; display: grid; border-radius: 6px; overflow: hidden; background: var(--papier); box-shadow: 0 6px 18px rgba(30, 30, 20, 0.22); }
+.commandes-carte button { width: 36px; height: 34px; display: grid; place-items: center; font: 700 19px/1 var(--titre); }
+.commandes-carte button + button { border-top: 1px solid #e0d5bc; }
+.commandes-carte button:hover { background: var(--email-clair); }
+.commandes-carte .icone { width: 19px; height: 19px; }
+.commandes-carte button:focus-visible { outline-offset: -3px; }
+
+/* — La visite du datacenter ———————————————————————————————————————————————————————— */
+.panneau-visite { position: absolute; left: 16px; bottom: 14px; width: min(400px, calc(100% - 32px)); padding: 11px 14px 12px; border-radius: 6px; background: var(--papier); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4); animation: arrive-panneau 0.35s 0.5s ease-out backwards; }
+@keyframes arrive-panneau { from { opacity: 0; transform: translateY(10px); } }
+.visite-tete { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.visite-tete b { font: 700 16px var(--titre); }
+.sortir { display: flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 4px; background: var(--encre); color: var(--papier); font-weight: 700; font-size: 13.5px; }
+.sortir:hover { background: #000; }
+.flux { display: grid; grid-template-columns: repeat(4, auto); gap: 5px; margin-top: 9px; }
+.flux button { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 6px 6px; border: 1.5px solid #d5c9ad; border-radius: 4px; background: #fffdf8; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.flux .elec { --c: #b97a00; } .flux .eau { --c: var(--eau); } .flux .air { --c: #4b7f9a; } .flux .fibre { --c: var(--moyen); }
+.flux .icone { color: var(--c); }
+.flux button:hover { border-color: var(--encre); }
+.flux button[aria-pressed='true'] { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, #fffdf8); box-shadow: inset 0 -3px 0 var(--c); }
+.panneau-visite p { margin: 9px 0 0; font-size: 13.5px; line-height: 1.4; min-height: 2.8em; }
+.panneau-visite p .lien { color: var(--eau); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .panneau-visite { animation: none; } }
 
 /* — Le ticket : il se déroule à droite, les lignes montent doucement ——————————————————— */
 .rouleau { grid-column: 2; grid-row: 1; position: relative; z-index: 2; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 0; pointer-events: none; min-height: 0; }
@@ -104,7 +141,7 @@ a { color: var(--eau); }
 /* — Le tableau de bord (bas de l'écran) : même papier, même encre que le ticket ————————————— */
 .icone { width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.2em; }
 .tableau { grid-column: 1 / 3; grid-row: 2; position: relative; z-index: 3; display: grid;
-  grid-template-columns: auto 196px minmax(380px, 1fr) 160px 232px; background: var(--papier);
+  grid-template-columns: auto 190px minmax(368px, 1fr) 198px 226px; background: var(--papier);
   background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.012) 0 2px, transparent 2px 4px);
   border-top: 3px solid var(--encre); box-shadow: 0 -8px 22px rgba(40, 45, 30, 0.18); padding: 10px 6px 10px; }
 .bloc { padding: 2px 12px; border-right: 1.5px dashed #cdbf9f; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -151,7 +188,7 @@ a { color: var(--eau); }
 .compteur .eq { grid-column: 3 / -1; font-size: 10.5px; color: var(--encre-douce); margin-top: -2px; }
 .pastille-courbe { width: 12px; height: 3px; border-radius: 2px; background: var(--c); }
 .compteur .icone { color: var(--c); }
-.compteur output { font: 600 13px var(--chiffre); }
+.compteur output { font: 600 13px var(--chiffre); white-space: nowrap; }
 .compteur:hover { background: var(--papier-ombre); }
 
 .touches .entetes, .touches .rangee { display: grid; grid-template-columns: 158px repeat(3, minmax(86px, 1fr)); gap: 4px 6px; align-items: stretch; }
@@ -174,12 +211,13 @@ a { color: var(--eau); }
 .touches .note { margin: 0; font-size: 10.5px; color: var(--encre-douce); display: flex; align-items: center; gap: 3px; }
 
 .froids { display: grid; gap: 4px; }
-.froid { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; padding: 4px 7px; border: 1.5px solid #d5c9ad; border-radius: 4px; background: #fffdf8; text-align: center; }
+.froid { display: grid; grid-template-columns: 1fr auto 48px; align-items: center; gap: 5px; padding: 4px 7px; border: 1.5px solid #d5c9ad; border-radius: 4px; background: #fffdf8; text-align: left; }
 .froid .icones { color: var(--eau); display: inline-flex; margin-right: 3px; vertical-align: -0.2em; }
 .aide-froid { margin: 0; font-size: 10px; color: var(--encre-douce); line-height: 1.3; }
 .froid b { font-size: 12px; white-space: nowrap; }
 .froid small { white-space: nowrap; }
-.froid small { font: 500 9.5px var(--chiffre); color: var(--encre-douce); }
+.froid small { font: 500 10.5px var(--chiffre); color: var(--encre-douce); text-align: right; }
+.froid small .icone { width: 1em; height: 1em; margin-right: 1px; vertical-align: -0.12em; }
 .froid:hover { border-color: var(--encre); }
 .froid[aria-pressed='true'] { border-color: var(--eau); background: color-mix(in srgb, var(--eau) 12%, #fffdf8); box-shadow: inset 0 -3px 0 var(--eau); }
 .lien-info { font-size: 11px; color: var(--eau); text-decoration: underline; align-self: flex-start; }
@@ -298,6 +336,12 @@ a { color: var(--eau); }
   box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 16px 36px rgba(20, 20, 10, 0.32); font-size: 14px; border-top: 6px solid var(--encre);
   background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.012) 0 2px, transparent 2px 4px); }
 .fiche::before { content: 'FICHE DE CALCUL'; display: block; font: 600 10.5px var(--chiffre); letter-spacing: 0.16em; color: var(--encre-douce); margin-bottom: 4px; }
+/* La fiche d'une machine : des phrases, pas un calcul. */
+.fiche:has(> .visite)::before { content: 'À QUOI ÇA SERT'; }
+.fiche:has(> .visite) { width: min(380px, 94vw); }
+.fiche .visite p { margin: 6px 0; font-size: 14.5px; line-height: 1.45; }
+.vers-calcul { margin-top: 8px; padding: 7px 12px; border: 1.5px solid var(--encre); border-radius: 4px; font-weight: 700; font-size: 13.5px; background: #fffdf8; }
+.vers-calcul:hover { background: var(--encre); color: var(--papier); }
 .fiche .fermer { position: absolute; right: 10px; top: 8px; width: 28px; height: 28px; text-align: center; font-size: 16px; border-radius: 50%; }
 .fiche .fermer:hover { background: var(--papier-ombre); }
 .fiche .t { font: 700 18px var(--titre); display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
@@ -350,6 +394,7 @@ a { color: var(--eau); }
 .document .objectif { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
 .document .objectif .icone { width: 26px; height: 26px; flex: none; }
 
+.document .visite-aide { margin-top: 10px; border: 1.5px dashed #cdbf9f; color: var(--encre); font-weight: 400; }
 /* — « Le savais-tu ? » sur la facture du mois ——————————————————————————————————————————— */
 .lecon { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; margin: 14px 0 4px; background: #f7efe1; border-left: 4px solid var(--metaux); padding: 10px 12px; }
 .lecon > .icone { width: 30px; height: 30px; color: var(--metaux); }
@@ -433,7 +478,18 @@ html.appli #fenetre, html.appli .chargement { bottom: auto; height: 100vh; }
 
 /* — Petits écrans ——————————————————————————————————————————————————————————————————————— */
 .onglets, .bouton-tiroir, .enseigne .court, .poignee { display: none; }
-@media (max-width: 1180px) {
+/* Un portable : les blocs se serrent un peu, sans que rien ne dépasse. */
+@media (max-width: 1400px) {
+  .tableau { grid-template-columns: auto 176px minmax(0, 1fr) 180px 198px; }
+  .tableau .bloc { padding-inline: 9px; }
+  .ligne-jauges { width: 238px; }
+  .touches .entetes, .touches .rangee { grid-template-columns: minmax(84px, 118px) repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .usage small { display: none; }
+  .choix { padding: 3px 5px; gap: 2px; font-size: 10.5px; }
+  .choix[aria-pressed='true'] { box-shadow: inset 3px 0 0 var(--p); }
+  .froid { grid-template-columns: 1fr auto 44px; gap: 3px; padding-inline: 5px; }
+}
+@media (max-width: 1279px) {
   #jeu { grid-template-columns: minmax(0, 1fr) 270px; }
   /* Le tableau de bord montre une partie à la fois, choisie par des onglets. */
   .tableau { display: flex; flex-wrap: wrap; gap: 0; padding-top: 0; }
@@ -444,10 +500,12 @@ html.appli #fenetre, html.appli .chargement { bottom: auto; height: 100vh; }
   .tableau[data-onglet='surveiller'] .bloc[data-partie='surveiller'], .tableau[data-onglet='ia'] .bloc[data-partie='ia'], .tableau[data-onglet='machines'] .bloc[data-partie='machines'] { display: flex; }
   .tableau .bloc.cadrans { flex: 0 1 auto; }
   .rouleau .temps { flex-wrap: wrap; justify-content: center; }
+  .commandes-carte { right: 286px; }
+  .enseigne { max-width: calc(100% - 302px); row-gap: 4px; } /* il passe à la ligne plutôt que sous le ticket */
   .rouleau .commande-temps { flex: 1 1 100%; }
   .touches .entetes, .touches .rangee { grid-template-columns: 130px repeat(3, minmax(70px, 1fr)); }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 500px) {
   #jeu { position: relative; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
   #vue { grid-column: 1; }
   /* La carte prend tout l'écran ; le tableau de bord est un tiroir posé dessus, qu'on tire avec le doigt
@@ -475,7 +533,7 @@ html.appli #fenetre, html.appli .chargement { bottom: auto; height: 100vh; }
   .enseigne { left: 8px; right: 8px; top: calc(8px + env(safe-area-inset-top)); gap: 8px; padding: 6px 10px; align-items: center; }
   .enseigne .lieu, .enseigne .long { display: none; }
   .enseigne .court { display: inline; }
-  .enseigne { flex-wrap: nowrap; }
+  .enseigne { flex-wrap: nowrap; max-width: none; }
   .logo { font-size: 22px; }
   .enseigne .lien { font-size: 12px; }
   .bouton-tiroir { display: inline-block; margin-left: auto; padding: 4px 10px; border: 1.5px solid var(--encre); border-radius: 4px; font-weight: 700; }
@@ -501,7 +559,16 @@ html.appli #fenetre, html.appli .chargement { bottom: auto; height: 100vh; }
   .document h1 { font-size: 26px; }
   .case-pays { grid-template-columns: 22px 1fr; row-gap: 2px; }
   .case-pays .chiffre { grid-column: 2; }
-  .fiche { left: 8px !important; right: 8px; width: auto; }
+  .fiche, .fiche:has(> .visite) { left: 8px !important; right: 8px; width: auto; }
+  /* On pince pour zoomer : un seul bouton, pour revenir au départ. Il suit le haut du tiroir. */
+  .commandes-carte { right: 8px; bottom: calc(66px + 10px + var(--bas-tiroir)); }
+  .commandes-carte button:not(.recentrer) { display: none; }
+  .commandes-carte button { width: 42px; height: 42px; border: 0 !important; }
+  .dedans .commandes-carte { display: none; }
+  .panneau-visite { left: 8px; right: 8px; width: auto; bottom: calc(66px + 8px + var(--bas-tiroir)); padding: 9px 11px 10px; border-radius: 14px; }
+  .panneau-visite p { font-size: 13px; }
+  .flux button { flex-direction: column; gap: 1px; font-size: 12px; padding: 5px 2px; }
+  .flux { grid-template-columns: repeat(4, 1fr); }
   .bandeau-maj { left: 8px; right: 8px; width: auto; top: calc(120px + env(safe-area-inset-top)); }
   /* Installé : plus de barre de navigateur en bas, le tiroir se pose sur le bord de l'écran (comme une appli de
      cartes en plein écran) et descend jusque sous la barre d'accueil de l'iPhone. */
@@ -513,4 +580,12 @@ html.appli #fenetre, html.appli .chargement { bottom: auto; height: 100vh; }
   .choix { flex-direction: column; align-items: flex-start; gap: 0; padding: 3px 5px; }
   .nom-ia { font-size: 10px; letter-spacing: 0; }
   .usage small { display: none; }
+}
+/* Téléphone à l'horizontale : le titre à gauche et le temps à droite, sur la même ligne ; la carte garde la hauteur. */
+@media (max-height: 500px) and (min-width: 600px) {
+  .enseigne { right: auto; width: calc(50% - 12px); height: 44px; }
+  .rouleau { left: calc(50% + 4px); top: calc(8px + env(safe-area-inset-top)); }
+  .rouleau .temps { height: 44px; padding-block: 2px; }
+  .panneau-visite { right: auto; width: min(380px, 52%); }
+  .panneau-visite p { display: none; }
 }

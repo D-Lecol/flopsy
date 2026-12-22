@@ -16,7 +16,7 @@ export const COURT: Record<string, string> = {
 export const ICONE_USAGE: Record<string, NomIcone> = {
   'write-an-email': 'courrier', 'small-conversation-with-a-chatbot': 'bulle', 'write-a-5-page-report': 'document', 'assist-application-development': 'code',
 };
-const VENT = `<svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg>`;
+const VENT = ICONES.vent;
 const titre = (icone: string, texte: string) => `<h3 class="titre-bloc">${icone}<span>${esc(texte)}</span></h3>`;
 
 // — Compteurs à rouleaux (comme un compteur d'eau) ———————————————————————————————————————————
@@ -151,11 +151,11 @@ export function reglages(pack: Pack, p: Partie): string {
   const froids = pack.refroidissements.map((f, i) => {
     const [nom, icone] = noms[i] ?? [f.nom, ''];
     return `<button class="froid" data-action="froid" data-froid="${esc(f.id)}" aria-pressed="${p.decisions.refroidissement === f.id}">
-       <b><span class="icones">${icone}</span>${esc(nom)}</b><small>${nombre(f.wueLParKwh, 2)} L · +${Math.round((f.pue - 1) * 100)} %</small></button>`;
+       <b><span class="icones">${icone}</span>${esc(nom)}</b><small title="Litres d’eau évaporée par kWh">${ICONES.goutte}${nombre(f.wueLParKwh, 2)} L</small><small title="Électricité en plus pour refroidir">${ICONES.eclair}+${Math.round((f.pue - 1) * 100)} %</small></button>`;
   }).join('');
   return `${titre(VENT, 'Refroidir')}
     <div class="froids" role="group" aria-label="Refroidissement">${froids}</div>
-    <p class="aide-froid">L d’eau évaporée par kWh · % d’électricité en plus <button class="lien-info" data-info="refroidissement.${esc(p.decisions.refroidissement)}">(source)</button></p>`;
+    <p class="aide-froid">Pour 1 kWh de calcul : eau évaporée, électricité en plus <button class="lien-info" data-info="refroidissement.${esc(p.decisions.refroidissement)}">(source)</button></p>`;
 }
 
 /**

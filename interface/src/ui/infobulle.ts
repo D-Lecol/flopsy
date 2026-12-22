@@ -26,7 +26,7 @@ export function ligneSource(p: ValeurSourcee | undefined): string {
   return `<div class="src">${tete}<details><summary>D’où vient ce chiffre ?</summary><p>${esc(p.precision)}</p>${liens ? `<p>${liens}</p>` : ''}</details></div>`;
 }
 
-const pastille = (v: Valeur) =>
+export const pastille = (v: Valeur) =>
   `<button class="pastille-valeur" ${v.cible ? `data-cible="${esc(v.cible)}"` : ''} ${v.ref ? `data-ref="${esc(v.ref)}"` : ''}>
      <b>${nombre(v.valeur)}${v.unite ? ` ${esc(v.unite)}` : ''}</b><small>${esc(v.nom)}</small></button>`;
 
@@ -75,8 +75,13 @@ export function brancherInfobulles(o: {
   document.addEventListener('click', (e) => {
     const t = e.target as Element;
     if (t.closest('[data-fermer]')) { cacher(); ouverte = null; return; }
-    if (t.closest('#infobulle')) return;
     const el = t.closest<HTMLElement>('[data-info]');
+    // Dans la bulle, seul un lien vers une autre fiche fait quelque chose ici : elle prend la place de celle-ci.
+    if (t.closest('#infobulle')) {
+      const html = el && o.contenu(el.dataset.info!), b = bulle();
+      if (html) { ouverte = el!.dataset.info!; const r = b.getBoundingClientRect(); montrer(html, { left: r.left, right: r.left, top: r.top - 8, bottom: r.top - 8 }); }
+      return;
+    }
     if (el && !t.closest('#scene canvas')) {
       const cle = el.dataset.info!;
       if (ouverte === cle && !bulle().hidden) { cacher(); ouverte = null; return; }

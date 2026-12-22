@@ -20,7 +20,12 @@ Public visé : élèves de fin de collège et de lycée, en classe ou seuls. Une
 **▶ Jouer en ligne : <https://flopsy.lecol.tech>** (ordinateur, tablette ou téléphone, sans compte). Sur téléphone,
 Flopsy s'installe comme une appli depuis le site : plein écran, jouable sans réseau, partie gardée.
 
-![Le datacenter de Flopsy](docs/images/jeu.png)
+![Le datacenter de Flopsy et son paysage](docs/images/jeu.png)
+
+On peut aussi entrer dans la salle des serveurs, suivre l'électricité, l'eau, l'air et les données, et toucher chaque
+machine pour savoir à quoi elle sert :
+
+![Dans la salle des serveurs](docs/images/salle.png)
 
 ## Le dépôt en un coup d'œil
 
@@ -138,8 +143,5 @@ Pour proposer du code :
   Macknick et al. (2012). La liste complète, avec licences et dates de récupération, est dans l'écran « Sources »
   du jeu, dans la table `sources` et dans [docs/donnees.md](docs/donnees.md).
 - **Bibliothèques** : Three.js, Vite, Fastify, node-postgres (MIT).
-- **Modèles 3D** (domaine public, CC0) : bâtiments [Kenney](https://kenney.nl) (City Kit Industrial, City Kit
-  Suburban) ; arbres, plantes et rochers [Quaternius](https://quaternius.com) (Stylized Nature MegaKit) ; animaux
-  Quaternius (Farm Animals). Licences dans `interface/public/modeles/` (originaux dans `interface/modeles-sources/`, allégés pour le jeu par
-  `bun run jeu:modeles`). Le datacenter, le terrain et l'eau sont
-  dessinés par le code (`interface/src/scene/paysage.ts`).
+- **Modèles 3D** : tous faits pour Flopsy avec [Blender](https://www.blender.org) (GPL), par des scripts Python qu'on
+  peut relire et modifier (`interface/blender/`). Voir [docs/jeu.md](docs/jeu.md#les-modèles-3d).

@@ -9,7 +9,7 @@ import '@fontsource/atkinson-hyperlegible/700.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import './style.css';
 import { PALIERS, verifierPack, type Pack, type Palier } from '../../src/jeu/pack.js';
-import { avancer, decider, finDeMois, LITRES_PAR_PISCINE, modeleDe, nouveauMois, nouvellePartie, simulerJournee, totalCout, type Impacts, type Partie } from '../../src/jeu/index.js';
+import { avancer, decider, finDeMois, gpuDuDatacenter, LITRES_PAR_PISCINE, modeleDe, nouveauMois, nouvellePartie, simulerJournee, totalCout, type Impacts, type Partie } from '../../src/jeu/index.js';
 import { ACTION_USAGE, contexte, explication, NOM_IA, type Cible } from './ui/calculs.js';
 import { brancherInfobulles, cacher, contenuExplication, contenuSource, montrer } from './ui/infobulle.js';
 import { esc } from './format.js';
@@ -17,7 +17,9 @@ import { ICONES } from './ui/icones.js';
 import { aiguillage, effeuiller, ICONE_USAGE, majCadrans, majEnregistreur, majHorloge, puces, reglages, temps, VITESSES } from './ui/tableau.js';
 import { accueil, avance, commentJouer, facture, fin, graphique, installer, sources, type OptionsAccueil } from './ui/fenetres.js';
 import { Paysage } from './scene/paysage.js';
-import { brancherTiroirBas } from './ui/tiroir.js';
+import { brancherTiroirBas, PETIT_ECRAN } from './ui/tiroir.js';
+import { brancherEtiquettes } from './ui/etiquettes.js';
+import { ficheVisite, panneau, type Flux } from './ui/visite.js';
 import { imprimerAlerte, imprimerCoupure, imprimerJournee, majTotaux, viderTicket } from './ui/ticket.js';
 import { CLE_SAUVEGARDE, depuisTexte, factureEnAttente, ouEnEst, versTexte, type Reprise } from './appli/sauvegarde.js';
 import { brancherHorsLigne, estInstalle, installationDirecte, installerMaintenant, systeme, tactile } from './appli/hors-ligne.js';
@@ -33,6 +35,7 @@ function afficherVersion() {
   el.title = `Flopsy ${numero} · ${commit} · construit le ${new Date(date).toLocaleDateString('fr-FR')}`;
 }
 afficherVersion();
+document.querySelector('#commandes-carte .recentrer')!.innerHTML = ICONES.cible;
 // Installé sur l'écran d'accueil : le style s'adapte (tiroir posé sur le bord, hauteur de l'écran sur iPhone).
 document.documentElement.classList.toggle('appli', estInstalle());
 
@@ -65,6 +68,13 @@ function ilYA(iso: string): string {
 const CIBLE_DE_LA_SCENE: Record<string, Cible> = {
   'scene.reservoir': 'reservoir', 'scene.tour': 'tour', 'scene.centrale': 'centrale', 'scene.dechets': 'dechets', 'scene.clients': 'ville', 'scene.fibre': 'fibre',
 };
+
+/** Pour le décor : la part de l'eau et celle des ventilateurs dans le refroidissement choisi (de 0 à 1). */
+function partDuFroid(pack: Pack, id: string) {
+  const choisi = pack.refroidissements.find((f) => f.id === id)!, maximum = Math.max(...pack.refroidissements.map((f) => f.wueLParKwh), 1e-9);
+  const eau = Math.min(1, choisi.wueLParKwh / maximum);
+  return { eau, air: 1 - 0.6 * eau };
+}
 
 async function demarrer() {
   const packStandard = verifierPack(await (await fetch('./pack.json')).json());
@@ -131,6 +141,7 @@ async function demarrer() {
       const sansSource = parties.map((h, i) => (i < parties.length - 1 ? h.replace(/<div class="source-choisie">[\s\S]*<\/div>\s*$/, '') : h));
       return `<div class="titre-usage">${ICONES[ICONE_USAGE[usage.id] ?? 'bulle']}<div><b>${esc(usage.libelle)}</b><small>pour ${esc(ACTION_USAGE[usage.id]?.[0] ?? 'une question')}, avec la ${NOM_IA[palier]} IA (${esc(modeleDe(pack, palier).libelle)})</small></div></div><div class="sections">${sansSource.join('')}</div>`;
     }
+    if (cle.startsWith('visite.')) return ficheVisite(pack, partie, partie.derniereJournee ?? enCours, cle);
     const e = explication(contexte(pack, partie, usageMontre()), cle);
     if (e) return contenuExplication(e);
     const ref = (k: string) => pack.references[k];
@@ -146,6 +157,7 @@ async function demarrer() {
   $('scene').addEventListener('click', (e) => {
     const doigt = paysage?.dernierPointeur === 'touch' || paysage?.dernierPointeur === 'pen';
     const cle = paysage?.elementSous(e.clientX, e.clientY, doigt ? 24 : 0);
+    if (cle === 'entrer') { cacher(); ouverteDansLaScene = null; paysage?.entrer(); return; }
     const html = cle && contenu(cle);
     const dejaOuverte = cle === ouverteDansLaScene && !$('infobulle').hidden;
     if (!cle || !html || dejaOuverte) { cacher(); ouverteDansLaScene = null; return; }
@@ -156,32 +168,37 @@ async function demarrer() {
   });
 
   // — Étiquettes accrochées au décor (des boutons : elles ouvrent aussi la fiche) ——————————————
-  const etiquettes = new Map<string, HTMLElement>();
-  const placerEtiquettes = () => {
-    for (const a of paysage?.ancres ?? []) {
-      let el = etiquettes.get(a.info + a.texte.slice(0, 6));
-      if (!el) {
-        el = document.createElement('button');
-        el.className = 'etiquette';
-        el.dataset.info = a.info;
-        el.innerHTML = '<b></b><i></i>';
-        $('etiquettes').append(el);
-        etiquettes.set(a.info + a.texte.slice(0, 6), el);
-      }
-      const b = el.querySelector('b')!;
-      if (b.textContent !== a.texte) b.textContent = a.texte;
-      const p = paysage?.projeter(a.position);
-      if (!p) continue;
-      el.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -100%)`;
-      el.hidden = !p.visible;
-    }
-    requestAnimationFrame(placerEtiquettes);
-  };
-  placerEtiquettes();
+  if (paysage) brancherEtiquettes($('etiquettes'), paysage, () => [...document.querySelectorAll<HTMLElement>('.enseigne, .rouleau .temps, .rouleau .papier, #visite, #commandes-carte')]);
+
+  // — Dans le datacenter : le panneau de la visite, et la place que l'interface laisse à la carte ——————————————
+  let suivi: Flux | null = null;
+  const majVisite = () => { $('visite').innerHTML = panneau(partie, suivi); };
+  if (paysage) {
+    paysage.surVue = (vue) => {
+      suivi = null; majVisite();
+      $('visite').hidden = vue === 'dehors';
+      document.documentElement.classList.toggle('dedans', vue === 'dedans');
+      cadrer();
+      $('scene').setAttribute('aria-label', vue === 'dedans' ? 'La salle des serveurs, vue en 3D. Touche une machine pour savoir à quoi elle sert. Échap pour sortir.' : 'Le datacenter et son paysage, vus en 3D. Touche un élément pour voir son calcul.');
+    };
+    // La carte se centre sur ce que l'interface ne cache pas : le ticket à droite, le tiroir en bas sur téléphone.
+    const cadrer = () => {
+      const v = $('vue').getBoundingClientRect(), bas = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+      const petit = PETIT_ECRAN.matches, haut = bas(petit ? '.rouleau .temps' : '.enseigne').bottom - v.top;
+      const tiroir = bas('.tableau').top, ouvert = !!document.querySelector('.tableau:not(.replie)'), dedans = paysage.vue === 'dedans' && !ouvert, couche = petit && v.width > v.height;
+      // Téléphone couché : le panneau de la visite est à gauche de la salle, pas en dessous.
+      paysage.cadrer({ gauche: couche && dedans ? bas('#visite').right - v.left : 0, droite: petit ? 0 : Math.max(0, v.right - bas('.rouleau').left), haut,
+        bas: petit ? Math.min(v.height * 0.42, v.bottom - (dedans && !couche ? bas('#visite').top : tiroir)) : 0 });
+    };
+    const guetteur = new ResizeObserver(cadrer);
+    for (const s of ['#vue', '.tableau', '.enseigne', '.rouleau']) guetteur.observe(document.querySelector(s)!);
+    cadrer();
+  }
 
   // — Affichage ——————————————————————————————————————————————————————————————————
   const ouvrir = (quoi: Fenetre) => {
     fenetreOuverte = quoi;
+    if (paysage) paysage.economie = quoi !== null;
     const f = $('fenetre');
     // D'un document à l'autre, pas d'animation : seul le premier glisse (sinon l'œil voit une image rémanente).
     f.classList.toggle('enchaine', !f.hidden && quoi !== null);
@@ -217,13 +234,15 @@ async function demarrer() {
     majCadrans(pack, affichee());
     majTotaux(pack, partie, ligneEnCours());
     majEnregistreur(historique);
+    if (paysage?.vue === 'dedans') majVisite();
     const j = partie.derniereJournee ?? enCours;
-    const servies = Math.max(1, j.servies);
     if (paysage) paysage.etat = {
       charge: Math.min(1, j.servies / Math.max(1, j.demande)) * Math.min(1, 0.35 + j.occupation),
       eau: Math.max(0, 1 - partie.total.eauL / (pack.reglages.reserveEauPiscines * LITRES_PAR_PISCINE)),
       co2ParKwh: pack.pays.find((p) => p.zone === partie.zone)!.mix.parKwh.gwp * 1000,
-      parPalier: Object.fromEntries(PALIERS.map((p) => [p, j.chargeParPalier[p] / servies])) as Record<Palier, number>,
+      sature: j.occupation > 1,
+      puces: { total: gpuDuDatacenter(pack), baies: pack.reglages.emplacementsDeRacks, parPalier: j.gpuParPalier },
+      froid: partDuFroid(pack, partie.decisions.refroidissement),
     };
   };
 
@@ -257,6 +276,12 @@ async function demarrer() {
     if (!b || b instanceof HTMLInputElement) return;
     const a = b.dataset;
     switch (a.action) {
+      case 'entrer': cacher(); paysage?.entrer(); return;
+      case 'sortir': cacher(); paysage?.sortir(); return;
+      case 'suivre': suivi = suivi === a.flux ? null : (a.flux as Flux); paysage?.suivre(suivi); majVisite(); $('visite').querySelector<HTMLElement>(`[data-flux="${a.flux}"]`)?.focus({ preventScroll: true }); return;
+      case 'zoom-plus': paysage?.approcher(1.4); return;
+      case 'zoom-moins': paysage?.approcher(1 / 1.4); return;
+      case 'recentrer': paysage?.recentrer(); return;
       case 'commencer': nouvelle(); oublier(); enJeu = true; ouvrir('aide'); break;
       case 'reprendre': if (reprise) reprendre(reprise); return;
       case 'installer': retour = fenetreOuverte; ouvrir('installer'); return;
@@ -288,6 +313,16 @@ async function demarrer() {
   document.addEventListener('keydown', (e) => {
     if (e.key === ' ' && fenetreOuverte === null && !(e.target instanceof HTMLButtonElement || e.target instanceof HTMLInputElement)) { e.preventDefault(); enPause = !enPause; rafraichir(); }
   });
+  // La carte au clavier : flèches pour glisser, + et − pour zoomer, 0 pour revenir au départ, Échap pour sortir du
+  // datacenter. Échap ferme d'abord la fiche ouverte (d'où `capture` : on regarde avant que la fiche ne se ferme).
+  const PAS: Record<string, [number, number]> = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
+  document.addEventListener('keydown', (e) => {
+    if (!paysage || fenetreOuverte !== null || e.ctrlKey || e.metaKey || e.altKey || e.target instanceof HTMLInputElement) return;
+    const pas = PAS[e.key];
+    if (pas) { e.preventDefault(); paysage.pousser(pas[0] * 90, pas[1] * 90); } else if (e.key === '+' || e.key === '=') paysage.approcher(1.25);
+    else if (e.key === '-') paysage.approcher(0.8); else if (e.key === '0' || e.key === 'Home') paysage.recentrer();
+    else if (e.key === 'Escape' && $('infobulle').hidden && paysage.vue === 'dedans') paysage.sortir();
+  }, true);
 
   // — Partie du professeur ——————————————————————————————————————————————————————————
   /**

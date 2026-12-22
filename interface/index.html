@@ -28,6 +28,13 @@
     <div id="vue">
       <canvas id="scene" aria-label="Le datacenter et son paysage, vus en 3D. Touche un élément pour voir son calcul."></canvas>
       <div id="etiquettes"></div>
+      <!-- Dans la salle des serveurs : ce qu'on peut suivre, et la sortie (ui/visite.ts). -->
+      <div id="visite" class="panneau-visite" hidden></div>
+      <div class="commandes-carte" id="commandes-carte" role="group" aria-label="Se déplacer sur la carte">
+        <button data-action="zoom-plus" aria-label="S’approcher" title="S’approcher (touche +)">+</button>
+        <button data-action="zoom-moins" aria-label="S’éloigner" title="S’éloigner (touche −)">−</button>
+        <button data-action="recentrer" class="recentrer" aria-label="Revenir à la vue de départ" title="Revenir à la vue de départ (touche 0)"></button>
+      </div>
       <header class="enseigne">
         <span class="logo">Flopsy</span>
         <span class="version" id="version"></span>

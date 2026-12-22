@@ -76,74 +76,101 @@ Chaque choix d'IA affiche son coût avant le clic : les gouttes d'eau pour une q
 
 ## La carte
 
-La carte est en vue isométrique et remplit toute la fenêtre : un paysage sans bord (relief, rivière, champs, arbres,
-animaux de la ferme). Au centre, le campus du datacenter vu en coupe : la salle des serveurs en 3 zones (petite,
-moyenne, grande IA) dont les LED suivent la charge, le poste électrique, le bâtiment technique et ses groupes froids,
-les groupes électrogènes, les réservoirs et la tour de refroidissement. Autour : la ville et son lac de retenue à
-gauche, la ferme en bas, la déchetterie (matériel usagé) à droite, la centrale et la ligne à haute tension au fond.
+La carte est en vue isométrique et remplit toute la fenêtre : un paysage sans bord (relief, rivière, bois, champs,
+animaux de la ferme). Au centre, le campus du datacenter : la salle des serveurs vue en coupe, le poste électrique, les
+bureaux et leurs groupes froids, les groupes électrogènes, les réservoirs et les tours de refroidissement. Autour : la
+ville et sa réserve d'eau à gauche, la ferme et les champs en bas, la déchetterie (matériel usagé) à droite, la centrale
+et la ligne à haute tension au fond.
 
-Ce que montre le décor suit la partie : le niveau du lac baisse avec la réserve d'eau, la fumée de la centrale
-fonce avec le CO₂ du kWh du pays, et la vapeur de la tour, l’eau dans les tuyaux, les ventilateurs et les LED des
-baies suivent l’activité des serveurs.
+Ce que montre le décor suit la partie : le niveau de la réserve baisse, la fumée de la centrale fonce avec le CO₂ du kWh
+du pays, et la vapeur des tours, l'eau dans les tuyaux, le courant dans les câbles, les ventilateurs et les puces
+suivent l'activité des serveurs.
 
-On se déplace en glissant (souris ou un doigt) et on zoome avec la molette ou en pinçant à deux doigts. Les
-étiquettes (serveurs, réserve d'eau, tour, centrale, ville voisine, matériel usagé) ouvrent aussi leur calcul.
+| Pour… | Souris | Doigt | Clavier |
+|---|---|---|---|
+| se déplacer | glisser | glisser | flèches |
+| zoomer | molette, boutons + et − | pincer | `+` et `−` |
+| revenir à la vue de départ | bouton ⌖ | bouton ⌖ | `0` |
+| voir un calcul, une fiche | cliquer un objet ou son étiquette | toucher | `Tab` puis `Entrée` |
+| entrer dans le datacenter | cliquer la salle, ou zoomer dessus à fond | toucher | étiquette « Entrer » |
+| en sortir | « Sortir », ou dézoomer à fond | « Sortir » | `Échap` |
+
+Deux étiquettes ne se recouvrent jamais (`interface/src/ui/etiquettes.ts`) : la plus importante garde sa place, l'autre
+se décale ou s'efface. La carte se centre sur ce que l'interface ne cache pas (le ticket à droite, le tiroir en bas).
+
+### Entrer dans le datacenter
+
+La salle qu'on voit de loin est celle où l'on entre : la caméra s'approche et le dehors s'éteint. On y trouve :
+
+- **les baies de calcul** : 4 serveurs de 8 puces chacune. Une puce allumée travaille ; sa couleur dit pour quelle IA
+  (la même que dans le tableau de bord), et son rythme suit l'activité. Leur nombre vient de la partie (1 à 12) ;
+- **les baies de stockage**, **le réseau** (la fibre arrive de la ville), **le poste de contrôle** ;
+- **l'électricité** (orange) : du poste électrique aux onduleurs et aux batteries, puis aux chemins de câbles ;
+- **l'eau** : froide (bleu), elle va de l'échangeur aux baies et aux climatiseurs ; chaude (rouge), elle repart vers les
+  tours ;
+- **l'air** : froid, il sort des dalles percées devant les baies ; chaud, il remonte vers les climatiseurs.
+
+Le panneau « Dans le datacenter » met un de ces flux en avant et efface les autres. Toucher une machine ouvre une fiche :
+deux ou trois phrases, puis un lien vers le vrai calcul du jeu (`interface/src/ui/visite.ts`). Ces fiches n'inventent
+aucun chiffre : ceux qui s'y trouvent viennent du pack, avec leur source.
+
+### Les modèles 3D
+
+Tous les modèles sont construits dans Blender par des scripts Python (`interface/blender/`, un fichier par famille :
+nature, ville, animaux, énergie, campus, salle). Pour en changer un :
+
+```bash
+bun run jeu:blender salle   # construit dans Blender (sans argument : tout, en moins d'une minute) ; demande `uv`
+bun run jeu:modeles         # allège les fichiers pour le jeu → interface/public/modeles/ (commité)
+```
+
+`interface/modeles-sources/flopsy.blend`, créé au passage, s'ouvre dans Blender pour regarder les modèles ; la page
+`atelier.html` les montre avec `bun run jeu:dev` (`/atelier.html?famille=salle`). Trois choix les gardent légers :
+
+- **pas d'image collée dessus** : la couleur est sur les sommets, avec l'ombre des creux calculée par Blender ;
+- **des points nommés** partent avec chaque modèle (où est chaque puce, d'où sort la fumée, par où passe un câble) : le
+  jeu y accroche ce qui bouge, sans recopier de coordonnées ;
+- **1,3 Mo en tout** (4,3 Mo avant), compressés avec meshopt, décodé en WebAssembly : d'où `'wasm-unsafe-eval'` dans la
+  CSP de `deploy/web/Caddyfile`.
 
 ### Pour que la carte tourne sur un téléphone ou un vieux PC
 
-La carte compte plus de 30 000 plantes. Ce qui la garde fluide (`interface/src/scene/paysage.ts`) :
+L'idée : **calculer d'avance tout ce qui ne change pas**. Le soleil est fixe et la caméra ne tourne jamais, donc presque
+toute la lumière peut être prête avant la première image.
 
-- **Deux qualités, choisies toutes seules** : « haute » sur un ordinateur à souris d'au moins 6 cœurs ; « basse »
-  sur un téléphone, une tablette ou un petit PC (pas de lueur sur les LED, ombres moins fines, arbres-images,
-  moins de pixels). `?qualite=basse` ou `?qualite=haute` dans l'adresse force l'une ou l'autre.
-- **La résolution baisse toute seule** si l'appareil passe sous 45 images par seconde, et remonte s'il suit ;
-  jamais sous 1 pixel par point sur un écran fin de téléphone (sinon l'image devient pixelisée). Après chaque
-  baisse, le jeu vérifie qu'elle a servi ; sinon (Safari limité à 30 images par seconde en mode économie d'énergie),
-  il remet la résolution d'avant et ne baisse plus. Les bords sont
-  lissés (anticrénelage) partout.
-- **Pas de flash clair** : quand le canvas change de taille, il est redessiné tout de suite (agrandir un canvas
-  l'efface).
-- **Ombres calculées une fois** : le soleil ne bouge pas, la forêt n'est pas redessinée dans la carte d'ombres à
-  chaque image. Les animaux, qui bougent, ont une petite ombre ronde.
-- **Forêts et prairies par carrés** : un carré hors de l'écran n'est pas dessiné.
-- **Un animal = un seul dessin** : leurs couleurs sont mises sur les sommets (avant : une cinquantaine de morceaux
-  par bête).
-- **Arbres-images (« imposteurs », qualité basse)** : de loin, un arbre fait une quinzaine de pixels de haut. Chaque
-  modèle d'arbre est photographié une fois au chargement (`photographierArbre`), sous la lumière de la carte et sous
-  8 angles ; chaque arbre de la carte est tourné d'un de ces angles et dessiné comme sa photo, sur 2 triangles tournés
-  vers la caméra, qui se balancent au vent. La caméra ne tourne jamais et le soleil ne bouge pas : c'est le cas idéal.
-  Un arbre dont le pied est à l'ombre de ses voisins est foncé d'autant (une forêt est sombre sous sa cime). Les ombres
-  restent celles des vrais arbres en 3D. Toute la forêt d'un modèle : un seul appel de dessin.
-- **Niveaux de détail (LOD) selon le zoom** : la vue étant orthographique, tous les arbres ont la même taille à
-  l'écran : c'est le zoom (pixels d'écran par mètre) qui choisit, pour toute la carte d'un coup (`choisirDetail`).
-  Moins de 9 (téléphone, même zoomé au maximum en portrait) : arbres-images ; de 9 à 16 (tablette) : version 3D légère
-  (`<nom>-leger.gltf` : arbres environ 3 fois moins de triangles, herbe et fleurs 2 fois moins par une simplification
-  fine qui garde chaque brin) ; au-delà (ordinateur) : la version complète. Une version encore plus simple (v0.3.3) a
-  été retirée : arbres en boules, herbe disparue.
-- **Ombres du sol peintes une fois (qualité basse)** : juste après chaque calcul de la carte d'ombres, les ombres du
-  sol sont peintes dans une image vue de dessus (2048 px pour 200 m, `peindreOmbresDuSol`). Le sol, qui couvre presque
-  tout l'écran, lit cette image au lieu de calculer ses ombres à chaque pixel de chaque image.
-- **Toute l'herbe, même sur téléphone** : plus de « 2 touffes sur 5 » ni de simplification grossière des herbes et des
-  fleurs (elle effaçait leurs brins).
-- **Matériaux mats en qualité basse** : les matériaux « réalistes » deviennent des `MeshLambertMaterial`, bien moins
-  coûteux par pixel (`enLambert`) ; tout est déjà mat dans Flopsy, l'image change à peine.
-- **30 images par seconde au repos en qualité basse** : 60 pendant un geste et 1,5 s après. Le téléphone chauffe
-  moins : il ne ralentit plus de lui-même au bout de quelques secondes (ce qui faisait aussi baisser la résolution).
-- **Pièces fixes fondues** : les centaines de petites boîtes du datacenter, de la ferme et des champs sont fondues par
-  aspect (`fusionnerLesPiecesFixes`), sans changer la fiche qu'ouvre chaque objet touché.
-- **Moins d'appels de dessin sur téléphone** : carrés de forêt de 48 m au lieu de 24 (presque toute la carte est à
-  l'écran), terrain à 80 000 triangles au lieu de 320 000.
-- **Modèles allégés** : `bun run jeu:modeles` prépare `interface/public/modeles/` depuis les originaux
-  (`interface/modeles-sources/`) : troncs simplifiés (1 triangle sur 5), textures WebP, géométrie compressée
-  (meshopt, décodée en WebAssembly : d'où `'wasm-unsafe-eval'` dans la CSP de `deploy/web/Caddyfile`).
+- **Lumière peinte sur les sommets** : le sol, les bâtiments et la salle ont déjà leur couleur éclairée
+  (`modeles.ts`, `matieres.ts`). La carte graphique n'a qu'à la recopier.
+- **Ombres peintes une fois** (`ombres.ts`) : pendant les premières images, les ombres du soleil et celles des pieds de
+  murs sont peintes dans une image du sol vu de dessus. Ce qui bouge a une petite ombre ronde.
+- **Presque rien à dessiner séparément** : tout ce qui est fixe est fondu en quelques gros morceaux (`monde.ts`), et
+  chaque espèce de plante, d'animal ou de voiture est un seul dessin, copié à plusieurs endroits.
+- **Seulement les plantes visibles** (`nature.ts`) : celles hors de l'écran ne sont pas envoyées, et de loin des modèles
+  plus simples suffisent.
+- **Pas de retouche de l'image** : les halos des lampes et des puces sont de simples dégradés ajoutés par-dessus, au lieu
+  de redessiner tout l'écran plusieurs fois.
+- **Gestes calculés par la carte graphique** : pattes des moutons, pales, fumée, air et câbles bougent dans les shaders.
+- **Deux qualités, choisies toutes seules** : « haute » sur un ordinateur à souris d'au moins 6 cœurs ; « basse » sur un
+  téléphone, une tablette ou un petit PC (terrain moins fin, moins d'herbe, ombres plus petites). `?qualite=basse` ou
+  `?qualite=haute` dans l'adresse force l'une ou l'autre.
+- **La résolution baisse toute seule** si l'appareil passe sous 45 images par seconde, et remonte s'il suit ; jamais sous
+  1 pixel par point sur un écran fin de téléphone. Après chaque baisse, le jeu vérifie qu'elle a servi ; sinon (Safari
+  limité à 30 images par seconde en mode économie d'énergie), il remet la résolution d'avant et ne baisse plus.
+- **Du repos** : en qualité basse, 30 images par seconde quand personne ne touche la carte ; 12 derrière une fenêtre
+  ouverte (facture, mode d'emploi), dans les deux qualités.
+- **Pas de flash clair** : quand le canvas change de taille, il est redessiné tout de suite (agrandir un canvas l'efface).
 
-Mesuré le 25 novembre 2026 (Chromium, puce Apple M4) : de 27 à 60 images par seconde, de 42 à 7 millions de
-triangles par image, de 13 à 7 secondes pour voir tout le décor sur un téléphone en 4G.
+Mesuré le 22 décembre 2026, dans Chromium **sans carte graphique** (le processeur dessine tout : c'est le pire cas ; les
+temps ne valent que pour comparer) :
 
-Mesuré le 3 décembre 2026, écran d'iPhone en qualité basse : de 5,8 à 1,1 million de triangles par image et de 1 014
-à 435 appels de dessin au zoom normal ; de 5,2 à 2,1 millions de triangles au zoom maximal. En v0.3.4
-(arbres-images, ombres du sol peintes, toute l'herbe revenue) : 2 millions de triangles (dont l'essentiel pour l'herbe)
-et 285 appels au zoom normal, 1,5 million au zoom maximal, 30 images par seconde au repos.
+| | v0.3.4 | v0.4.0 |
+|---|---|---|
+| Ordinateur (haute, 1440 × 900) : triangles par image | 3,3 millions | 0,3 million |
+| appels de dessin par image | 850 | 47 |
+| temps d'une image | 714 ms | 88 ms |
+| Téléphone (basse, 390 × 844) : triangles par image | 2 millions | 0,26 million |
+| appels de dessin par image | 290 | 46 |
+| temps d'une image | 294 ms | 57 ms |
+| Modèles 3D à télécharger | 4,3 Mo | 1,3 Mo |
 
 ## Ce qui est donnée, ce qui est choix de jeu
 

@@ -107,6 +107,7 @@ export function commentJouer(pack: Pack, proposerInstallation = false): string {
       ${carte(4, 'Touche un chiffre', 'Tu vois son calcul, d’où vient chaque valeur, et l’endroit de la carte concerné.', fiche)}
     </ol>
     <p class="objectif">${ICONES.sourire}<span>Objectif : tenir <b>${pack.reglages.moisParPartie} mois</b>, avec au moins <b>${Math.round(pack.reglages.satisfactionMinimale * 100)} %</b> de clients contents, sans dépasser <b>${entier(pack.reglages.budgetEuro)} €</b> ni vider la réserve d’eau.</span></p>
+    <p class="objectif visite-aide">${ICONES.rack}<span>Curieux ? Touche <b>« Entrer dans le datacenter »</b> sur la carte : tu verras les serveurs, les câbles et le refroidissement, et à quoi sert chaque machine.</span></p>
     <footer><button class="principal" data-action="compris">C’est parti</button><span class="sous">Le temps est en pause : lance-le avec le bouton « Lancer », en haut à droite.</span></footer>
     ${proposerInstallation ? invitationInstallation() : ''}`);
 }
@@ -217,7 +218,7 @@ export function sources(pack: Pack): string {
     <p>Le coût de chaque question est calculé par le moteur de Flopsy, qui reprend la méthode et les formules d’${lien('https://ecologits.ai/latest/methodology/llm_inference/', 'EcoLogits')} : mémoire du modèle, nombre de puces, durée, énergie, eau, fabrication du matériel. Les données viennent de sources publiques :</p>
     <ul class="sources-liste">${liste}</ul>
     <p class="sous"><b>Choix de jeu (pas des données) :</b> le rythme des questions, la part de chaque usage, l’IA minimum pour bien répondre, l’attente acceptable, le budget et la taille de la réserve d’eau.</p>
-    <p class="sous">Modèles 3D : Kenney et Quaternius (licence CC0). Données récupérées le ${date(pack.genereLe)}.</p>
+    <p class="sous">Modèles 3D : faits pour Flopsy avec Blender. Données récupérées le ${date(pack.genereLe)}.</p>
     <footer><button class="principal" data-action="fermer">Fermer</button></footer>`);
 }
 

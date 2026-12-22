@@ -12,3 +12,6 @@ coverage/
 .claude/
 .vscode/
 .DS_Store
+# Modèles sortis de Blender, avant allègement : refaits par `bun run jeu:blender` (les légers, eux, sont gardés)
+interface/modeles-sources/
+__pycache__/
